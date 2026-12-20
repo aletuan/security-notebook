@@ -76,6 +76,20 @@ Address:  198.51.100.24</span></code></pre></figure>
 <p>A certificate authority checks control of the domain and signs a certificate linking the name to a public key. Software can automate issuance and renewal before expiry.</p>
 <p>During a full certificate-based TLS 1.3 handshake, the browser checks the domain, dates and chain of signatures back to a trusted root. The server signs a summary of the handshake so far. The browser verifies that signature using the certificate’s public key.</p>
 <p>Fresh values make the proof specific to this handshake. Replaying an old signature fails because the new handshake is different.</p></details>
+<details><summary>Optional for Module 4 · Inspect a certificate in Terminal</summary>
+<p>Who signed the certificate for <code>example.com</code>? Open Terminal and paste the three yellow lines together, leaving out the <code>%</code> prompt.</p>
+<figure style="margin:16px 0"><figcaption><strong>Sample Terminal window</strong> · Example from a local test. The issuer and dates you see online may differ.</figcaption>
+<div style="background:#253444;color:#e9eff8;padding:9px 14px;border-radius:12px 12px 0 0;margin-top:8px;font-size:14px"><span aria-hidden="true" style="color:#ffa788">●</span> <span aria-hidden="true" style="color:#ffda81">●</span> <span aria-hidden="true" style="color:#80d9b0">●</span>　 Terminal</div>
+<pre style="margin:0;background:#101d29;color:white;border-radius:0 0 12px 12px;padding:16px 10px;overflow:auto;line-height:1.65;font-size:clamp(12px,2.9vw,16px)"><code><span style="color:#ffda81">% openssl s_client -connect example.com:443 \
+  -servername example.com &lt;/dev/null 2&gt;/dev/null |
+  openssl x509 -noout -subject -issuer -dates</span>
+
+<span style="color:#98edbc">subject=CN=example.com</span>
+<span style="color:#83deff">issuer=CN=Demo CA</span>
+notBefore=Dec 20 22:35:53 2026 GMT
+notAfter=Jan 19 22:35:53 2027 GMT</code></pre></figure>
+<p><strong>Green</strong> shows the subject of the certificate. <strong>Blue</strong> shows the authority that signed it. The last two lines show when the certificate becomes valid and when it expires.</p>
+<p>This command displays certificate details. Reading them alone does not prove that the server holds the matching private key.</p></details>
 <p><a href="#s23">Next · 2.3 Ports and services</a></p></details><footer><a href="#map">Course map</a> · <a href="#start">Back to top</a></footer></section><section id="s23"><small>2.3 &nbsp; / &nbsp; EXPLORER</small><h2>Which room gets the parcel?</h2>
 <p>A courier brings two parcels to the same school. One holds books for the library in room 12. The other holds paint for the art room in room 18.</p>
 <div class="prompt"><strong>What should go on each label after the school’s street address?</strong></div>

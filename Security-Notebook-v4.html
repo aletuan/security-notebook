@@ -78,16 +78,16 @@ Address:  192.0.66.20</span></code></pre></figure>
 <p>Fresh values make the proof specific to this handshake. Replaying an old signature fails because the new handshake is different.</p></details>
 <details><summary>Optional for Module 4 · Inspect a certificate in Terminal</summary>
 <p>Who signed the certificate for <code>harvard.edu</code>? Open Terminal and paste the three yellow lines together, leaving out the <code>%</code> prompt.</p>
-<figure style="margin:16px 0"><figcaption><strong>Sample Terminal window</strong> · Illustrated output with a fictional issuer and dates. Read your own result to find the real issuer.</figcaption>
+<figure style="margin:16px 0"><figcaption><strong>Sample Terminal window</strong> · A sample from harvard.edu. Your result may change when the certificate is renewed.</figcaption>
 <div style="background:#253444;color:#e9eff8;padding:9px 14px;border-radius:12px 12px 0 0;margin-top:8px;font-size:14px"><span aria-hidden="true" style="color:#ffa788">●</span> <span aria-hidden="true" style="color:#ffda81">●</span> <span aria-hidden="true" style="color:#80d9b0">●</span>　 Terminal</div>
 <pre style="margin:0;background:#101d29;color:white;border-radius:0 0 12px 12px;padding:16px 10px;overflow:auto;line-height:1.65;font-size:clamp(12px,2.9vw,16px)"><code><span style="color:#ffda81">% openssl s_client -connect harvard.edu:443 \
   -servername harvard.edu &lt;/dev/null 2&gt;/dev/null |
   openssl x509 -noout -subject -issuer -dates</span>
 
 <span style="color:#98edbc">subject=CN=harvard.edu</span>
-<span style="color:#83deff">issuer=CN=Demo CA</span>
-notBefore=Dec 20 22:35:53 2026 GMT
-notAfter=Jan 19 22:35:53 2027 GMT</code></pre></figure>
+<span style="color:#83deff">issuer=C=US, O=Let's Encrypt, CN=YE1</span>
+notBefore=Nov 11 03:44:25 2026 GMT
+notAfter=Feb  9 03:44:24 2027 GMT</code></pre></figure>
 <p><strong>Green</strong> shows the subject of the certificate. <strong>Blue</strong> shows the authority that signed it. The last two lines show when the certificate becomes valid and when it expires.</p>
 <p>This command displays certificate details. Reading them alone does not prove that the server holds the matching private key.</p></details>
 <p><a href="#s23">Next · 2.3 Ports and services</a></p></details><footer><a href="#map">Course map</a> · <a href="#start">Back to top</a></footer></section><section id="s23"><small>2.3 &nbsp; / &nbsp; EXPLORER</small><h2>Which room gets the parcel?</h2>

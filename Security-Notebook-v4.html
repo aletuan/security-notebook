@@ -47,21 +47,21 @@
 <details><summary>Investigator · Try it yourself</summary><p>On paper, change the address for <code>school.example</code> from <code>192.0.2.10</code> to <code>192.0.2.20</code>. If your computer gets the new answer, where will it send the request?</p>
 <details><summary>Check your reasoning</summary><p>To <code>192.0.2.20</code>. The school can move its website and keep the same name.</p></details>
 <details id="lookup"><summary>Optional practice · Your first live DNS lookup</summary>
-<p>For a real lookup, use <code>example.com</code> because our school name is fictional.</p>
+<p>Try looking up Harvard University’s domain, <code>harvard.edu</code>.</p>
 <p><b>1 · Open a command window</b>A terminal is a window where you type instructions called commands and read the replies. On a Mac, press Command + Space, type Terminal and press Return. On Windows, search Start for Command Prompt. On Linux, search for Terminal.</p>
-<p><b>2 · Ask for an address</b>Type <code>nslookup example.com</code> and press Enter. This command asks a DNS server, a computer that answers name lookups, for an address. Skip the <code>%</code> sign in the sample.</p>
-<b>3 · Read the reply</b><figure style="margin:16px 0"><figcaption><strong>Sample Terminal window</strong> · Illustrated output with made-up addresses. Your numbers will differ.</figcaption>
+<p><b>2 · Ask for an address</b>Type <code>nslookup harvard.edu</code> and press Enter. This command asks a DNS server, a computer that answers name lookups, for an address. Skip the <code>%</code> sign in the sample.</p>
+<b>3 · Read the reply</b><figure style="margin:16px 0"><figcaption><strong>Sample Terminal window</strong> · This example uses Google Public DNS. Your DNS server and the addresses in your reply may differ.</figcaption>
 <div style="background:#253444;color:#e9eff8;padding:9px 14px;border-radius:12px 12px 0 0;margin-top:8px;font-size:14px"><span aria-hidden="true" style="color:#ffa788">●</span> <span aria-hidden="true" style="color:#ffda81">●</span> <span aria-hidden="true" style="color:#80d9b0">●</span>　 Terminal</div>
-<pre style="margin:0;background:#101d29;color:white;border-radius:0 0 12px 12px;padding:16px 10px;overflow:auto;line-height:1.65;font-size:clamp(12px,2.9vw,16px)"><code><span style="color:#ffda81">% nslookup example.com</span>
+<pre style="margin:0;background:#101d29;color:white;border-radius:0 0 12px 12px;padding:16px 10px;overflow:auto;line-height:1.65;font-size:clamp(12px,2.9vw,16px)"><code><span style="color:#ffda81">% nslookup harvard.edu</span>
 
-<span style="color:#83deff">Server:   192.0.2.53
-Address:  192.0.2.53#53</span>
+<span style="color:#83deff">Server:   8.8.8.8
+Address:  8.8.8.8#53</span>
 
 Non-authoritative answer:
-<span style="color:#98edbc">Name:     example.com
-Address:  198.51.100.24</span></code></pre></figure>
+<span style="color:#98edbc">Name:     harvard.edu
+Address:  192.0.66.20</span></code></pre></figure>
 <p><strong>Blue</strong> identifies the DNS server that answered. <strong>Green</strong> shows the name you asked about and its address.</p>
-<details><summary>Which address belongs to the website in the sample?</summary><p><code>198.51.100.24</code>. Look for the address below <code>Name: example.com</code>. Your reply may list several addresses.</p></details>
+<details><summary>Which address belongs to the website in the sample?</summary><p><code>192.0.66.20</code>. Look for the address below <code>Name: harvard.edu</code>. Your reply may list several addresses.</p></details>
 <details><summary>What if the reply looks different?</summary><p>“Non-authoritative” means the reply came from a helper rather than the domain’s official source. That’s normal. If the command fails, check your spelling and connection. If the tool is unavailable, use the paper exercise.</p></details></details></details>
 <details><summary>Engineer · Does your computer remember the address?</summary><p>You check the timetable again a minute later. Your computer may reuse the address it saved earlier. This temporary store is called a <strong>cache</strong>. It saves time, but an old address can stay there until the saved answer expires.</p>
 <div class="prompt"><strong>Does finding an IP address prove you’ve reached the school’s website?</strong></div><p>Find out in <a href="#s22">2.2 · Who answered the call?</a></p></details><footer><a href="#s22">Next · 2.2</a> · <a href="#map">Course map</a> · <a href="#start">Back to top</a></footer></section><section id="s22"><small>2.2 &nbsp; / &nbsp; EXPLORER</small><h2>Who answered the call?</h2><p>You call a saved number. Someone answers and claims to be your teacher. You recognize the name in your contacts, but you do not recognize the voice.</p><div class="prompt"><strong>Is finding a number enough to prove who answered?</strong></div><details><summary>Reveal the idea</summary><p>No. A phone number tells you where to call. You still need to check who answered. Now imagine asking the school for your private grades. How can you make sure the right office answers and nobody else reads the reply?</p>

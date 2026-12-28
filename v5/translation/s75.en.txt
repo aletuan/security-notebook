@@ -1,35 +1,36 @@
 0|7.5 / EXPLORER
 1|Secrets and secure deployments
 2|Who gets a copy of the password?
-3|Andy opens his timetable. Exam App needs a password to connect to the school database. A developer saves it in a file inside the Docker image. The app works. But the school also gives a copy of that image to a team testing a new layout. What else did the team just receive?
-4|Reveal the idea
-5|A <b>secret</b> is sensitive information such as a password, an API key or a private key. Anyone who can inspect that image could recover the password. Changing the next image cannot take back copies already distributed.
-6|Keep secrets out of source code, images and logs. Store them separately in a protected store. In this example the school uses a <b>Kubernetes Secret</b>, a named object that holds sensitive values. The name §0§ identifies the object. It is safe to show here because it is not the password itself.
-7|How does Exam App get the password at runtime?
-8|A Kubernetes Secret reaches Exam App either through a mounted file or an authorized API request. Gallery has neither route. Exam App uses the password to connect to the database.
-9|Trace one route at a time. Both start with the same Secret and end with Exam App opening a database connection.
-10|<b>Route A · Read a file.</b> Remember the shared folder in §0§the Docker lab§1§? The Pod configuration names a Secret in its namespace and mounts it only into the Exam App container. Kubernetes supplies the file. The app can read it without permission to fetch Secrets through the API.
-11|<b>Route B · Ask the API.</b> Exam App can instead present a short-lived token to the Kubernetes API server. The server verifies the app’s identity and checks whether it can get this particular Secret. The token proves identity to Kubernetes. The password returned inside the Secret is what this database accepts.
-12|In either design, the school still needs the §0§network rules§1§ that let Exam App reach the database and a database account with only the permissions it needs.
-13|Investigator · What if Gallery reads the password?
-14|Gallery cannot fetch Secrets. Is that enough?
-15|Suppose both apps share a namespace. Someone who can edit Gallery’s Deployment proposes a read-only mount of the exam Secret. If the change is accepted, a new Gallery Pod could read the file even though its own API request would be denied. Read-only protects against changes. It still allows reading.
-16|Check who can create or change workloads, which ServiceAccounts they may select and which Secrets they may attach. Use separate namespaces for unrelated apps, limit deployment permissions and enforce §0§admission policies§1§ on the relevant workload and Pod changes. Review audit records without recording secret values.
-17|Can the school change a password during an exam?
-18|<b>Rotation</b> means replacing a credential and retiring the old one. For this planned change, the database supports two valid credentials for a short overlap. The school stores B separately so it can update one Pod first.
-19|Use A, create B, test B on one new Pod, switch the remaining Pods, then revoke A after verifying the rollout.
-20|The yellow labels show which credentials the database accepts. An existing connection can keep working even when a new sign-in would fail.
-21|<b>Deploy safely.</b> Start with a reviewed image and configuration. Send traffic to the new Pod only after it is ready. Try a fresh database connection and a harmless timetable lookup. Pause if errors rise. During a planned rotation, return to the last working configuration only while its credential is still valid and safe. After every client has switched, revoke A and remove obsolete copies.
-22|<b>What if A has already leaked?</b> Treat it as an incident. Block the exposure, revoke or replace A promptly, assess active sessions and check access logs for misuse. Removing a mount cannot erase a copied password. Never restore a leaked credential during rollback.
-23|Engineer · How does the API decide which Secret to return?
-24|For Route B, the school creates two ServiceAccounts, §0§ and §1§, in the §2§ namespace. In the Exam App Deployment, §3§ selects §4§ for new Pods. By default, Kubernetes projects a time-limited API token into the Pod. An app that never calls the API can normally disable automatic token mounting.
-25|The API verifies the exam-app token. A RoleBinding grants the exam-reader Role. Reading exam-db-password succeeds while gallery-secret returns 403.
-26|Same identity, two requests. Assume there are no extra grants. The yellow ticket represents the API token.
-27|The <b>Role</b> defines the permitted action. Here is its rules section for the school namespace.
-28|A <b>RoleBinding</b> assigns the §0§ Role to the §1§ ServiceAccount. This rule allows getting the named object. It grants no permission to list all Secrets or read §2§. Keep unrelated values in different objects because a successful read returns the whole Secret.
-29|Would changing the Secret automatically change the database password?
-30|No. The database must accept the new credential and the app must load it. A regular Secret volume updates eventually, but the app must reread the file. A Secret mounted with §0§ does not refresh automatically. A value injected as an environment variable requires a container restart. Test a new connection before retiring the old credential.
-31|<b>Storage check.</b> Base64 is reversible encoding. Protect stored Secrets with encryption at rest, narrow access and protected backups. Avoid printing credentials in diagnostic output.
-32|Further reading · §0§Kubernetes Secrets§1§ · §2§Good practices§3§
-33|Who changed Andy’s score?
-34|Andy’s Maths score looks different this morning. Which records could tell the school whether a teacher corrected it, a rollout introduced a bug or someone misused an account?
+3|Andy opens his timetable. Exam App needs a password to connect to the school database. A developer saves it in a file inside the Docker image. The app works. But the school also gives a copy of that image to a team testing a new layout.
+4|<b>What else did the team just receive?</b>
+5|Reveal the idea
+6|A <b>secret</b> is sensitive information such as a password, an API key or a private key. Anyone who can inspect that image could recover the password. Changing the next image cannot take back copies already distributed.
+7|Keep secrets out of source code, images and logs. Store them separately in a protected store. In this example the school uses a <b>Kubernetes Secret</b>, a named object that holds sensitive values. The name §0§ identifies the object. It is safe to show here because it is not the password itself.
+8|How does Exam App get the password at runtime?
+9|A Kubernetes Secret reaches Exam App either through a mounted file or an authorized API request. Gallery has neither route. Exam App uses the password to connect to the database.
+10|Trace one route at a time. Both start with the same Secret and end with Exam App opening a database connection.
+11|<b>Route A · Read a file.</b> Remember the shared folder in §0§the Docker lab§1§? The Pod configuration names a Secret in its namespace and mounts it only into the Exam App container. Kubernetes supplies the file. The app can read it without permission to fetch Secrets through the API.
+12|<b>Route B · Ask the API.</b> Exam App can instead present a short-lived token to the Kubernetes API server. The server verifies the app’s identity and checks whether it can get this particular Secret. The token proves identity to Kubernetes. The password returned inside the Secret is what this database accepts.
+13|In either design, the school still needs the §0§network rules§1§ that let Exam App reach the database and a database account with only the permissions it needs.
+14|Investigator · What if Gallery reads the password?
+15|Gallery cannot fetch Secrets. Is that enough?
+16|Suppose both apps share a namespace. Someone who can edit Gallery’s Deployment proposes a read-only mount of the exam Secret. If the change is accepted, a new Gallery Pod could read the file even though its own API request would be denied. Read-only protects against changes. It still allows reading.
+17|Check who can create or change workloads, which ServiceAccounts they may select and which Secrets they may attach. Use separate namespaces for unrelated apps, limit deployment permissions and enforce §0§admission policies§1§ on the relevant workload and Pod changes. Review audit records without recording secret values.
+18|Can the school change a password during an exam?
+19|<b>Rotation</b> means replacing a credential and retiring the old one. For this planned change, the database supports two valid credentials for a short overlap. The school stores B separately so it can update one Pod first.
+20|Use A, create B, test B on one new Pod, switch the remaining Pods, then revoke A after verifying the rollout.
+21|The yellow labels show which credentials the database accepts. An existing connection can keep working even when a new sign-in would fail.
+22|<b>Deploy safely.</b> Start with a reviewed image and configuration. Send traffic to the new Pod only after it is ready. Try a fresh database connection and a harmless timetable lookup. Pause if errors rise. During a planned rotation, return to the last working configuration only while its credential is still valid and safe. After every client has switched, revoke A and remove obsolete copies.
+23|<b>What if A has already leaked?</b> Treat it as an incident. Block the exposure, revoke or replace A promptly, assess active sessions and check access logs for misuse. Removing a mount cannot erase a copied password. Never restore a leaked credential during rollback.
+24|Engineer · How does the API decide which Secret to return?
+25|For Route B, the school creates two ServiceAccounts, §0§ and §1§, in the §2§ namespace. In the Exam App Deployment, §3§ selects §4§ for new Pods. By default, Kubernetes projects a time-limited API token into the Pod. An app that never calls the API can normally disable automatic token mounting.
+26|The API verifies the exam-app token. A RoleBinding grants the exam-reader Role. Reading exam-db-password succeeds while gallery-secret returns 403.
+27|Same identity, two requests. Assume there are no extra grants. The yellow ticket represents the API token.
+28|The <b>Role</b> defines the permitted action. Here is its rules section for the school namespace.
+29|A <b>RoleBinding</b> assigns the §0§ Role to the §1§ ServiceAccount. This rule allows getting the named object. It grants no permission to list all Secrets or read §2§. Keep unrelated values in different objects because a successful read returns the whole Secret.
+30|Would changing the Secret automatically change the database password?
+31|No. The database must accept the new credential and the app must load it. A regular Secret volume updates eventually, but the app must reread the file. A Secret mounted with §0§ does not refresh automatically. A value injected as an environment variable requires a container restart. Test a new connection before retiring the old credential.
+32|<b>Storage check.</b> Base64 is reversible encoding. Protect stored Secrets with encryption at rest, narrow access and protected backups. Avoid printing credentials in diagnostic output.
+33|Further reading · §0§Kubernetes Secrets§1§ · §2§Good practices§3§
+34|Who changed Andy’s score?
+35|Andy’s Maths score looks different this morning. Which records could tell the school whether a teacher corrected it, a rollout introduced a bug or someone misused an account?

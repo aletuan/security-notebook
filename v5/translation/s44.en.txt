@@ -2,41 +2,42 @@
 1|Digital signatures and certificate trust
 2|Did the school really change the room?
 3|Last night, the exam notice said <b>Room 12</b>. A friend just sent you a new copy saying <b>Room 13</b>. The hash matches the one your friend sent with it. But anyone who edits the notice can calculate a new hash, too.
-4|Imagine the principal has a special pen. Everyone can check its mark, and the mark fits exactly what the principal wrote. What would happen if someone copied the mark onto a different notice?
-5|Reveal the idea
-6|A signature that belongs to one message
-7|A <b>digital signature</b> is a piece of data that lets someone check which key signed a message and whether the message still matches. In our imaginary school, only the school holds the <b>private key</b>, the special pen. Students use the matching <b>public key</b> to check the signature.
-8|Suppose your laptop already has a trusted copy of the school’s public key. The school signs §0§. Try the same signature with both notices.
-9|The original signature verifies for Room 12 and fails for Room 13 using the same school public key.
-10|The original signature still works for Room 12. It fails for Room 13. The school could issue a genuine update by signing Room 13 separately. You would still need to check which notice is current.
-11|Where does the hash fit in?
-12|Start with the yellow envelope in the middle. It contains just two things in this example. You can read the notice immediately. The signature travels alongside it so you can check it.
-13|Harvard hashes Room 12 and signs using its private key. Only Room 12 and the signature travel. My laptop hashes Room 12 again and verifies with the signature and trusted public key.
-14|<b>Before sending.</b> The signing software calculates a SHA-256 fingerprint of the exact notice. It uses that fingerprint and the school’s private key to create the signature. The original text stays intact.
-15|<b>Inside the envelope.</b> The school sends the notice and the signature. The private key stays at school. There is no separate hash to send.
-16|<b>After receiving.</b> Your laptop calculates the fingerprint again. The verification software checks the signature against that fingerprint using the school’s trusted public key. The answer is valid or invalid. Changing 12 to 13 changes the fingerprint, so the original signature fails the check.
-17|Investigator · Sign a notice and change one digit
-18|Try it on your Mac
-19|Press Command + Space, type <b>Terminal</b> and press Return. You’ll play both roles on one computer using OpenSSL, a tool for working with keys and signatures. Run the yellow lines in order in the same window. Leave out the §0§ prompt. Stop if setup fails.
-20|1. Make a practice key pair
-21|The first line opens a fresh temporary folder. The next two create a practice private key and extract its public key. RSA is the signing method in this exercise. The number 2048 is the key size in bits. Keep §0§ private and use these keys only for practice.
-22|2. Act as the school
-23|Write the exact text §0§ to a file. The second command calculates the hash and signs in one step. It writes the signature to §1§.
-24|Find the two items from the yellow envelope. They are §0§ and §1§. Imagine the student already received §2§ directly from the principal.
-25|3. Act as the student
-26|Give OpenSSL the trusted public key, the signature and the notice. It computes the hash again for you.
-27|4. Change only the notice
-28|Keep the original signature. Replace the room number and repeat exactly the same check.
-29|OpenSSL may print extra diagnostic lines depending on the version. The failure is expected here. In real life, a failed check could also mean you used the wrong key or signature. It cannot tell you who edited the file.
-30|Engineer · How do we know whose key it is?
-31|What if the envelope includes a new public key?
-32|A stranger could make a key pair, sign Room 13 and send you their public key labelled “School”. The check would pass with that key. You still need a reason to believe the school owns it.
-33|For the notice, you could get the school’s signing key directly from the principal. When you visit §0§, your browser faces a related question. How can it recognize the key for that website?
-34|Follow the chain of trust
-35|A <b>website certificate</b> links a domain name to a public key. A <b>certificate authority (CA)</b> checks that the applicant controls the domain and signs the certificate. Who checks the CA?
-36|Your browser or operating system keeps a collection of trusted starting points called a <b>trust store</b>. In this example, a <b>root CA</b> in that store signs the certificate of an <b>intermediate CA</b>. That intermediate CA signs the website certificate.
-37|Illustrative chain from a trusted root through an intermediate CA to a certificate for harvard.edu.
-38|Read the arrows downward to see who signed what. Your browser checks the chain back to a trusted root, checks that the certificate covers the requested name and checks the validity dates. During connection setup, the server also proves it holds the matching private key.
-39|<b>Two different checks.</b> The website certificate helps your browser recognize the site. To verify a downloaded notice later, you need the notice’s signature and a trusted document-signing key. A secure connection alone cannot tell you which exam room is current.
-40|What happens when you open harvard.edu?
-41|How does your browser check the server’s identity, agree on a shared secret and start protecting the conversation? Next we’ll follow that exchange, called the TLS handshake.
+4|Imagine the principal has a special pen. Everyone can check its mark, and the mark fits exactly what the principal wrote.
+5|<b>What would happen if someone copied the mark onto a different notice?</b>
+6|Reveal the idea
+7|A signature that belongs to one message
+8|A <b>digital signature</b> is a piece of data that lets someone check which key signed a message and whether the message still matches. In our imaginary school, only the school holds the <b>private key</b>, the special pen. Students use the matching <b>public key</b> to check the signature.
+9|Suppose your laptop already has a trusted copy of the school’s public key. The school signs §0§. Try the same signature with both notices.
+10|The original signature verifies for Room 12 and fails for Room 13 using the same school public key.
+11|The original signature still works for Room 12. It fails for Room 13. The school could issue a genuine update by signing Room 13 separately. You would still need to check which notice is current.
+12|Where does the hash fit in?
+13|Start with the yellow envelope in the middle. It contains just two things in this example. You can read the notice immediately. The signature travels alongside it so you can check it.
+14|Harvard hashes Room 12 and signs using its private key. Only Room 12 and the signature travel. My laptop hashes Room 12 again and verifies with the signature and trusted public key.
+15|<b>Before sending.</b> The signing software calculates a SHA-256 fingerprint of the exact notice. It uses that fingerprint and the school’s private key to create the signature. The original text stays intact.
+16|<b>Inside the envelope.</b> The school sends the notice and the signature. The private key stays at school. There is no separate hash to send.
+17|<b>After receiving.</b> Your laptop calculates the fingerprint again. The verification software checks the signature against that fingerprint using the school’s trusted public key. The answer is valid or invalid. Changing 12 to 13 changes the fingerprint, so the original signature fails the check.
+18|Investigator · Sign a notice and change one digit
+19|Try it on your Mac
+20|Press Command + Space, type <b>Terminal</b> and press Return. You’ll play both roles on one computer using OpenSSL, a tool for working with keys and signatures. Run the yellow lines in order in the same window. Leave out the §0§ prompt. Stop if setup fails.
+21|1. Make a practice key pair
+22|The first line opens a fresh temporary folder. The next two create a practice private key and extract its public key. RSA is the signing method in this exercise. The number 2048 is the key size in bits. Keep §0§ private and use these keys only for practice.
+23|2. Act as the school
+24|Write the exact text §0§ to a file. The second command calculates the hash and signs in one step. It writes the signature to §1§.
+25|Find the two items from the yellow envelope. They are §0§ and §1§. Imagine the student already received §2§ directly from the principal.
+26|3. Act as the student
+27|Give OpenSSL the trusted public key, the signature and the notice. It computes the hash again for you.
+28|4. Change only the notice
+29|Keep the original signature. Replace the room number and repeat exactly the same check.
+30|OpenSSL may print extra diagnostic lines depending on the version. The failure is expected here. In real life, a failed check could also mean you used the wrong key or signature. It cannot tell you who edited the file.
+31|Engineer · How do we know whose key it is?
+32|What if the envelope includes a new public key?
+33|A stranger could make a key pair, sign Room 13 and send you their public key labelled “School”. The check would pass with that key. You still need a reason to believe the school owns it.
+34|For the notice, you could get the school’s signing key directly from the principal. When you visit §0§, your browser faces a related question. How can it recognize the key for that website?
+35|Follow the chain of trust
+36|A <b>website certificate</b> links a domain name to a public key. A <b>certificate authority (CA)</b> checks that the applicant controls the domain and signs the certificate. Who checks the CA?
+37|Your browser or operating system keeps a collection of trusted starting points called a <b>trust store</b>. In this example, a <b>root CA</b> in that store signs the certificate of an <b>intermediate CA</b>. That intermediate CA signs the website certificate.
+38|Illustrative chain from a trusted root through an intermediate CA to a certificate for harvard.edu.
+39|Read the arrows downward to see who signed what. Your browser checks the chain back to a trusted root, checks that the certificate covers the requested name and checks the validity dates. During connection setup, the server also proves it holds the matching private key.
+40|<b>Two different checks.</b> The website certificate helps your browser recognize the site. To verify a downloaded notice later, you need the notice’s signature and a trusted document-signing key. A secure connection alone cannot tell you which exam room is current.
+41|What happens when you open harvard.edu?
+42|How does your browser check the server’s identity, agree on a shared secret and start protecting the conversation? Next we’ll follow that exchange, called the TLS handshake.

@@ -1,33 +1,34 @@
 0|3.3 / EXPLORER
 1|File Permissions
-2|Andy saves a school notice in one editor. Can a second editor open it and change it?
+2|Andy saves a school notice in one editor.
 3|Imagine a noticeboard behind glass in the staff room. Every teacher can read the notice, but only the teacher with the key can change it. A visitor outside the room cannot even see it.
-4|Reveal the idea
-5|Saving a file is like posting that notice. The second editor can ask the operating system for the saved copy without looking inside the first editor’s memory. Whether it can read or change the file depends on the access rules.
-6|Who holds the key?
-7|The words on the notice are the file’s <b>content</b>. The file system also keeps information about the file, called <b>metadata</b>. This includes the owner, the assigned group and the permissions.
-8|Suppose the teacher, Mai, owns §0§ and its group is §1§. In the basic Unix model, the permissions look like this.
-9|§0§
-10|The first dash marks a regular file. Read the remaining nine characters in groups of three. Each position stands for <b>r</b> (read the contents), <b>w</b> (write to the file) or <b>x</b> (run it directly as a program). A dash means that permission is absent.
-11|<b>Owner · §0§</b> — Mai can read and edit the notice.
-12|<b>Group · §0§</b> — Other members of staff can read it.
-13|<b>Others · §0§</b> — Everyone else gets no access under these rules.
-14|How does the kernel decide?
-15|Assume the file is reachable and only these basic rules apply. The kernel checks the process’s effective user ID against the file owner. If they match, it uses the owner permissions. Otherwise, it checks whether the file’s group is among the process’s groups. If so, it uses the group permissions. If neither matches, it uses others.
-16|<b>One set applies.</b> The kernel checks the requested action against that set. It does not add permissions from the other sets.
-17|Investigator · Check and change file permissions
-18|<b>Andy belongs to staff. If both editors run as Andy, can switching editors let him write to Mai’s file?</b>
-19|Reveal the answer
-20|No. Both processes qualify for the same group permissions. Each can read the saved notice, but neither can open that file for writing. Their different process IDs do not change the result.
-21|Mai owns notice.txt and can read and write. Staff can read only. Others have no access. The kernel applies staff permissions to Andy’s editor, UID 501.
-22|Andy belongs to staff. The highlighted row shows why his editor can read the notice but cannot change it.
-23|Try it on your Mac · Take the teacher’s role
-24|Open a new Terminal tab. You’ll own a new, empty practice file in a temporary folder. Run one command at a time, leaving out the §0§ prompt. The first command moves into the new folder. If it reports an error, stop there.
-25|<b>Sample Terminal window</b> · Example on macOS · Only the permission column is shown below each listing.
-26|§0§ creates the empty file. The first §1§ sets permissions for the owner (§2§), group (§3§) and others (§4§). The command §5§ shows them alongside the owner, group and other details.
-27|Compare the two lines. §0§ removes the group’s read permission. The owner still has §1§. The file’s contents never changed. This exercise changes the file’s permissions only. The temporary folder itself is private.
-28|Engineer · Folder permissions and chmod 777
-29|<b>One difference for folders.</b> On a directory, §0§ lets a process pass through it to reach an entry by name. A readable file can still be out of reach behind a locked door.
-30|Avoid using §0§ as a quick fix. It grants read, write and execute permissions to all three classes, including people who may only need to read.
-31|From reading to running
-32|Suppose the file contains instructions for a computer. If you can read those instructions, can you also run the file directly? Lesson 3.4 explores how scripts run.
+4|<b>Can a second editor open it and change it?</b>
+5|Reveal the idea
+6|Saving a file is like posting that notice. The second editor can ask the operating system for the saved copy without looking inside the first editor’s memory. Whether it can read or change the file depends on the access rules.
+7|Who holds the key?
+8|The words on the notice are the file’s <b>content</b>. The file system also keeps information about the file, called <b>metadata</b>. This includes the owner, the assigned group and the permissions.
+9|Suppose the teacher, Mai, owns §0§ and its group is §1§. In the basic Unix model, the permissions look like this.
+10|§0§
+11|The first dash marks a regular file. Read the remaining nine characters in groups of three. Each position stands for <b>r</b> (read the contents), <b>w</b> (write to the file) or <b>x</b> (run it directly as a program). A dash means that permission is absent.
+12|<b>Owner · §0§</b> — Mai can read and edit the notice.
+13|<b>Group · §0§</b> — Other members of staff can read it.
+14|<b>Others · §0§</b> — Everyone else gets no access under these rules.
+15|How does the kernel decide?
+16|Assume the file is reachable and only these basic rules apply. The kernel checks the process’s effective user ID against the file owner. If they match, it uses the owner permissions. Otherwise, it checks whether the file’s group is among the process’s groups. If so, it uses the group permissions. If neither matches, it uses others.
+17|<b>One set applies.</b> The kernel checks the requested action against that set. It does not add permissions from the other sets.
+18|Investigator · Check and change file permissions
+19|<b>Andy belongs to staff. If both editors run as Andy, can switching editors let him write to Mai’s file?</b>
+20|Reveal the answer
+21|No. Both processes qualify for the same group permissions. Each can read the saved notice, but neither can open that file for writing. Their different process IDs do not change the result.
+22|Mai owns notice.txt and can read and write. Staff can read only. Others have no access. The kernel applies staff permissions to Andy’s editor, UID 501.
+23|Andy belongs to staff. The highlighted row shows why his editor can read the notice but cannot change it.
+24|Try it on your Mac · Take the teacher’s role
+25|Open a new Terminal tab. You’ll own a new, empty practice file in a temporary folder. Run one command at a time, leaving out the §0§ prompt. The first command moves into the new folder. If it reports an error, stop there.
+26|<b>Sample Terminal window</b> · Example on macOS · Only the permission column is shown below each listing.
+27|§0§ creates the empty file. The first §1§ sets permissions for the owner (§2§), group (§3§) and others (§4§). The command §5§ shows them alongside the owner, group and other details.
+28|Compare the two lines. §0§ removes the group’s read permission. The owner still has §1§. The file’s contents never changed. This exercise changes the file’s permissions only. The temporary folder itself is private.
+29|Engineer · Folder permissions and chmod 777
+30|<b>One difference for folders.</b> On a directory, §0§ lets a process pass through it to reach an entry by name. A readable file can still be out of reach behind a locked door.
+31|Avoid using §0§ as a quick fix. It grants read, write and execute permissions to all three classes, including people who may only need to read.
+32|From reading to running
+33|Suppose the file contains instructions for a computer. If you can read those instructions, can you also run the file directly? Lesson 3.4 explores how scripts run.

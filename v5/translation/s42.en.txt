@@ -2,7 +2,7 @@
 1|Public and private keys
 2|The problem with a shared secret
 3|In the previous lesson, your laptop and our imaginary school server at §0§ needed a shared secret for symmetric encryption. But what if the two computers have never communicated before? If the laptop sends the secret in an unprotected message, someone watching the network could copy it.
-4|Can we give everyone the ability to lock a message, without giving them the ability to unlock it?
+4|<b>Can we give everyone the ability to lock a message, without giving them the ability to unlock it?</b>
 5|Reveal the idea
 6|A pair of keys
 7|Imagine Harvard gives everyone a copy of an open padlock. Anyone can close it around a box containing a message, but only Harvard has the key to open it.

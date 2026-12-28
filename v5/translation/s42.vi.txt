@@ -2,7 +2,7 @@
 1|Khóa công khai và khóa riêng
 2|Vấn đề với bí mật dùng chung
 3|Trong bài trước, máy tính xách tay của bạn và máy chủ trường học tưởng tượng của chúng ta tại §0§ cần bí mật dùng chung để mã hóa đối xứng. Nhưng nếu hai máy tính chưa từng giao tiếp thì sao? Nếu máy tính xách tay gửi bí mật trong thông điệp không được bảo vệ, ai đó quan sát mạng có thể sao chép nó.
-4|Liệu chúng ta có thể cho mọi người khả năng khóa một thông điệp mà không cho họ khả năng mở khóa?
+4|<b>Liệu chúng ta có thể cho mọi người khả năng khóa một thông điệp mà không cho họ khả năng mở khóa?</b>
 5|Khám phá ý chính
 6|Một cặp khóa
 7|Hãy tưởng tượng Harvard phát cho mọi người bản sao của một ổ khóa đang mở. Bất kỳ ai cũng có thể đóng khóa quanh chiếc hộp chứa thông điệp, nhưng chỉ Harvard có chìa khóa để mở.

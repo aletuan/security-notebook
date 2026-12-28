@@ -1,7 +1,7 @@
 0|4.1 / EXPLORER
 1|Encryption and shared keys
-2|Why do we need encryption?
-3|Imagine your laptop has a private file containing tomorrow’s exam details. In the previous lesson, we learned how file permissions control who can open a file. But suppose someone obtains a copy of the file outside your computer. The permissions on your original file may no longer protect its contents.
+2|Imagine your laptop has a private file containing tomorrow’s exam details. In the previous lesson, we learned how file permissions control who can open a file. But suppose someone obtains a copy of the file outside your computer. The permissions on your original file may no longer protect its contents.
+3|<b>Why do we need encryption?</b>
 4|Reveal the idea
 5|<b>Cryptography</b> is the study of techniques that use mathematics to protect information. <b>Encryption</b> is one of those techniques: it transforms information so that someone without the right key cannot read the original message in practice.
 6|Encryption helps protect <b>confidentiality</b>, whether data is stored on a device or travelling across a network.

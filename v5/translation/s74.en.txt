@@ -3,35 +3,36 @@
 2|Who decides what Gallery can read?
 3|In the §0§Docker lab§1§, you chose which containers could see the school noticeboard. Now a developer asks to give Photo Gallery access to the folder holding tomorrow’s exam papers.
 4|“It’s read-only. I can’t change anything.”
-5|Andy remembers reading the room number from a read-only folder. What could someone learn just by opening an exam paper?
-6|Reveal the idea
-7|From one computer to a school cluster
-8|The school uses <b>Kubernetes</b> to manage apps across a group of computers called a <b>cluster</b>. Each computer that runs the apps is a <b>worker node</b>. Kubernetes places containers on nodes in units called <b>Pods</b>. A Pod can hold one or more containers that work together.
-9|Instead of starting each copy by hand, the school describes the result it wants. A <b>Deployment</b> describes how many copies to run and provides a template for each Pod, including which folders to mount.
-10|One cluster with a control plane and two worker nodes. Each node runs a Pod containing one school app.
-11|Read from the bottom up. Find the Gallery container, its Pod and the node running it. Both nodes belong to one cluster.
-12|The <b>control plane</b> coordinates the cluster. Its <b>API server</b> receives requests to change settings. Once a change is accepted, controllers work to make the running apps match the requested state. The <b>scheduler</b> chooses a suitable node for each new Pod. Software on that node starts its containers.
-13|Whose identity is being checked?
-14|A developer can send a request using a personal account. An automated deployment tool might use a <b>ServiceAccount</b>, an identity for software. The account that updates Gallery and the account Gallery uses when calling the Kubernetes API can be different. A ServiceAccount by itself does not determine which files a process can read.
-15|Investigator · Why did a permitted developer get a denial?
-16|The school has configured a rule for Gallery’s Deployment. It must never mount the exam folder. Follow the developer’s request and predict where it stops.
-17|Authentication succeeds. RBAC permits updating Gallery. A school admission policy rejects the exam folder mount.
-18|The first two checks pass. The third examines the proposed change itself.
-19|<b>Authentication — Who is asking?</b> The API server verifies the developer’s identity.
-20|<b>Authorization — May this person update Gallery?</b> Role-based access control (RBAC) checks the requested action against assigned permissions. This developer may update the Gallery Deployment.
-21|<b>Admission — Is this particular update acceptable?</b> Before saving it, the API server applies the school’s validation policy. The proposed Pod template includes the forbidden folder. The update is rejected and the old settings remain.
-22|<b>Would every cluster reject this?</b> No. Kubernetes has no built-in knowledge of school exam papers. The school must configure and enforce this rule. It should also cover other ways to create Pods that could access the same data.
-23|Engineer · Read a role and decide three requests
-24|A <b>namespace</b> groups resources inside a cluster. In the school’s §0§ namespace, a <b>Role</b> lists permissions. A <b>RoleBinding</b> assigns that role to a person, group or ServiceAccount. Here is the rules portion of a sample Role.
-25|Read it from the bottom. The holder may fetch or replace the existing §0§ Deployment. Deployments belong to the §1§ API group. This rule grants no permission to patch, delete or update other Deployments. Other roles can add permissions.
-26|Try it on paper
-27|Assume the developer is signed in, has only this role, and the school enforces the rule above. Each request uses the §0§ verb in §1§. Predict the result, then open each answer. This exercise makes no cluster changes.
-28|1 · Update gallery from one copy to two
-29|<b>Accepted.</b> The role covers this Deployment. The folder policy sees no forbidden mount. The new Pod may still need time and space on a node.
-30|2 · Update a different Deployment called yearbook
-31|<b>Denied at authorization.</b> The name is outside the role. The request stops before admission.
-32|3 · Update gallery to mount exam papers read-only
-33|<b>Denied at admission.</b> The role permits the update, but read-only access would still expose the papers. The school policy blocks it.
-34|Further reading · §0§Kubernetes RBAC§1§ · §2§Admission controllers§3§
-35|Where should the school keep its database password?
-36|Exam App needs a credential to connect to its database. If the team puts that password in the app image, who else might get a copy when the school rolls out an update?
+5|Andy remembers reading the room number from a read-only folder.
+6|<b>What could someone learn just by opening an exam paper?</b>
+7|Reveal the idea
+8|From one computer to a school cluster
+9|The school uses <b>Kubernetes</b> to manage apps across a group of computers called a <b>cluster</b>. Each computer that runs the apps is a <b>worker node</b>. Kubernetes places containers on nodes in units called <b>Pods</b>. A Pod can hold one or more containers that work together.
+10|Instead of starting each copy by hand, the school describes the result it wants. A <b>Deployment</b> describes how many copies to run and provides a template for each Pod, including which folders to mount.
+11|One cluster with a control plane and two worker nodes. Each node runs a Pod containing one school app.
+12|Read from the bottom up. Find the Gallery container, its Pod and the node running it. Both nodes belong to one cluster.
+13|The <b>control plane</b> coordinates the cluster. Its <b>API server</b> receives requests to change settings. Once a change is accepted, controllers work to make the running apps match the requested state. The <b>scheduler</b> chooses a suitable node for each new Pod. Software on that node starts its containers.
+14|Whose identity is being checked?
+15|A developer can send a request using a personal account. An automated deployment tool might use a <b>ServiceAccount</b>, an identity for software. The account that updates Gallery and the account Gallery uses when calling the Kubernetes API can be different. A ServiceAccount by itself does not determine which files a process can read.
+16|Investigator · Why did a permitted developer get a denial?
+17|The school has configured a rule for Gallery’s Deployment. It must never mount the exam folder. Follow the developer’s request and predict where it stops.
+18|Authentication succeeds. RBAC permits updating Gallery. A school admission policy rejects the exam folder mount.
+19|The first two checks pass. The third examines the proposed change itself.
+20|<b>Authentication — Who is asking?</b> The API server verifies the developer’s identity.
+21|<b>Authorization — May this person update Gallery?</b> Role-based access control (RBAC) checks the requested action against assigned permissions. This developer may update the Gallery Deployment.
+22|<b>Admission — Is this particular update acceptable?</b> Before saving it, the API server applies the school’s validation policy. The proposed Pod template includes the forbidden folder. The update is rejected and the old settings remain.
+23|<b>Would every cluster reject this?</b> No. Kubernetes has no built-in knowledge of school exam papers. The school must configure and enforce this rule. It should also cover other ways to create Pods that could access the same data.
+24|Engineer · Read a role and decide three requests
+25|A <b>namespace</b> groups resources inside a cluster. In the school’s §0§ namespace, a <b>Role</b> lists permissions. A <b>RoleBinding</b> assigns that role to a person, group or ServiceAccount. Here is the rules portion of a sample Role.
+26|Read it from the bottom. The holder may fetch or replace the existing §0§ Deployment. Deployments belong to the §1§ API group. This rule grants no permission to patch, delete or update other Deployments. Other roles can add permissions.
+27|Try it on paper
+28|Assume the developer is signed in, has only this role, and the school enforces the rule above. Each request uses the §0§ verb in §1§. Predict the result, then open each answer. This exercise makes no cluster changes.
+29|1 · Update gallery from one copy to two
+30|<b>Accepted.</b> The role covers this Deployment. The folder policy sees no forbidden mount. The new Pod may still need time and space on a node.
+31|2 · Update a different Deployment called yearbook
+32|<b>Denied at authorization.</b> The name is outside the role. The request stops before admission.
+33|3 · Update gallery to mount exam papers read-only
+34|<b>Denied at admission.</b> The role permits the update, but read-only access would still expose the papers. The school policy blocks it.
+35|Further reading · §0§Kubernetes RBAC§1§ · §2§Admission controllers§3§
+36|Where should the school keep its database password?
+37|Exam App needs a credential to connect to its database. If the team puts that password in the app image, who else might get a copy when the school rolls out an update?

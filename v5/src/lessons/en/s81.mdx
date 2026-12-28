@@ -4,14 +4,14 @@ import Figure from '../../components/Figure.astro'
 <h2>Logs, metrics and alerts</h2>
 <h3>The 2 AM mystery</h3>
 <p>At 02:00 the school’s on-call engineer gets a message. “Gallery tried to read exam scores 150 times in the last five minutes. All 150 requests were denied.” How did the school count them? Why did the phone ring?</p>
-<Figure name="s81-0" alt="Individual log records are counted into a metric. A rule checks the count and triggers an alert." width="360" height="115" />
+<Figure name="s81-0-pad509" alt="Individual log records are counted into a metric. A rule checks the count and triggers an alert." width="360" height="123" />
 <details>
 <summary>Reveal the idea</summary>
 <p>A <strong>log</strong> records an event. One entry tells us that at 01:55:00 the database denied a read request from Gallery’s service account, the identity the app uses.</p>
 <p>A <strong>metric</strong> measures something over time. Here each dot counts denied reads during the five minutes ending at that time. The last dot represents 150 requests across five minutes, even though it sits at 02:00.</p>
 <p>An <strong>alert</strong> flags a condition worth checking. Every five minutes our rule asks whether the count is <strong>greater than 100</strong>. The dashed line marks that threshold.</p>
 </details>
-<Figure name="s81-1" alt="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150." width="360" height="232" />
+<Figure name="s81-1" alt="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150." width="360" height="246" />
 <details>
 <summary>Investigator · Did any request succeed?</summary>
 <p>Start with the records behind the spike. Then remove the “denied” filter. A chart that counts only failures would hide a successful read.</p>
@@ -42,6 +42,6 @@ import Figure from '../../components/Figure.astro'
 </div>
 <h3>How everything fits together</h3>
 <p>Follow one request from the database to the person on duty. The engineer can go back to the original records to check what the chart leaves out.</p>
-<Figure name="s81-2" alt="Database sends logs to a shared store. A count feeds the alert rule, which notifies the engineer. The engineer returns to the store to investigate." width="360" height="225" />
+<Figure name="s81-2-pad509" alt="Database sends logs to a shared store. A count feeds the alert rule, which notifies the engineer. The engineer returns to the store to investigate." width="372" height="242" />
 <h3>But who actually changed Andy’s score?</h3>
 <p>Gallery tried to read scores 150 times. Every attempt was denied. Yet Andy saw 78 yesterday and 87 today. Which record could show when the school saved the change, and how could we follow that request across services?</p>

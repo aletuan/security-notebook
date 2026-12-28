@@ -1,4 +1,4 @@
-<svg viewBox="0 0 360 232" role="img" aria-label="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150.">
+<svg viewBox="0 0 360 246" role="img" aria-label="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150.">
 <g fill="#12453f" font-size="13"><text x="12" y="20" font-weight="bold">Denied reads per 5 minutes</text>
 <path stroke="#b6cec4" d="M40 42H328M40 92H328M40 142H328M40 192H328"/>
 <text x="9" y="47">150</text><text x="9" y="97">100</text><text x="17" y="147">50</text><text x="24" y="197">0</text>

@@ -86,3 +86,13 @@ article .migrated{background:transparent;padding:0;border-radius:0;overflow-wrap
 #map .map-pending{font-size:14px;margin:10px 0;color:#536c69}
 #map .map-pending small{display:block;font-size:10px;letter-spacing:0;color:#687e79}
 @media(max-width:850px){aside#map:target{max-height:100dvh}#map .map-top .burger{padding:3px;line-height:1.5;font-size:14px}}
+
+/* Padding for raster illustrations with tight bottom margins; preserve original pixels. */
+img[data-art-bottom-pad]{box-sizing:border-box;padding-bottom:14px}
+img[data-art-bottom-pad="fffbf3"]{background-color:#fffbf3}
+img[data-art-bottom-pad="fefaf2"]{background-color:#fefaf2}
+img[data-art-bottom-pad="fdf8f1"]{background-color:#fdf8f1}
+img[data-art-bottom-pad="fffaf0"]{background-color:#fffaf0}
+img[data-art-bottom-pad="fef9eb"]{background-color:#fef9eb}
+img[data-art-bottom-pad="faf8ed"]{background-color:#faf8ed}
+img[data-art-bottom-pad="fbf4e4"]{background-color:#fbf4e4}

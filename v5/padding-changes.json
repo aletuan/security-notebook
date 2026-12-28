@@ -1,0 +1,245 @@
+{
+  "svg": {
+    "m12-2933c9683c7c.svg": {
+      "new": "m12-2933c9683c7c-pad509.svg",
+      "oldsize": [
+        560,
+        492
+      ],
+      "size": [
+        560,
+        495
+      ]
+    },
+    "m12-4da5030ec64b.svg": {
+      "new": "m12-4da5030ec64b-pad509.svg",
+      "oldsize": [
+        540,
+        440
+      ],
+      "size": [
+        540,
+        453
+      ]
+    },
+    "m12-859b78a688ef.svg": {
+      "new": "m12-859b78a688ef-pad509.svg",
+      "oldsize": [
+        540,
+        280
+      ],
+      "size": [
+        540,
+        297
+      ]
+    },
+    "m12-86cdee275235.svg": {
+      "new": "m12-86cdee275235-pad509.svg",
+      "oldsize": [
+        540,
+        330
+      ],
+      "size": [
+        540,
+        343
+      ]
+    },
+    "m12-8a0b13fdcca2.svg": {
+      "new": "m12-8a0b13fdcca2-pad509.svg",
+      "oldsize": [
+        540,
+        440
+      ],
+      "size": [
+        540,
+        453
+      ]
+    },
+    "overview1-bac4653d6b.svg": {
+      "new": "overview1-bac4653d6b-pad509.svg",
+      "oldsize": [
+        460,
+        191
+      ],
+      "size": [
+        460,
+        191
+      ]
+    },
+    "overview2-e29e55f1b5.svg": {
+      "new": "overview2-e29e55f1b5-pad509.svg",
+      "oldsize": [
+        460,
+        202
+      ],
+      "size": [
+        460,
+        228
+      ]
+    },
+    "s21-c56ca3d678.svg": {
+      "new": "s21-c56ca3d678-pad509.svg",
+      "oldsize": [
+        1120,
+        373
+      ],
+      "size": [
+        1120,
+        373
+      ]
+    },
+    "s53-svg0.svg": {
+      "new": "s53-svg0-pad509.svg",
+      "oldsize": [
+        460,
+        316
+      ],
+      "size": [
+        460,
+        322
+      ]
+    },
+    "s53-svg1.svg": {
+      "new": "s53-svg1-pad509.svg",
+      "oldsize": [
+        460,
+        405
+      ],
+      "size": [
+        460,
+        408
+      ]
+    },
+    "s53-svg2.svg": {
+      "new": "s53-svg2-pad509.svg",
+      "oldsize": [
+        460,
+        420
+      ],
+      "size": [
+        460,
+        425
+      ]
+    },
+    "s54-svg0.svg": {
+      "new": "s54-svg0-pad509.svg",
+      "oldsize": [
+        460,
+        279
+      ],
+      "size": [
+        460,
+        281
+      ]
+    },
+    "s54-svg1.svg": {
+      "new": "s54-svg1-pad509.svg",
+      "oldsize": [
+        460,
+        580
+      ],
+      "size": [
+        471,
+        593
+      ]
+    },
+    "s54-svg2.svg": {
+      "new": "s54-svg2-pad509.svg",
+      "oldsize": [
+        460,
+        332
+      ],
+      "size": [
+        460,
+        334
+      ]
+    },
+    "s54-svg3.svg": {
+      "new": "s54-svg3-pad509.svg",
+      "oldsize": [
+        460,
+        242
+      ],
+      "size": [
+        460,
+        244
+      ]
+    },
+    "s54-svg4.svg": {
+      "new": "s54-svg4-pad509.svg",
+      "oldsize": [
+        460,
+        327
+      ],
+      "size": [
+        462,
+        329
+      ]
+    },
+    "s81-0.svg": {
+      "new": "s81-0-pad509.svg",
+      "oldsize": [
+        360,
+        115
+      ],
+      "size": [
+        360,
+        123
+      ]
+    },
+    "s81-2.svg": {
+      "new": "s81-2-pad509.svg",
+      "oldsize": [
+        360,
+        225
+      ],
+      "size": [
+        372,
+        242
+      ]
+    },
+    "s82-0.svg": {
+      "new": "s82-0-pad509.svg",
+      "oldsize": [
+        380,
+        164
+      ],
+      "size": [
+        380,
+        173
+      ]
+    },
+    "s84-0.svg": {
+      "new": "s84-0-pad509.svg",
+      "oldsize": [
+        360,
+        248
+      ],
+      "size": [
+        360,
+        252
+      ]
+    },
+    "s85-0.svg": {
+      "new": "s85-0-pad509.svg",
+      "oldsize": [
+        360,
+        248
+      ],
+      "size": [
+        360,
+        252
+      ]
+    }
+  },
+  "raster": {
+    "m12-70bcb94c83ea": "fffbf3",
+    "s41-0": "fefaf2",
+    "s42-0": "fdf8f1",
+    "s45-0": "fffaf0",
+    "s61-img0": "fef9eb",
+    "s62-img0": "faf8ed",
+    "s71-img0": "fbf4e4"
+  },
+  "inlineChart": "viewBox height 232 \u2192 246"
+}

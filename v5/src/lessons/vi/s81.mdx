@@ -4,14 +4,14 @@ import Figure from '../../components/Figure.astro'
 <h2>Nhật ký, chỉ số và cảnh báo</h2>
 <h3>Bí ẩn lúc 2 giờ sáng</h3>
 <p>Lúc 02:00, kỹ sư trực của trường nhận tin nhắn. “Trong năm phút qua, Gallery đã thử đọc điểm thi 150 lần. Cả 150 yêu cầu đều bị từ chối.” Làm sao trường đếm được? Vì sao điện thoại đổ chuông?</p>
-<Figure name="s81-0" alt="Individual log records are counted into a metric. A rule checks the count and triggers an alert." width="360" height="115" />
+<Figure name="s81-0-pad509" alt="Individual log records are counted into a metric. A rule checks the count and triggers an alert." width="360" height="123" />
 <details>
 <summary>Khám phá ý chính</summary>
 <p><strong>Nhật ký (log)</strong> ghi lại từng sự kiện. Một dòng cho biết lúc 01:55:00 cơ sở dữ liệu đã từ chối yêu cầu đọc từ tài khoản dịch vụ của Gallery, tức danh tính ứng dụng dùng khi gửi yêu cầu.</p>
 <p><strong>Chỉ số (metric)</strong> đo một đại lượng theo thời gian. Mỗi chấm ở đây biểu thị số lần đọc bị từ chối trong năm phút kết thúc tại thời điểm đó. Chấm lúc 02:00 đại diện cho 150 lần trong cả năm phút.</p>
 <p><strong>Cảnh báo (alert)</strong> báo hiệu điều cần xem xét. Cứ năm phút, hệ thống kiểm tra xem số lần bị từ chối có <strong>lớn hơn 100</strong> không. Đường nét đứt đánh dấu ngưỡng này.</p>
 </details>
-<Figure name="s81-1" alt="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150." width="360" height="232" />
+<Figure name="s81-1" alt="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150." width="360" height="246" />
 <details>
 <summary>Điều tra · Có yêu cầu nào thành công không?</summary>
 <p>Xem các bản ghi đằng sau đoạn biểu đồ tăng vọt. Sau đó bỏ bộ lọc “Bị từ chối”. Biểu đồ chỉ đếm lỗi sẽ không cho thấy lần đọc thành công.</p>
@@ -42,6 +42,6 @@ import Figure from '../../components/Figure.astro'
 </div>
 <h3>Ghép các bước lại với nhau</h3>
 <p>Theo dõi một yêu cầu từ cơ sở dữ liệu đến người trực. Kỹ sư có thể quay lại bản ghi gốc để tìm những gì biểu đồ bỏ qua.</p>
-<Figure name="s81-2" alt="Database sends logs to a shared store. A count feeds the alert rule, which notifies the engineer. The engineer returns to the store to investigate." width="360" height="225" />
+<Figure name="s81-2-pad509" alt="Database sends logs to a shared store. A count feeds the alert rule, which notifies the engineer. The engineer returns to the store to investigate." width="372" height="242" />
 <h3>Vậy ai thực sự đổi điểm của Andy?</h3>
 <p>Gallery thử đọc điểm 150 lần và đều bị từ chối. Thế mà hôm qua Andy thấy 78, hôm nay lại là 87. Bản ghi nào cho biết lúc trường lưu thay đổi? Làm sao lần theo yêu cầu qua nhiều dịch vụ?</p>

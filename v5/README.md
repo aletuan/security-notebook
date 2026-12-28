@@ -1,4 +1,6 @@
-# Security Notebook V5.0.8 PoC — Modules 1–8
+# Security Notebook V5.0.9 PoC — Modules 1–8
+
+V5.0.9 fixes SVG viewport clipping and adds clearance below tight illustrations in both languages. Raster artwork is preserved.
 
 V5.0.8 optimizes the bilingual 8.1 alert lab. The log list initializes near the viewport or on keyboard focus and updates on filter changes. Slider input updates only the alert and chart.
 
@@ -6,7 +8,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.8-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.9-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

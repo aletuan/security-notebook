@@ -1,0 +1,63 @@
+0|5.2 / EXPLORER
+1|Sessions and cookies
+2|How does the school remember me?
+3|You signed in once in §0§Lesson 5.1§1§. Now you check Maths, open Science and look at your timetable. Your browser sends three separate requests to the school. You only typed your password once.
+4|Think of a theme park. At the gate you get a wristband marked <b>A123</b>. At each ride you show the band. The park can look up the number to see whether your pass is still valid.
+5|<b>What could your browser show the school each time you open a new page?</b>
+6|Reveal the idea · Follow A123
+7|Remember HTTP from §0§Lesson 2.5§1§? Each request stands on its own. HTTP doesn’t automatically connect your Science request to your earlier sign-in. This is what <b>stateless</b> means.
+8|In our school example, the server keeps a record of your sign-in, like the park’s record of your pass. That record is your <b>session</b>. Its lookup code, A123, is the <b>session ID</b>. Your browser keeps the code in a small piece of data called a <b>cookie</b>. That’s the wristband.
+9|Read down the picture. Follow the yellow A123 from the school to your browser and back. The padlock means HTTPS protects the messages in both directions.
+10|The school creates session A123 for Andy. The browser saves A123 and sends it with the Maths and Science requests. Signing out ends the session and clears the cookie.
+11|<b>Sign in.</b> After checking your identity, the school creates a session. Its reply includes §0§, which tells your browser to save the code.
+12|<b>Check Maths.</b> The browser automatically includes §0§ in its request. The school looks up A123, checks that Andy may see the score and replies with 9/10.
+13|<b>Check Science.</b> A new request carries the same code. The school checks it again and returns 8/10. Your password stays out of both requests.
+14|<b>Sign out.</b> The server ends the session and tells the browser to remove the cookie. Even a copy of A123 no longer works.
+15|Investigator · Can you still ride?
+16|Draw a wristband marked A123 on one slip of paper. On another, write “A123 · Andy · valid”. Give the second slip to a friend who runs the ride.
+17|Show your band. Now ask your friend to cross out “valid”. Your band still says A123. Should you get another ride? What would happen if your browser still had the cookie after the school session expired?
+18|Check your reasoning
+19|The number is still readable, but the pass has ended. The school can also end a session after a period of inactivity. If the session has expired, the school asks you to sign in again.
+20|Engineer · Why protect a cookie?
+21|A123 is short so you can follow it. Real session IDs should be long, random and hard to guess. Someone who copies a working session ID may be able to use your account while the server still accepts it. Keep real sign-in cookies private.
+22|The browser and server have separate clocks. A cookie can disappear while the server still has a record. A session can also end while the browser still has its cookie.
+23|When setting a cookie, a site can add rules. §0§ limits sending it to secure connections. §1§ keeps page scripts from reading it. §2§ controls when the browser includes it in requests started from another site.
+24|Terminal lab · Follow a real HTTP session
+25|School Server Lab
+26|Let's turn the picture above into a real conversation between your laptop and a small imaginary school server. You will see which side remembers your sign-in, what travels in each HTTP request and why signing out makes an old cookie useless.
+27|<b>What you need:</b> macOS Terminal, Python 3 and curl. You will use two Terminal windows: one runs the school server, the other plays the part of your browser. If Python 3 is not installed, you can read the example outputs instead.
+28|<b>Learning lab only:</b> This server runs on your own laptop at §0§ (the loopback address), not at the real §1§. It uses local HTTP, pretend scores, a simulated sign-in without a password, and deliberately simple session IDs such as A123. It is not a secure login system. Never use real credentials or real session cookies here, or expose this server to the network.
+29|Step 1 · Start the school server (Terminal 1)
+30|Copy the full command block below, including the two lines containing §0§. It creates a Python file called §1§ in a new temporary folder and starts the server. You don't need to understand every line of Python to do this exercise.
+31|Terminal 1 · Copy this entire block
+32|Terminal 1 · Expected startup message
+33|Leave Terminal 1 open while the server is running. It will also show a log as each request arrives. If port 8765 is already in use, stop your own previous lab server before restarting.
+34|Step 2 · Try without signing in (Terminal 2)
+35|Open a second Terminal window. Make a separate temporary folder so the cookie file does not overwrite an existing file. Run the commands without the §0§ prompt. The outputs below show only the important lines; your Terminal may show additional headers and details.
+36|Terminal 2 · Before signing in
+37|The school's reply is §0§: it cannot find a valid session for this request, so it does not send a score.
+38|Step 3 · Sign in and save the cookie (Terminal 2)
+39|In this lab, sending a §0§ request to §1§ simulates a successful sign-in as Andy. The school creates a session and sends the cookie back.
+40|Terminal 2 · Create a session
+41|Terminal 2 · Look inside the cookie file
+42|On the client, §0§ tells curl to save cookies received from the server. The file contains the code <b>A123</b>, not your Maths score or a password. On the server, there is a separate record linking A123 to Andy. A123 is the first ID after a fresh server start; later sign-ins normally receive new IDs.
+43|Step 4 · Open Maths and Science (Terminal 2)
+44|Use §0§ to load and send the saved cookie. With §1§, curl shows the HTTP request (§2§) and response (§3§) so you can see the cookie travelling to the school.
+45|Terminal 2 · Follow the Maths request
+46|Terminal 2 · A different request, the same session
+47|These are two separate HTTP requests. Both carry the same session ID and the school looks up the same account each time. You did not need to sign in again.
+48|Step 5 · Sign out and try the old cookie (Terminal 2)
+49|Tell the school to end the session. This time we read the cookie file with §0§ but deliberately leave out §1§, so curl does not write the changed cookie back to the file. We can then see what happens when an old saved copy is used.
+50|Terminal 2 · End the session on the server
+51|Terminal 2 · Inspect the old file and retry
+52|The old file still contains A123, but the school has removed A123 from its session records. §0§ also tells a client to remove its cookie. The old code no longer opens the Maths page. The decision is made on the server, not by the cookie file.
+53|What did the school server do?
+54|§0§ stores the imaginary account and its scores.
+55|§0§ is a separate lookup table: a session ID points to an account. Signing in adds a record, accessing a score checks it, and signing out removes it.
+56|§0§ shows response headers, §1§ shows the request and response conversation, and §2§ hides the progress meter while still reporting errors. §3§ selects the POST method.
+57|<b>Try it:</b> Run the sign-in and Maths commands again. The server gives you a new session ID. Your new cookie works, while the previous ID is no longer valid.
+58|When you finish, press §0§ + §1§ in Terminal 1 to stop the server. The temporary lab files can be kept for another practice or discarded; the server's session records disappear when it stops.
+59|We will reuse this school server in Lesson 5.3. Right now it recognises a signed-in account, but it does not yet use the account's §0§ to decide what actions the account is allowed to perform.
+60|§0§Further reading · How HTTP cookies work§1§
+61|Who can change a score?
+62|The school recognises you now. Why can you read your Maths score while your teacher can also change it?

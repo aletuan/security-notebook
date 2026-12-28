@@ -1,0 +1,7 @@
+0|MODULE 5 / OVERVIEW
+1|Identity and access
+2|Why can only the teacher edit this score?
+3|Andy and his Maths teacher both sign in and open his result. Andy can read it. His teacher can also correct it. How does the school decide?
+4|Identity — Who signed in?. Request — Can I edit it?. Decision — No editing
+5|Identity tells the app which account is in use. The app verifies who signed in, then checks what that account may do with a particular record.
+6|We’ll follow a sign-in, see how the app remembers Andy, then grant a calendar app limited access to his timetable.

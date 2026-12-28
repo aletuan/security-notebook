@@ -1,0 +1,47 @@
+0|5.4 / KHÁM PHÁ
+1|Chia sẻ quyền truy cập và đăng nhập giữa các ứng dụng (OAuth và OpenID Connect)
+2|Bạn có đưa mật khẩu trường cho ứng dụng lịch không?
+3|Sáng thứ Hai, Andy đến nhầm phòng học. Trường đã chuyển môn Toán sang Phòng 12, nhưng lịch của Andy vẫn ghi Phòng 8. Andy muốn Calendar App tự động lấy thay đổi từ thời khóa biểu của trường.
+4|Andy muốn Calendar App đọc thời khóa biểu. Chia sẻ mật khẩu trường có thể làm lộ điểm và thông tin hồ sơ.
+5|Andy có thể xem thời khóa biểu, điểm và hồ sơ khi đăng nhập. Nếu ứng dụng đăng nhập được với danh tính Andy, nó có thể xem cả ba.
+6|<b>Andy có thể cho ứng dụng đọc thời khóa biểu mà vẫn giữ riêng điểm không?</b>
+7|Khám phá ý chính · Giao cho ứng dụng một nhiệm vụ
+8|Andy chọn <b>Connect to my school (Kết nối với trường)</b>. Trình duyệt đưa Andy tới trang đăng nhập của trường. Andy nhập mật khẩu ở đó hoặc trường nhận ra §0§phiên§1§ hiện có. Trường hỏi: “Calendar App có được đọc thời khóa biểu của bạn không?”. Andy có thể cho phép hoặc từ chối.
+9|Cấp quyền giới hạn cho ứng dụng hành động thay mặt bạn gọi là <b>phân quyền ủy quyền (delegated authorization)</b>. <b>OAuth 2.0</b> cung cấp cách chung để ứng dụng và dịch vụ sắp xếp quyền truy cập đó. Trường không tiết lộ mật khẩu của Andy cho Calendar App.
+10|Quyền đến ứng dụng bằng cách nào?
+11|Andy là <b>chủ sở hữu tài nguyên (resource owner)</b>, người có thể cấp quyền. Calendar App là <b>máy khách (client)</b>, ứng dụng xin quyền. Trường có hai nhiệm vụ. <b>Máy chủ phân quyền (authorization server)</b> xử lý đăng nhập và cấp thông tin xác thực. <b>Máy chủ tài nguyên (resource server)</b> kiểm tra yêu cầu và cung cấp thời khóa biểu. Một hệ thống trường có thể đảm nhiệm cả hai.
+12|Sau khi Andy đồng ý, trường đưa trình duyệt trở lại Calendar App kèm <b>mã phân quyền (authorization code)</b> ngắn hạn, dùng một lần. Ứng dụng trao đổi mã đó trực tiếp với trường lấy <b>access token (mã truy cập)</b>, một thông tin xác thực mà ứng dụng có thể trình khi yêu cầu dữ liệu.
+13|Đọc từ trên xuống. Trình duyệt của Andy theo các chuyển hướng giữa ứng dụng và trường. Ứng dụng đổi mã dùng một lần lấy access token rồi dùng nó yêu cầu thời khóa biểu.
+14|Theo dõi mã màu vàng cho đến lúc trao đổi. Sau đó theo token màu xanh bạc hà đến dịch vụ dữ liệu. Chỉ mũi tên cuối mang thời khóa biểu, gồm số phòng mới.
+15|Cùng token có làm lộ điểm của Andy không?
+16|Một <b>scope (phạm vi quyền)</b> đặt tên cho quyền ứng dụng có thể xin. Trường ta gọi quyền đọc thời khóa biểu là §0§. Đây là phản hồi giả định của quá trình đổi mã.
+17|Giá trị token được rút gọn. Trường báo riêng scope đã cấp và thời gian hiệu lực. Ở đây 3.600 giây nghĩa là một giờ. Bất kỳ ai giữ bearer token đều có thể dùng nó, nên hãy giữ bí mật.
+18|Quyền một giờ cho timetable.read cho phép đọc thời khóa biểu. Sửa thời khóa biểu và đọc điểm đều bị từ chối.
+19|Dịch vụ dữ liệu kiểm tra token hợp lệ cho dịch vụ này, còn hiệu lực và bao phủ hành động yêu cầu. Nó cũng kiểm tra ứng dụng được đọc thời khóa biểu của ai. Như trong §0§bài 5.3§1§, quyền đọc lịch của Andy không cấp quyền xem lịch của Mia. Ứng dụng chỉ cần quyền nhỏ nhất đủ để làm việc.
+20|Điều tra · Nếu Andy chọn “Sign in with school” thì sao?
+21|Andy có máy tính xách tay mới. Anh muốn Calendar App nhận ra tài khoản và khôi phục các màu yêu thích. Thông tin nào giúp ứng dụng tìm đúng tài khoản?
+22|<b>OpenID Connect (OIDC)</b> bổ sung cách xác nhận danh tính cho OAuth 2.0. Ứng dụng yêu cầu scope đặc biệt §0§. Để yêu cầu cả đăng nhập và truy cập thời khóa biểu, ứng dụng có thể gửi hai tên cách nhau bằng dấu cách.
+23|Trường xác thực Andy. Trong luồng trao đổi mã này, ứng dụng đổi mã và nhận <b>ID token</b> cùng access token. ID token là một tuyên bố đã ký về lần đăng nhập. Calendar App kiểm tra nó trước khi tạo phiên riêng cho Andy.
+24|Dịch vụ thời khóa biểu kiểm tra access token để xác định quyền. Calendar App kiểm tra ID token để nhận diện người đã đăng nhập.
+25|<b>Thử dự đoán.</b> Andy đăng nhập thành công nhưng không cấp quyền truy cập thời khóa biểu. Calendar App có thể hiện màu đã lưu không? Có thể lấy phòng học mới không?
+26|Xem kết quả
+27|Ứng dụng có thể tải các tùy chọn đã lưu trong tài khoản lịch của Andy sau khi xác minh danh tính. Nó cần quyền đọc thời khóa biểu trường trước khi lấy được Phòng 12.
+28|Kỹ sư · Theo dõi thông điệp và xác minh ID token
+29|Thông tin gì đi qua HTTPS?
+30|Trong ví dụ, lịch chạy như một public client, tức ứng dụng không thể giữ bí mật máy khách lâu dài. Ứng dụng tạo giá trị ngẫu nhiên mới gọi là <b>verifier</b>. Nó giữ giá trị đó và gửi giá trị dẫn xuất từ nó, <b>challenge</b>. Sau này trường kiểm tra verifier có khớp không. Việc này gắn quá trình đổi mã với ứng dụng đã bắt đầu nó. Kỹ thuật được gọi là <b>Proof Key for Code Exchange (PKCE)</b>.
+31|Đây là yêu cầu đầu tiên của trình duyệt tới trường, chia dòng để dễ đọc. Địa chỉ là giả định và các giá trị kết thúc bằng dấu chấm là giá trị minh họa.
+32|§0§ nhận diện ứng dụng. §1§ yêu cầu một mã. §2§ biểu thị dấu cách. Địa chỉ quay về đã đăng ký, §3§, cho trường biết cần gửi trình duyệt về đâu.
+33|Ứng dụng tạo hai giá trị ngẫu nhiên mới. Nó kiểm tra §0§ trả về để đối chiếu lần trình duyệt quay lại với yêu cầu đã khởi tạo. Nó kiểm tra §1§ trong ID token để gắn token với lần đăng nhập này.
+34|Sau khi kiểm tra phản hồi, ứng dụng gửi mã và verifier ban đầu tới token endpoint của trường, địa chỉ xử lý trao đổi. Trường dùng phương thức S256 để đối chiếu verifier với challenge trước đó.
+35|Ứng dụng chỉ gửi access token trong tiêu đề authorization khi gọi dịch vụ thời khóa biểu.
+36|Calendar App có thể tin tuyên bố của trường bằng cách nào?
+37|ID token đã ký này dùng định dạng <b>JSON Web Token (JWT)</b>. Header mô tả cách token được ký. Payload chứa các tuyên bố gọi là claim. Chữ ký cho phép ứng dụng kiểm tra nguồn và phát hiện thay đổi, như trong §0§bài 4.4§1§.
+38|Trường ký ID token bằng khóa riêng. Calendar App xác minh chữ ký bằng khóa công khai đáng tin cậy của trường.
+39|Đây là payload giả định đã giải mã biểu diễn. Ai giữ token ví dụ này đều có thể đọc các claim. Chỉ giải mã biểu diễn không chứng minh ai đã gửi token.
+40|Ứng dụng dùng thư viện đăng nhập đáng tin cậy kiểm tra chữ ký bằng khóa công khai của trường và thuật toán ký được phép. Nó kiểm tra bên phát hành dự kiến (§0§), bên nhận dự kiến (§1§), hạn hiệu lực (§2§) và nonce khớp. Thời điểm phát hành (§3§) và hạn hiệu lực được tính bằng giây từ 1/1/1970 UTC.
+41|Khi kiểm tra thành công, ứng dụng dùng bên phát hành cùng mã nhận diện chủ thể (§0§) để tìm tài khoản Andy. Hai trường đều có thể có học sinh mang số 12345.
+42|Sau một giờ thì sao?
+43|Nếu trường cũng cấp <b>refresh token (mã làm mới)</b>, Calendar App có thể trình nó với token endpoint của trường để yêu cầu access token mới. Ứng dụng giữ riêng refresh token và không gửi nó cho dịch vụ thời khóa biểu. Nếu không thể làm mới hoặc bị từ chối, ứng dụng có thể cần Andy kết nối lại.
+44|Đọc thêm · §0§OAuth 2.0§1§ · §2§Hướng dẫn bảo mật OAuth§3§ · §4§OpenID Connect Core§5§
+45|Ai kiểm tra yêu cầu tiếp theo?
+46|Bây giờ Andy thấy Phòng 12. Giả sử một giáo viên gửi yêu cầu đổi phòng sang Phòng 999, trong khi tòa nhà chỉ có 30 phòng. Ngay cả khi giáo viên có quyền, trường có nên chấp nhận thay đổi không?

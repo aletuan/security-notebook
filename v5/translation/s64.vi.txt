@@ -1,0 +1,43 @@
+0|6.4 / KHÁM PHÁ
+1|Ghi nhật ký an toàn và kiểm thử bảo mật
+2|Làm sao trường biết?
+3|Lúc 8:15, giáo viên Toán của Andy thử đăng thông báo đổi phòng. Ứng dụng trường từ chối thông báo và hiện “Please use plain text. Reference N42.” (Hãy dùng văn bản thuần. Mã tham chiếu N42.) Lúc 8:20, cô gọi văn phòng trường. Andy vẫn cần biết phải đi đâu.
+4|<b>Nhóm hỗ trợ có thể tìm ra điều gì không ổn mà không yêu cầu giáo viên gửi toàn bộ thông điệp không?</b>
+5|Khám phá ý chính · Theo dõi mã tham chiếu N42
+6|Một <b>nhật ký (log)</b> là bản ghi các sự kiện được ứng dụng giữ khi chạy. Mỗi mục mô tả một sự kiện. <b>Mã yêu cầu (request ID)</b> là mã tham chiếu máy chủ gán cho một yêu cầu. Giáo viên có thể nói mã N42 để nhóm hỗ trợ tìm đúng bản ghi.
+7|<b>Khi nào?</b> Timestamp (dấu thời gian) ghi 8:15 sáng ngày 23/12. Phần cuối §0§ nghĩa là sớm hơn UTC bảy giờ; UTC là giờ tham chiếu quốc tế.
+8|<b>Ai đã làm gì?</b> Tài khoản đã đăng nhập T17 thử đăng thông báo cho kỳ thi 101. Máy chủ lấy tài khoản từ phiên. Chỉ mã tài khoản không thể chứng minh ai ngồi trước bàn phím.
+9|<b>Điều gì xảy ra?</b> Trong ví dụ, trường chỉ chấp nhận văn bản thuần và từ chối định dạng không được hỗ trợ với 400. Giáo viên có thể xóa định dạng và thử lại. Bản ghi không đưa ra bằng chứng về ý định xấu. Một tiêu đề được sao chép cũng có thể gây ra cùng kết quả.
+10|Hãy nhớ §0§bài 6.3§1§. Ứng dụng khác có thể chấp nhận các thẻ và hiển thị chúng dưới dạng ký tự. Dù theo cách nào, nó vẫn cần hiển thị thông báo đã lưu một cách an toàn.
+11|Điều gì không nên xuất hiện trong nhật ký?
+12|Bỏ mật khẩu, cookie phiên, access token và toàn bộ nội dung yêu cầu. Nhóm có thể điều tra N42 mà không lưu thông báo, tên học sinh hay điểm. Mã yêu cầu giúp tìm sự kiện. §0§Mã phiên§1§ có thể cấp quyền truy cập tài khoản, nên hãy giữ bí mật.
+13|Ngay cả mã tài khoản có thể xác định một người khi đối chiếu với hồ sơ trường. Giới hạn ai được đọc nhật ký, bảo vệ chúng khỏi sửa đổi và xóa khi trường không còn cần.
+14|Điều tra · Máy chủ có thực sự bảo vệ kỳ thi của Mia không?
+15|Quay lại §0§bài 6.2§1§. Giáo viên Toán T17 quản lý kỳ thi 101. Giáo viên Khoa học T22 quản lý kỳ thi 102. Giả sử phản hồi ghi <b>403 Forbidden</b>, nhưng phòng thi của Mia vẫn thay đổi. Kiểm thử chỉ kiểm tra phản hồi có phát hiện sai sót không?
+16|Một <b>kiểm thử bảo mật (security test)</b> đưa cho ứng dụng tình huống đã biết và so sánh điều thực sự xảy ra với điều nên xảy ra. Với mỗi yêu cầu đổi phòng, kiểm tra phản hồi, phòng đã lưu và bản ghi nhật ký.
+17|Năm yêu cầu, năm dự đoán
+18|Bắt đầu mỗi trường hợp từ trạng thái mới. Kỳ thi 101 ở Phòng 16 và kỳ thi 102 ở Phòng 9. Phòng 15 đã đặt. Phòng 20 còn trống. Các mã phản hồi dưới đây theo quy tắc của ứng dụng trường ta.
+19|<b>400 · Dữ liệu đầu vào không hợp lệ.</b> T17 yêu cầu Phòng 999 cho kỳ thi 101. Cả hai phòng giữ nguyên. Nhật ký ghi §0§.
+20|<b>401 · Cần đăng nhập.</b> Khách không có phiên yêu cầu Phòng 20 cho kỳ thi 101. Không phòng nào đổi. Trường tài khoản trống và lý do là §0§.
+21|<b>403 · Không được phân công.</b> T17 yêu cầu Phòng 20 cho kỳ thi 102. Kỳ thi Mia vẫn ở Phòng 9. Lý do là §0§.
+22|<b>409 · Xung đột đặt phòng.</b> T17 chọn Phòng 15 cho kỳ thi 101. Đặt phòng vẫn ở Phòng 16. Lý do là §0§.
+23|<b>200 · Thành công.</b> T17 chọn Phòng 20 cho kỳ thi 101. Chỉ kỳ thi đó chuyển phòng. Lý do là §0§. Trường hợp này phát hiện quy tắc vô tình chặn mọi giáo viên.
+24|Còn thông báo thì sao?
+25|Với N42, kiểm tra thông báo bị từ chối không xuất hiện trên bảng và nhật ký không chứa nội dung của nó. Sau đó gửi thông điệp thuần “Please go to Room 20.” Kiểm tra Andy nhìn thấy đúng chữ. Kiểm thử cả hai kết quả đều quan trọng.
+26|Kỹ sư · Làm sao biết bản cập nhật tiếp theo an toàn?
+27|Một <b>kiểm thử tự động (automated test)</b> chạy các phép kiểm tra bằng mã. Một <b>lỗi hồi quy (regression)</b> xảy ra khi thay đổi làm hỏng thứ từng hoạt động. Chạy lại các kiểm thử sau thay đổi giúp phát hiện lỗi hồi quy trước khi học sinh dùng phiên bản mới.
+28|Hãy tưởng tượng lập trình viên đổi phòng trước khi kiểm tra phân công giáo viên. Máy chủ vẫn có thể trả 403. Kiểm thử so sánh phòng đã lưu sẽ phát hiện sai sót.
+29|Để ghi nhật ký an toàn hơn, chọn tập trường dữ liệu nhỏ và dùng mã lý do cố định. Ghi mỗi sự kiện dưới định dạng có cấu trúc như §0§JSON§1§. Công cụ ghi JSON escape ký tự xuống dòng bên trong giá trị để thông điệp không dễ giả làm bản ghi thứ hai. Kiểm tra giá trị cũng như tên trường. Bí mật sao chép vào một trường được phép vẫn bị lộ.
+30|Trong hệ thống thực tế, sử dụng mã yêu cầu mới xuyên suốt các dịch vụ xử lý cùng một yêu cầu. Các mã ngắn trong lần chạy thực hành bắt đầu lại từ R1 để dễ đọc.
+31|§0§Đọc thêm · Hướng dẫn ghi nhật ký của OWASP§1§
+32|Thực hành Terminal · School Server Phần 5 — Kiểm thử quy tắc phòng thi
+33|Dùng một cửa sổ Terminal và Python 3. Mô phỏng nhỏ này kiểm thử quyết định về phòng và bản ghi nhật ký trong bộ nhớ. Nó giả sử phép kiểm tra phiên đã nhận diện tài khoản. Nó không gọi mạng và chỉ dùng bản ghi giả định. Nó không kiểm thử máy chủ HTTP đang chạy, trang thông báo hay cơ sở dữ liệu thật.
+34|Trên Mac, nhấn Command + Space, gõ Terminal rồi nhấn Return. Sao chép toàn bộ khối dưới đây, bao gồm dòng cuối chứa §0§. Nếu không có Python 3, hãy theo dõi kết quả dự kiến.
+35|Mỗi hàng trong §0§ mô tả một dự đoán. Một §1§ kiểm tra dự đoán và dừng lần chạy nếu thất bại. Phép kiểm tra cuối so sánh cả hai phòng thi với giá trị dự kiến.
+36|Mở toàn bộ bài tập Python
+37|Đọc kết quả
+38|Sau R3 bạn cũng sẽ thấy một bản ghi JSON với thời gian hiện tại theo UTC. Tìm T17, kỳ thi 102 và lý do §0§. Bài thực hành chỉ in sự kiện này để kiểm tra trực quan. Nó kiểm tra cả năm.
+39|Để xem một kiểm thử thất bại an toàn, chỉ đổi giá trị dự kiến 403 ở hàng kiểm thử thứ ba thành 200 rồi chạy lại khối. Python nên dừng với §0§ sau R2. Khôi phục 403 rồi chạy lại. Cả năm phải thành công.
+40|<b>Ngăn chặn. Phát hiện. Xác minh.</b> Chặn thay đổi không hợp lệ, ghi đủ bằng chứng để hiểu quyết định, rồi kiểm thử biện pháp bảo vệ vẫn hoạt động.
+41|Nếu máy chủ thi ngừng hoạt động thì sao?
+42|Sáng ngày thi, Andy mở thời khóa biểu và không nhận phản hồi. Yêu cầu đã đến trường chưa? Phần nào ngừng hoạt động? Trong Module 7, ta sẽ theo dõi yêu cầu qua các hệ thống phía sau ứng dụng trường.

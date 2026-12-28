@@ -1,0 +1,44 @@
+0|6.1 / EXPLORER
+1|Input validation and business rules
+2|How did Room 999 reach the school?
+3|Andy’s Maths teacher needs to move the 9 am exam from Room 8. She signs in and opens the room list. It offers only rooms 1 to 30. Yet the school server receives a request for Room 999.
+4|<b>If the list only offers valid rooms, why should the server check the room number again?</b>
+5|Follow the two paths to the dashed line. Then trace Room 999 and Room 15 through the checks, assuming the teacher is signed in and can move this exam.
+6|The room list and a direct API request cross the same trust boundary. The school server checks sign-in, permission, room number and availability before saving. Failed checks return 401, 403, 400 or 409. A saved change returns 200.
+7|Reveal the idea · Why the server checks again
+8|The room list helps people avoid mistakes. A program can also send a request straight to the school’s §0§API§1§, just as curl did in §2§Lesson 5.3§3§. Both paths cross the §4§trust boundary§5§, the point where the school must check information arriving from outside its control.
+9|Is the room number valid?
+10|<b>Input validation</b> checks whether a value follows the rules for that field. Our school requires exactly one room number, written as a whole number from 1 to 30.
+11|An empty field gives no number. §0§ is text, §1§ is a fraction and §2§ falls outside the range. In our example, each earns <b>400 Bad Request</b>. Room 15 passes this check.
+12|Can the exam actually take place there?
+13|A <b>business rule</b> describes what the school allows in a particular situation. Room 15 already has a class at 9 am. Room 12 seats only 20 of the 40 students. Room 18 is closed for maintenance. All three numbers are valid, but the school cannot use those rooms for this exam.
+14|Our school API uses <b>409 Conflict</b> for these scheduling conflicts. Room 16 is open, free and has 45 seats. The server saves the change and returns <b>200 OK</b>. If a request fails, the previous booking stays in place.
+15|Engineer · What if two teachers choose Room 16 together?
+16|The <b>frontend</b> is the page the teacher sees. It can flag mistakes immediately. The <b>backend</b> is the server code that checks every request. The <b>database</b> stores the bookings and can enforce rules as it saves them.
+17|Imagine two teachers opening the timetable at 8:55. Both see Room 16 free at 9 am. Each sends a booking for a different exam before the other change appears. If both requests check availability before either saves, the school could end up with two bookings. This timing problem is a <b>race condition</b>.
+18|For fixed exam slots, the database can enforce a <b>unique constraint</b>, a rule that allows only one booking for each combination of room, date and time slot. A <b>transaction</b> groups the changes so they all succeed or all roll back. If the second teacher loses the slot, the app keeps that teacher’s original room and asks them to choose again.
+19|The lab below handles requests one at a time and keeps one exam in memory. It demonstrates validation. The two-teacher example explains what a shared booking system would also need.
+20|Terminal lab · School Server Part 3 — Move the Maths exam
+21|Use two Terminal windows on your Mac, Python 3 and curl. Press Command + Space, type Terminal and press Return. Use Command + N for the second window. If the previous lab is running, stop it with Control + C in its own window first.
+22|<b>Local practice only.</b> This server simulates sign-in with fictional users on your laptop. Use only the example data. Keep it on 127.0.0.1 and never enter real credentials.
+23|Start the server in Terminal 1
+24|This copy extends the 5.3 server. The new §0§ function follows the four checks in the picture. The new address §1§ accepts a room change for one Maths exam.
+25|Open the complete Python server and startup command
+26|Terminal 1 · Copy the entire block
+27|Leave Terminal 1 running when you see §0§. If the address is busy, stop your previous practice server and retry.
+28|Follow the requests in Terminal 2
+29|Start in a fresh folder. Stop if this command fails.
+30|Terminal 2 · Keep the practice cookies separate
+31|Run only the yellow lines, in order. The white lines show selected output. As in Lesson 5.3, §0§ saves a cookie, §1§ sends it and §2§ sends form data. Watch what changes when you switch accounts, then keep the teacher’s cookie and change only the room.
+32|No session
+33|Sign in as Andy
+34|Andy tries Room 16
+35|Sign in as the teacher
+36|Teacher tries Room 999
+37|Teacher tries Room 15
+38|Teacher tries Room 12
+39|Teacher tries Room 18
+40|Teacher tries Room 16
+41|Compare the last five requests. Which ones reached the timetable checks? All except Room 999. When you finish, press Control + C in Terminal 1. Restarting resets the exam to Room 8.
+42|Which exam can this teacher change?
+43|Room 16 is free. The teacher can move Andy’s Maths exam. Should the same teacher be able to move Mia’s Science exam just because she knows its exam number?

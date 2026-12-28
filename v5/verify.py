@@ -23,4 +23,4 @@ for k in ids:
   for img in a2.select('img'):assert P('dist'+img['src']).exists(),img
   for link in a2.select('a[href^="#"]'):assert dom.find(id=link['href'][1:]),link
  assert 'Nguyên bản tiếng Anh' not in b.get_text(),k
-print('24 Module 3–4 routes: matching structure, illustrations, code and terminal blocks; complete translated lesson shape')
+print(f'{len(ids)*2} Module 3–7 routes: matching structure, illustrations, code and terminal blocks; complete translated lesson shape')

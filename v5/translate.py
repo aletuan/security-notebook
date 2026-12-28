@@ -1,13 +1,13 @@
 from bs4 import BeautifulSoup as B, NavigableString, Tag
 from pathlib import Path as P
 import json,re,sys
-ids=['overview3','overview4']+[f's{m}{n}' for m in [3,4] for n in range(1,6)]
+ids=['overview3','overview4']+[f's{m}{n}' for m in [3,4] for n in range(1,6)]+['overview5','overview6','overview7']+[f's{m}{n}' for m,N in [(5,4),(6,4),(7,5)] for n in range(1,N+1)]
 def parse(k):
  s=P(f'src/lessons/en/{k}.mdx').read_text()
  h=json.JSONDecoder().raw_decode(s.split('<Original html={',1)[1])[0]
  return B(h,'html.parser')
 def get_segments(b):
- tags=['small','h2','h3','h4','p','summary','figcaption','li']
+ tags=['small','h2','h3','h4','p','summary','figcaption','li','th','td','blockquote']
  out=[]
  for el in b.find_all(tags+['div','img']):
   if el.find_parent('pre'):continue
@@ -22,7 +22,7 @@ def get_segments(b):
   parts=[]
   def tokenize(node):
    if isinstance(node,NavigableString):return str(node)
-   if node.name in ['code','br','img']: 
+   if node.name in ['code','br','img','kbd']: 
     parts.append(str(node));return f'§{len(parts)-1}§'
    if node.name=='strong' and not node.attrs:return '<b>'+''.join(tokenize(c) for c in node.children)+'</b>'
    opening=str(node).split('>',1)[0]+'>'
@@ -35,7 +35,7 @@ def get_segments(b):
  return out
 if __name__=='__main__':
  mode=sys.argv[1]
- for k in ids:
+ for k in (sys.argv[2:] or ids):
   b=parse(k); segs=get_segments(b)
   if mode=='extract':
    P('translation').mkdir(exist_ok=True)

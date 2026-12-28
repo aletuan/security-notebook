@@ -1,0 +1,7 @@
+0|MODULE 7 / OVERVIEW
+1|Infrastructure and cloud
+2|What keeps the school app running?
+3|Five minutes before the exam, Andy needs his timetable. The app worked yesterday. What has to work together for it to open today?
+4|The network carries a request to the app server. It reads the timetable from storage and sends the answer back.
+5|Infrastructure is the network, computers and storage that an app relies on. With cloud computing, the school can rent these resources from a provider as needed.
+6|We’ll trace one request, see how a second server can help, then explore how to keep services separate, limit access and roll out updates safely.

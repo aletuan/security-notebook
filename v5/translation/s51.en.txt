@@ -1,0 +1,30 @@
+0|5.1 / EXPLORER
+1|Sign-in and multifactor authentication
+2|How does the school know it’s you?
+3|Yesterday, you checked the exam room. In §0§Lesson 4.5§1§, your browser checked that it had reached §2§. Today, in our imaginary school story, you want to see your score. The school now has a question of its own.
+4|You type your student ID, 12345. At another laptop, a classmate types the same number. Both laptops have secure connections to the school.
+5|Two laptops send student ID 12345 to the school server. Both claim to be Andy.
+6|<b>What should the school check before it shows anyone your score?</b>
+7|Reveal the idea · A name and a way to prove it
+8|<b>Which account?</b> Your student ID tells the school which account to look up. Giving that name or number is called <b>identification</b>. Anyone who knows the number can type it.
+9|<b>What proof do you have?</b> In person, a teacher could compare your face with the photo on your school card. Online, the school can check whether you know the account’s password. Checking evidence that you can use the account is called <b>authentication</b>.
+10|What if someone learns your password?
+11|Imagine the school also asks for a short code from an app you linked to your account earlier. The code changes often. A classmate who knows only your password still needs the current code.
+12|Each kind of proof is called a <b>factor</b>. Here are three kinds.
+13|<b>Something you know</b>, like a password.
+14|<b>Something you have</b>, like the phone with your linked app. The code helps show you have access to it.
+15|<b>Something you are</b>, like a fingerprint your device checks.
+16|Using two or more different kinds of proof is called <b>multifactor authentication (MFA)</b>. Here the school checks something you know and something you have.
+17|Investigator · Do two steps always mean two factors?
+18|Draw two columns on paper. Label them “Know” and “Have”. Sort the clues below. Use pretend examples and keep real passwords and codes private.
+19|<b>A.</b> A password and a secret number you remember.
+20|<b>B.</b> A password and a changing code from your linked phone app.
+21|Both take two steps. Which one uses both columns?
+22|Check your reasoning
+23|<b>B uses both.</b> In A, both secrets come from memory. In B, you remember the password and need the linked app to get the code. Even though you type both the secret number and the changing code, where they come from matters.
+24|Engineer · Can you change your score?
+25|Imagine you sign in successfully. You can read your own score. Can you change it to 100? Can you read a classmate’s score?
+26|The school’s server checks what your account is allowed to do. This is called <b>authorization</b>. In our school, students can read their own scores. Only the assigned teacher can change them.
+27|Think back to the two laptops. A secure connection protects each conversation. Authentication checks the evidence for an account. Authorization decides whether that account may do what it asks.
+28|Why don’t you have to sign in on every page?
+29|You open your maths score, then click on your science score. How does the school remember that you already signed in?

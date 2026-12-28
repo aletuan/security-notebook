@@ -17,16 +17,15 @@ export const modules = [
  ['The network stack','Ngăn xếp mạng']]},
  {n:3,en:"Operating system security",vi:"An ninh hệ điều hành",lessons:[["Users and groups · Who can open the door?", "Người dùng và nhóm"], ["Processes and Memory Isolation", "Tiến trình và cô lập bộ nhớ"], ["File Permissions", "Quyền truy cập tệp"], ["How Scripts Run", "Script chạy như thế nào?"], ["Least Privilege and Patching", "Đặc quyền tối thiểu và vá lỗi"]]},
  {n:4,en:"Cryptography",vi:"Mật mã học",lessons:[["Encryption and shared keys", "Mã hóa và khóa bí mật dùng chung"], ["Public and private keys", "Khóa công khai và khóa riêng"], ["Hashes and data integrity", "Hàm băm và tính toàn vẹn dữ liệu"], ["Digital signatures and certificate trust", "Chữ ký số và độ tin cậy của chứng chỉ"], ["TLS handshake and key management", "Bắt tay TLS và quản lý khóa"]]},
+ {n:5,en:"Identity and access",vi:"Danh tính và quyền truy cập",lessons:[["Sign-in and multifactor authentication", "Đăng nhập và xác thực đa yếu tố"], ["Sessions and cookies", "Phiên đăng nhập và cookie"], ["Roles and account permissions", "Vai trò và quyền của tài khoản"], ["Sharing access and signing in across apps (OAuth and OpenID Connect)", "Chia sẻ quyền truy cập và đăng nhập giữa các ứng dụng (OAuth và OpenID Connect)"]]},
+ {n:6,en:"Application security",vi:"An ninh ứng dụng",lessons:[["Input validation and business rules", "Kiểm tra dữ liệu đầu vào và quy tắc nghiệp vụ"], ["Access checks for individual accounts", "Kiểm tra quyền truy cập cho từng tài khoản"], ["Injection and browser security", "Injection và an ninh trình duyệt"], ["Safe logging and security tests", "Ghi nhật ký an toàn và kiểm thử bảo mật"]]},
+ {n:7,en:"Infrastructure and cloud",vi:"Hạ tầng và đám mây",lessons:[["System architecture · Trace data across trust boundaries", "Kiến trúc hệ thống · Theo dõi dữ liệu qua các ranh giới tin cậy"], ["Network segmentation and zero trust", "Phân đoạn mạng và Zero Trust"], ["Containers and isolation", "Container và sự cô lập"], ["Kubernetes permissions", "Quyền hạn trong Kubernetes"], ["Secrets and secure deployments", "Secrets và triển khai an toàn"]]},
  {n:8,en:'Security operations',vi:'Vận hành an toàn thông tin',lessons:[
  ['Logs, metrics and alerts','Nhật ký, chỉ số và cảnh báo'],
  ['Audit logs and traces','Nhật ký kiểm toán và truy vết'],
  ['Triage and investigation','Phân loại và điều tra'],
  ['Containment and recovery','Khoanh vùng và khôi phục'],
  ['Incident reviews and risk reduction','Rút kinh nghiệm và giảm rủi ro']]}
-];
-export const upcoming = [
- [5,'Identity and access','Danh tính và quyền truy cập'],[6,'Application security','An ninh ứng dụng'],
- [7,'Infrastructure and cloud','Hạ tầng và đám mây']
 ];
 export const pages = [
  {id:'intro',en:'Introduction',vi:'Giới thiệu',module:0},

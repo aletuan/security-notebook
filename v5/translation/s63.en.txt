@@ -1,0 +1,40 @@
+0|6.3 / EXPLORER
+1|Injection and browser security
+2|Where did the tags go?
+3|Andy opens the notice on the school website. He sees “Please go to <b>Room 20</b>.” His teacher can still see §0§ and §1§ in her editing box.
+4|<b>How can the same message look different in two places?</b>
+5|Look at the words on the two screens first. The yellow labels name the two ways the app can put the message on the page.
+6|The teacher types a notice with bold tags around Room 20. Plain text shows both tags. HTML formatting makes Room 20 bold.
+7|Reveal the idea · How the browser reads a notice
+8|<b>HTML</b> stands for HyperText Markup Language. It describes the structure of a page. A <b>tag</b> is a marker in angle brackets. In HTML, §0§ starts a paragraph, and §1§ ends it.
+9|When the app asks the browser to read this as HTML, the two §0§ tags mark the words that normally appear in bold. When it asks for plain text, the browser shows every character, including the brackets. The app chooses how to present the message.
+10|Can a page do more than format words?
+11|Think of a “Show exam schedule” button. HTML creates the button. <b>CSS</b>, the language for styling pages, can make it green. <b>JavaScript</b>, a programming language the browser runs, can make the timetable appear when Andy clicks.
+12|The teacher’s message is <b>data</b>. The rules that tell the page how to behave are <b>instructions</b>. When outside data gets interpreted as unintended instructions, the problem is called <b>injection</b>. A database can mistake data for part of a query (SQL injection), and a command interpreter can mistake it for part of a command (command injection).
+13|In our example, making Room 20 bold is harmless. If the school intended to accept only plain text, unexpected formatting shows that the page is interpreting HTML. A more serious risk arises if someone can make the browser run their code as part of the school website. This is <b>cross-site scripting (XSS)</b>.
+14|Investigator · Why might the problem appear hours later?
+15|At 8 am the teacher posts a notice. At lunchtime Andy opens it. Imagine that the notice contains untrusted content that could run as code if the app displays it unsafely. Follow the arrows from top to bottom.
+16|The server saves a notice in the database. Later, Andy’s browser asks for notices and the server retrieves the message. Unsafe HTML rendering could run untrusted code. Plain text displays only the message.
+17|The database keeps the notice between those two events. If the app later displays the saved content unsafely and it runs as code in Andy’s browser, that is <b>stored XSS</b>. Saving the message alone does not run it.
+18|Where else can the mix-up happen?
+19|<b>Reflected XSS.</b> Imagine the school’s search page repeats Andy’s search words in its response. If it includes untrusted input unsafely, code could run when the browser opens that response. The school need never save the search.
+20|<b>DOM-based XSS.</b> The browser keeps a working model of the page called the <b>Document Object Model (DOM)</b>. If JavaScript updates that model unsafely using untrusted data, it can cause XSS. This describes where the mistake happens. The data itself might have been stored earlier or reflected in a response.
+21|Would HTTPS protect Andy?
+22|Recall §0§Lesson 4.5§1§. HTTPS protects the message on its journey. The school can deliver exactly what it saved and still display it unsafely. Code running in the school page could change the room Andy sees, read information on that page or send requests using his §2§signed-in session§3§.
+23|What should the school do?
+24|<b>Check the input.</b> The school might require a non-empty notice under 500 characters. A perfectly valid notice can still contain angle brackets, as a computing teacher’s lesson might.
+25|<b>Display ordinary notices as text.</b> When generating HTML, use the template engine’s automatic escaping for the correct context. This is a form of <b>output encoding</b>. It lets punctuation appear as text on the page.
+26|<b>Allow formatting deliberately.</b> If teachers need rich text, use a maintained HTML sanitiser. Sanitisation keeps approved formatting and removes disallowed elements and attributes before display.
+27|Engineer · Look inside the browser
+28|What does the browser build?
+29|The DOM is a tree of page elements and pieces of text. Here is the part of the tree the browser builds when it reads the teacher’s paragraph as HTML.
+30|JavaScript can change that tree. For an ordinary paragraph called §0§, this line inserts the teacher’s message as a single piece of text.
+31|With §0§, the angle brackets stay visible. Assigning to §1§ instead asks the browser to parse HTML and build elements. Avoid passing untrusted strings directly to it.
+32|How do you print a tag on a web page?
+33|Inside the text of an HTML paragraph, write §0§ for §1§, §2§ for §3§ and §4§ for §5§. For example, HTML source containing §6§ displays the literal characters §7§. With §8§, pass the original text directly. Encoding rules depend on where the value goes.
+34|Can the browser add another layer of protection?
+35|A <b>Content Security Policy (CSP)</b> tells the browser which resources a page may use. The school can send it in an §0§HTTP response header§1§. Here is a simplified example.
+36|This example allows scripts loaded from the page’s own origin (the same scheme, host and port) and blocks ordinary inline scripts. It cannot guarantee that every script from that origin is safe. The school still needs safe rendering.
+37|Further reading · §0§MDN guide to XSS§1§ · §2§OWASP prevention guide§3§
+38|How would the school know?
+39|Suppose the school blocks a suspicious notice. What should it record so the team can investigate without copying private messages into its logs? How could the team test that the protection still works tomorrow?

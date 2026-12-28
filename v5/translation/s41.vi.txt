@@ -1,7 +1,7 @@
 0|4.1 / KHÁM PHÁ
 1|Mã hóa và khóa bí mật dùng chung
-2|Tại sao chúng ta cần mã hóa?
-3|Hãy tưởng tượng máy tính xách tay của bạn có một tệp riêng tư chứa thông tin đề thi ngày mai. Trong bài trước, chúng ta đã học cách quyền truy cập tệp kiểm soát ai được mở tệp. Nhưng giả sử ai đó lấy được một bản sao của tệp bên ngoài máy tính của bạn. Các quyền trên tệp gốc có thể không còn bảo vệ được nội dung của nó nữa.
+2|Hãy tưởng tượng máy tính xách tay của bạn có một tệp riêng tư chứa thông tin đề thi ngày mai. Trong bài trước, chúng ta đã học cách quyền truy cập tệp kiểm soát ai được mở tệp. Nhưng giả sử ai đó lấy được một bản sao của tệp bên ngoài máy tính của bạn. Các quyền trên tệp gốc có thể không còn bảo vệ được nội dung của nó nữa.
+3|<b>Tại sao chúng ta cần mã hóa?</b>
 4|Khám phá ý chính
 5|<b>Mật mã học (Cryptography)</b> là ngành nghiên cứu các kỹ thuật sử dụng toán học để bảo vệ thông tin. <b>Mã hóa (Encryption)</b> là một trong những kỹ thuật đó: nó biến đổi thông tin để người không có khóa phù hợp trên thực tế không thể đọc được thông điệp ban đầu.
 6|Mã hóa giúp bảo vệ <b>tính bí mật (confidentiality)</b>, dù dữ liệu được lưu trên thiết bị hay đang truyền qua mạng.

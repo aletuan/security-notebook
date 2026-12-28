@@ -1,45 +1,46 @@
 0|3.1 / KHÁM PHÁ
 1|Người dùng và nhóm · Ai được mở cửa?
 2|Tại sao máy tính cần có tài khoản?
-3|Hãy tưởng tượng hai học sinh dùng chung một máy tính. Cả hai đều cần đọc thời khóa biểu, nhưng mỗi bạn muốn giữ riêng nhật ký của mình. Làm sao máy tính biết nên mở nhật ký của ai?
-4|Khám phá ý chính
-5|Một <b>tài khoản người dùng</b> cung cấp cho một người hoặc một chương trình danh tính mà hệ điều hành có thể nhận biết. Nếu hai học sinh dùng chung một tài khoản, các quy tắc chỉ dựa vào tài khoản đó không thể phân biệt hai bạn. Tài khoản riêng cho phép hệ thống áp dụng quy tắc khác nhau cho từng học sinh.
-6|Tại sao còn cần nhóm?
-7|Một <b>nhóm</b> là tập hợp các tài khoản có tên riêng. Một học sinh có thể thuộc nhiều nhóm, chẳng hạn Lớp 7 và ban nhạc của trường. Nếu không có nhóm, giáo viên vẫn có thể cấp quyền cho từng thành viên ban nhạc. Nhưng mỗi khi có thành viên mới, giáo viên có thể phải cập nhật hàng chục tệp nhạc.
-8|Thay vào đó, giáo viên có thể cho nhóm ban nhạc quyền đọc bản nhạc. Thêm học sinh vào nhóm sẽ cấp cho bạn ấy quyền truy cập ở mọi nơi áp dụng quy tắc đó. Nhóm cho hệ thống biết ai thuộc cùng một tập hợp. Quy tắc cho biết các thành viên được phép làm gì.
-9|Hệ thống quyết định như thế nào?
-10|<b>Xác thực (Authentication)</b> kiểm tra lời khai về danh tính. Khi đăng nhập, mật khẩu có thể giúp chứng minh bạn kiểm soát tài khoản đó. <b>Phân quyền (Authorisation)</b> trả lời một câu hỏi khác mỗi khi có yêu cầu truy cập: tài khoản này có được thực hiện hành động này trên tài nguyên cụ thể này không?
-11|Một <b>tài nguyên</b> là thứ hệ thống bảo vệ, ví dụ một tệp. Một <b>quyền (permission)</b> cho phép thực hiện hành động trên tài nguyên đó, như đọc hoặc chỉnh sửa. Khi ứng dụng yêu cầu mở tệp, hệ điều hành đối chiếu danh tính và các nhóm mà ứng dụng đang sử dụng với các quy tắc truy cập áp dụng cho tệp.
-12|Giả sử ban nhạc được đọc một bản nhạc và chỉ giáo viên được sửa. Thành viên ban nhạc có thể mở bản nhạc, nhưng không được lưu thay đổi vào tệp gốc. Tài khoản và tệp vẫn như cũ. Chỉ hành động được yêu cầu thay đổi.
-13|Điều tra · Thẻ trường và danh tính trong Terminal
-14|Thử áp dụng ý tưởng với thẻ trường
-15|Andy chạm thẻ trường. Cửa phòng nhân viên mở. Đến kho hàng, cùng chiếc thẻ đó nhận đèn đỏ. Đầu đọc nhận ra Andy cả hai lần. Tại sao chỉ một cửa mở?
-16|Phòng nhân viên cho phép thành viên nhóm staff vào. Kho hàng cho phép đội giao hàng vào. Andy thuộc staff nhưng không thuộc đội giao hàng. Chiếc thẻ xác định Andy là ai. Mỗi cửa có quy tắc riêng về người được vào.
-17|Terminal đang sử dụng danh tính nào?
-18|Trên macOS, mã người dùng (UID) xác định một tài khoản và mã nhóm (GID) xác định một nhóm. Hãy tìm cả hai trong kết quả bên dưới. Lệnh hiển thị danh tính và các nhóm hiện đang được sử dụng. Muốn biết có thể sửa một tệp cụ thể không, bạn còn cần biết quy tắc truy cập của tệp đó.
-19|Mở Terminal trên Mac, gõ §0§ rồi nhấn Return. Dấu % là dấu nhắc lệnh. Chỉ gõ §1§.
-20|<b>Cửa sổ Terminal mẫu</b> · Kết quả rút gọn từ máy Mac của Andy.
-21|<b>uid=501(andy)</b> nghĩa là tên tài khoản là andy và mã số người dùng trên máy Mac này là 501.
-22|<b>gid=20(staff)</b> xác định nhóm chính là staff. Số 20 xác định một nhóm. Nó không cho biết Andy có nhiều hay ít quyền truy cập.
-23|<b>groups</b> liệt kê các nhóm mà tài khoản là thành viên. Andy cũng thuộc nhóm admin, có mã nhóm 80. Tên và mã số trên máy của bạn có thể khác. Dấu chấm thể hiện các mục đã được lược bớt.
-24|Andy có phải là root không?
-25|Không. Hãy nhìn mã người dùng. UID của Andy là 501. Tài khoản đặc biệt gọi là root có UID 0. Trên Mac, quản trị viên thường có thể cho phép một tác vụ cụ thể chạy dưới danh tính root. Nếu chỉ mở Terminal với tài khoản Andy, bạn vẫn sử dụng danh tính Andy.
-26|Kỹ sư · Cách nhân hệ điều hành kiểm tra quyền truy cập
-27|Hệ điều hành quyết định có mở tệp hay không bằng cách nào?
-28|Andy mở trình soạn thảo văn bản. Một phiên bản của chương trình đang chạy được gọi là <b>tiến trình (process)</b>. Khi Andy chọn một tệp, tiến trình của trình soạn thảo yêu cầu <b>nhân hệ điều hành (kernel)</b>, phần cốt lõi của hệ điều hành, mở tệp để đọc.
-29|Trong ví dụ đơn giản này, kernel kiểm tra ba điều. Tiến trình đại diện cho người dùng và nhóm nào? Ai sở hữu tệp và tệp được gán cho nhóm nào, có quyền gì? Tiến trình đang yêu cầu hành động nào?
-30|Hãy tưởng tượng trên máy tính của trường, trình soạn thảo của Andy chạy với UID 501 và thuộc nhóm staff (GID 20). Tệp §0§ thuộc sở hữu của đầu bếp (UID 502). Nhóm được gán cho tệp là staff. Chủ sở hữu có quyền đọc và ghi, thành viên nhóm chỉ được đọc, những người khác không có quyền truy cập. Giả sử không có hạn chế nào khác.
-31|<b>Mở để đọc — được phép.</b> UID của Andy khác UID của chủ sở hữu, nhưng tiến trình thuộc nhóm được gán cho tệp. Nhóm có quyền đọc thực đơn.
-32|<b>Mở để ghi — bị từ chối.</b> Cùng tiến trình yêu cầu ghi vào cùng tệp. Nhóm không có quyền ghi nên kernel từ chối. Chỉ hành động được yêu cầu thay đổi.
-33|Chương trình có thể có tài khoản riêng không?
-34|Hãy tưởng tượng một robot giao hàng có thẻ trường riêng. Thẻ của robot mở được kho hàng nhưng không thể mở phòng nhân viên. Robot đại diện cho chương trình tự động làm việc, còn thẻ đại diện cho một <b>tài khoản dịch vụ (service account)</b>.
-35|Giả sử trường muốn hiển thị thực đơn bữa trưa trên website ngay cả khi Andy đã đăng xuất. Trường có thể chạy dịch vụ web dưới một tài khoản chuyên dụng tên §0§. Dịch vụ là chương trình làm việc. Tài khoản cung cấp danh tính mà tiến trình sử dụng khi yêu cầu kernel mở tệp.
-36|Tài khoản mới tự động có quyền truy cập §0§ không? Không. Theo quy tắc trên, tài khoản ngoài staff không có quyền truy cập. Trường có thể thêm quy tắc cho phép §1§ chỉ đọc tệp đó, mà không được truy cập các tài liệu khác của nhân viên.
-37|Kernel kiểm tra yêu cầu của dịch vụ bằng danh tính và quyền của chính dịch vụ. Dịch vụ có thể hiển thị thực đơn nhưng không thể thay đổi thực đơn hay đọc hồ sơ riêng tư của học sinh. Việc chỉ cấp cho dịch vụ những quyền cần thiết để làm việc được gọi là <b>nguyên tắc đặc quyền tối thiểu (least privilege)</b>.
-38|Kiểm tra suy luận
-39|Andy tham gia đội giao hàng. Sau khi tư cách thành viên có hiệu lực, Andy có mở được kho hàng không? UID có thay đổi không?
-40|Có. Cửa cho Andy vào theo quy tắc của đội giao hàng. UID vẫn là 501. Tư cách thành viên nhóm đã thay đổi, còn danh tính vẫn như cũ.
-41|Từ danh tính đến sự cô lập
-42|Chúng ta đã thấy hệ điều hành dùng danh tính của tiến trình và quyền của tệp để quyết định tiến trình có được mở tệp không. Thế còn thông tin mà chương trình đang sử dụng trong bộ nhớ?
-43|Hãy tưởng tượng trình duyệt và trình quản lý mật khẩu đều đang chạy dưới tài khoản của bạn. Chúng có cùng UID. Điều đó có nghĩa là trình duyệt được đọc mật khẩu trong bộ nhớ riêng của trình quản lý mật khẩu không?
-44|Điều gì tách biệt bộ nhớ của hai chương trình? Chúng ta sẽ khám phá câu hỏi đó trong bài 3.2, <b>Tiến trình và cô lập bộ nhớ</b>.
+3|Hãy tưởng tượng hai học sinh dùng chung một máy tính. Cả hai đều cần đọc thời khóa biểu, nhưng mỗi bạn muốn giữ riêng nhật ký của mình.
+4|<b>Làm sao máy tính biết nên mở nhật ký của ai?</b>
+5|Khám phá ý chính
+6|Một <b>tài khoản người dùng</b> cung cấp cho một người hoặc một chương trình danh tính mà hệ điều hành có thể nhận biết. Nếu hai học sinh dùng chung một tài khoản, các quy tắc chỉ dựa vào tài khoản đó không thể phân biệt hai bạn. Tài khoản riêng cho phép hệ thống áp dụng quy tắc khác nhau cho từng học sinh.
+7|Tại sao còn cần nhóm?
+8|Một <b>nhóm</b> là tập hợp các tài khoản có tên riêng. Một học sinh có thể thuộc nhiều nhóm, chẳng hạn Lớp 7 và ban nhạc của trường. Nếu không có nhóm, giáo viên vẫn có thể cấp quyền cho từng thành viên ban nhạc. Nhưng mỗi khi có thành viên mới, giáo viên có thể phải cập nhật hàng chục tệp nhạc.
+9|Thay vào đó, giáo viên có thể cho nhóm ban nhạc quyền đọc bản nhạc. Thêm học sinh vào nhóm sẽ cấp cho bạn ấy quyền truy cập ở mọi nơi áp dụng quy tắc đó. Nhóm cho hệ thống biết ai thuộc cùng một tập hợp. Quy tắc cho biết các thành viên được phép làm gì.
+10|Hệ thống quyết định như thế nào?
+11|<b>Xác thực (Authentication)</b> kiểm tra lời khai về danh tính. Khi đăng nhập, mật khẩu có thể giúp chứng minh bạn kiểm soát tài khoản đó. <b>Phân quyền (Authorisation)</b> trả lời một câu hỏi khác mỗi khi có yêu cầu truy cập: tài khoản này có được thực hiện hành động này trên tài nguyên cụ thể này không?
+12|Một <b>tài nguyên</b> là thứ hệ thống bảo vệ, ví dụ một tệp. Một <b>quyền (permission)</b> cho phép thực hiện hành động trên tài nguyên đó, như đọc hoặc chỉnh sửa. Khi ứng dụng yêu cầu mở tệp, hệ điều hành đối chiếu danh tính và các nhóm mà ứng dụng đang sử dụng với các quy tắc truy cập áp dụng cho tệp.
+13|Giả sử ban nhạc được đọc một bản nhạc và chỉ giáo viên được sửa. Thành viên ban nhạc có thể mở bản nhạc, nhưng không được lưu thay đổi vào tệp gốc. Tài khoản và tệp vẫn như cũ. Chỉ hành động được yêu cầu thay đổi.
+14|Điều tra · Thẻ trường và danh tính trong Terminal
+15|Thử áp dụng ý tưởng với thẻ trường
+16|Andy chạm thẻ trường. Cửa phòng nhân viên mở. Đến kho hàng, cùng chiếc thẻ đó nhận đèn đỏ. Đầu đọc nhận ra Andy cả hai lần. Tại sao chỉ một cửa mở?
+17|Phòng nhân viên cho phép thành viên nhóm staff vào. Kho hàng cho phép đội giao hàng vào. Andy thuộc staff nhưng không thuộc đội giao hàng. Chiếc thẻ xác định Andy là ai. Mỗi cửa có quy tắc riêng về người được vào.
+18|Terminal đang sử dụng danh tính nào?
+19|Trên macOS, mã người dùng (UID) xác định một tài khoản và mã nhóm (GID) xác định một nhóm. Hãy tìm cả hai trong kết quả bên dưới. Lệnh hiển thị danh tính và các nhóm hiện đang được sử dụng. Muốn biết có thể sửa một tệp cụ thể không, bạn còn cần biết quy tắc truy cập của tệp đó.
+20|Mở Terminal trên Mac, gõ §0§ rồi nhấn Return. Dấu % là dấu nhắc lệnh. Chỉ gõ §1§.
+21|<b>Cửa sổ Terminal mẫu</b> · Kết quả rút gọn từ máy Mac của Andy.
+22|<b>uid=501(andy)</b> nghĩa là tên tài khoản là andy và mã số người dùng trên máy Mac này là 501.
+23|<b>gid=20(staff)</b> xác định nhóm chính là staff. Số 20 xác định một nhóm. Nó không cho biết Andy có nhiều hay ít quyền truy cập.
+24|<b>groups</b> liệt kê các nhóm mà tài khoản là thành viên. Andy cũng thuộc nhóm admin, có mã nhóm 80. Tên và mã số trên máy của bạn có thể khác. Dấu chấm thể hiện các mục đã được lược bớt.
+25|Andy có phải là root không?
+26|Không. Hãy nhìn mã người dùng. UID của Andy là 501. Tài khoản đặc biệt gọi là root có UID 0. Trên Mac, quản trị viên thường có thể cho phép một tác vụ cụ thể chạy dưới danh tính root. Nếu chỉ mở Terminal với tài khoản Andy, bạn vẫn sử dụng danh tính Andy.
+27|Kỹ sư · Cách nhân hệ điều hành kiểm tra quyền truy cập
+28|Hệ điều hành quyết định có mở tệp hay không bằng cách nào?
+29|Andy mở trình soạn thảo văn bản. Một phiên bản của chương trình đang chạy được gọi là <b>tiến trình (process)</b>. Khi Andy chọn một tệp, tiến trình của trình soạn thảo yêu cầu <b>nhân hệ điều hành (kernel)</b>, phần cốt lõi của hệ điều hành, mở tệp để đọc.
+30|Trong ví dụ đơn giản này, kernel kiểm tra ba điều. Tiến trình đại diện cho người dùng và nhóm nào? Ai sở hữu tệp và tệp được gán cho nhóm nào, có quyền gì? Tiến trình đang yêu cầu hành động nào?
+31|Hãy tưởng tượng trên máy tính của trường, trình soạn thảo của Andy chạy với UID 501 và thuộc nhóm staff (GID 20). Tệp §0§ thuộc sở hữu của đầu bếp (UID 502). Nhóm được gán cho tệp là staff. Chủ sở hữu có quyền đọc và ghi, thành viên nhóm chỉ được đọc, những người khác không có quyền truy cập. Giả sử không có hạn chế nào khác.
+32|<b>Mở để đọc — được phép.</b> UID của Andy khác UID của chủ sở hữu, nhưng tiến trình thuộc nhóm được gán cho tệp. Nhóm có quyền đọc thực đơn.
+33|<b>Mở để ghi — bị từ chối.</b> Cùng tiến trình yêu cầu ghi vào cùng tệp. Nhóm không có quyền ghi nên kernel từ chối. Chỉ hành động được yêu cầu thay đổi.
+34|Chương trình có thể có tài khoản riêng không?
+35|Hãy tưởng tượng một robot giao hàng có thẻ trường riêng. Thẻ của robot mở được kho hàng nhưng không thể mở phòng nhân viên. Robot đại diện cho chương trình tự động làm việc, còn thẻ đại diện cho một <b>tài khoản dịch vụ (service account)</b>.
+36|Giả sử trường muốn hiển thị thực đơn bữa trưa trên website ngay cả khi Andy đã đăng xuất. Trường có thể chạy dịch vụ web dưới một tài khoản chuyên dụng tên §0§. Dịch vụ là chương trình làm việc. Tài khoản cung cấp danh tính mà tiến trình sử dụng khi yêu cầu kernel mở tệp.
+37|Tài khoản mới tự động có quyền truy cập §0§ không? Không. Theo quy tắc trên, tài khoản ngoài staff không có quyền truy cập. Trường có thể thêm quy tắc cho phép §1§ chỉ đọc tệp đó, mà không được truy cập các tài liệu khác của nhân viên.
+38|Kernel kiểm tra yêu cầu của dịch vụ bằng danh tính và quyền của chính dịch vụ. Dịch vụ có thể hiển thị thực đơn nhưng không thể thay đổi thực đơn hay đọc hồ sơ riêng tư của học sinh. Việc chỉ cấp cho dịch vụ những quyền cần thiết để làm việc được gọi là <b>nguyên tắc đặc quyền tối thiểu (least privilege)</b>.
+39|Kiểm tra suy luận
+40|Andy tham gia đội giao hàng. Sau khi tư cách thành viên có hiệu lực, Andy có mở được kho hàng không? UID có thay đổi không?
+41|Có. Cửa cho Andy vào theo quy tắc của đội giao hàng. UID vẫn là 501. Tư cách thành viên nhóm đã thay đổi, còn danh tính vẫn như cũ.
+42|Từ danh tính đến sự cô lập
+43|Chúng ta đã thấy hệ điều hành dùng danh tính của tiến trình và quyền của tệp để quyết định tiến trình có được mở tệp không. Thế còn thông tin mà chương trình đang sử dụng trong bộ nhớ?
+44|Hãy tưởng tượng trình duyệt và trình quản lý mật khẩu đều đang chạy dưới tài khoản của bạn. Chúng có cùng UID. Điều đó có nghĩa là trình duyệt được đọc mật khẩu trong bộ nhớ riêng của trình quản lý mật khẩu không?
+45|Điều gì tách biệt bộ nhớ của hai chương trình? Chúng ta sẽ khám phá câu hỏi đó trong bài 3.2, <b>Tiến trình và cô lập bộ nhớ</b>.

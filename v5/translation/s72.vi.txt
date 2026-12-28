@@ -1,44 +1,45 @@
 0|7.2 / KHÁM PHÁ
 1|Phân đoạn mạng và Zero Trust
 2|Thư viện ảnh nên được mở các cửa nào?
-3|Andy mở ảnh lớp và kiểm tra phòng thi trên cùng website trường. Phía sau trang đó có hai dịch vụ làm các nhiệm vụ khác nhau. Nếu ai đó kiểm soát Gallery, điều gì ngăn họ truy cập cơ sở dữ liệu thi?
+3|Andy mở ảnh lớp và kiểm tra phòng thi trên cùng website trường. Phía sau trang đó có hai dịch vụ làm các nhiệm vụ khác nhau.
 4|Hãy nghĩ đến tòa nhà trường. Khách đi qua cổng trước vẫn có thể thấy phòng thi vụ khóa cửa. Tường lửa ở biên mạng trường kiểm tra lưu lượng qua biên đó. Lưu lượng giữa hai máy chủ nội bộ có thể không bao giờ đi qua nó.
-5|Bốn vùng mạng trường. School web chuyển yêu cầu tới Exam App hoặc Photo Gallery. Gallery truy cập được nơi lưu ảnh nhưng bị chặn đến cơ sở dữ liệu thi. Exam reader được đọc thời khóa biểu. Quyền quản trị tách riêng.
-6|Theo đường đỏ trước. Sau đó hỏi vì sao phép kiểm tra màu vàng vẫn cần trên đường còn lại.
-7|Khám phá ý chính
-8|Yêu cầu có thể đi đâu?
-9|<b>Phân đoạn mạng (network segmentation)</b> chia mạng thành các vùng và kiểm soát lưu lượng giữa chúng. Ở đây vùng công khai nhận yêu cầu web, vùng ứng dụng chạy dịch vụ, vùng dữ liệu giữ bản ghi và vùng quản trị tách riêng truy cập bảo trì.
-10|Một <b>vùng (zone)</b> gom các hệ thống. <b>Ranh giới tin cậy (trust boundary)</b> là điểm quy tắc hoặc giả định thay đổi và cần kiểm tra. Hai ứng dụng dùng chung một vùng nên quy tắc cho toàn bộ vùng truy cập cơ sở dữ liệu thi sẽ quá rộng. Trường còn hạn chế kết nối theo từng dịch vụ.
-11|Phép kiểm tra màu vàng làm gì?
-12|<b>Zero Trust (không mặc định tin cậy)</b> nghĩa là ở bên trong mạng trường không tự động có quyền truy cập tài nguyên. Trường xác minh dịch vụ nào đang gọi và kiểm tra dịch vụ được làm gì. Danh tính dịch vụ giống thẻ nhân viên của phần mềm. Chỉ tên in trên thẻ không chứng minh gì.
-13|Với tra cứu của Andy, ứng dụng dùng danh tính §0§. Cơ sở dữ liệu cho nó đọc thời khóa biểu và từ chối truy cập điểm. Đây là <b>đặc quyền tối thiểu</b> — chỉ cấp cho từng dịch vụ đủ quyền làm việc. Ứng dụng vẫn kiểm tra Andy được xem thời khóa biểu nào.
-14|Điều tra · Nếu máy chủ bị kiểm soát thì sao?
-15|Giả sử trường thực thi các quy tắc trong hình. Với từng sự cố, dự đoán dữ liệu nào vẫn gặp rủi ro trước khi mở câu trả lời.
-16|1 · Ai đó kiểm soát Gallery. Họ có đọc được điểm thi không?
-17|Kết nối trực tiếp tới cơ sở dữ liệu bị chặn. Ảnh mà Gallery truy cập được vẫn gặp rủi ro. Đường đỏ thể hiện cách trường giới hạn <b>phạm vi ảnh hưởng (blast radius)</b>, tức thiệt hại một sự cố có thể gây ra.
-18|2 · Ai đó kiểm soát exam reader. Thời khóa biểu có an toàn không?
-19|Kết nối được cho phép vẫn hoạt động. Ai sử dụng danh tính đó có thể đọc mọi bản ghi thời khóa biểu mà nó có thể truy cập, ngay cả khi ứng dụng bình thường chỉ hiện lịch riêng của Andy. Quyền cơ sở dữ liệu vẫn chặn truy cập điểm và thay đổi thời khóa biểu, với điều kiện dịch vụ không có thông tin xác thực mạnh hơn. Một dịch vụ giáo viên riêng cần quyền cập nhật được giới hạn chặt chẽ của chính nó.
-20|Kỹ sư · Nên cho phép những kết nối nào?
-21|Bắt đầu với <b>mặc định từ chối (deny by default)</b>. Chỉ cho phép các kết nối trường cần. Đây là những đường chính cho hai yêu cầu của Andy.
-22|Từ
-23|Đến
-24|Dịch vụ hoặc quy tắc
-25|Trình duyệt
-26|School web
-27|HTTPS trên cổng 443
-28|School web
-29|Exam App hoặc Gallery
-30|HTTPS tới API dịch vụ tương ứng
-31|Exam App
-32|Cơ sở dữ liệu thi
-33|Chỉ cổng cơ sở dữ liệu. Xác minh reader và cho phép đọc thời khóa biểu.
-34|Gallery
-35|Kho lưu ảnh
-36|Chỉ API lưu trữ ảnh trường
-37|Gallery
-38|Cơ sở dữ liệu thi
-39|Chặn kết nối
-40|Quy tắc mạng có thể giới hạn đích và cổng. Dịch vụ nhận có thể xác minh danh tính bên gọi bằng chứng chỉ. Quyền cơ sở dữ liệu quyết định danh tính đó được đọc hoặc thay đổi bản ghi nào. Bảo trì sử dụng đăng nhập quản trị riêng.
-41|<b>Điều gì nên kích hoạt cảnh báo?</b> Nếu Gallery liên tục thử truy cập cơ sở dữ liệu thi, ghi lại thời gian, nguồn, đích và quyết định. Cảnh báo nhóm trường kiểm tra lỗi cấu hình hoặc dịch vụ bị kiểm soát. Không đưa thông tin xác thực vào nhật ký.
-42|Nếu cả hai ứng dụng chạy trên cùng máy tính thì sao?
-43|Quy tắc mạng kiểm soát kết nối. Điều gì ngăn Gallery mở tệp của Exam App trên máy tính đó?
+5|<b>Nếu ai đó kiểm soát Gallery, điều gì ngăn họ truy cập cơ sở dữ liệu thi?</b>
+6|Bốn vùng mạng trường. School web chuyển yêu cầu tới Exam App hoặc Photo Gallery. Gallery truy cập được nơi lưu ảnh nhưng bị chặn đến cơ sở dữ liệu thi. Exam reader được đọc thời khóa biểu. Quyền quản trị tách riêng.
+7|Theo đường đỏ trước. Sau đó hỏi vì sao phép kiểm tra màu vàng vẫn cần trên đường còn lại.
+8|Khám phá ý chính
+9|Yêu cầu có thể đi đâu?
+10|<b>Phân đoạn mạng (network segmentation)</b> chia mạng thành các vùng và kiểm soát lưu lượng giữa chúng. Ở đây vùng công khai nhận yêu cầu web, vùng ứng dụng chạy dịch vụ, vùng dữ liệu giữ bản ghi và vùng quản trị tách riêng truy cập bảo trì.
+11|Một <b>vùng (zone)</b> gom các hệ thống. <b>Ranh giới tin cậy (trust boundary)</b> là điểm quy tắc hoặc giả định thay đổi và cần kiểm tra. Hai ứng dụng dùng chung một vùng nên quy tắc cho toàn bộ vùng truy cập cơ sở dữ liệu thi sẽ quá rộng. Trường còn hạn chế kết nối theo từng dịch vụ.
+12|Phép kiểm tra màu vàng làm gì?
+13|<b>Zero Trust (không mặc định tin cậy)</b> nghĩa là ở bên trong mạng trường không tự động có quyền truy cập tài nguyên. Trường xác minh dịch vụ nào đang gọi và kiểm tra dịch vụ được làm gì. Danh tính dịch vụ giống thẻ nhân viên của phần mềm. Chỉ tên in trên thẻ không chứng minh gì.
+14|Với tra cứu của Andy, ứng dụng dùng danh tính §0§. Cơ sở dữ liệu cho nó đọc thời khóa biểu và từ chối truy cập điểm. Đây là <b>đặc quyền tối thiểu</b> — chỉ cấp cho từng dịch vụ đủ quyền làm việc. Ứng dụng vẫn kiểm tra Andy được xem thời khóa biểu nào.
+15|Điều tra · Nếu máy chủ bị kiểm soát thì sao?
+16|Giả sử trường thực thi các quy tắc trong hình. Với từng sự cố, dự đoán dữ liệu nào vẫn gặp rủi ro trước khi mở câu trả lời.
+17|1 · Ai đó kiểm soát Gallery. Họ có đọc được điểm thi không?
+18|Kết nối trực tiếp tới cơ sở dữ liệu bị chặn. Ảnh mà Gallery truy cập được vẫn gặp rủi ro. Đường đỏ thể hiện cách trường giới hạn <b>phạm vi ảnh hưởng (blast radius)</b>, tức thiệt hại một sự cố có thể gây ra.
+19|2 · Ai đó kiểm soát exam reader. Thời khóa biểu có an toàn không?
+20|Kết nối được cho phép vẫn hoạt động. Ai sử dụng danh tính đó có thể đọc mọi bản ghi thời khóa biểu mà nó có thể truy cập, ngay cả khi ứng dụng bình thường chỉ hiện lịch riêng của Andy. Quyền cơ sở dữ liệu vẫn chặn truy cập điểm và thay đổi thời khóa biểu, với điều kiện dịch vụ không có thông tin xác thực mạnh hơn. Một dịch vụ giáo viên riêng cần quyền cập nhật được giới hạn chặt chẽ của chính nó.
+21|Kỹ sư · Nên cho phép những kết nối nào?
+22|Bắt đầu với <b>mặc định từ chối (deny by default)</b>. Chỉ cho phép các kết nối trường cần. Đây là những đường chính cho hai yêu cầu của Andy.
+23|Từ
+24|Đến
+25|Dịch vụ hoặc quy tắc
+26|Trình duyệt
+27|School web
+28|HTTPS trên cổng 443
+29|School web
+30|Exam App hoặc Gallery
+31|HTTPS tới API dịch vụ tương ứng
+32|Exam App
+33|Cơ sở dữ liệu thi
+34|Chỉ cổng cơ sở dữ liệu. Xác minh reader và cho phép đọc thời khóa biểu.
+35|Gallery
+36|Kho lưu ảnh
+37|Chỉ API lưu trữ ảnh trường
+38|Gallery
+39|Cơ sở dữ liệu thi
+40|Chặn kết nối
+41|Quy tắc mạng có thể giới hạn đích và cổng. Dịch vụ nhận có thể xác minh danh tính bên gọi bằng chứng chỉ. Quyền cơ sở dữ liệu quyết định danh tính đó được đọc hoặc thay đổi bản ghi nào. Bảo trì sử dụng đăng nhập quản trị riêng.
+42|<b>Điều gì nên kích hoạt cảnh báo?</b> Nếu Gallery liên tục thử truy cập cơ sở dữ liệu thi, ghi lại thời gian, nguồn, đích và quyết định. Cảnh báo nhóm trường kiểm tra lỗi cấu hình hoặc dịch vụ bị kiểm soát. Không đưa thông tin xác thực vào nhật ký.
+43|Nếu cả hai ứng dụng chạy trên cùng máy tính thì sao?
+44|Quy tắc mạng kiểm soát kết nối. Điều gì ngăn Gallery mở tệp của Exam App trên máy tính đó?

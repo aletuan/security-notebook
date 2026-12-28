@@ -2,39 +2,40 @@
 1|Hashes and data integrity
 2|Did the exam file change?
 3|Last night, you downloaded §0§ from our imaginary school server at §1§. It said <b>Room 12</b>. This morning, a friend sent you a file with the same name. It says <b>Room 13</b>.
-4|One digit could send you to the wrong room. Now imagine a hundred pages of exam schedules. How could you check whether your copy matches the original without reading every line? And which room should you go to?
-5|Reveal the idea
-6|A digital fingerprint
-7|<b>Data integrity</b> means keeping information safe from unauthorized changes. To check whether a file has changed, start with a copy you trust or a reliable record of its contents.
-8|A <b>hash function</b> reads the data and produces a short digital fingerprint called a <b>hash value</b>. Your laptop still reads every byte, but you only have to compare the fingerprints. A byte is a small unit of computer data.
-9|<b>SHA-256</b> is one such function. For this example, each file contains just the room label, with no extra spaces or line breaks. Follow each column down, then compare the results.
-10|SHA-256 of Room 12 starts with 77c068bd. Room 13 starts with 765d6604. The two files differ.
-11|Different hashes prove the files differ. A full match gives strong evidence that the files contain the same bytes. Neither result tells you whether the school approved a room change.
-12|Investigator · Try it yourself
-13|Can you spot an invisible change?
-14|On a Mac, press Command + Space, type <b>Terminal</b> and press Return. Type each yellow command without the §0§ prompt. No files are needed.
-15|§0§ sends the exact text inside the quotes, without adding a new line. The pipe §1§ passes that text to §2§. The option §3§ selects SHA-256. The final dash means the input came through the pipe.
-16|1. Repeat the same message
-17|Terminal · Same input, twice
-18|Both lines match from beginning to end. The first eight characters match the left side of the diagram.
-19|2. Change one digit
-20|Terminal · Change 12 to 13
-21|Compare this result with the first one. Can you tell which digit changed just by looking at the hashes?
-22|3. Add a space
-23|Go back to Room 12. Leave one space between the 2 and the closing quote.
-24|Terminal · One extra space
-25|The space counts as data. A line break at the end of a saved file would also change the result. When checking a real file, compare all 64 characters against a trusted reference.
-26|Engineer · How hashing works
-27|What happens inside SHA-256?
-28|SHA-256 adds padding that records the length of the message, then processes the data in blocks of 512 bits. Think of a bit as a single 0 or 1. Each block updates a running calculation. The final result is the fingerprint.
-29|<b>Deterministic.</b> The same bytes always give the same result with the same hash function.
-30|<b>Fixed length.</b> A room number and a hundred-page schedule both produce 256 bits. Each character in the Terminal result represents four bits using the digits 0–9 and letters a–f. This way of writing numbers is called hexadecimal. That gives us 256 ÷ 4 = 64 characters.
-31|<b>Avalanche effect.</b> Changing just one input bit typically changes about half the output bits. The size of the difference between hashes tells you very little about how much the file changed.
-32|<b>One-way property.</b> There is no decryption step that turns a hash back into the file. A short room label can still be guessed, so hashing alone cannot keep it secret.
-33|<b>Collision resistance.</b> Two different inputs with the same hash are called a collision. There are more possible files than fingerprints, so collisions must exist. SHA-256 is designed to make finding one extremely difficult.
-34|Would you encrypt the file or hash it?
-35|<b>To keep the schedule private,</b> encrypt it with a key. An authorized reader can use the appropriate key to recover the schedule.
-36|<b>To check for changes,</b> calculate its SHA-256 hash and compare it with a trusted hash. Anyone with the file can calculate this hash without a key. You can use both techniques when you need both protections.
-37|Can we trust the hash?
-38|Suppose someone replaces both the file and the hash beside it. Your laptop reports a match. Should you go to Room 13?
-39|Check the latest official notice before you leave. In the next lesson, we’ll see how a digital signature can help verify that the school issued a notice. You’ll still need to check whether a newer notice has replaced it.
+4|One digit could send you to the wrong room. Now imagine a hundred pages of exam schedules.
+5|<b>How could you check whether your copy matches the original without reading every line? And which room should you go to?</b>
+6|Reveal the idea
+7|A digital fingerprint
+8|<b>Data integrity</b> means keeping information safe from unauthorized changes. To check whether a file has changed, start with a copy you trust or a reliable record of its contents.
+9|A <b>hash function</b> reads the data and produces a short digital fingerprint called a <b>hash value</b>. Your laptop still reads every byte, but you only have to compare the fingerprints. A byte is a small unit of computer data.
+10|<b>SHA-256</b> is one such function. For this example, each file contains just the room label, with no extra spaces or line breaks. Follow each column down, then compare the results.
+11|SHA-256 of Room 12 starts with 77c068bd. Room 13 starts with 765d6604. The two files differ.
+12|Different hashes prove the files differ. A full match gives strong evidence that the files contain the same bytes. Neither result tells you whether the school approved a room change.
+13|Investigator · Try it yourself
+14|Can you spot an invisible change?
+15|On a Mac, press Command + Space, type <b>Terminal</b> and press Return. Type each yellow command without the §0§ prompt. No files are needed.
+16|§0§ sends the exact text inside the quotes, without adding a new line. The pipe §1§ passes that text to §2§. The option §3§ selects SHA-256. The final dash means the input came through the pipe.
+17|1. Repeat the same message
+18|Terminal · Same input, twice
+19|Both lines match from beginning to end. The first eight characters match the left side of the diagram.
+20|2. Change one digit
+21|Terminal · Change 12 to 13
+22|Compare this result with the first one. Can you tell which digit changed just by looking at the hashes?
+23|3. Add a space
+24|Go back to Room 12. Leave one space between the 2 and the closing quote.
+25|Terminal · One extra space
+26|The space counts as data. A line break at the end of a saved file would also change the result. When checking a real file, compare all 64 characters against a trusted reference.
+27|Engineer · How hashing works
+28|What happens inside SHA-256?
+29|SHA-256 adds padding that records the length of the message, then processes the data in blocks of 512 bits. Think of a bit as a single 0 or 1. Each block updates a running calculation. The final result is the fingerprint.
+30|<b>Deterministic.</b> The same bytes always give the same result with the same hash function.
+31|<b>Fixed length.</b> A room number and a hundred-page schedule both produce 256 bits. Each character in the Terminal result represents four bits using the digits 0–9 and letters a–f. This way of writing numbers is called hexadecimal. That gives us 256 ÷ 4 = 64 characters.
+32|<b>Avalanche effect.</b> Changing just one input bit typically changes about half the output bits. The size of the difference between hashes tells you very little about how much the file changed.
+33|<b>One-way property.</b> There is no decryption step that turns a hash back into the file. A short room label can still be guessed, so hashing alone cannot keep it secret.
+34|<b>Collision resistance.</b> Two different inputs with the same hash are called a collision. There are more possible files than fingerprints, so collisions must exist. SHA-256 is designed to make finding one extremely difficult.
+35|Would you encrypt the file or hash it?
+36|<b>To keep the schedule private,</b> encrypt it with a key. An authorized reader can use the appropriate key to recover the schedule.
+37|<b>To check for changes,</b> calculate its SHA-256 hash and compare it with a trusted hash. Anyone with the file can calculate this hash without a key. You can use both techniques when you need both protections.
+38|Can we trust the hash?
+39|Suppose someone replaces both the file and the hash beside it. Your laptop reports a match. Should you go to Room 13?
+40|Check the latest official notice before you leave. In the next lesson, we’ll see how a digital signature can help verify that the school issued a notice. You’ll still need to check whether a newer notice has replaced it.

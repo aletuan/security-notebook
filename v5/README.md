@@ -1,3 +1,9 @@
+# V5.0.5 · V4.71 → V5
+
+Modules 3 and 4 now include the complete English source. Vietnamese pages include a Vietnamese reading guide followed by the English lesson. Run npm ci, npm run build, python3 offline.py. Verify with python3 verify.py PATH_TO_V4_71_HTML (requires beautifulsoup4). Open Security-Notebook-V5.0.5-preview.html. 72 localized routes plus root.
+
+## Historical notes
+
 # Security Notebook V5.0.4 PoC — Modules 1, 2 and 8
 
 Bản review chuyển Module 1–2 từ V4.71 lên baseline V5.0.3. Chưa chuyển Module 3–7, chưa thay bản V4.71 public. Hai ngôn ngữ dùng cùng tài nguyên hình vẽ tiếng Anh, đã tách khỏi HTML từng bài. Mỗi bài là một MDX có tuyến riêng. Module 8 giữ nội dung và lab V5.0.3.

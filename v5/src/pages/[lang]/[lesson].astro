@@ -17,12 +17,12 @@ const title=module?module[l]:(vi?'Nền tảng an ninh mạng':'Cybersecurity fo
 const url=id=>'/'+lang+'/'+id+'/';
 const next=catalog[i+1],prev=catalog[i-1];
 const label=p=>(p.number?p.number+' ':'')+p[l];
-const moduleGap=lesson==='s28';
+const moduleGap=lesson==='s45';
 ---
 <!doctype html><html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{current[l]} · {title}</title></head>
 <body id="start"><header><nav><a href={url('intro')}>STUDENT NOTEBOOK · V5</a><a id="switch" href={'/'+(vi?'en':'vi')+'/'+lesson+'/'} hreflang={vi?'en':'vi'}>{vi?'English':'Tiếng Việt'}</a><a class="burger" href="#map" aria-label={map}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5H20M2 11H20M2 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></nav>{module&&<small>MODULE {module.n}</small>}<h1>{title}</h1></header>
 <main><article><section id={lesson} class:list={[lesson.startsWith('overview')&&'module-intro']}><Content/>
-<footer>{prev&&lesson!=='overview8'&&<a href={url(prev.id)}>← {vi?'Trước':'Back'}</a>} {moduleGap?<span>{vi?'Tiếp · Module 3 (chưa chuyển đổi sang V5)':'Next · Module 3 (not yet migrated to V5)'}</span>:next?<a href={url(next.id)}>{vi?'Tiếp':'Next'} · {label(next)} →</a>:<span>{vi?'Dự kiến · 9. Kiến thức cơ bản về AI và tác tử':'Planned · Module 9 · AI and agent fundamentals'}</span>}<a href="#map">{map}</a><a href="#start">{vi?'Đầu trang':'Back to top'}</a></footer></section></article>
+<footer>{prev&&lesson!=='overview8'&&<a href={url(prev.id)}>← {vi?'Trước':'Back'}</a>} {moduleGap?<span>{vi?'Tiếp · Module 5 (chưa chuyển đổi sang V5)':'Next · Module 5 (not yet migrated to V5)'}</span>:next?<a href={url(next.id)}>{vi?'Tiếp':'Next'} · {label(next)} →</a>:<span>{vi?'Dự kiến · 9. Kiến thức cơ bản về AI và tác tử':'Planned · Module 9 · AI and agent fundamentals'}</span>}<a href="#map">{map}</a><a href="#start">{vi?'Đầu trang':'Back to top'}</a></footer></section></article>
 <aside id="map"><div class="map-top"><small>{map}</small><a class="burger" href={'#'+lesson}>{vi?'Đóng':'Close'} ×</a></div>
 {[1,2,3,4,5,6,7,8].map(n=>{const m=modules.find(m=>m.n===n);const pending=upcoming.find(x=>x[0]===n);return m?<details open={current.module===n||current.module===0&&n===1} class="map-module"><summary>{n}. {m[l]}</summary>{catalog.filter(p=>p.module===n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{label(p)}</a>)}</details>:<p class="map-pending">{n}. {pending[l==='vi'?2:1]} <small>{vi?'Chưa chuyển đổi':'Pending'}</small></p>})}
 </aside></main>

@@ -5,7 +5,7 @@ const b=await pw.launch({executablePath:await chromium.executablePath(),args:chr
 const t=await b.newPage({viewport:{width:390,height:844}}),errors=[];
 t.on('pageerror',e=>errors.push(e.message));t.setDefaultTimeout(8000);
 const ids=['overview5',...Array.from({length:4},(_,i)=>'s5'+(i+1)),'overview6',...Array.from({length:4},(_,i)=>'s6'+(i+1)),'overview7',...Array.from({length:5},(_,i)=>'s7'+(i+1))];
-const u='file://'+process.cwd()+'/Security-Notebook-V5.0.9-preview.html';
+const u='file://'+process.cwd()+'/Security-Notebook-V5.0.10-preview.html';
 try{
  for(const id of ids){
   await t.goto(u+'#/vi/'+id+'/');

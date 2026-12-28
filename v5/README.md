@@ -1,4 +1,6 @@
-# Security Notebook V5.0.9 PoC — Modules 1–8
+# Security Notebook V5.0.10 release candidate — Modules 1–8
+
+V5.0.10 adds the GitHub Pages project build, bilingual page descriptions and an accessible name/region for the existing log list. The lesson content and visual assets are unchanged.
 
 V5.0.9 fixes SVG viewport clipping and adds clearance below tight illustrations in both languages. Raster artwork is preserved.
 
@@ -8,7 +10,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.9-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.10-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 
@@ -35,4 +37,11 @@ Open http://127.0.0.1:8085/. The static web build serves separate pages for each
 
 After building, run python3 verify.py; with the HTTP server running on port 8085, run node migration-test.mjs to check page/viewport combinations across all eight modules. Run node test-57.mjs and node migration-offline-test.mjs to verify offline navigation, language switching, image decoding, code parity, and Module 8 labs.
 
-Run node test-81.mjs with the server on port 8085 and the offline file present to check all thresholds, filters and stable log rows in both languages. Chromium viewport checks are not a substitute for testing on a physical iPhone or Safari. Terminal command blocks have been preserved; Docker, Kubernetes and external network exercises have not been rerun. V5.0.8 is a migration branch version; the public V4 notebook is unchanged.
+Run node test-81.mjs with the server on port 8085 and the offline file present to check all thresholds, filters and stable log rows in both languages. Chromium viewport checks are not a substitute for testing on a physical iPhone or Safari. Terminal command blocks have been preserved; Docker, Kubernetes and external network exercises have not been rerun. V5.0.10 is a release candidate; the public V4 notebook remains unchanged until a separately approved deployment.
+
+## GitHub Pages release
+- Default build is root-hosted (`dist/`); `npm run build:pages` outputs `dist-pages/` with Astro base `/security-notebook`. A static HTML build hook prefixes legacy URL attributes, not lesson text or terminal code. The root redirect uses base-aware language links.
+- From the repository root, preserve V4 and the license: `cp Security-Notebook-v4.html LICENSE v5/dist-pages/`. Run `cd v5 && npm run test:pages` to audit all localized pages, assets and fragment links.
+- `.github/workflows/notebook-pages.yml` must live at the **repository root**, not in v5. CI validates on migration/main pushes and PRs; it cannot deploy automatically. A manual workflow dispatch on **main**, with Deploy checked, is the only publication route.
+- After user approval and merge, confirm Settings → Pages → Source is GitHub Actions and restrict the github-pages environment to main. Run Notebook CI and Pages from main with Deploy=true, Legacy=false. Verify both languages and lab 8.1 at the live project URL. The original file stays at `/security-notebook/Security-Notebook-v4.html`.
+- Rollback: manually run the same workflow from main with Deploy=true and Legacy=true; the artifact serves the original V4 redirect and file, plus the still-addressable V5 routes. Alternatively restore the previous Pages source after verifying it points to the original root index. Do not modify production settings until approved.

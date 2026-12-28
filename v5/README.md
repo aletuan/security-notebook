@@ -1,36 +1,33 @@
-# V5.0.5 · V4.71 → V5
+# Security Notebook V5.0.6 PoC — Modules 1, 2, 3, 4 and 8
 
-Modules 3 and 4 now include the complete English source. Vietnamese pages include a Vietnamese reading guide followed by the English lesson. Run npm ci, npm run build, python3 offline.py. Verify with python3 verify.py PATH_TO_V4_71_HTML (requires beautifulsoup4). Open Security-Notebook-V5.0.5-preview.html. 72 localized routes plus root.
+V5.0.6 completes the Vietnamese migration of Modules 3 and 4 from the V5.0.5 English baseline (original V4.71). Both languages contain the full lesson, including overview, explanations, Investigator, Engineer, reasoning questions and transitions. The original English lessons, illustrations (with overview 3–4 SVG canvas padding corrected), terminal commands/output, and Modules 1, 2 and 8 are retained. Images intentionally retain their original English labels. Modules 5–7 remain pending.
 
-## Historical notes
+## Review offline
 
-# Security Notebook V5.0.4 PoC — Modules 1, 2 and 8
+Open Security-Notebook-V5.0.6-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages.
 
-Bản review chuyển Module 1–2 từ V4.71 lên baseline V5.0.3. Chưa chuyển Module 3–7, chưa thay bản V4.71 public. Hai ngôn ngữ dùng cùng tài nguyên hình vẽ tiếng Anh, đã tách khỏi HTML từng bài. Mỗi bài là một MDX có tuyến riêng. Module 8 giữ nội dung và lab V5.0.3.
+## Build and run
 
-## Xem ngay
-Mở Security-Notebook-V5.0.4-preview.html trong Chrome/Edge/Safari có JavaScript. Đây là bản đóng gói ngoại tuyến; không cần máy chủ. Mở course map bằng burger trên điện thoại. Trình duyệt lưu ngôn ngữ nếu được phép.
-
-Hoặc giải nén và chạy:
-    python3 -m http.server 4321 --bind 127.0.0.1 --directory dist
-
-Vào http://127.0.0.1:4321/. Bản web tách trang mới là bản để đo hiệu năng.
-
-## Phát triển
 Node 24 + npm:
     npm ci
-    npm run dev
     npm run build
     python3 offline.py
+    python3 -m http.server 8085 --bind 127.0.0.1 --directory dist
 
-- src/lessons/en và src/lessons/vi: MDX theo cùng ID, gồm intro, guide, overview1, s11–s16, overview2, s21–s28, overview8, s81–s85.
-- src/catalog.ts: danh mục dùng chung. Module 3–7 hiện là pending, không phải liên kết hỏng.
-- src/pages: bố cục, Course Map, chuyển ngôn ngữ.
-- public/art: SVG và WebP gốc dùng chung. Không nhúng ảnh vào từng trang web. Các hình giữ tiếng Anh.
-- src/labs và src/vi: lab Module 8 gốc.
-- offline.py: tạo bản HTML độc lập dùng chung một bản sao cho mỗi ảnh; mở từng bài trong iframe. Không dùng HTML này để đo performance web.
+Open http://127.0.0.1:8085/. The web build serves separate pages for each lesson and language. This is the version to use for performance measurements; the offline preview is a review bundle. There are 72 localized routes plus the root.
 
-## Kiểm thử
-Sau khi build, chạy Python HTTP server cổng 8085, rồi node migration-test.mjs. Script kiểm tra 48 trang EN/VI ở 320/390/1280 px, hình ảnh, mobile menu và lab Module 8. Chạy node migration-offline-test.mjs để kiểm tra HTML ngoại tuyến. Các mẫu lệnh và output Terminal EN/VI của Module 2 được đối chiếu nguyên văn với V4.71.
+## Source
 
-Không tuyên bố điểm Lighthouse mới; chưa kiểm tra Safari/iPhone thật. Cần review bản dịch tiếng Việt trước khi merge. Các module 3–7 vẫn nằm trong notebook V4.71.
+- src/lessons/en and src/lessons/vi: matched lesson IDs, with complete English and Vietnamese lessons for the migrated modules.
+- src/catalog.ts: shared bilingual course map.
+- public/art: shared original English illustrations, SVG and WebP.
+- src/labs and src/vi: original bilingual Module 8 labs.
+- offline.py: creates the single-file preview.
+- translation/: paired English and Vietnamese segment files for Modules 3–4. Code tokens are retained using placeholders. Run python3 translate.py apply (requires beautifulsoup4) to regenerate the Vietnamese MDX.
+- verify.py: source parity and built page validation.
+
+## Verification
+
+After building, run python3 verify.py; with the HTTP server running on port 8085, run node test-layout-34.mjs for the 72 Module 3–4 language/viewport combinations. Run node migration-offline-test.mjs and node test-34.mjs to verify navigation, language switching, and Module 8 labs. The broader migration-test.mjs is retained for regression testing of all migrated modules.
+
+No new Lighthouse performance score is claimed. Chromium checks are not equivalent to testing on a physical iPhone or Safari. V5 remains a review branch, not a replacement for the current public V4 notebook.

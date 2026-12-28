@@ -1,0 +1,40 @@
+0|4.3 / KHÁM PHÁ
+1|Hàm băm và tính toàn vẹn dữ liệu
+2|Tệp đề thi có bị thay đổi không?
+3|Tối qua, bạn tải §0§ từ máy chủ trường học tưởng tượng tại §1§. Tệp ghi <b>Room 12 (Phòng 12)</b>. Sáng nay, một người bạn gửi cho bạn tệp cùng tên. Nó ghi <b>Room 13 (Phòng 13)</b>.
+4|Chỉ một chữ số có thể khiến bạn đến nhầm phòng. Hãy tưởng tượng một lịch thi dài một trăm trang. Làm thế nào kiểm tra bản sao có khớp với bản gốc mà không đọc từng dòng? Và bạn nên đến phòng nào?
+5|Khám phá ý chính
+6|Dấu vân tay kỹ thuật số
+7|<b>Tính toàn vẹn dữ liệu (data integrity)</b> nghĩa là bảo vệ thông tin khỏi những thay đổi không được phép. Để kiểm tra tệp đã thay đổi hay chưa, hãy bắt đầu với bản sao đáng tin cậy hoặc bản ghi đáng tin cậy về nội dung.
+8|Một <b>hàm băm (hash function)</b> đọc dữ liệu và tạo ra một dấu vân tay kỹ thuật số ngắn gọi là <b>giá trị băm (hash value)</b>. Máy tính xách tay vẫn đọc từng byte, nhưng bạn chỉ cần so sánh dấu vân tay. Byte là một đơn vị dữ liệu nhỏ của máy tính.
+9|<b>SHA-256</b> là một hàm như vậy. Trong ví dụ này, mỗi tệp chỉ chứa tên phòng, không có khoảng trắng thừa hoặc ký tự xuống dòng. Theo dõi từng cột từ trên xuống rồi so sánh kết quả.
+10|SHA-256 của Room 12 bắt đầu bằng 77c068bd. Room 13 bắt đầu bằng 765d6604. Hai tệp khác nhau.
+11|Giá trị băm khác nhau chứng minh các tệp khác nhau. Nếu khớp hoàn toàn, đó là bằng chứng mạnh rằng hai tệp chứa cùng các byte. Cả hai kết quả đều không cho biết trường có chấp thuận đổi phòng hay không.
+12|Điều tra · Tự mình thử nghiệm
+13|Bạn có phát hiện được thay đổi không nhìn thấy không?
+14|Trên máy Mac, nhấn Command + Space, gõ <b>Terminal</b> và nhấn Return. Gõ từng lệnh màu vàng mà không gõ dấu nhắc §0§. Không cần tạo tệp.
+15|§0§ gửi chính xác văn bản trong dấu nháy mà không thêm dòng mới. Pipe §1§ chuyển văn bản đó đến §2§. Tùy chọn §3§ chọn SHA-256. Dấu gạch cuối nghĩa là dữ liệu đầu vào đến từ pipe.
+16|1. Lặp lại cùng thông điệp
+17|Terminal · Cùng đầu vào, hai lần
+18|Hai dòng khớp từ đầu đến cuối. Tám ký tự đầu khớp với phía bên trái sơ đồ.
+19|2. Thay đổi một chữ số
+20|Terminal · Đổi 12 thành 13
+21|So sánh kết quả này với kết quả đầu tiên. Chỉ nhìn các giá trị băm, bạn có thể biết chữ số nào đã thay đổi không?
+22|3. Thêm một dấu cách
+23|Quay lại Room 12. Để một dấu cách giữa số 2 và dấu nháy đóng.
+24|Terminal · Một dấu cách thừa
+25|Dấu cách cũng là dữ liệu. Ký tự xuống dòng ở cuối tệp đã lưu cũng làm thay đổi kết quả. Khi kiểm tra tệp thật, hãy so sánh toàn bộ 64 ký tự với giá trị tham chiếu đáng tin cậy.
+26|Kỹ sư · Hàm băm hoạt động như thế nào?
+27|Điều gì xảy ra bên trong SHA-256?
+28|SHA-256 bổ sung phần đệm ghi lại độ dài thông điệp, rồi xử lý dữ liệu theo các khối 512 bit. Hãy nghĩ về bit như một số 0 hoặc 1. Mỗi khối cập nhật một phép tính đang diễn ra. Kết quả cuối cùng là dấu vân tay.
+29|<b>Tính xác định.</b> Cùng các byte luôn tạo cùng kết quả với cùng hàm băm.
+30|<b>Độ dài cố định.</b> Một số phòng và lịch thi một trăm trang đều tạo 256 bit. Mỗi ký tự trong kết quả Terminal đại diện cho bốn bit, dùng chữ số 0–9 và chữ cái a–f. Cách viết số này gọi là hệ thập lục phân (hexadecimal). Ta có 256 ÷ 4 = 64 ký tự.
+31|<b>Hiệu ứng thác lũ (avalanche effect).</b> Chỉ thay đổi một bit đầu vào thường làm thay đổi khoảng một nửa số bit đầu ra. Mức độ khác biệt giữa hai giá trị băm hầu như không cho biết tệp đã thay đổi bao nhiêu.
+32|<b>Tính một chiều.</b> Không có bước giải mã để biến giá trị băm trở lại thành tệp. Một tên phòng ngắn vẫn có thể bị đoán, vì vậy chỉ dùng hàm băm không thể giữ bí mật nội dung.
+33|<b>Khả năng chống va chạm (collision resistance).</b> Khi hai đầu vào khác nhau có cùng giá trị băm, ta gọi đó là va chạm. Có nhiều tệp có thể tồn tại hơn số dấu vân tay có thể tạo, nên va chạm chắc chắn tồn tại. SHA-256 được thiết kế để việc tìm ra va chạm cực kỳ khó.
+34|Bạn nên mã hóa hay băm tệp?
+35|<b>Để giữ lịch thi riêng tư,</b> mã hóa bằng một khóa. Người đọc được phép có thể dùng khóa phù hợp để khôi phục lịch thi.
+36|<b>Để kiểm tra thay đổi,</b> tính SHA-256 và so sánh với giá trị băm đáng tin cậy. Bất kỳ ai có tệp đều có thể tính giá trị này mà không cần khóa. Có thể dùng cả hai kỹ thuật khi cần cả hai hình thức bảo vệ.
+37|Chúng ta có thể tin giá trị băm không?
+38|Giả sử ai đó thay thế cả tệp và giá trị băm bên cạnh. Máy tính xách tay báo khớp. Bạn có nên đến Phòng 13 không?
+39|Hãy kiểm tra thông báo chính thức mới nhất trước khi đi. Trong bài tiếp theo, ta sẽ thấy chữ ký số có thể giúp xác minh trường đã phát hành thông báo như thế nào. Bạn vẫn cần kiểm tra xem có thông báo mới hơn thay thế nó hay không.

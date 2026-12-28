@@ -15,8 +15,8 @@ export const modules = [
  ['APIs and JSON','API và JSON'],
  ['Routing, firewalls and network boundaries','Định tuyến, tường lửa và ranh giới mạng'],
  ['The network stack','Ngăn xếp mạng']]},
- {n:3,en:"Operating system security",vi:"An ninh hệ điều hành",lessons:[["Users and groups · Who can open the door?", "Người dùng và nhóm"], ["Processes and Memory Isolation", "Tiến trình và cách ly bộ nhớ"], ["File Permissions", "Quyền truy cập tệp"], ["How Scripts Run", "Script chạy như thế nào?"], ["Least Privilege and Patching", "Quyền tối thiểu và cập nhật bản vá"]]},
- {n:4,en:"Cryptography",vi:"Mật mã học",lessons:[["Encryption and shared keys", "Mã hóa và khóa dùng chung"], ["Public and private keys", "Khóa công khai và khóa riêng"], ["Hashes and data integrity", "Hàm băm và tính toàn vẹn"], ["Digital signatures and certificate trust", "Chữ ký số và độ tin cậy của chứng chỉ"], ["TLS handshake and key management", "Bắt tay TLS và quản lý khóa"]]},
+ {n:3,en:"Operating system security",vi:"An ninh hệ điều hành",lessons:[["Users and groups · Who can open the door?", "Người dùng và nhóm"], ["Processes and Memory Isolation", "Tiến trình và cô lập bộ nhớ"], ["File Permissions", "Quyền truy cập tệp"], ["How Scripts Run", "Script chạy như thế nào?"], ["Least Privilege and Patching", "Đặc quyền tối thiểu và vá lỗi"]]},
+ {n:4,en:"Cryptography",vi:"Mật mã học",lessons:[["Encryption and shared keys", "Mã hóa và khóa bí mật dùng chung"], ["Public and private keys", "Khóa công khai và khóa riêng"], ["Hashes and data integrity", "Hàm băm và tính toàn vẹn dữ liệu"], ["Digital signatures and certificate trust", "Chữ ký số và độ tin cậy của chứng chỉ"], ["TLS handshake and key management", "Bắt tay TLS và quản lý khóa"]]},
  {n:8,en:'Security operations',vi:'Vận hành an toàn thông tin',lessons:[
  ['Logs, metrics and alerts','Nhật ký, chỉ số và cảnh báo'],
  ['Audit logs and traces','Nhật ký kiểm toán và truy vết'],

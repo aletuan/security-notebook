@@ -1,0 +1,45 @@
+0|4.2 / EXPLORER
+1|Public and private keys
+2|The problem with a shared secret
+3|In the previous lesson, your laptop and our imaginary school server at §0§ needed a shared secret for symmetric encryption. But what if the two computers have never communicated before? If the laptop sends the secret in an unprotected message, someone watching the network could copy it.
+4|Can we give everyone the ability to lock a message, without giving them the ability to unlock it?
+5|Reveal the idea
+6|A pair of keys
+7|Imagine Harvard gives everyone a copy of an open padlock. Anyone can close it around a box containing a message, but only Harvard has the key to open it.
+8|<b>Asymmetric cryptography</b> is cryptography that uses a pair of mathematically related keys:
+9|<b>Public key:</b> the part of the pair that can be shared with others.
+10|<b>Private key:</b> the part of the pair that the owner must keep secret.
+11|Unlike the shared key in Lesson 4.1, these two keys are different. The mathematical relationship makes it possible to use them together without making it practical to discover the private key from the public key.
+12|Investigator · Follow the message
+13|Follow the arrows in the diagram. Which key does the laptop use, and which key does Harvard use?
+14|How public-key encryption works
+15|Using an algorithm designed for public-key encryption, your laptop can protect the message §0§ for the holder of the corresponding private key.
+16|The server at harvard.edu shares its public key, represented by an open green padlock, with my laptop. The laptop locks the exam message; the encrypted envelope travels to the server. Harvard uses its private golden key to recover EXAM: 9 AM. The private key stays secret.
+17|The open padlock represents the public key. The gold key represents its corresponding private key. This analogy illustrates public-key encryption; it is not the actual HTTPS handshake.
+18|Harvard makes its <b>public key</b> available to the laptop.
+19|The laptop uses that public key to encrypt the message.
+20|The ciphertext travels over the network.
+21|Harvard uses its corresponding <b>private key</b> to decrypt the message. The private key never needs to travel across the network.
+22|Someone observing the connection could obtain both the public key and the ciphertext, but with a secure algorithm and correct implementation, those alone do not make it practical to read the original message.
+23|There is one important condition: the laptop needs to know that the public key really belongs to Harvard. If someone supplies their own public key instead, the laptop might encrypt the message for the wrong person. We will explore how certificates address this in Lesson 4.4.
+24|Engineer · How the keys work together
+25|How can two different keys be related?
+26|Both keys are digital values, not physical locks or keys. The algorithm uses a special mathematical relationship between them. Certain calculations are easy to perform in one direction, yet very difficult to reverse without the right secret.
+27|<b>RSA</b> is one example of an asymmetric algorithm. It relies on mathematical properties of large numbers. For intuition, multiplying two very large prime numbers is easy compared with finding those original prime numbers from their product. RSA uses related number theory to construct its keys. This multiplication example explains the difficulty of reversing a calculation; it is not the encryption procedure itself.
+28|From two keys to a shared secret
+29|Asymmetric cryptography is useful for establishing secure communication, but symmetric encryption is generally more efficient for protecting large amounts of data. Modern secure connections combine the two approaches.
+30|One technique is <b>key agreement</b>: the two computers independently calculate the same shared secret using their own private value and the other computer’s public value. <b>Diffie–Hellman</b> is an example.
+31|<b>Imagine mixing paint.</b> Read the diagram from top to bottom. Yellow is the starting color everyone knows. My laptop keeps red private, and Harvard keeps blue private. Imagine that mixing colors is easy, but separating them again is extremely hard.
+32|My laptop sends orange (yellow plus red) to harvard.edu. Harvard sends green (yellow plus blue) back. Each adds its private color to the mix it receives. Both end up with the same brown.
+33|<b>Why do both sides get brown?</b> My laptop adds red to the green it receives. Harvard adds blue to the orange it receives. Both mixtures now contain yellow, red and blue. Only orange and green travel across the arrows.
+34|Diffie–Hellman uses numbers. Orange and green stand for the public values each side sends. Brown stands for the shared secret both sides calculate. They use that secret to make the keys that protect the connection.
+35|<b>A simplified key agreement</b>
+36|The laptop and Harvard each generate a private value and a related public value.
+37|They exchange their public values, keeping their private values secret.
+38|Each combines its private value with the other’s public value to calculate the same shared secret.
+39|They derive symmetric encryption keys from that secret to protect the data.
+40|The shared secret itself is never sent. Key agreement alone does not establish who is on the other end, so the connection must also authenticate the other party to prevent an attacker from secretly relaying or replacing the exchanged values.
+41|<b>Key agreement is not public-key encryption.</b> Public-key encryption protects a message for the private key holder. Key agreement lets two parties calculate a common secret. Both use asymmetric cryptographic techniques, but the processes have different purposes. TLS 1.3, for example, supports temporary Diffie–Hellman exchanges; it no longer uses the older RSA key transport mechanism. We'll return to this in Lesson 4.5.
+42|References: §0§NIST · Public-key cryptography§1§ · §2§RFC 8446 · TLS 1.3§3§.
+43|From confidentiality to integrity
+44|Encryption protects the confidentiality of a message. But how can we tell whether the information has been changed? In the next lesson, we'll introduce hashes and data integrity.

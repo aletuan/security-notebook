@@ -1,0 +1,32 @@
+0|3.4 / EXPLORER
+1|How Scripts Run
+2|Imagine a class at Harvard. A teacher leaves a short checklist for an assistant preparing a course notice for harvard.edu. The checklist sits on a desk until someone follows it. What turns instructions in a text file into actions on a computer?
+3|Reveal the idea
+4|Script, interpreter and process
+5|A <b>script</b> is text written in a language a program understands. Saving it stores instructions. Opening it in a text editor displays those instructions.
+6|An <b>interpreter</b> is a program that reads the instructions and carries them out. A <b>shell</b> is a command interpreter. Bash and Zsh are shells. Both can take commands typed in Terminal or read them from a file.
+7|When you type §0§, your shell starts a Bash <b>process</b>. Bash reads the file and runs its commands. The same file can be used again after that process ends.
+8|How does a script make a decision?
+9|A <b>variable</b> gives a value a name. A <b>condition</b> is a test that succeeds or fails. An §0§ statement uses the result to choose which instructions to run.
+10|Investigator · Run the same script two ways
+11|Read this short script first. What do you expect it to print?
+12|§0§ stores a value. When Bash sees §1§ inside double quotes, it substitutes that value. The test inside the brackets compares the value of §2§ with the word §3§.
+13|Follow the decision
+14|The values match, so Bash runs the command after §0§. The command §1§ prints <b>New notice for Biology</b>. Changing the assignment to §2§ selects the §3§ branch instead. The word §4§ ends the decision.
+15|Why can a readable script fail to run directly?
+16|<b>§0§</b> asks the system to run Bash. Bash needs to read the script. The script itself does not need execute permission in this case.
+17|<b>§0§</b> asks the system to execute the file in the current folder. It needs execute permission. The first line, §1§, is called a <b>shebang</b>. It tells the system which interpreter to start for this script. Bash still needs to read the file.
+18|Try it on your Mac · Same file, two ways to run it
+19|Use a new Terminal tab. Copy the first command without the prompt. Stop if it fails. Then paste the entire block from §0§ through the final §1§ line. This writes a practice file in a new temporary directory.
+20|Terminal · Example on macOS
+21|Run the yellow commands one at a time, omitting the prompt. The first makes the file readable and writable only by its owner. The error is expected. Its wording may vary.
+22|Terminal · Example on macOS
+23|§0§ adds execute permission for the owner. The text stayed the same. Only the permission to start the file directly changed.
+24|Engineer · Script permissions
+25|Whose permissions does the script use?
+26|In this exercise Bash runs under your account. A script written by a teacher does not inherit the teacher’s privileges when you run it. Its commands can affect files your account can change. Read unfamiliar scripts before running them. Using §0§ can give those commands much wider access.
+27|<b>Did this script publish anything on harvard.edu?</b>
+28|Check your reasoning
+29|No. It used a variable and a condition to choose a message, then printed it locally. It never contacted the website. Publishing would require a separate action and permission from the site.
+30|What permissions are enough?
+31|If a program only needs to display a notice, should it also be able to edit every course file? Lesson 3.5 explores how to limit what a program can do.

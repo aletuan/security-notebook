@@ -1,0 +1,37 @@
+0|3.5 / KHÁM PHÁ
+1|Đặc quyền tối thiểu và vá lỗi
+2|Giáo viên nhờ Andy đọc to thông báo hôm nay. Andy có cần chìa khóa của bảng thông báo không? Còn chìa khóa tổng mở mọi phòng học thì sao?
+3|Script trong bài 3.4 in ra một thông báo. Hãy tưởng tượng phiên bản mới đọc thông báo từ §0§. Nó cần đọc tệp đó. Nó không có lý do gì để sửa thông báo hay mở sổ điểm của trường.
+4|Khám phá ý chính
+5|Bao nhiêu quyền truy cập là đủ?
+6|<b>Đặc quyền tối thiểu (least privilege)</b> nghĩa là chỉ cấp cho người hoặc chương trình quyền truy cập cần thiết cho một công việc. Hãy đặt ba câu hỏi. Hành động nào là cần thiết? Trên tài nguyên nào? Trong bao lâu?
+7|Với giáo viên dạy thay một ngày, câu trả lời có thể là quyền sửa một thông báo của lớp đến hết ngày. Với chương trình hiển thị, quyền đọc lâu dài đối với thông báo đã công bố có thể là đủ.
+8|Nếu chương trình hiển thị bị kiểm soát thì sao?
+9|<b>Phạm vi ảnh hưởng (blast radius)</b> là mức độ thiệt hại mà một sự cố có thể gây ra. Hãy tưởng tượng ai đó kiểm soát chương trình hiển thị. Nếu chương trình chỉ được đọc thông báo đã công bố, chỉ với quyền đó họ không thể sửa các tệp gốc. Nếu nó còn có quyền sửa mọi thư mục khóa học, thông báo khắp trường có thể bị thay đổi.
+10|Điều tra · Một chương trình có thể kiểm soát những gì?
+11|<b>Kiểm soát một tiến trình có tự động cho phép ai đó kiểm soát toàn bộ máy tính không?</b>
+12|Xem câu trả lời
+13|Không. Kẻ tấn công thường có thể hành động với các quyền hiện có của tiến trình. Ngay cả quyền đọc cũng quan trọng nếu tiến trình xem được thông tin riêng tư. Một điểm yếu riêng biệt khác cũng có thể giúp kẻ tấn công có thêm quyền.
+14|Kỹ sư · Leo thang đặc quyền và vá lỗi
+15|Leo thang đặc quyền là gì?
+16|<b>Leo thang đặc quyền (privilege escalation)</b> xảy ra khi ai đó có khả năng thực hiện hành động vượt quá quyền được cấp. Đôi khi đó là có được quyền quản trị viên hoặc root. Đôi khi đó là khiến một chương trình có quyền cao hơn thực hiện chỉ một hành động trái phép.
+17|<b>Tiến trình A</b> hiển thị thông báo. <b>Tiến trình B</b> đăng bản cập nhật cho giáo viên. Kernel từ chối yêu cầu của A ghi trực tiếp vào tệp thông báo. Nhưng điều gì xảy ra nếu B nhận yêu cầu từ A để thay thế thông báo mà không kiểm tra ai được phép đăng?
+18|Kernel thấy B ghi tệp và cho phép vì B có quyền ghi. UID của A không hề thay đổi. Phép kiểm tra bị thiếu nằm bên trong B. Trước khi đăng, B phải xác minh bên gửi yêu cầu có quyền sửa chính thông báo đó.
+19|Một số cách khác khiến quyền truy cập mở rộng gồm cấp quyền quá rộng, thông tin đăng nhập của quản trị viên bị lộ hoặc lời nhắc gây hiểu lầm khiến người dùng chấp nhận quyền không cần thiết.
+20|Tại sao cần vá lỗi nếu quyền đã được giới hạn?
+21|Một <b>lỗ hổng (vulnerability)</b> là điểm yếu có thể bị khai thác. Một <b>bản vá (patch)</b> là thay đổi phần mềm để khắc phục vấn đề. Ở đây, bản vá bảo mật có thể bổ sung phép kiểm tra phân quyền còn thiếu cho B.
+22|Giới hạn B vào thư mục thông báo sẽ bảo vệ sổ điểm ngay cả khi B mắc lỗi. Vá lỗi B ngăn chỉnh sửa trái phép thông qua lỗ hổng cụ thể này. Mỗi biện pháp xử lý một khía cạnh khác nhau của sự cố.
+23|Thử trên máy Mac · Quan sát mà không thay đổi gì
+24|Trong Terminal, chạy từng lệnh sau. Bỏ dấu nhắc lệnh. Lệnh cuối kiểm tra các bản cập nhật phần mềm có sẵn và có thể mất một lúc. Lệnh không cài đặt chúng.
+25|<b>Cửa sổ Terminal mẫu</b> · Ghi lại trên máy Mac của Andy. Danh sách nhóm được rút gọn và một số dòng kết quả được ngắt để dễ đọc.
+26|Đọc kết quả
+27|<b>Tôi là ai?</b> §0§ hiển thị UID 501 và tư cách thành viên nhóm §1§. Shell của Andy chạy dưới tài khoản của chính anh ấy, không phải root (UID 0). Là quản trị viên không có nghĩa mọi tiến trình chạy với quyền root.
+28|<b>Phiên bản nào đang được cài?</b> §0§ báo macOS 26.6.2, phiên bản được cài tại thời điểm chạy lệnh.
+29|<b>Bản cập nhật nào có sẵn?</b> §0§ liệt kê ba mục có sẵn trong ví dụ này: bản cập nhật ứng dụng Safari 27.3, bản cập nhật macOS Tahoe 26.7.4 trong cùng phiên bản chính và bản nâng cấp lên macOS 27.3, một phiên bản chính mới.
+30|Một <b>bản vá (patch)</b> khắc phục vấn đề cụ thể, ví dụ một lỗ hổng bảo mật. Một <b>bản cập nhật (update)</b> có thể chứa nhiều bản sửa lỗi hoặc cải tiến. Một <b>bản nâng cấp (upgrade)</b> lớn chuyển phần mềm sang thế hệ mới và có thể gồm những thay đổi lớn hơn. Cả ba có thể cải thiện bảo mật, nhưng số phiên bản và §0§ không cho biết chính xác lỗ hổng nào đã được sửa. Ghi chú phát hành cung cấp thông tin đó.
+31|§0§ nghĩa là cần khởi động lại khi cài mục đó, không phải khi kiểm tra bản cập nhật. Đây là ví dụ đã ghi lại: các phiên bản và dung lượng có sẵn trên máy Mac của bạn có thể khác. Ứng dụng cũng có thể có cơ chế cập nhật riêng.
+32|Mở <b>System Settings → Privacy & Security</b> (Cài đặt hệ thống → Quyền riêng tư và bảo mật) rồi chọn một mục như Microphone. Chọn một ứng dụng trong danh sách và nêu tên tính năng cần quyền truy cập đó. Không thay đổi cài đặt.
+33|Kiểm tra suy luận · B đã được vá lỗi. Bây giờ có nên cấp cho B quyền truy cập sổ điểm không?
+34|Không. Đăng thông báo vẫn không cần truy cập điểm. Sửa một điểm yếu không thay đổi nhiệm vụ của chương trình hoặc bảo đảm mọi điểm yếu khác đã biến mất.
+35|Từ kiểm soát truy cập đến mật mã học
+36|Quyền truy cập tệp giúp hệ điều hành kiểm soát ai được mở tệp. Nếu ai đó có được một bản sao bên ngoài hệ thống, điều gì có thể giữ nội dung không đọc được? Chúng ta sẽ khám phá câu hỏi đó trong Module 4.

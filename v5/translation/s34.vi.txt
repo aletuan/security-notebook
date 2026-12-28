@@ -1,0 +1,32 @@
+0|3.4 / KHÁM PHÁ
+1|Script chạy như thế nào?
+2|Hãy tưởng tượng một lớp học tại Harvard. Giáo viên để lại danh sách chỉ dẫn ngắn cho trợ lý chuẩn bị thông báo khóa học cho harvard.edu. Danh sách nằm trên bàn cho đến khi ai đó làm theo. Điều gì biến các chỉ dẫn trong một tệp văn bản thành hành động trên máy tính?
+3|Khám phá ý chính
+4|Script, trình thông dịch và tiến trình
+5|Một <b>script (tệp kịch bản)</b> là văn bản viết bằng ngôn ngữ mà một chương trình hiểu được. Khi lưu, bạn lưu các chỉ dẫn. Khi mở bằng trình soạn thảo, bạn nhìn thấy các chỉ dẫn đó.
+6|Một <b>trình thông dịch (interpreter)</b> là chương trình đọc và thực hiện các chỉ dẫn. Một <b>shell</b> là trình thông dịch lệnh. Bash và Zsh đều là shell. Cả hai có thể nhận lệnh gõ trong Terminal hoặc đọc lệnh từ một tệp.
+7|Khi gõ §0§, shell của bạn khởi động một <b>tiến trình</b> Bash. Bash đọc tệp rồi chạy các lệnh. Có thể tiếp tục sử dụng tệp đó sau khi tiến trình kết thúc.
+8|Script đưa ra quyết định bằng cách nào?
+9|Một <b>biến (variable)</b> đặt tên cho một giá trị. Một <b>điều kiện (condition)</b> là phép kiểm tra cho kết quả đúng hoặc sai. Câu lệnh §0§ sử dụng kết quả để chọn chỉ dẫn cần chạy.
+10|Điều tra · Chạy cùng script theo hai cách
+11|Hãy đọc script ngắn này trước. Theo bạn, nó sẽ in ra gì?
+12|§0§ lưu một giá trị. Khi Bash gặp §1§ trong dấu ngoặc kép, nó thay vào giá trị đó. Phép kiểm tra bên trong dấu ngoặc so sánh giá trị của §2§ với từ §3§.
+13|Theo dõi quyết định
+14|Hai giá trị khớp nên Bash chạy lệnh sau §0§. Lệnh §1§ in ra <b>New notice for Biology</b> (Thông báo mới cho môn Sinh học). Đổi phép gán thành §2§ thì chương trình chọn nhánh §3§. Từ §4§ kết thúc câu lệnh quyết định.
+15|Tại sao script đọc được nhưng có thể không chạy trực tiếp được?
+16|<b>§0§</b> yêu cầu hệ thống chạy Bash. Bash cần đọc script. Trong trường hợp này, bản thân script không cần quyền thực thi.
+17|<b>§0§</b> yêu cầu hệ thống thực thi tệp trong thư mục hiện tại. Tệp cần quyền thực thi. Dòng đầu tiên, §1§, được gọi là <b>shebang</b>. Nó cho hệ thống biết nên khởi động trình thông dịch nào cho script này. Bash vẫn cần đọc tệp.
+18|Thử trên máy Mac · Cùng một tệp, hai cách chạy
+19|Sử dụng tab Terminal mới. Sao chép lệnh đầu tiên mà không lấy dấu nhắc lệnh. Dừng nếu lệnh thất bại. Sau đó dán toàn bộ khối từ §0§ đến hết dòng §1§ cuối cùng. Thao tác này ghi tệp thực hành vào thư mục tạm thời mới.
+20|Terminal · Ví dụ trên macOS
+21|Chạy từng lệnh màu vàng, bỏ dấu nhắc. Lệnh đầu tiên làm cho tệp chỉ có thể đọc và ghi bởi chủ sở hữu. Thông báo lỗi là điều đã dự kiến. Cách diễn đạt có thể khác.
+22|Terminal · Ví dụ trên macOS
+23|§0§ thêm quyền thực thi cho chủ sở hữu. Văn bản vẫn như cũ. Chỉ quyền khởi động tệp trực tiếp thay đổi.
+24|Kỹ sư · Quyền của script
+25|Script sử dụng quyền của ai?
+26|Trong bài thực hành này, Bash chạy dưới tài khoản của bạn. Script do giáo viên viết không thừa hưởng quyền của giáo viên khi bạn chạy. Các lệnh có thể tác động đến tệp mà tài khoản của bạn được phép thay đổi. Hãy đọc script lạ trước khi chạy. Sử dụng §0§ có thể cấp cho các lệnh phạm vi truy cập rộng hơn nhiều.
+27|<b>Script này có đăng gì lên harvard.edu không?</b>
+28|Kiểm tra suy luận
+29|Không. Script sử dụng biến và điều kiện để chọn một thông báo, sau đó in ra trên máy. Nó chưa từng liên hệ với website. Việc đăng nội dung đòi hỏi một hành động riêng và quyền do website cấp.
+30|Quyền nào là đủ?
+31|Nếu chương trình chỉ cần hiển thị thông báo, nó có nên được sửa mọi tệp khóa học không? Bài 3.5 khám phá cách giới hạn những gì chương trình có thể làm.

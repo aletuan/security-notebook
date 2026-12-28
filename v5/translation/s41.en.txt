@@ -1,0 +1,68 @@
+0|4.1 / EXPLORER
+1|Encryption and shared keys
+2|Why do we need encryption?
+3|Imagine your laptop has a private file containing tomorrow’s exam details. In the previous lesson, we learned how file permissions control who can open a file. But suppose someone obtains a copy of the file outside your computer. The permissions on your original file may no longer protect its contents.
+4|Reveal the idea
+5|<b>Cryptography</b> is the study of techniques that use mathematics to protect information. <b>Encryption</b> is one of those techniques: it transforms information so that someone without the right key cannot read the original message in practice.
+6|Encryption helps protect <b>confidentiality</b>, whether data is stored on a device or travelling across a network.
+7|How does encryption work?
+8|Suppose your laptop needs to send the message §0§ securely to a school server at §1§ in our imaginary example.
+9|<b>Plaintext:</b> the original information, before encryption.
+10|<b>Encryption algorithm:</b> the mathematical procedure that transforms the information.
+11|<b>Key:</b> a value that controls the transformation. In modern encryption, it is represented by a sequence of bits (zeros and ones).
+12|<b>Ciphertext:</b> the encrypted information, which may still be copied or transmitted.
+13|<b>Decryption:</b> the reverse process that recovers the original information using the appropriate key.
+14|My laptop encrypts EXAM: 9 AM using a secret key. A person watching the transmission sees only sample ciphertext. The server at harvard.edu decrypts the ciphertext with the same secret key and recovers EXAM: 9 AM. How can both sides obtain the same secret key safely?
+15|A simplified example of symmetric encryption. The ciphertext in the drawing is illustrative, not an actual encryption result. Network observers may still see addressing and other connection metadata.
+16|When the same secret key is used to encrypt and decrypt a message, we call this <b>symmetric encryption</b>. The sender and receiver must both have the key, but an observer should not.
+17|Investigator · Try it yourself
+18|Try it · A simple historical cipher
+19|A <b>Caesar cipher</b> shifts each letter forward by a fixed number of places in the alphabet, wrapping from Z to A. Let's use a shift of three as our key.
+20|<b>Plaintext</b> · §0§
+21|E → H X → A A → D M → P
+22|<b>Ciphertext</b> · §0§
+23|To decrypt §0§, shift each letter back three places. You recover §1§. Try encrypting §2§ with the same key.
+24|Reveal the result
+25|§0§. The rule is the algorithm; the number three is the key. The Caesar cipher is easy to break, so we use it only to understand the idea, never to protect real data.
+26|Engineer · AES and the four-bit toy game
+27|What do modern computers use?
+28|<b>AES (Advanced Encryption Standard)</b> is a widely used symmetric encryption algorithm. It works on binary data and supports keys of 128, 192 or 256 bits. Instead of shifting letters, AES uses mathematical transformations to make the original information very difficult to recover without its key.
+29|Think of AES as a game with tiny switches. Each switch is a <b>bit</b>: it is either 0 or 1. AES repeatedly replaces and mixes bits using a secret key. Each round makes the message harder to recognise. The receiver can use the same secret key to reverse the steps and recover the original message.
+30|Try it · A four-bit toy game (not real AES and not secure)
+31|Our message is §0§ and our secret key is §1§. We will use three simple rules to hide the message.
+32|<b>Encrypt</b>
+33|Flip each bit (1 becomes 0, and 0 becomes 1): §0§.
+34|Swap the two pairs of bits: §0§.
+35|Combine the result with the key using <b>XOR</b>: compare each pair of bits. Same bits give 0; different bits give 1.§0§§1§.
+36|<b>Ciphertext:</b> §0§
+37|<b>Decrypt · Undo the steps in reverse order</b>
+38|XOR with the same key: §0§.
+39|Swap the two pairs again: §0§.
+40|Flip each bit again: §0§.
+41|<b>Recovered message:</b> §0§.
+42|This toy game is only for learning. It is not AES and is not secure. Real AES works on blocks of 128 bits, uses different replacement and mixing rules, and repeats its transformations over multiple rounds using round keys derived from the secret key.
+43|The algorithm does not need to be secret. A secure system depends on strong encryption, correct implementation and keeping the secret key safe. Modern systems also need protection against tampering, not just reading. We'll explore integrity in Lesson 4.3.
+44|Terminal · Try real AES on macOS
+45|The four-bit game above is only a toy. Now let's use OpenSSL, a cryptography tool, to encrypt a real message with AES. Open Terminal and run the commands below (without the §0§ prompt). No files need to be created.
+46|Step 1 · Encrypt the message
+47|Terminal · Encryption (one observed output)
+48|The readable message §0§ becomes encrypted data displayed as Base64 text. Your output will normally be different because OpenSSL generates a fresh random <b>salt</b> each time. A salt is a public random value used when deriving the key and IV (starting value) from the password. It is stored with the encrypted data, not kept secret.
+49|Step 2 · Decrypt the message
+50|Use the exact output shown in Step 1, or replace it with your own complete output. Use the same password and encryption settings.
+51|Terminal · Decryption of the observed output
+52|The original message is recovered. The password is used to derive the same key and IV; AES then reverses the encryption.
+53|What do the options mean?
+54|§0§ sends the message or encrypted text to OpenSSL through the pipe (§1§). In Step 2, §2§ prints the text followed by a newline.
+55|§0§ runs the encryption tool.
+56|§0§ selects real AES with a 256-bit key and CBC (Cipher Block Chaining), a way of linking encrypted blocks. AES still uses 128-bit blocks.
+57|§0§ uses Base64 to represent encrypted bytes as printable text (and decodes that text during decryption). Base64 itself is not encryption.
+58|§0§ uses a fresh random salt for encryption. Decryption reads the saved salt automatically.
+59|§0§ uses a password-based key derivation function to turn the password and salt into key material.
+60|§0§ supplies the example password. It is not the raw AES key.
+61|§0§ selects decryption instead of encryption.
+62|<b>Try it:</b> Encrypt §0§ twice with the same password. Compare the outputs, then decrypt each using its own complete output. Both should recover §1§.
+63|<b>Demo only:</b> The password is visible in the command and may be recorded in shell history or exposed to other local processes. This AES-CBC example has no integrity or authentication check, so it cannot reliably detect tampering. Do not use it to protect real secrets. Real applications should use a vetted authenticated-encryption scheme, such as AES-GCM, and secure key management.
+64|Reference: §0§NIST FIPS 197 · Advanced Encryption Standard (AES)§1§.
+65|How do both sides get the same key?
+66|Your laptop and the school server need a shared secret before they can use symmetric encryption in this example. If the laptop simply sends the secret key across an unprotected connection, an observer could copy the key and use it to decrypt the messages.
+67|This is the <b>key distribution problem</b>: how can the two parties obtain a shared secret safely? Modern secure connections establish keys using additional cryptographic techniques. We will build that foundation in Lesson 4.2 and return to how TLS uses it in Lesson 4.5.

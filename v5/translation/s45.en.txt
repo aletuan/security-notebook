@@ -1,0 +1,62 @@
+0|4.5 / EXPLORER
+1|TLS handshake and key management
+2|How can two strangers start a private conversation?
+3|You open your laptop in Hanoi to check tomorrow’s exam schedule at §0§. Is it still Room 12? On this first visit, DNS finds an address and TCP opens a connection. Your browser has yet to ask for the schedule.
+4|Imagine someone is watching the network. Your laptop and the server have never shared a password or a secret key. How can they agree on a secret while someone listens? How can your laptop tell who answered? And how would it notice if someone changed the conversation?
+5|You’ve already met the tools for each job. Let’s watch them work together in the <b>TLS handshake</b>, the short exchange that sets up a protected connection.
+6|Reveal the idea · A conversation before the conversation
+7|Follow the arrows from top to bottom. This example shows a first TLS 1.3 connection over TCP. The server proves its identity. The student hasn’t signed in yet.
+8|My laptop sends ClientHello and receives ServerHello. Both derive handshake keys. The server sends encrypted settings, a certificate, a signature and Finished. My laptop checks the proof and sends Finished. The protected HTTP exchange returns Room 12.
+9|Follow the dark teal line. Encryption starts before the laptop knows for sure who answered.
+10|1. Exchange temporary key shares
+11|<b>My laptop, ClientHello.</b> “Here are the versions and security methods I support. Here’s my temporary public value.” This value is called a <b>key share</b>.
+12|<b>Harvard, ServerHello.</b> “Let’s use TLS 1.3. Here’s my choice of security settings and my key share.” Each side keeps its temporary private value to itself.
+13|2. Calculate the same secret with Diffie–Hellman
+14|In this handshake, both sides use <b>Diffie–Hellman key agreement</b>. Remember the color-mixing example in §0§Lesson 4.2§1§? Each side kept one color private and sent only its mixture. Here, each side combines its own temporary private value with the public share it received in Step 1. Both calculate the same secret without sending it over the network. They then use that secret and the handshake so far to derive matching <b>handshake keys</b>, one for each direction.
+15|From here, the remaining handshake messages are encrypted. One question is still open. Who holds the keys at the other end?
+16|3. Check the server’s identity
+17|<b>EncryptedExtensions</b> carries additional settings, such as which version of HTTP to use. Then come two separate pieces of evidence.
+18|<b>Certificate.</b> Can I trust this public key for §0§? The browser checks the website name, validity dates and the signatures along a chain leading to a trusted root, as in §1§4.4§2§.
+19|<b>CertificateVerify.</b> Anyone can copy a public certificate. Can this server prove it holds the matching private key? Think back to the signed Room 12 notice. Here the server signs a TLS-specific label and a fingerprint of the handshake so far, including both key shares.
+20|The laptop uses the hashing idea from §0§4.3§1§ to calculate that fingerprint independently. It uses the public key from the validated certificate to verify the signature. This ties the server’s identity to this particular exchange. If either check fails, the browser should stop.
+21|4. Confirm the handshake
+22|The server sends <b>Finished</b>, a check calculated from a secret key and the handshake messages so far. The laptop verifies it, then sends its own Finished for the server to check. Each side can detect a disagreement about the exchange. The laptop’s Finished confirms it has the right secrets. It says nothing about which student is at the keyboard.
+23|5. Ask for the schedule
+24|Now the browser sends its HTTP request. The server replies with the schedule showing <b>Room 12</b>. Separate <b>application keys</b> protect the request and reply using symmetric encryption from §0§4.1§1§ together with a check that detects tampering.
+25|Investigator · Follow the handshake in Terminal
+26|1. Watch a TLS handshake
+27|On a Mac, press Command + Space, type <b>Terminal</b> and press Return. Run the yellow commands without the §0§ prompt. Here §1§ shows connection details and §2§ discards the page body.
+28|<b>Mac capture · 22 December 2026, abbreviated.</b> OUT means sent by the laptop. IN means received. Your output may vary.
+29|<b>Stages 1–2.</b> Find both hellos. Each side calculates the secret locally, so it never appears in the trace. The summary shows TLS 1.3 with AES-128-GCM protecting the connection.
+30|<b>Stage 3.</b> The server sends its certificate and a fresh signature (§0§). Look for both the hostname match and successful certificate verification.
+31|<b>Stages 4–5.</b> Find Finished in both directions, then the protected request and reply. The §0§ redirects the browser to §1§. Your laptop can display the exchange because it has the keys.
+32|Optional · Longer curl capture
+33|2. Follow the chain of trust
+34|Return to stage 3. Which authority does your laptop trust? §0§ selects the site. §1§ checks the name, and §2§ stops the connection if verification fails.
+35|<b>Earlier Mac capture, abbreviated.</b> The original run checked the chain without requesting a hostname check. The command above adds that check.
+36|Read upward from depth 0. The path leads from Harvard through YE1 and Root YE to the trusted root X2. The final line confirms that the chain passed. If verification fails, stop and check the reason.
+37|Optional · Longer OpenSSL capture and original command
+38|Selected lines from the same Mac. Encoded certificate blocks are omitted.
+39|Open “Reveal the idea” above to revisit the §0§five stages§1§.
+40|Engineer · Which keys protect which messages?
+41|Why so many keys?
+42|<b>Stages 1–2 · Agreement.</b> The temporary key pair helps establish a secret for this connection. Each side can discard its temporary private value once it has calculated the secret.
+43|<b>Stage 3 · Identity.</b> The server’s longer-lived certificate key pair has a different job. The private key signs evidence about this handshake. The public key lets the browser check it. The certificate key never needs to encrypt the exam schedule.
+44|Why does the Mac show X25519MLKEM768?
+45|Read the connection summary from left to right. §0§ identifies the protocol. §1§ tells us AES-GCM protects the data with 128-bit keys and SHA-256 is used for handshake hashing and key derivation.
+46|<b>Stage 2 in this capture.</b> The color-mixing example explains the first part, §0§, a form of temporary elliptic-curve Diffie–Hellman. The second part, §1§, is a post-quantum method for establishing an additional secret. TLS combines both results before deriving keys. This is called §2§hybrid key agreement§3§. It fits in the same two hello messages.
+47|<b>Stage 3.</b> The final field, §0§, identifies the elliptic-curve public key in the server’s certificate. Its job is to help verify the server’s identity.
+48|Who signed what?
+49|<b>Certificate.</b> In entry 0, §0§ tells us how Let’s Encrypt YE1 signed the website certificate. That signature helps link the website name to its public key.
+50|<b>CertificateVerify.</b> Find §0§. The server used its private key to sign evidence from this particular handshake. Someone who simply copied the certificate could not produce that fresh signature. Both signatures use ECDSA, an elliptic-curve signing method, but they protect different data.
+51|Optional · Why does X1 appear if verification stops at X2?
+52|In the longer OpenSSL capture above, read the numbered list under §0§. It shows what the server sent. Each §1§ names the certificate holder and §2§ names its issuer. Entry 3 is a copy of X2 signed by X1. This is called <b>cross-signing</b>. It offers another route for devices that trust X1. This run already reached trust at X2.
+53|How does one secret become several keys?
+54|Both sides follow the same recipe called <b>HKDF</b>, short for HMAC-based Key Derivation Function. It uses a keyed hash to turn secret material into new secrets. TLS supplies different labels for different jobs and includes fingerprints of the conversation at specific points.
+55|<b>Stages 2–4 · Handshake keys.</b> The laptop’s sending key matches the server’s receiving key. The reverse direction uses a different key. Each side also derives a separate key for its Finished check.
+56|<b>Stage 5 · Application keys.</b> Using the conversation through the server’s Finished, both sides derive new secrets for application traffic. A request and its reply use different keys. That’s why sharing one starting secret doesn’t mean reusing one key for everything.
+57|What if someone gets the server’s signing key next year?
+58|<b>Forward secrecy.</b> Suppose someone recorded today’s encrypted schedule. With temporary Diffie–Hellman and the temporary secrets erased, obtaining the server’s signing key later is insufficient to recover today’s conversation.
+59|<b>Key lifetime.</b> A key has a limited job and lifetime. During a long connection, a §0§ message lets one direction move to fresh traffic keys. Once old keys are no longer needed, the endpoints should erase them. When the connection closes, its remaining traffic keys can be discarded.
+60|Who is sitting at the laptop?
+61|Your browser has checked the server’s identity. Suppose you now ask for your own exam results. How can the school tell it’s you? That’s where sign-in and multifactor authentication come in.

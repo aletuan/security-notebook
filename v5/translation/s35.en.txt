@@ -1,0 +1,37 @@
+0|3.5 / EXPLORER
+1|Least Privilege and Patching
+2|A teacher asks Andy to read today’s notice aloud. Does he need the key to the noticeboard? What about the master key to every classroom?
+3|The script in Lesson 3.4 printed a message. Imagine a new version that reads the message from §0§. It needs to read that file. It has no reason to edit the notice or open the school’s gradebook.
+4|Reveal the idea
+5|How much access is enough?
+6|<b>Least privilege</b> means giving a person or program only the access needed for a task. Ask three questions. Which action is necessary? On which resource? For how long?
+7|For a one-day substitute teacher, the answer might be permission to edit one class notice until the end of the day. For a display program, ongoing read access to the published notice may be enough.
+8|What if the display program is compromised?
+9|The <b>blast radius</b> is the extent of the harm an incident could cause. Imagine someone takes control of the display program. If it can only read published notices, that access alone cannot change the original files. If it can also edit every course folder, notices across the school could be altered.
+10|Investigator · What can one program control?
+11|<b>Does controlling one process automatically give someone control of the whole computer?</b>
+12|Reveal the answer
+13|No. The attacker can usually act with the process’s existing permissions. Even read access matters if the process can see private information. A separate weakness could also let the attacker gain more power.
+14|Engineer · Privilege escalation and patching
+15|What is privilege escalation?
+16|<b>Privilege escalation</b> happens when someone gains the ability to perform an action beyond their authorised access. Sometimes that means gaining administrator or root privileges. Sometimes it means getting a more powerful program to perform just one unauthorised action.
+17|<b>Process A</b> displays notices. <b>Process B</b> publishes updates for teachers. The kernel refuses A’s request to write directly to the notice file. But what if B accepts a request from A to replace the notice without checking who is allowed to publish?
+18|The kernel sees B writing the file and allows it because B has write permission. A’s user ID never changed. The missing check was inside B. Before publishing, B must verify that the caller is authorised to edit that particular notice.
+19|Other ways access can expand include permissions set too broadly, exposed administrator credentials, or a misleading prompt that persuades a user to approve unnecessary access.
+20|Why patch if permissions are already limited?
+21|A <b>vulnerability</b> is a weakness that can be exploited. A <b>patch</b> is a software change that fixes a problem. Here, a security patch could add the missing authorisation check to B.
+22|Limiting B to the notice folder protects the gradebook even if B makes a mistake. Patching B stops the unauthorised edit through this particular flaw. Each measure addresses a different part of the incident.
+23|Try it on your Mac · Observe without changing anything
+24|In Terminal, run these commands one at a time. Leave out the prompt. The last command checks for available software updates and may take a moment. It does not install them.
+25|<b>Sample Terminal window</b> · Captured on Andy’s Mac. The group list is shortened and some output lines are wrapped for readability.
+26|Read the results
+27|<b>Who am I?</b> §0§ shows UID 501 and membership in the §1§ group. Andy’s shell is running as his own user, not root (UID 0). Being an administrator does not mean every process runs with root privileges.
+28|<b>What is installed?</b> §0§ reports macOS 26.6.2, the version currently installed when the command was run.
+29|<b>What is offered?</b> §0§ lists three available items in this example: a Safari 27.3 application update, a macOS Tahoe 26.7.4 update within the same major version, and an upgrade to macOS 27.3, a new major version.
+30|A <b>patch</b> fixes a specific problem, such as a security weakness. An <b>update</b> may contain several fixes or improvements. A major <b>upgrade</b> moves software to a new generation and may include bigger changes. All three can improve security, but the version number and §0§ do not tell us exactly which weaknesses are fixed. Release notes provide that detail.
+31|§0§ means a restart is needed when installing that item, not when checking for updates. This is a captured example: the available versions and sizes may differ on your Mac. Applications may also have their own update mechanisms.
+32|Open <b>System Settings → Privacy & Security</b> and choose a category such as Microphone. Pick one listed app and name the feature that needs that access. Leave the settings unchanged.
+33|Check your understanding · B is patched. Should it now get access to the gradebook?
+34|No. Publishing notices still requires no access to grades. A fix for one weakness does not change the job or guarantee that every other weakness is gone.
+35|From access control to cryptography
+36|File permissions help the operating system control who can open a file. If someone obtains a copy outside that system, what could keep its contents unreadable? We’ll explore that question in Module 4.

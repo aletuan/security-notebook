@@ -1,0 +1,25 @@
+---
+import '../../base.css';
+export function getStaticPaths(){
+ const pages=import.meta.glob('../../lessons/*/*.mdx',{eager:true});
+ const scripts=import.meta.glob('../../{labs,vi}/*.ts',{query:'?worker&url',import:'default',eager:true});
+ return Object.entries(pages).map(([path,page])=>{
+ const [,lang,lesson]=path.match(/lessons\/(\w+)\/(\w+)\.mdx$/);
+ return {params:{lang,lesson},props:{page,js:scripts['../../'+(lang==='vi'?'vi':'labs')+'/'+lesson+'.ts']}};
+ });
+}
+const {lang,lesson}=Astro.params,vi=lang==='vi';
+const {page,js}=Astro.props,Content=page.default;
+const ids=['overview8','s81','s82','s83','s84','s85'],i=ids.indexOf(lesson);
+const names=vi?['Tổng quan','Nhật ký, chỉ số và cảnh báo','Nhật ký kiểm toán và truy vết','Phân loại và điều tra','Khoanh vùng và khôi phục','Rút kinh nghiệm và giảm rủi ro']:['Module overview','Logs, metrics and alerts','Audit logs and traces','Triage and investigation','Containment and recovery','Incident reviews and risk reduction'];
+const title=vi?'Vận hành an toàn thông tin':'Security operations',map=vi?'Mục lục':'Course map';
+const url=n=>'/'+lang+'/'+ids[n]+'/';
+---
+<!doctype html><html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{names[i]} · {title}</title></head>
+<body id="start"><header><nav><a href={url(0)}>STUDENT NOTEBOOK · V5</a><a id="switch" href={'/'+(vi?'en':'vi')+'/'+lesson+'/'} hreflang={vi?'en':'vi'}>{vi?'English':'Tiếng Việt'}</a><a class="burger" href="#map" aria-label={map}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5H20M2 11H20M2 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></nav><small>MODULE 8</small><h1>{title}</h1></header>
+<main><article><section id={lesson} class:list={[!i&&'module-intro']}><Content/>
+<footer>{i>0&&<a href={url(i-1)}>← {vi?'Trước':'Back'}</a>} {i<5?<a href={url(i+1)}>{vi?'Tiếp':'Next'} · 8.{i+1} {names[i+1]} →</a>:<span>{vi?'Dự kiến · 9. Kiến thức cơ bản về AI và tác tử':'Planned · Module 9 · AI and agent fundamentals'}</span>}<a href="#map">{map}</a><a href="#start">{vi?'Đầu trang':'Back to top'}</a></footer></section></article>
+<aside id="map"><small>{map}</small><h2>8. {title}</h2>{ids.map((id,j)=><a href={url(j)} aria-current={i===j?'page':undefined}>{j?'8.'+j+' ':''}{names[j]}</a>)}<a class="burger" href={'#'+lesson}>{vi?'Đóng':'Close'} ×</a></aside></main>
+<script is:inline>try{localStorage.setItem('notebook.language',document.documentElement.lang)}catch{}</script>
+{js&&<script is:inline type="module" src={js}></script>}
+</body></html>

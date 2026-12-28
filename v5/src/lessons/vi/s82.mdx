@@ -1,0 +1,56 @@
+import Figure from '../../components/Figure.astro'
+
+<small>8.2   /   KHÁM PHÁ</small>
+<h2>Nhật ký kiểm toán và truy vết</h2>
+<h3>Manh mối mới</h3>
+<p>Lúc 01:47, trước cảnh báo Gallery 13 phút, Exam App đã lưu thay đổi điểm Toán của Andy. Hồ sơ của trường ghi tài khoản giáo viên T17. Liệu chính giáo viên có ngồi trước bàn phím?</p>
+<Figure name="s82-0" alt="At 01:47, account T17 saved a score change from 78 to 87. The person using the account is unknown." width="380" height="164" />
+<p>Đội kỹ thuật có thể lần theo yêu cầu từ trình duyệt đến cơ sở dữ liệu thế nào? Chi tiết nào vẫn còn thiếu?</p>
+<details>
+<summary>Khám phá ý chính · Một thay đổi, hai góc nhìn</summary>
+<p><strong>Nhật ký kiểm toán (audit log)</strong> ghi lại những hành động quan trọng để kiểm tra về sau. Ở đây ta biết tài khoản nào sửa hồ sơ nào, lúc nào và thao tác có thành công không.</p>
+<p><strong>Dấu vết (trace)</strong> nối các công việc phục vụ một yêu cầu. Trình duyệt gửi yêu cầu đến <strong>cổng API (API gateway)</strong>, nơi chuyển yêu cầu vào Exam App. Ứng dụng kiểm tra quyền rồi yêu cầu cơ sở dữ liệu lưu điểm.</p>
+<p>Hai giáo viên có thể nhấn Lưu cùng một giây. Chỉ nhìn thời gian thì chưa biết yêu cầu nào liên quan đến Andy. Trường ghi cùng một <strong>mã truy vết (Trace ID)</strong> vào nhật ký kiểm toán và dấu vết. Ở đây mã được viết gọn là T42.</p>
+</details>
+<details>
+<summary>Điều tra · Có thật là giáo viên không?</summary>
+<p>Bắt đầu từ thay đổi đã lưu rồi lần ngược về lần đăng nhập. Mọi mốc đều theo giờ địa phương của trường.</p>
+<p><strong>01:47 · Nhật ký kiểm toán</strong> — T17 cập nhật điểm Toán của Andy thành công. Bản ghi dẫn đến T42 và mã tham chiếu đăng nhập R9.</p>
+<p><strong>01:45 · Nhật ký đăng nhập</strong> — T17 đăng nhập thành công trên thiết bị trường chưa từng ghi nhận. Lần đăng nhập nhận mã R9.</p>
+<p><strong>01:47 · Dấu vết T42</strong> — Cổng API chuyển yêu cầu cho Exam App. Ứng dụng gọi cơ sở dữ liệu và nhận xác nhận.</p>
+<p><strong>Đối chiếu (correlation)</strong> là ghép các bản ghi liên quan. R9 nối hai yêu cầu riêng trong cùng phiên đăng nhập. T42 chỉ theo yêu cầu cập nhật. R9 là tham chiếu điều tra, không thể dùng để đăng nhập.</p>
+<p>Thiết bị mới có thể là máy tính vừa được thay. Hãy hỏi giáo viên qua kênh đáng tin cậy và đối chiếu với bài đã chấm. Riêng tên tài khoản chưa giải đáp được câu hỏi.</p>
+</details>
+<details>
+<summary>Kỹ sư · Làm sao nhận ra cùng một yêu cầu?</summary>
+<p>Một <strong>span</strong> mô tả một thao tác có thời điểm bắt đầu và kết thúc. <strong>Span ID</strong> nhận diện thao tác trong trace. Span con ghi mã span cha để biết thao tác nào đã khởi tạo nó. Hãy theo nhãn màu vàng.</p>
+<Figure name="s82-1" alt="Trace T42. Gateway span A contains Exam App span B. B contains database call C." width="380" height="330" />
+<p>Exam App xuất hiện hai lần. B xử lý yêu cầu, C đo thời gian gọi cơ sở dữ liệu bên trong B. Một dịch vụ có thể tạo nhiều span. Ứng dụng có thể đo lời gọi dù cơ sở dữ liệu không tự ghi span.</p>
+<p><strong>Đọc thời gian.</strong> A kéo dài 90 mili giây. B và C nằm bên trong nên cộng cả ba sẽ tính trùng thời gian. Quan hệ cha con cho biết thao tác nào tạo thao tác nào. Mốc bắt đầu và kết thúc cho biết chúng chồng lên nhau lúc nào.</p>
+<p><strong>Truyền ngữ cảnh (context propagation).</strong> Cổng API gửi thông tin truy vết qua trường HTTP <code>traceparent</code>. Trong ví dụ rút gọn, Exam App giữ T42, ghi A là cha và tạo B. Mã thật dài hơn. Việc kiểm tra quyền vẫn dựa vào danh tính đã xác thực.</p>
+<p><strong>Bảo vệ bằng chứng.</strong> Ghi thời gian, tài khoản đã xác thực, hành động, mã hồ sơ, kết quả và mã truy vết. Điểm thật nằm trong lịch sử điểm có giới hạn truy cập. Không ghi mật khẩu hay mã đăng nhập. Kho kiểm toán cho phép ứng dụng thêm bản ghi nhưng không sửa bản cũ. Giới hạn người đọc và giám sát hành vi can thiệp.</p>
+<p>Có hệ thống chỉ lưu một phần trace để lấy mẫu. Vẫn phải giữ bản ghi kiểm toán cần thiết ngay cả khi thiếu trace.</p>
+<p>Đọc thêm · <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry traces</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a></p>
+</details>
+<h3>Thực hành · Lần theo bằng chứng</h3>
+<p>Tìm thay đổi thành công của Andy trong dữ liệu giả lập. Chọn Trace ID tương ứng, đọc nhãn span để dựng lại hành trình. Sau đó chọn R9 để tìm lần đăng nhập trước đó.</p>
+<label for="pick82">Lọc bản ghi theo</label>
+<select id="pick82" style={'max-width:100%;padding:8px;font:inherit;color:#12453f;background:white;border-radius:8px'}><option value="">Tất cả bản ghi</option><option>T18</option><option>T31</option><option>T42</option><option>T57</option><option value="R9">Mã đăng nhập R9</option></select>
+<p role="status" id="status82">7 bản ghi · Giờ địa phương</p>
+<ol id="records82" style={'padding:0;list-style:none'}>
+<li data-keys="T18 R9" style={'color:inherit;font-weight:400'}><strong>01:45:00</strong> · <mark style={'background:#ffe592'}>T18 · R9</mark><br />Đăng nhập · T17 · Thiết bị mới · Thành công</li>
+<li data-keys="T42" style={'color:inherit;font-weight:400'}><strong>01:47:00.000</strong> · <mark style={'background:#ffe592'}>T42</mark><br />A · Cổng nhận yêu cầu cập nhật · 90 ms</li>
+<li data-keys="T31" style={'color:inherit;font-weight:400'}><strong>01:47:00.005</strong> · <mark style={'background:#ffe592'}>T31</mark><br />Thời khóa biểu · Tra phòng · Thành công</li>
+<li data-keys="T42" style={'color:inherit;font-weight:400'}><strong>01:47:00.010</strong> · <mark style={'background:#ffe592'}>T42</mark><br />B · Exam App xử lý cập nhật · Cha A · 60 ms</li>
+<li data-keys="T42" style={'color:inherit;font-weight:400'}><strong>01:47:00.030</strong> · <mark style={'background:#ffe592'}>T42</mark><br />C · Gọi cơ sở dữ liệu · Cha B · Kết thúc lúc 01:47:00.050</li>
+<li data-keys="T42 R9" style={'color:inherit;font-weight:400'}><strong>01:47:00.055</strong> · <mark style={'background:#ffe592'}>T42 · R9</mark><br />Kiểm toán · T17 sửa điểm Toán của Andy · Đã lưu</li>
+<li data-keys="T57" style={'color:inherit;font-weight:400'}><strong>01:55:00</strong> · <mark style={'background:#ffe592'}>T57</mark><br />Gallery · Đọc điểm · Bị từ chối</li>
+</ol>
+<p>Thao tác nào mất 20 mili giây? Vì sao khi lọc theo Trace ID của lần cập nhật thì lần đăng nhập biến mất?</p>
+<details>
+<summary>Đối chiếu kết quả</summary>
+<p>T42 nối cổng A với Exam App B và lời gọi cơ sở dữ liệu C. C chạy từ 01:47:00.030 đến 01:47:00.050, tổng cộng 20 mili giây. Nhật ký kiểm toán xác nhận đã lưu. Lần đăng nhập có trace riêng T18. Cả hai cùng tham chiếu R9.</p>
+<p>Thay đổi xảy ra trước các lần Gallery bị từ chối. Chưa có bằng chứng xác định ai dùng T17 hay Gallery đã sửa điểm.</p>
+</details>
+<h3>Trường nên kiểm tra gì trước?</h3>
+<p>Giáo viên nói “Tôi không sửa điểm.” Đội kỹ thuật nên xem điểm khác có bị đổi không, liên hệ lại chủ tài khoản hay giới hạn quyền ngay? Điều gì khiến vụ việc trở nên khẩn cấp?</p>

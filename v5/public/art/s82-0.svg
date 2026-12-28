@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="At 01:47, account T17 saved a score change from 78 to 87. The person using the account is unknown." viewBox="0 0 380 164">
+<rect width="380" height="164" rx="16" fill="#fff9ea"/>
+<g stroke="#12453f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#c6edda">
+<path d="M25 34L155 31 157 110 27 113Z"/><path fill="white" d="M36 45L144 43 145 99 37 101Z"/><path d="M18 114L165 111 153 124 31 126Z"/>
+<path fill="none" d="M175 78q14 -4 30 0l-7 -7m7 7-7 7"/>
+<path fill="white" d="M220 28L352 32 348 136 216 131Z"/><path fill="#ffe592" d="M264 17l51 1 -2 21 -50 -3Z"/>
+<circle cx="252" cy="74" r="19"/><path d="M227 112q25 -28 49 0Z"/></g>
+<g font-family="system-ui" font-weight="bold" fill="#12453f" text-anchor="middle"><text x="91" y="66" font-size="15">Maths</text><text x="91" y="90" font-size="20">78 → 87</text><text x="91" y="149" font-size="15">01:47 · Saved</text><text x="252" y="82" font-size="23">?</text><text x="310" y="78" font-size="19">T17</text><text x="310" y="101" font-size="14">Account</text></g></svg>

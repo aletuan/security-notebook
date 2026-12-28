@@ -1,0 +1,44 @@
+import Figure from '../../components/Figure.astro'
+
+<small>8.4   /   EXPLORER</small>
+<h2>Containment and recovery</h2>
+<h3>Would you lock the whole school out?</h3>
+<p>It’s 02:05. Scores are still changing under T17. Another teacher has just saved an approved correction. Mei can pause all score updates, restrict T17 or wait until she knows who is behind the edits.</p>
+<p>What would stop the damage while letting other teachers work? What might disappear if Mei simply restored yesterday’s database?</p>
+<details>
+<summary>Reveal the idea · Stop the edits, then repair the records</summary>
+<p><strong>Containment</strong> limits further harm. The school can temporarily remove T17’s permission to change scores while keeping timetables available. <strong>Recovery</strong> means returning to trustworthy data and normal service. Stopping the edits alone leaves Andy’s score at 87.</p>
+<Figure name="s84-0" alt="Restrict T17 Stop further writes Andy · 87 → 78 Repair verified error Other mark · 68 Keep approved edit" width="360" height="248" />
+<p>A <strong>backup</strong> is a saved copy from an earlier time. A <strong>rollback</strong> takes something back to an earlier state. A full rollback could erase the other teacher’s approved correction. Mei needs to know exactly which changes to reverse.</p>
+</details>
+<details>
+<summary>Investigator · Which marks can we trust?</summary>
+<p>Mei preserves the original audit entries and sign-in history in restricted storage. She puts references in INC-083 so the team can review them without circulating grades. A colleague starts containment immediately.</p>
+<p><strong>Check access.</strong> R9 connects the sign-in to Andy’s edit. Do later changes use the same session? Check other active sessions, accounts and scheduled jobs before deciding how far the problem extends.</p>
+<p><strong>Check scope.</strong> List each affected record and its version history. A single student may appear several times. Look for changes after the restriction took effect.</p>
+<p><strong>Check the source.</strong> The exams office confirms 78 on Andy’s marked paper and finds no approved correction. A second record went from 64 to 68 with documented approval. Restore Andy’s 78 and keep the approved 68. Set aside unresolved cases for review.</p>
+</details>
+<details>
+<summary>Engineer · What if T17 is already signed in?</summary>
+<p>A session lets someone stay signed in between requests. Blocking new sign-ins may leave existing sessions usable. The authorized team blocks T17’s score writes at Exam App, ends active sessions and checks that an old session can no longer save. It checks for queued work too.</p>
+<p>If updates continue through another route, pause the affected write function more broadly or isolate the service. Check the impact on other users. Apply <strong>least privilege</strong> by restoring only the access each teacher needs.</p>
+<p><strong>Before reopening</strong>, investigate how the changes were possible, address the access risk and verify the account owner. Restore a trusted backup into an isolated copy. Compare it with approved corrections. Save the current state before repair and stop if a record has changed since review.</p>
+<p>Apply only approved repairs. Have the exams office verify each result. Test an allowed edit and a denied edit on test records, confirm both appear in the audit log, then reopen gradually. Monitor for fresh disputed updates. If they recur, pause writes again and reopen the investigation.</p>
+</details>
+<h3>Lab · Plan the response</h3>
+<p>Tap the five actions in the order you would start them. Two people can begin evidence capture and containment together. Never delay urgent containment while waiting for a complete copy.</p>
+<div id="plan84">
+<button data-step="3">Repair only verified errors</button>
+<button data-step="0">Preserve evidence</button>
+<button data-step="4">Verify, reopen gradually and monitor</button>
+<button data-step="2">Confirm scope and secure the access path</button>
+<button data-step="1">Stop unauthorized writes</button>
+<output aria-live="polite">Choose the first action.</output>
+<button id="again84">Start again</button>
+</div>
+<details>
+<summary>Compare your plan</summary>
+<p>Start containment and evidence capture immediately. Confirm scope and secure access before repairing records. Verify the result before reopening. Monitoring continues throughout and after recovery.</p>
+</details>
+<h3>Why did Gallery get our attention first?</h3>
+<p>Andy sees 78 again. The approved 68 is still there. Mei checks the ticket. The first alert was about failed reads. What warned the team about the successful edits?</p>

@@ -1,0 +1,5 @@
+---
+import chart from './chart.svg?raw';
+const {name,width,height,alt}=Astro.props;
+---
+<figure>{name==='s81-1'?<Fragment set:html={chart}/>:<img src={'/art/'+name+'.svg'} width={width} height={height} alt={alt} loading="lazy"/>}</figure>

@@ -1,0 +1,48 @@
+0|7.1 / EXPLORER
+1|System architecture · Trace data across trust boundaries
+2|Can Andy still find his exam room?
+3|It’s 8:55. Maths starts in five minutes. Andy opens the school timetable and waits. One of the school’s two application servers has just stopped responding. A moment later, his screen shows <b>Room 20</b>. How did the answer get through?
+4|In earlier lessons we drew one School Server. Let’s look inside it. The computers, networks and services that keep the app running are its <b>infrastructure</b>. The way those parts fit together is the <b>system architecture</b>. The school could run them on its own machines or rent computing resources from a cloud provider.
+5|Follow the yellow envelope. It represents Andy’s request. The grey branch shows the route that is unavailable.
+6|Andy’s timetable request crosses the Internet and firewall. The load balancer sends it to healthy Server B because A is down. B queries the exam database and Andy receives Room 20. Dashed lines mark the school entrance and database boundary.
+7|<b>What happens if the database fails instead?</b>
+8|Reveal the idea · Follow the request and the reply
+9|<b>At the school entrance.</b> Andy’s browser sends an HTTPS request over the Internet. The firewall applies network rules. Here it allows traffic to the school’s web service and blocks direct access from the Internet to the exam database.
+10|<b>At the fork.</b> A load balancer distributes requests among available application servers. In the picture, it has already detected that A is unavailable. It sends Andy’s new request to B.
+11|<b>Inside Server B.</b> The application checks Andy’s session and his permission to see the timetable. It then asks the database for the room assigned to his Maths exam. That lookup is a separate conversation between B and the database.
+12|<b>On the way back.</b> The database returns Room 20 to B. B builds the response, and the load balancer passes it back to Andy’s browser through the firewall. The picture shows the outward journey only.
+13|Why are there two dashed lines?
+14|A §0§trust boundary§1§ marks a change in what one part of the system can assume about another. At the first line, the school controls which traffic may enter. The app still checks who is asking. At the second, the database checks the application’s own identity and permissions. A timetable lookup needs permission to read room assignments. It needs no permission to change grades.
+15|Investigator · Where could the request stop?
+16|Cover one component in the picture with your finger. Can you still trace a complete route from Andy to the timetable and back? Assume there is no saved copy of the timetable and no hidden backup route.
+17|<b>Only A fails.</b> B can answer if it has enough capacity and can reach the services it needs. A request already running on A may fail while the system detects the problem.
+18|<b>Both A and B fail.</b> The load balancer has nowhere to send a new request. Andy might see a service unavailable message.
+19|<b>The exam database fails.</b> Both servers could still display a welcome page, yet neither can look up Room 20. The working welcome page is a clue about which part still works.
+20|<b>The only load balancer fails.</b> A and B could both be healthy while Andy has no route to them.
+21|<b>The firewall blocks HTTPS.</b> Andy’s connection can fail before the application sees his request. A missing application log entry alone cannot prove where the failure occurred.
+22|What did the second server protect?
+23|One component whose failure can stop a service is a <b>single point of failure</b>. Adding another component that can do the same job creates <b>redundancy</b>. In this drawing the application has a second server, but the database and load balancer each still have only one path.
+24|<b>High availability</b> means designing a service to keep working through failures with little interruption. Two servers on the same physical computer could both stop if that computer loses power. Placing them on separate machines with independent power reduces that risk.
+25|Recall the §0§request ID from Lesson 6.4§1§. If the load balancer records Andy’s request and Server B logs a database timeout under the same ID, the team knows the request reached B. It can investigate the database connection next.
+26|Engineer · How does Server B take over?
+27|How does the load balancer know A is down?
+28|A <b>health check</b> is a small test repeated at intervals. The load balancer might ask each server for §0§. After several missed or unsuccessful replies, it can stop sending new requests to A. After enough successful checks, A can rejoin.
+29|A check that only confirms the program is running can miss a broken timetable lookup. Engineers also monitor whether the service can complete the tasks students need.
+30|Which server gets the next request?
+31|With both servers healthy, <b>round robin</b> takes turns. Four new requests might go to A, B, A, B. <b>Least connections</b> prefers the server with fewer active connections when the servers have equal weight. If A has eight and B has two, B is the next choice. A connection count gives only a rough idea of the work involved.
+32|Would B recognise Andy’s yellow ticket?
+33|In §0§Lesson 5.2§1§, the browser kept a cookie containing the practice session ID §2§. Imagine A stored the only record linking A123 to Andy. When A stops, the browser still has the ticket, but B has no record to match it.
+34|Yes, if A and B use a <b>shared session store</b>. In this example, Redis is the place where both servers can look up a sign-in record. Follow the yellow ticket from top to bottom.
+35|A saves Andy’s session in Redis and sends cookie A123 to the browser. After A stops, B uses A123 to find the same session in Redis.
+36|The browser keeps the ticket. Redis keeps the session.
+37|<b>1 · Andy signs in.</b> The load balancer sends the request to A. After checking Andy’s login, A creates a session ID and stores a record in Redis linking it to Andy’s account. In this example the record expires after 30 minutes. A sends the ID back in a cookie. We use §0§ for practice. Real session IDs are long and unpredictable.
+38|<b>2 · A goes offline.</b> The browser sends the same cookie when Andy asks for his timetable. The load balancer forwards the request to B. B looks up §0§ in Redis and checks that the session is valid. Now B knows who is asking, without contacting A.
+39|<b>Where does Room 20 come from?</b> B checks Andy’s permission to view the timetable, then reads the room from the school database. Redis answered “Who is asking?” The timetable database answers “Which room?”
+40|<b>What if the ticket expires?</b> Even if the browser still sends §0§, an expired record cannot prove Andy is signed in. In this example, B asks him to sign in again.
+41|This makes the application servers <b>stateless with respect to sessions</b>. A later request can go to either server. The session data still exists in the shared store, which also needs a recovery plan.
+42|What if the database fails?
+43|The <b>primary</b> database accepts changes. A second database, called a <b>replica</b>, copies them through a process called <b>replication</b>. If the primary fails, the system can isolate it, promote a suitable replica and redirect connections. This switch is called <b>failover</b>.
+44|Suppose the teacher just moved Maths from Room 16 to Room 20. If the replica is still catching up, it might show Room 16. The team must check how current the copy is and decide whether to pause the lookup until the latest room can be confirmed.
+45|Further reading · §0§NGINX load balancing§1§ · §2§PostgreSQL high availability§3§
+46|Should every school server be able to talk to every other server?
+47|Server B needs to reach the timetable database. Does the school’s public photo gallery need the same connection? What could happen if the gallery were compromised?

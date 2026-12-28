@@ -1,0 +1,86 @@
+0|7.3 / EXPLORER
+1|Containers and isolation
+2|Can the photo gallery open tomorrow’s exam paper?
+3|The school runs Photo Gallery and Exam App on one computer. In §0§Lesson 7.2§1§, the school blocked the gallery’s network connection to the exam database. But suppose a teacher has also saved an exam paper on this computer. Opening a local file might involve no network connection at all. Who checks that request?
+4|Reveal the idea
+5|What happens when a program opens a file?
+6|A <b>process</b> is a running instance of a program. When Andy opens his browser, the computer starts one or more processes. The school server does the same for each app.
+7|The <b>operating system</b> manages memory, files and network connections. Its core, the <b>kernel</b>, handles requests from processes. When the gallery asks to open a file, the kernel looks for the file in the set of folders visible to that process and checks access permissions along the way.
+8|<b>Isolation</b> limits what one process can see or do to another process and its resources. Separate user accounts and file permissions already provide some isolation. What if we could also give each app its own view of the computer?
+9|One computer, two containers
+10|A <b>container</b> runs an app’s processes with limits set by the operating system. An <b>image</b> is the package of code and supporting files used to start it. On this Linux server, each container has its own view of files, processes and network connections. Both use the same kernel.
+11|Photo Gallery and Exam App share one Linux kernel. The gallery sees class photos. Only Exam App sees the folder holding exam papers.
+12|Read from the bottom up. One machine supplies the hardware. One kernel enforces two different sets of rules.
+13|<b>Follow the red line.</b> To <b>mount</b> a folder means to make it available at a location in a file system. The school mounts the exam folder only inside Exam App. When Gallery tries to open the same path, it cannot find the exam paper there. Even knowing the exact filename does not give it access.
+14|Investigator · What could weaken the boundary?
+15|What if someone mounts the exam folder in both containers?
+16|First ask whether Gallery can reach the file. Then ask whether its process has permission to read it. If both answers are yes, the paper is exposed. A <b>read-only</b> mount prevents changes through that mount, but still allows permitted reads. For a confidential paper, remove the unnecessary mount and restrict file permissions.
+17|What if the shared kernel has a security flaw?
+18|A flaw that breaks isolation could affect both apps. The school can reduce the risk by keeping the kernel updated, running each app with limited privileges and giving it only the folders, credentials and network connections it needs.
+19|Would a virtual machine change the picture?
+20|A <b>virtual machine (VM)</b> is a computer simulated in software. A layer called a <b>hypervisor</b> manages access to the physical hardware. Each VM runs its own operating system and kernel.
+21|Question
+22|Two Linux containers here
+23|Two separate VMs
+24|Which kernel?
+25|One shared host kernel
+26|One guest kernel per VM
+27|What starts?
+28|App processes, usually faster and lighter
+29|A guest operating system and apps, usually requiring more memory
+30|What stays shared?
+31|Host kernel and hardware
+32|Hypervisor and physical hardware
+33|Separate VMs can provide a stronger boundary if one guest kernel fails. They still need careful configuration. Sharing the exam folder with both VMs could expose the same paper.
+34|Engineer · How does Docker create a container?
+35|What happens when Andy presses Enter?
+36|Docker helps us package and run applications. In Terminal, the <b>Docker CLI</b> is the command-line tool that sends our instructions to <b>Docker Engine</b>, the software that creates and manages containers.
+37|Terminal sends docker run to Docker Engine. The engine can pull Alpine from a registry and use the same image for two containers with separate changes.
+38|Follow the yellow box. Both containers start with the same files. We add the school data ourselves.
+39|A <b>Dockerfile</b> gives Docker the steps to build an image. Today we use a ready-made image called <b>Alpine</b>, a small Linux environment. A <b>registry</b> stores images. With the default settings, Docker downloads the image if the requested version is missing locally.
+40|§0§ creates a new container and starts its main process. Each container gets a <b>writable layer</b> for its own file changes. Stopping it keeps that layer. Removing it deletes the layer. A <b>mount</b> can make other storage available inside a folder.
+41|Each container also has a view of running processes, network settings and <b>environment variables</b> (named settings passed to programs). In this lab, the two containers play the parts of the school apps. Neither runs a real school service. We use fictional data and disable external networking inside them.
+42|On a Mac, Docker Desktop runs these Linux containers inside a Linux virtual machine. The shared kernel in the earlier diagram belongs to that VM.
+43|Terminal lab · One Alpine image, two school apps
+44|Can Gallery see a file created by Exam App?
+45|Use a Mac with §0§Docker Desktop§1§ running and an internet connection for the download. Open Terminal with Spotlight. Keep the same tab throughout. Run each block in order and compare what you see with the <b>expected results</b>. Use only the sample files below.
+46|Check the engine
+47|Look for both Client and Server. If Server is missing, start Docker Desktop and try again before continuing.
+48|Terminal · 01
+49|<b>Expect</b> · The client can reach Docker Engine.
+50|Catch a container after it stops
+51|The short name stored in §0§ keeps each run separate. The first command inside the container simply prints a greeting.
+52|Terminal · 02
+53|<b>Expect</b> · The greeting appears. The first list has no lab container. The second includes §0§. Once §1§ finishes, the main process is gone.
+54|Start two containers that stay running
+55|§0§ runs each in the background. The first waits for an hour and the second waits slightly longer so you can tell them apart. Finish within an hour.
+56|Terminal · 03
+57|<b>Expect</b> · Two running containers, both using Alpine. Their IDs differ.
+58|Look inside Gallery
+59|§0§ starts another process in a running container. §1§ is a shell that reads your commands. Type these lines one at a time.
+60|Terminal · 04
+61|<b>Expect</b> · The shell shows folders and the Gallery process §0§. After §1§ you are back on your Mac. The original sleep process keeps running.
+62|Compare two views
+63|Predict the last result. Both containers have a /tmp folder. Does that mean it contains the same files?
+64|Terminal · 05
+65|<b>Expect</b> · Exam sees §0§ and its own paper. Gallery sees §1§ but no §2§. The shared image has not changed.
+66|Share one folder
+67|A named volume is a folder managed by Docker. Exam writes a fictional notice to it. The temporary reader plays Gallery with a read-only mount. §0§ removes each temporary container when it exits.
+68|Terminal · 06
+69|<b>Expect</b> · Reading succeeds. Creating a file fails with §0§. This error is intentional. Read-only access still exposes the contents.
+70|Change just one permission
+71|Repeat the write without §0§. Only the sample volume is shared.
+72|Terminal · 07
+73|<b>Expect</b> · Both §0§ and §1§ appear. The new reader can see changes made by a writer that has already been removed.
+74|Stop, restart, then remove
+75|Which file survives a restart? Which survives removal?
+76|Terminal · 08
+77|<b>Expect</b> · The paper survives the restart. After removal, a fresh container has no private paper, but the volume still holds §0§.
+78|Clean up this run
+79|Remove only the two remaining lab containers and the sample volume. Keep Alpine for next time.
+80|Terminal · 09
+81|<b>Expect</b> · No containers from this run remain. The sample volume and its contents have been removed.
+82|<b>Back to the school</b> · Share public notices through a separate folder. Keep exam papers outside any folder mounted into Gallery, even a read-only one.
+83|Docker reference · §0§Run§1§ · §2§Exec§3§ · §4§Volumes§5§
+84|Who decides which folders an app gets?
+85|As the school adds servers, it uses Kubernetes, a system that manages containers across computers. Who should be allowed to change the settings that give an app access to a folder?

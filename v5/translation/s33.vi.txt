@@ -1,0 +1,33 @@
+0|3.3 / KHÁM PHÁ
+1|Quyền truy cập tệp
+2|Andy lưu một thông báo của trường trong trình soạn thảo. Trình soạn thảo thứ hai có thể mở và sửa thông báo không?
+3|Hãy tưởng tượng bảng thông báo phía sau tấm kính trong phòng nhân viên. Mọi giáo viên có thể đọc thông báo, nhưng chỉ giáo viên giữ chìa khóa mới được sửa. Khách đứng ngoài phòng thậm chí không thể nhìn thấy nó.
+4|Khám phá ý chính
+5|Lưu tệp giống như dán thông báo đó lên bảng. Trình soạn thảo thứ hai có thể yêu cầu hệ điều hành cung cấp bản đã lưu mà không cần nhìn vào bộ nhớ của trình soạn thảo đầu tiên. Nó có được đọc hoặc thay đổi tệp hay không tùy thuộc quy tắc truy cập.
+6|Ai giữ chìa khóa?
+7|Những chữ trên thông báo là <b>nội dung</b> của tệp. Hệ thống tệp còn lưu thông tin về tệp, gọi là <b>siêu dữ liệu (metadata)</b>. Thông tin này bao gồm chủ sở hữu, nhóm được gán và các quyền truy cập.
+8|Giả sử giáo viên Mai sở hữu §0§ và nhóm của tệp là §1§. Trong mô hình Unix cơ bản, các quyền có dạng như sau.
+9|§0§
+10|Dấu gạch đầu tiên thể hiện đây là tệp thông thường. Đọc chín ký tự còn lại theo từng nhóm ba. Mỗi vị trí thể hiện <b>r</b> (đọc nội dung), <b>w</b> (ghi vào tệp) hoặc <b>x</b> (chạy trực tiếp dưới dạng chương trình). Dấu gạch có nghĩa là không có quyền đó.
+11|<b>Chủ sở hữu · §0§</b> — Mai có thể đọc và chỉnh sửa thông báo.
+12|<b>Nhóm · §0§</b> — Các thành viên staff khác có thể đọc.
+13|<b>Người khác · §0§</b> — Theo các quy tắc này, những người còn lại không có quyền truy cập.
+14|Kernel quyết định như thế nào?
+15|Giả sử có thể đi tới tệp và chỉ áp dụng các quy tắc cơ bản này. Kernel so sánh mã người dùng hiệu lực của tiến trình với chủ sở hữu tệp. Nếu khớp, nó sử dụng quyền của chủ sở hữu. Nếu không, nó kiểm tra xem nhóm được gán cho tệp có nằm trong các nhóm của tiến trình không. Nếu có, nó sử dụng quyền của nhóm. Nếu cả hai không khớp, nó sử dụng quyền của người khác.
+16|<b>Chỉ áp dụng một bộ quyền.</b> Kernel đối chiếu hành động được yêu cầu với bộ quyền đó. Nó không cộng các quyền từ những bộ còn lại.
+17|Điều tra · Kiểm tra và thay đổi quyền truy cập tệp
+18|<b>Andy thuộc staff. Nếu cả hai trình soạn thảo chạy dưới tài khoản Andy, việc đổi trình soạn thảo có giúp Andy ghi vào tệp của Mai không?</b>
+19|Xem câu trả lời
+20|Không. Cả hai tiến trình đều được áp dụng cùng quyền của nhóm. Mỗi tiến trình có thể đọc thông báo đã lưu, nhưng không tiến trình nào có thể mở tệp đó để ghi. PID khác nhau không thay đổi kết quả.
+21|Mai sở hữu notice.txt và có thể đọc, ghi. Staff chỉ được đọc. Những người khác không có quyền. Kernel áp dụng quyền staff cho trình soạn thảo của Andy, UID 501.
+22|Andy thuộc staff. Hàng được đánh dấu cho thấy vì sao trình soạn thảo của Andy có thể đọc nhưng không thể thay đổi thông báo.
+23|Thử trên máy Mac · Đóng vai giáo viên
+24|Mở một tab Terminal mới. Bạn sẽ sở hữu một tệp thực hành mới, trống trong thư mục tạm thời. Chạy từng lệnh một, bỏ qua dấu nhắc §0§. Lệnh đầu tiên chuyển vào thư mục mới. Nếu nó báo lỗi thì dừng lại.
+25|<b>Cửa sổ Terminal mẫu</b> · Ví dụ trên macOS · Chỉ cột quyền được hiển thị dưới mỗi lệnh liệt kê.
+26|§0§ tạo tệp trống. Lệnh §1§ đầu tiên đặt quyền cho chủ sở hữu (§2§), nhóm (§3§) và những người khác (§4§). Lệnh §5§ hiển thị chúng cùng chủ sở hữu, nhóm và các thông tin khác.
+27|So sánh hai dòng. §0§ xóa quyền đọc của nhóm. Chủ sở hữu vẫn có §1§. Nội dung tệp không thay đổi. Bài thực hành chỉ thay đổi quyền của tệp. Bản thân thư mục tạm là riêng tư.
+28|Kỹ sư · Quyền thư mục và chmod 777
+29|<b>Một điểm khác biệt đối với thư mục.</b> Trên thư mục, §0§ cho phép tiến trình đi qua để truy cập một mục theo tên. Tệp có quyền đọc vẫn có thể nằm ngoài tầm truy cập nếu cửa dẫn đến nó bị khóa.
+30|Tránh dùng §0§ như cách khắc phục nhanh. Lệnh cấp quyền đọc, ghi và thực thi cho cả ba nhóm đối tượng, kể cả những người chỉ cần đọc.
+31|Từ đọc đến chạy
+32|Giả sử tệp chứa các chỉ dẫn cho máy tính. Nếu bạn có thể đọc chỉ dẫn, liệu bạn cũng có thể chạy trực tiếp tệp không? Bài 3.4 sẽ khám phá cách script chạy.

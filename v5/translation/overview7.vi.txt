@@ -1,0 +1,7 @@
+0|MODULE 7 / TỔNG QUAN
+1|Hạ tầng và đám mây
+2|Điều gì giúp ứng dụng của trường hoạt động?
+3|Năm phút trước giờ thi, Andy cần xem lịch thi. Hôm qua ứng dụng hoạt động. Những thành phần nào cần phối hợp để hôm nay có thể mở được?
+4|Mạng chuyển yêu cầu đến máy chủ ứng dụng. Máy chủ đọc thời khóa biểu từ nơi lưu trữ và gửi câu trả lời.
+5|Hạ tầng là mạng, máy tính và nơi lưu trữ mà ứng dụng phụ thuộc vào. Với điện toán đám mây, trường có thể thuê các tài nguyên này từ nhà cung cấp theo nhu cầu.
+6|Chúng ta sẽ theo dõi một yêu cầu, xem máy chủ thứ hai có thể giúp gì, rồi khám phá cách tách biệt dịch vụ, giới hạn truy cập và triển khai bản cập nhật an toàn.

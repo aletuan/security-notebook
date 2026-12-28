@@ -1,0 +1,27 @@
+{
+  "name": "security-notebook",
+  "version": "5.0.10",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "bash run.sh",
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "build:pages": "NOTEBOOK_PAGES=1 astro build",
+    "test:pages": "python3 scripts/check-pages.py dist-pages /security-notebook"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@playwright/test": "^1.66.1",
+    "@sparticuz/chromium": "^158.0.1",
+    "astro": "^5.18.2",
+    "lighthouse": "^13.9.1",
+    "typescript": "^5.9.3",
+    "parse5": "8.1.1"
+  }
+}

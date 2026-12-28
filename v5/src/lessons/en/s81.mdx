@@ -1,0 +1,47 @@
+import Figure from '../../components/Figure.astro'
+
+<small>8.1   /   EXPLORER</small>
+<h2>Logs, metrics and alerts</h2>
+<h3>The 2 AM mystery</h3>
+<p>At 02:00 the school’s on-call engineer gets a message. “Gallery tried to read exam scores 150 times in the last five minutes. All 150 requests were denied.” How did the school count them? Why did the phone ring?</p>
+<Figure name="s81-0-pad509" alt="Individual log records are counted into a metric. A rule checks the count and triggers an alert." width="360" height="123" />
+<details>
+<summary>Reveal the idea</summary>
+<p>A <strong>log</strong> records an event. One entry tells us that at 01:55:00 the database denied a read request from Gallery’s service account, the identity the app uses.</p>
+<p>A <strong>metric</strong> measures something over time. Here each dot counts denied reads during the five minutes ending at that time. The last dot represents 150 requests across five minutes, even though it sits at 02:00.</p>
+<p>An <strong>alert</strong> flags a condition worth checking. Every five minutes our rule asks whether the count is <strong>greater than 100</strong>. The dashed line marks that threshold.</p>
+</details>
+<Figure name="s81-1" alt="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150." width="360" height="246" />
+<details>
+<summary>Investigator · Did any request succeed?</summary>
+<p>Start with the records behind the spike. Then remove the “denied” filter. A chart that counts only failures would hide a successful read.</p>
+<p>In the simulated records below, Gallery asks for the same data every two seconds. A misconfigured app might retry that regularly. An automated attack could do the same. Compare the first attempt with recent deployment changes.</p>
+<p>Even a successful read would only show that someone retrieved data. To explain 78 becoming 87, look for a successful <strong>write</strong> to Andy’s record and check who authorized it.</p>
+</details>
+<details>
+<summary>Engineer · How did the phone ring?</summary>
+<p>The database checks permissions and records the time, account, operation, resource, result and reason. It leaves out passwords, tokens and score values. A collector forwards those records to a shared log store.</p>
+<p>A counting rule selects Gallery’s denied reads of exam scores, groups them into five-minute intervals and sends the totals to the chart. A service can also count events directly. Keep individual records available for investigation.</p>
+<p>At 02:00 the monitoring system compares 150 with 100. The rule fires and a notification goes to the engineer on duty. The message includes the time window and a link to matching records.</p>
+<p>If a harmless test repeatedly triggers a security warning, the team may be seeing a <strong>false positive</strong>. Too many unnecessary messages can cause <strong>alert fatigue</strong>, making urgent warnings easier to miss. Group repeats and investigate the cause before raising the threshold.</p>
+</details>
+<h3>Lab · Replay the alert</h3>
+<p>Use the simulated school records. Move the threshold to 150, then to 149. Watch the dashed line and the decision at 02:00. Can you explain why one request makes a difference?</p>
+<div id="lab81">
+<label>Threshold <strong id="val81">100</strong><input id="limit81" type="range" min="0" max="160" value="100" style={'display:block;width:100%;accent-color:#11665c'} /></label>
+<p role="status" id="out81">02:00 · Alert fired. 150 exceeds 100.</p>
+<label>Show <select id="filter81" style={'font:inherit;max-width:100%'}><option>Denied</option><option>Allowed</option><option>All results</option></select></label>
+<p id="count81">150 denied reads. Open in a browser with JavaScript for interactive filtering.</p>
+<div id="rows81" role="region" tabindex="0" aria-label="Database records, school local time" style={'max-height:190px;overflow:auto;background:#123f3b;color:#fff9ea;padding:14px;border-radius:12px;font:14px/1.6 monospace'}>
+</div>
+<p>Switch to “All results”. Which account succeeded? Could that operation explain a changed score?</p>
+<details>
+<summary>Compare your findings</summary>
+<p>Gallery had 150 denied reads. Exam App had one allowed read. Neither shows a score change. With a threshold of 150 the count equals the limit, so the rule stays quiet. At 149 it fires. The underlying events stayed exactly the same.</p>
+</details>
+</div>
+<h3>How everything fits together</h3>
+<p>Follow one request from the database to the person on duty. The engineer can go back to the original records to check what the chart leaves out.</p>
+<Figure name="s81-2-pad509" alt="Database sends logs to a shared store. A count feeds the alert rule, which notifies the engineer. The engineer returns to the store to investigate." width="372" height="242" />
+<h3>But who actually changed Andy’s score?</h3>
+<p>Gallery tried to read scores 150 times. Every attempt was denied. Yet Andy saw 78 yesterday and 87 today. Which record could show when the school saved the change, and how could we follow that request across services?</p>

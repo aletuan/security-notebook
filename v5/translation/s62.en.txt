@@ -1,0 +1,38 @@
+0|6.2 / EXPLORER
+1|Access checks for individual accounts
+2|Can a teacher change every exam?
+3|In §0§Lesson 6.1§1§, Andy’s Maths teacher moved his exam to Room 16. Now a larger room is available. She asks to move the Maths exam to Room 20.
+4|Suppose she makes the same request for Mia’s Science exam. The two exams take place at different times. Room 20 is free and large enough for both. Another teacher runs the Science exam.
+5|<b>Both requests contain a valid room number. Should the school accept both?</b>
+6|The same signed-in Maths teacher requests Room 20 for two exams. She is assigned to Maths exam 101, so the server saves the change. Science exam 102 belongs to another teacher, so the server returns 403 and leaves its room unchanged.
+7|Reveal the idea · What changes when the exam number changes?
+8|An <b>object</b> is one item the app keeps track of, such as an exam record. An <b>identifier (ID)</b> tells the server which item to look up. Here, 101 identifies Maths and 102 identifies Science.
+9|In §0§Lesson 5.3§1§, Andy could read his own score. The school knew whose score it was. For an exam, the relevant relationship is <b>assignment</b>. Which teacher did the school put in charge?
+10|The teacher’s role allows room changes. Her assignment limits which exams she may change. Checking whether a particular account may perform a particular action on one specific record is called <b>object-level authorization</b>.
+11|If the server checks only the teacher role and lets her move any exam, it has a security flaw called <b>Broken Object Level Authorization (BOLA)</b>. Knowing an exam number tells the server which record to find. It gives the caller no permission to change it.
+12|Engineer · Where does the server check the assignment?
+13|The server finds the account from the session cookie. It uses the exam ID in the address to look up the school’s record. The record holds the assigned teacher’s account name. The browser cannot decide who is assigned.
+14|Read §0§ as “is different from”. If either check fails, the function returns immediately, before any change is saved.
+15|Each operation needs its own access rule. For example, a student might be allowed to see an exam time while only its assigned teacher can change it. In this lab, both reading and changing the staff booking record require the assigned teacher. Both paths use the same check.
+16|Terminal lab · School Server Part 4 — Same teacher, different exam
+17|Use two Terminal windows on your Mac with Python 3 and curl. This short version reuses the session code and offers only Room 20, already checked for both time slots. That keeps the comparison focused on the exam ID.
+18|<b>Local practice only.</b> Sign-in is simulated. Use only these fictional accounts on your own laptop. Keep the server on 127.0.0.1 and use no real credentials.
+19|Start the school server
+20|Press Command + Space, type Terminal and press Return. Stop your previous lab with Control + C if it is still running. Run the block below in Terminal 1. It creates a fresh practice folder.
+21|Open the complete Python server and startup command
+22|Terminal 1 · Copy the entire block
+23|Wait for “School lab ready on port 8765”. If the port is busy, stop your previous practice server and retry. Leave Terminal 1 open.
+24|Compare the two requests
+25|Press Command + N to open Terminal 2. Create a temporary folder for the two cookie files. Stop if this command fails.
+26|Terminal 2 · Prepare the folder
+27|Run the yellow lines in order. The white lines show selected results. The option §0§ saves a session cookie and §1§ selects one to send. First record the Science room using its assigned teacher’s account. Then use the same Maths cookie for both change requests.
+28|Sign in as the Science teacher
+29|Check the original Science room
+30|Sign in as the Maths teacher
+31|Move the Maths exam
+32|Change only the exam ID
+33|Check again as the Science teacher
+34|The Science teacher sees Room 9 both times. That second read checks the saved data as well as the 403 response. Press Control + C in Terminal 1 to finish. Restarting restores the original rooms.
+35|What if the teacher writes a notice?
+36|Andy’s Maths teacher wants everyone to know about the room change. She types §0§
+37|Will Andy see the two tags around the room number, or will he see <b>Room 20</b> in bold?

@@ -1,0 +1,63 @@
+0|5.2 / KHÁM PHÁ
+1|Phiên đăng nhập và cookie
+2|Làm sao trường ghi nhớ tôi?
+3|Bạn đã đăng nhập một lần ở §0§bài 5.1§1§. Bây giờ bạn xem điểm Toán, mở điểm Khoa học và xem thời khóa biểu. Trình duyệt gửi ba yêu cầu riêng biệt tới trường. Bạn chỉ nhập mật khẩu một lần.
+4|Hãy nghĩ về công viên giải trí. Tại cổng, bạn nhận vòng tay ghi <b>A123</b>. Ở mỗi trò chơi, bạn đưa vòng tay ra. Công viên có thể tra cứu số này để biết vé của bạn còn hiệu lực không.
+5|<b>Trình duyệt có thể đưa thông tin gì cho trường mỗi khi bạn mở trang mới?</b>
+6|Khám phá ý chính · Theo dõi A123
+7|Bạn còn nhớ HTTP ở §0§bài 2.5§1§ không? Mỗi yêu cầu độc lập với các yêu cầu khác. HTTP không tự động liên kết yêu cầu xem điểm Khoa học với lần đăng nhập trước đó. Đây là ý nghĩa của <b>không lưu trạng thái (stateless)</b>.
+8|Trong ví dụ trường học, máy chủ giữ một bản ghi về lần đăng nhập của bạn, giống bản ghi vé của công viên. Bản ghi đó là <b>phiên (session)</b>. Mã tra cứu A123 là <b>mã phiên (session ID)</b>. Trình duyệt giữ mã trong một mẩu dữ liệu nhỏ gọi là <b>cookie</b>. Đó chính là chiếc vòng tay.
+9|Đọc hình từ trên xuống. Theo dõi A123 màu vàng từ trường đến trình duyệt rồi quay lại. Ổ khóa nghĩa là HTTPS bảo vệ thông điệp theo cả hai chiều.
+10|Trường tạo phiên A123 cho Andy. Trình duyệt lưu A123 và gửi cùng yêu cầu Toán và Khoa học. Đăng xuất kết thúc phiên và xóa cookie.
+11|<b>Đăng nhập.</b> Sau khi kiểm tra danh tính, trường tạo một phiên. Phản hồi chứa §0§, yêu cầu trình duyệt lưu mã.
+12|<b>Xem điểm Toán.</b> Trình duyệt tự động đưa §0§ vào yêu cầu. Trường tra cứu A123, kiểm tra Andy được xem điểm và trả về 9/10.
+13|<b>Xem điểm Khoa học.</b> Yêu cầu mới mang cùng mã. Trường kiểm tra lại và trả về 8/10. Mật khẩu không xuất hiện trong cả hai yêu cầu.
+14|<b>Đăng xuất.</b> Máy chủ kết thúc phiên và yêu cầu trình duyệt xóa cookie. Ngay cả bản sao của A123 cũng không còn tác dụng.
+15|Điều tra · Bạn còn được chơi không?
+16|Vẽ vòng tay ghi A123 trên một mẩu giấy. Trên mẩu khác, ghi “A123 · Andy · valid (còn hiệu lực)”. Đưa mẩu thứ hai cho một bạn điều hành trò chơi.
+17|Đưa vòng tay ra. Bây giờ nhờ bạn ấy gạch chữ “valid”. Vòng tay vẫn ghi A123. Bạn có được chơi tiếp không? Nếu trình duyệt vẫn có cookie sau khi phiên của trường đã hết hạn thì sao?
+18|Kiểm tra suy luận
+19|Số vẫn đọc được, nhưng vé đã hết hiệu lực. Trường cũng có thể kết thúc phiên sau một khoảng thời gian không hoạt động. Nếu phiên hết hạn, trường yêu cầu bạn đăng nhập lại.
+20|Kỹ sư · Tại sao phải bảo vệ cookie?
+21|A123 ngắn để bạn dễ theo dõi. Mã phiên thật phải dài, ngẫu nhiên và khó đoán. Ai sao chép mã phiên đang hoạt động có thể sử dụng tài khoản của bạn trong khi máy chủ vẫn chấp nhận mã. Giữ bí mật cookie đăng nhập thật.
+22|Trình duyệt và máy chủ có đồng hồ riêng. Cookie có thể biến mất trong khi máy chủ vẫn giữ bản ghi. Phiên cũng có thể kết thúc trong khi trình duyệt vẫn có cookie.
+23|Khi thiết lập cookie, website có thể thêm quy tắc. §0§ giới hạn việc gửi cookie qua kết nối an toàn. §1§ ngăn script trên trang đọc cookie. §2§ kiểm soát khi nào trình duyệt đưa cookie vào các yêu cầu bắt đầu từ website khác.
+24|Thực hành Terminal · Theo dõi phiên HTTP thật
+25|School Server Lab · Phòng thực hành máy chủ trường học
+26|Hãy biến hình phía trên thành cuộc trao đổi thật giữa máy tính xách tay của bạn và một máy chủ trường học giả định nhỏ. Bạn sẽ thấy bên nào ghi nhớ lần đăng nhập, điều gì đi trong mỗi yêu cầu HTTP và vì sao đăng xuất khiến cookie cũ vô dụng.
+27|<b>Bạn cần:</b> macOS Terminal, Python 3 và curl. Sử dụng hai cửa sổ Terminal: một chạy máy chủ trường, cửa sổ kia đóng vai trình duyệt. Nếu chưa cài Python 3, có thể đọc kết quả ví dụ thay thế.
+28|<b>Chỉ dùng để học:</b> máy chủ này chạy trên chính máy tính của bạn tại §0§ (địa chỉ loopback, quay về máy mình), không phải §1§ thật. Nó sử dụng HTTP cục bộ, điểm giả định, đăng nhập mô phỏng không cần mật khẩu và mã phiên đơn giản có chủ đích như A123. Đây không phải hệ thống đăng nhập an toàn. Không dùng thông tin đăng nhập hoặc cookie phiên thật, cũng không mở máy chủ này ra mạng.
+29|Bước 1 · Khởi động máy chủ trường (Terminal 1)
+30|Sao chép toàn bộ khối lệnh dưới đây, gồm hai dòng chứa §0§. Nó tạo tệp Python tên §1§ trong thư mục tạm mới rồi khởi động máy chủ. Bạn không cần hiểu từng dòng Python để thực hiện bài tập.
+31|Terminal 1 · Sao chép toàn bộ khối này
+32|Terminal 1 · Thông báo khởi động dự kiến
+33|Giữ Terminal 1 mở khi máy chủ chạy. Nó sẽ hiện nhật ký khi mỗi yêu cầu đến. Nếu cổng 8765 đã được sử dụng, hãy dừng máy chủ thực hành trước đó của chính bạn trước khi khởi động lại.
+34|Bước 2 · Thử khi chưa đăng nhập (Terminal 2)
+35|Mở cửa sổ Terminal thứ hai. Tạo thư mục tạm riêng để tệp cookie không ghi đè tệp đang có. Chạy lệnh bỏ dấu nhắc §0§. Các kết quả dưới đây chỉ hiện những dòng quan trọng; Terminal của bạn có thể hiện thêm tiêu đề và thông tin.
+36|Terminal 2 · Trước khi đăng nhập
+37|Phản hồi của trường là §0§: không tìm thấy phiên hợp lệ cho yêu cầu này nên không gửi điểm.
+38|Bước 3 · Đăng nhập và lưu cookie (Terminal 2)
+39|Trong bài thực hành, gửi yêu cầu §0§ tới §1§ mô phỏng đăng nhập thành công với tài khoản Andy. Trường tạo phiên và gửi lại cookie.
+40|Terminal 2 · Tạo một phiên
+41|Terminal 2 · Xem bên trong tệp cookie
+42|Ở phía máy khách, §0§ yêu cầu curl lưu cookie nhận từ máy chủ. Tệp chứa mã <b>A123</b>, không phải điểm Toán hay mật khẩu. Phía máy chủ có bản ghi riêng liên kết A123 với Andy. A123 là mã đầu tiên sau khi khởi động máy chủ mới; các lần đăng nhập sau thường nhận mã mới.
+43|Bước 4 · Mở điểm Toán và Khoa học (Terminal 2)
+44|Dùng §0§ để đọc và gửi cookie đã lưu. Với §1§, curl hiển thị yêu cầu HTTP (§2§) và phản hồi (§3§) để bạn thấy cookie đi tới trường.
+45|Terminal 2 · Theo dõi yêu cầu Toán
+46|Terminal 2 · Yêu cầu khác, cùng phiên
+47|Đây là hai yêu cầu HTTP riêng biệt. Cả hai mang cùng mã phiên và trường tra cứu cùng một tài khoản mỗi lần. Bạn không cần đăng nhập lại.
+48|Bước 5 · Đăng xuất và thử cookie cũ (Terminal 2)
+49|Yêu cầu trường kết thúc phiên. Lần này ta đọc tệp cookie bằng §0§ nhưng cố ý bỏ §1§, để curl không ghi lại cookie đã thay đổi vào tệp. Ta có thể xem điều gì xảy ra khi sử dụng bản sao cũ đã lưu.
+50|Terminal 2 · Kết thúc phiên trên máy chủ
+51|Terminal 2 · Kiểm tra tệp cũ và thử lại
+52|Tệp cũ vẫn chứa A123, nhưng trường đã xóa A123 khỏi bản ghi phiên. §0§ cũng yêu cầu máy khách xóa cookie. Mã cũ không mở được trang điểm Toán. Máy chủ quyết định, không phải tệp cookie.
+53|Máy chủ trường đã làm gì?
+54|§0§ lưu tài khoản tưởng tượng và điểm của tài khoản đó.
+55|§0§ là bảng tra cứu riêng: mã phiên trỏ đến một tài khoản. Đăng nhập thêm bản ghi, truy cập điểm kiểm tra bản ghi và đăng xuất xóa nó.
+56|§0§ hiện tiêu đề phản hồi, §1§ hiện cuộc trao đổi yêu cầu và phản hồi, §2§ ẩn thanh tiến trình nhưng vẫn báo lỗi. §3§ chọn phương thức POST.
+57|<b>Thử ngay:</b> Chạy lại lệnh đăng nhập và xem điểm Toán. Máy chủ cấp mã phiên mới. Cookie mới hoạt động, còn mã trước không hợp lệ.
+58|Khi hoàn tất, nhấn §0§ + §1§ trong Terminal 1 để dừng máy chủ. Có thể giữ tệp thực hành tạm cho lần sau hoặc bỏ đi; bản ghi phiên của máy chủ biến mất khi máy chủ dừng.
+59|Chúng ta sẽ tái sử dụng máy chủ trường này trong bài 5.3. Hiện tại nó nhận biết tài khoản đã đăng nhập, nhưng chưa dùng §0§ của tài khoản để quyết định tài khoản được thực hiện hành động nào.
+60|§0§Đọc thêm · Cookie HTTP hoạt động thế nào§1§
+61|Ai có thể sửa điểm?
+62|Trường đã nhận biết bạn. Vì sao bạn được đọc điểm Toán của mình trong khi giáo viên còn được sửa điểm?

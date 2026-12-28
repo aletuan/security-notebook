@@ -1,0 +1,43 @@
+0|6.4 / EXPLORER
+1|Safe logging and security tests
+2|How would the school know?
+3|At 8:15, Andy’s Maths teacher tries to publish a room change. The school app rejects the notice and shows “Please use plain text. Reference N42.” At 8:20 she calls the school office. Andy still needs to know where to go.
+4|<b>Can the support team find out what went wrong without asking the teacher to send her whole message?</b>
+5|Reveal the idea · Follow reference N42
+6|A <b>log</b> is a record of events an application keeps as it runs. Each entry describes one event. A <b>request ID</b> is a reference the server assigns to one request. The teacher can quote N42 so support can find the matching entry.
+7|<b>When?</b> The timestamp records 8:15 am on 23 December. The ending §0§ means seven hours ahead of UTC, the international time reference.
+8|<b>Who did what?</b> The signed-in account T17 tried to publish a notice for exam 101. The server gets the account from the session. An account ID alone cannot prove who was at the keyboard.
+9|<b>What happened?</b> In this example, the school accepts plain text only and rejects unsupported formatting with 400. The teacher can remove the formatting and try again. The entry gives no evidence of malicious intent. A copied heading could have caused the same result.
+10|Recall §0§Lesson 6.3§1§. A different app could accept the tags and display them literally. Either way, it still needs to display saved notices safely.
+11|What should stay out of the log?
+12|Leave out passwords, session cookies, access tokens and full request bodies. The team can investigate N42 without storing the notice, student names or grades. A request ID helps find an event. A §0§session ID§1§ can give access to an account, so keep it private.
+13|Even an account code can identify a person when matched with school records. Limit who can read logs, protect them against changes and delete them when the school no longer needs them.
+14|Investigator · Did the server really protect Mia’s exam?
+15|Return to §0§Lesson 6.2§1§. The Maths teacher, T17, manages exam 101. The Science teacher, T22, manages exam 102. Suppose a reply says <b>403 Forbidden</b>, yet Mia’s room changes anyway. Would a test that checks only the reply catch the mistake?
+16|A <b>security test</b> gives the application a known situation and compares what actually happens with what should happen. For each room change, check the reply, the saved rooms and the log entry.
+17|Five requests, five predictions
+18|Start each case afresh. Exam 101 is in Room 16 and exam 102 is in Room 9. Room 15 is booked. Room 20 is free. The response codes below follow our school app’s rules.
+19|<b>400 · Invalid input.</b> T17 requests Room 999 for exam 101. Both rooms stay the same. The log records §0§.
+20|<b>401 · Sign-in required.</b> A visitor without a session requests Room 20 for exam 101. No room changes. The account field is empty and the reason is §0§.
+21|<b>403 · Wrong assignment.</b> T17 requests Room 20 for exam 102. Mia’s exam stays in Room 9. The reason is §0§.
+22|<b>409 · Booking conflict.</b> T17 chooses Room 15 for exam 101. The booking stays in Room 16. The reason is §0§.
+23|<b>200 · Success.</b> T17 chooses Room 20 for exam 101. Only that exam moves. The reason is §0§. This case catches a rule that accidentally blocks every teacher.
+24|What about the notice?
+25|For N42, check that the rejected notice never appears on the board and that the log omits its contents. Then submit a plain message saying “Please go to Room 20.” Check that Andy sees the correct words. Testing both outcomes matters.
+26|Engineer · How do we know the next update is safe?
+27|An <b>automated test</b> runs checks in code. A <b>regression</b> occurs when a change breaks something that worked before. Running these tests again after a change helps catch regressions before students use the new version.
+28|Imagine a developer changes the room before checking the teacher’s assignment. The server might still return 403. A test that compares the saved rooms would catch the mistake.
+29|For safer logging, choose a small set of fields and use fixed reason codes. Write each event in a structured format such as §0§JSON§1§. A JSON writer escapes line breaks inside values so a message cannot easily masquerade as a second entry. Check the values as well as the field names. A secret copied into a permitted field still leaks.
+30|In a live system, use a fresh request ID across the services handling one request. The short IDs in our practice run start again at R1 for readability.
+31|§0§Further reading · OWASP Logging Cheat Sheet§1§
+32|Terminal lab · School Server Part 5 — Test the room rules
+33|Use one Terminal window and Python 3. This small simulation tests room decisions and log entries in memory. It assumes the session check already identified the account. It makes no network calls and uses only fictional records. It does not test the live HTTP server, the notice page or a real database.
+34|On a Mac, press Command + Space, type Terminal and press Return. Copy the complete block below, including the last line containing §0§. If Python 3 is unavailable, follow the expected results instead.
+35|Each row in §0§ describes one prediction. An §1§ checks a prediction and stops the run if it fails. The last check compares both exam rooms with their expected values.
+36|Open the complete Python exercise
+37|Read the results
+38|After R3 you will also see a JSON log entry with the current time in UTC. Look for T17, exam 102 and the reason §0§. The exercise prints just this one event for inspection. It checks all five.
+39|To see a failed test safely, change only the expected 403 in the third test row to 200 and rerun the block. Python should stop with §0§ after R2. Restore 403 and run again. All five should pass.
+40|<b>Prevent it. Detect it. Verify it.</b> Block an invalid change, record enough evidence to understand the decision, then test that the protection still works.
+41|What if the exam server goes down?
+42|On exam morning, Andy opens the timetable and gets no reply. Did his request reach the school? Which part stopped working? In Module 7 we will follow the request through the systems behind the school app.

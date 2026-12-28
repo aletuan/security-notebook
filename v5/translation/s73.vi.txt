@@ -1,0 +1,86 @@
+0|7.3 / KHÁM PHÁ
+1|Container và sự cô lập
+2|Thư viện ảnh có thể mở đề thi ngày mai không?
+3|Trường chạy Photo Gallery và Exam App trên cùng một máy tính. Trong §0§Bài 7.2§1§, trường đã chặn kết nối mạng từ thư viện ảnh đến cơ sở dữ liệu đề thi. Nhưng giả sử giáo viên cũng lưu một đề thi trên máy tính này. Việc mở tệp cục bộ có thể không cần kết nối mạng. Ai kiểm tra yêu cầu đó?
+4|Khám phá ý chính
+5|Điều gì xảy ra khi một chương trình mở tệp?
+6|<b>Tiến trình (process)</b> là một phiên bản đang chạy của chương trình. Khi Andy mở trình duyệt, máy tính khởi động một hoặc nhiều tiến trình. Máy chủ của trường cũng làm như vậy với mỗi ứng dụng.
+7|<b>Hệ điều hành</b> quản lý bộ nhớ, tệp và kết nối mạng. Phần lõi của nó, <b>kernel (nhân hệ điều hành)</b>, xử lý các yêu cầu từ tiến trình. Khi thư viện ảnh yêu cầu mở tệp, kernel tìm tệp trong tập hợp thư mục mà tiến trình đó nhìn thấy và kiểm tra quyền truy cập trong quá trình tìm.
+8|<b>Sự cô lập (isolation)</b> giới hạn những gì một tiến trình có thể nhìn thấy hoặc làm với tiến trình khác và tài nguyên của nó. Tài khoản người dùng riêng và quyền tệp đã tạo ra một mức cô lập. Nếu mỗi ứng dụng còn có góc nhìn riêng về máy tính thì sao?
+9|Một máy tính, hai container
+10|Một <b>container</b> chạy các tiến trình của ứng dụng với những giới hạn do hệ điều hành đặt ra. Một <b>image</b> là gói chứa mã và các tệp hỗ trợ dùng để khởi động container. Trên máy chủ Linux này, mỗi container có góc nhìn riêng về tệp, tiến trình và kết nối mạng. Cả hai dùng chung kernel.
+11|Photo Gallery và Exam App dùng chung một kernel Linux. Gallery nhìn thấy ảnh lớp học. Chỉ Exam App nhìn thấy thư mục chứa đề thi.
+12|Đọc từ dưới lên. Một máy cung cấp phần cứng. Một kernel thực thi hai bộ quy tắc khác nhau.
+13|<b>Theo đường màu đỏ.</b> <b>Mount</b> một thư mục nghĩa là làm cho thư mục đó xuất hiện tại một vị trí trong hệ thống tệp. Trường chỉ mount thư mục đề thi vào Exam App. Khi Gallery thử mở cùng đường dẫn, nó không tìm thấy đề thi ở đó. Ngay cả khi biết chính xác tên tệp, nó cũng không có quyền truy cập.
+14|Điều tra · Điều gì có thể làm suy yếu ranh giới?
+15|Nếu ai đó mount thư mục đề thi vào cả hai container thì sao?
+16|Trước tiên, hãy hỏi Gallery có thể tiếp cận tệp không. Sau đó, hỏi tiến trình của nó có quyền đọc tệp không. Nếu cả hai câu trả lời đều là có, đề thi bị lộ. Một mount <b>chỉ đọc</b> ngăn thay đổi qua mount đó, nhưng vẫn cho phép đọc nếu có quyền. Với đề thi bí mật, hãy bỏ mount không cần thiết và giới hạn quyền tệp.
+17|Nếu kernel dùng chung có lỗ hổng bảo mật thì sao?
+18|Lỗ hổng phá vỡ sự cô lập có thể ảnh hưởng đến cả hai ứng dụng. Trường có thể giảm rủi ro bằng cách cập nhật kernel, chạy mỗi ứng dụng với quyền hạn chế và chỉ cung cấp thư mục, thông tin xác thực và kết nối mạng cần thiết.
+19|Máy ảo có thay đổi tình huống này không?
+20|<b>Máy ảo (VM)</b> là một máy tính được mô phỏng bằng phần mềm. Một lớp gọi là <b>hypervisor</b> quản lý quyền truy cập phần cứng vật lý. Mỗi VM chạy hệ điều hành và kernel riêng.
+21|Câu hỏi
+22|Hai container Linux ở đây
+23|Hai VM riêng biệt
+24|Dùng kernel nào?
+25|Một kernel máy chủ dùng chung
+26|Một kernel của hệ điều hành khách cho mỗi VM
+27|Khởi động những gì?
+28|Các tiến trình ứng dụng, thường nhanh và nhẹ hơn
+29|Một hệ điều hành khách và các ứng dụng, thường cần nhiều bộ nhớ hơn
+30|Vẫn dùng chung những gì?
+31|Kernel máy chủ và phần cứng
+32|Hypervisor và phần cứng vật lý
+33|Các VM riêng biệt có thể tạo ranh giới vững hơn khi kernel của một VM gặp lỗi. Chúng vẫn cần cấu hình cẩn thận. Chia sẻ thư mục đề thi cho cả hai VM cũng có thể làm lộ đề thi đó.
+34|Kỹ sư · Docker tạo container như thế nào?
+35|Điều gì xảy ra khi Andy nhấn Enter?
+36|Docker giúp chúng ta đóng gói và chạy ứng dụng. Trong Terminal, <b>Docker CLI</b> là công cụ dòng lệnh gửi chỉ thị của chúng ta đến <b>Docker Engine</b>, phần mềm tạo và quản lý container.
+37|Terminal gửi docker run đến Docker Engine. Engine có thể tải Alpine từ registry và dùng cùng một image cho hai container có những thay đổi riêng.
+38|Theo dõi ô màu vàng. Cả hai container khởi đầu với cùng các tệp. Chúng ta tự thêm dữ liệu của trường.
+39|<b>Dockerfile</b> cung cấp các bước để Docker xây dựng image. Hôm nay chúng ta dùng image có sẵn tên là <b>Alpine</b>, một môi trường Linux nhỏ gọn. <b>Registry</b> là nơi lưu image. Với thiết lập mặc định, Docker tải image nếu phiên bản được yêu cầu chưa có trên máy.
+40|§0§ tạo container mới và khởi động tiến trình chính. Mỗi container có một <b>lớp có thể ghi (writable layer)</b> để lưu thay đổi tệp riêng. Dừng container vẫn giữ lớp này. Xóa container sẽ xóa lớp đó. Một <b>mount</b> có thể đưa vùng lưu trữ khác vào một thư mục.
+41|Mỗi container cũng có góc nhìn riêng về tiến trình đang chạy, thiết lập mạng và <b>biến môi trường</b> (các thiết lập có tên được truyền vào chương trình). Trong bài lab này, hai container đóng vai các ứng dụng của trường. Không container nào chạy dịch vụ thật của trường. Ta dùng dữ liệu giả định và tắt kết nối mạng bên ngoài của chúng.
+42|Trên Mac, Docker Desktop chạy các container Linux này bên trong một máy ảo Linux. Kernel dùng chung trong sơ đồ trước thuộc về VM đó.
+43|Lab Terminal · Một image Alpine, hai ứng dụng của trường
+44|Gallery có thể nhìn thấy tệp do Exam App tạo không?
+45|Sử dụng Mac đang chạy §0§Docker Desktop§1§ và có Internet để tải image. Mở Terminal bằng Spotlight. Giữ nguyên tab trong suốt bài. Chạy từng khối lệnh theo thứ tự và so sánh những gì nhìn thấy với <b>kết quả dự kiến</b>. Chỉ dùng các tệp mẫu bên dưới.
+46|Kiểm tra Engine
+47|Tìm cả Client và Server. Nếu không thấy Server, hãy khởi động Docker Desktop và thử lại trước khi tiếp tục.
+48|Terminal · 01
+49|<b>Dự kiến</b> · Client có thể kết nối với Docker Engine.
+50|Quan sát container sau khi nó dừng
+51|Tên ngắn lưu trong §0§ giúp mỗi lần chạy tách biệt. Lệnh đầu tiên bên trong container chỉ in lời chào.
+52|Terminal · 02
+53|<b>Dự kiến</b> · Lời chào xuất hiện. Danh sách đầu tiên không có container lab. Danh sách thứ hai có §0§. Khi §1§ hoàn tất, tiến trình chính kết thúc.
+54|Khởi động hai container duy trì hoạt động
+55|§0§ chạy từng container ở chế độ nền. Container thứ nhất chờ một giờ còn container thứ hai chờ lâu hơn một chút để bạn phân biệt. Hãy hoàn thành trong một giờ.
+56|Terminal · 03
+57|<b>Dự kiến</b> · Hai container đang chạy, cùng sử dụng Alpine. ID của chúng khác nhau.
+58|Quan sát bên trong Gallery
+59|§0§ khởi động một tiến trình khác trong container đang chạy. §1§ là shell đọc các lệnh của bạn. Gõ lần lượt từng dòng.
+60|Terminal · 04
+61|<b>Dự kiến</b> · Shell hiển thị các thư mục và tiến trình Gallery §0§. Sau §1§, bạn trở lại máy Mac. Tiến trình sleep ban đầu vẫn chạy.
+62|So sánh hai góc nhìn
+63|Dự đoán kết quả cuối. Cả hai container có thư mục /tmp. Điều đó có nghĩa là chúng chứa cùng các tệp không?
+64|Terminal · 05
+65|<b>Dự kiến</b> · Exam nhìn thấy §0§ và đề thi riêng. Gallery nhìn thấy §1§ nhưng không có §2§. Image dùng chung không thay đổi.
+66|Chia sẻ một thư mục
+67|Named volume là thư mục do Docker quản lý. Exam ghi một thông báo giả định vào đó. Container đọc tạm thời đóng vai Gallery với mount chỉ đọc. §0§ xóa mỗi container tạm thời khi nó thoát.
+68|Terminal · 06
+69|<b>Dự kiến</b> · Đọc thành công. Tạo tệp thất bại với §0§. Lỗi này là có chủ ý. Quyền chỉ đọc vẫn làm lộ nội dung.
+70|Chỉ thay đổi một quyền
+71|Lặp lại thao tác ghi mà không có §0§. Chỉ volume mẫu được chia sẻ.
+72|Terminal · 07
+73|<b>Dự kiến</b> · Cả §0§ và §1§ đều xuất hiện. Container đọc mới có thể thấy các thay đổi do một container ghi đã bị xóa thực hiện.
+74|Dừng, khởi động lại, rồi xóa
+75|Tệp nào còn sau khi khởi động lại? Tệp nào còn sau khi xóa?
+76|Terminal · 08
+77|<b>Dự kiến</b> · Đề thi vẫn còn sau khi khởi động lại. Sau khi xóa, container mới không có đề thi riêng, nhưng volume vẫn chứa §0§.
+78|Dọn dẹp lần chạy này
+79|Chỉ xóa hai container lab còn lại và volume mẫu. Giữ Alpine cho lần sau.
+80|Terminal · 09
+81|<b>Dự kiến</b> · Không còn container nào của lần chạy này. Volume mẫu và nội dung của nó đã được xóa.
+82|<b>Trở lại câu chuyện của trường</b> · Chia sẻ thông báo công khai qua một thư mục riêng. Giữ đề thi bên ngoài mọi thư mục mount vào Gallery, kể cả mount chỉ đọc.
+83|Tài liệu Docker · §0§Run§1§ · §2§Exec§3§ · §4§Volumes§5§
+84|Ai quyết định ứng dụng được nhận những thư mục nào?
+85|Khi trường bổ sung máy chủ, trường sử dụng Kubernetes, một hệ thống quản lý container trên nhiều máy tính. Ai nên được phép thay đổi thiết lập cung cấp cho ứng dụng quyền truy cập thư mục?

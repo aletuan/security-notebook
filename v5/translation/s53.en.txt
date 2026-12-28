@@ -1,0 +1,115 @@
+0|5.3 / EXPLORER
+1|Roles and account permissions
+2|Who can change a score?
+3|The school recognises you now. Imagine you and your teacher both sign in to the school website. You can see your Maths score, 9/10, and your teacher can see it too. But should both of you be able to change it?
+4|Both accounts have proved their identity. Both send a request to change the same score. The school server makes two different decisions.
+5|A signed-in student and a signed-in teacher both ask the school server to change a Maths score. The server checks permissions, rejects the student with 403 and allows the teacher with 200.
+6|The student gets <b>403 Forbidden</b>. The teacher gets <b>200 OK</b>. The teacher is allowed to change this score; the student is not.
+7|<b>Both users have signed in. Why are their requests treated differently?</b>
+8|Reveal the idea · Who are you, and what can you do?
+9|In §0§Lesson 5.1§1§, the school checked that you were really you. That is <b>authentication</b>. In §2§Lesson 5.2§3§, the school remembered your sign-in through a session. Neither of these by itself tells the school whether you may change a score.
+10|<b>Authorization</b> is the decision about whether an identified account is allowed to perform an action on particular information or a service. A <b>permission</b> is a rule granting access to an action, such as reading a score or changing it.
+11|Authentication answers §0§Who are you?§1§ Authorization answers §2§Are you allowed to do this?§3§ We first met this distinction in §4§Lesson 1.6§5§.
+12|Why do accounts have roles?
+13|Imagine a school with 1,000 students and 100 teachers. Giving every person the same permissions one by one would be difficult to manage. Instead, the school can group permissions into a <b>role</b>. Each account is assigned the role or roles it needs.
+14|For example, the imaginary school has these roles:
+15|<b>Student</b> · Read your own scores and timetable.
+16|<b>Teacher</b> · Read and update scores for the classes you teach.
+17|<b>Administrator</b> · Create accounts and assign roles. This does not automatically include permission to change grades.
+18|This is <b>Role-Based Access Control (RBAC)</b>: the account receives permissions through its assigned roles, rather than having every permission assigned separately. A role is a group of permissions; it is not the same thing as an identity or a session.
+19|Can one student read another student's score?
+20|You and a classmate are both students. That means you have the same role. But should you be able to open your classmate's Maths score?
+21|No. The school must also check <b>which student's score</b> the request is asking for. A student can read only their own score; a teacher can update scores only within their assigned classes. This extra rule limits the scope of a permission: where and to which information it applies.
+22|Giving each account only the access it needs is the principle of <b>least privilege</b>. If you cannot find a rule that allows a request, the safe default is to deny it.
+23|Engineer · Follow a request through the school server
+24|How does the server decide?
+25|Remember the session ID §0§ from the previous lesson? The browser sends it back in a cookie when making a request. The server can follow the same steps whether the request comes from the website or another client.
+26|<b>Check the session.</b> Look up the session ID and find the signed-in account. If it is missing or expired, ask the user to sign in again.
+27|<b>Find the account's role.</b> Look up the account on the server to find the roles assigned to it, such as student or teacher.
+28|<b>Check the requested action and its scope.</b> Does the account have permission to change this particular Maths score?
+29|<b>Make the decision.</b> If the rules allow it, perform the change and return success. Otherwise, reject the request without changing the score.
+30|What does the HTTP response tell us?
+31|In our school example, these responses show different outcomes:
+32|§0§ · No valid sign-in session was found. You need to authenticate.
+33|§0§ · You have a valid session, but the school will not allow this action.
+34|§0§ · The requested action was allowed and completed successfully.
+35|Is hiding the Edit button enough?
+36|The school might hide the Edit button from students to make the page easier to use. But as we saw in §0§Lesson 1.5§1§, the browser is outside the server's trust boundary. Someone could still send an HTTP request directly to the server without pressing that button.
+37|The server must check authorization on every relevant request. It must not trust a role or an account ID merely because the browser sends it. It must identify the account from a valid session and use trusted server-side information to enforce its rules.
+38|<b>Remember:</b> Authentication proves identity. A session remembers that identity. Authorization decides what that account can do.
+39|Terminal lab · School Server Part 2 — Testing account permissions
+40|School Server Lab · Part 2
+41|Let's continue the §0§School Server Lab from Lesson 5.2§1§. Andy and the teacher will both sign in, send requests, and observe what the school server allows. The session and cookie mechanism stays the same. We extend the Python server to check the account's role, the action being requested, and whose score the request targets.
+42|<b>What you need:</b> macOS Terminal, Python 3 and curl. As before, Terminal 1 runs the server and Terminal 2 represents the browser. If you cannot run Python 3, follow the example outputs instead.
+43|<b>Learning lab only:</b> Run this imaginary school server on your own laptop at §0§, not at the real §1§. It deliberately simulates sign-in without passwords, uses local HTTP and predictable practice session IDs. It is not a secure login system. Use only the fictional accounts and scores shown here; never expose this practice server to the network or use real credentials.
+44|What does the school remember?
+45|Imagine Andy signs in first, then the teacher. Read the three cards as a quick guide to the information Python keeps in memory.
+46|After two sign-ins, session A123 identifies Andy and A124 identifies Teacher. Accounts hold roles and assignments. Permissions list actions by role.
+47|<b>Mint · Reused from 5.2</b> A dictionary pairs a key with a value, like a name beside a phone number. In the session dictionary, the ticket number is the key. Python calls the ticket number §0§.
+48|After Andy signs in, looking up §0§ gives §1§. The cookie carries the ticket number.
+49|<b>Yellow · New in 5.3</b> Use the account name to find the record, then read its role. For Andy, the result is §0§.
+50|Each role has a set of permitted actions. The teacher’s account also lists the students assigned to that teacher. In this example, only Andy is on the list.
+51|How does the server decide?
+52|Follow a request for an existing Maths score with a valid score value. The first check happens in §0§. The two yellow checks happen in §1§.
+53|For a valid score request, a missing session gives 401. A denied action or student outside scope gives 403. A successful read or update gives 200.
+54|<b>Who is asking?</b> The server reads the session ID from the cookie and looks it up. If the lookup finds nobody, the server replies with 401 and stops.
+55|<b>Whose score is it?</b> In the code below, §0§ is the person asking, §1§ is read or update, and §2§ names the person whose score is requested. Read §3§ as “stop and say no”.
+56|First, check the action. An unknown role gets an empty set of permissions. Then check the student. For students, §0§ asks whether the two names match. For teachers, §1§ asks whether the student appears on the teacher’s list.
+57|Andy trying to read Mia’s score passes the action check. The names differ, so the second check fails. Either failed check makes §0§ send 403.
+58|Follow the yellow ticket
+59|Read down the page. Across the top are the two participants. Each small loop on the right shows work the server does internally.
+60|Read downwards. The laptop requests an update with A123. The server finds Andy, checks the student role and rejects the update with 403. The score stays at 9/10.
+61|Andy’s update stops at the action check. Now imagine the same request with the teacher’s ticket, A124. The teacher may update scores, and Andy is on the list. After checking that 10 is a valid score, Python saves the change.
+62|<b>Grey · Supporting Python</b> Once the server has a result, this line sends the HTTP status to the laptop. You can skip the details of sending headers and formatting text on your first reading.
+63|Step 1 · Prepare the extended school server (Terminal 1)
+64|If your original Section 5.2 server is still running, press §0§ + §1§ in its Terminal window first. Use a new temporary folder so the original exercise remains untouched.
+65|Terminal 1 · Make a fresh practice folder
+66|If the folder command fails, stop. Otherwise, copy the entire next block, including both lines containing §0§. It creates the extended §1§ and runs it. The comments marked SAME and NEW show which parts are reused and which parts change.
+67|Open the complete server code · Copy into Terminal 1
+68|Terminal 1 · Copy the entire extended server block
+69|Terminal 1 · Expected startup message
+70|Leave Terminal 1 running. It shows a log whenever a request arrives. If port 8765 is already in use, stop only your own previous lab server and retry. Do not stop unrelated services.
+71|Engineer · What changed from 5.2?
+72|<b>Same:</b> §0§ still maps each session ID to one account. §1§ reads the ID from the browser's cookie, §2§ sends the response, and signing out removes the session.
+73|<b>New:</b> §0§ includes Andy and Mia (both students) and Teacher (assigned only to Andy). §1§ groups the actions each role can perform: a student may read; a teacher may read and update. §2§ checks permissions and scope together. §3§ calls that check before reading or changing a score.
+74|<b>New request paths:</b> §0§ points to Andy's Maths score. A GET asks to read that score; a POST to the same path asks to update it. The original §1§ and §2§ paths still work for the signed-in student's own scores.
+75|We now send a small form when signing in or updating a score. §0§ is Python's tool for reading form data such as §1§ and §2§. The chosen demo username only simulates the identity check; the subsequent permission checks use the server's session and account records.
+76|Step 2 · Request a score before signing in (Terminal 2)
+77|Open a new Terminal window. Create another temporary folder for the client cookie files. Set §0§, a short name for the local server address, so you do not have to type the full address for every request. Run each command in the same Terminal 2 window. The percent sign in the examples is the Terminal prompt; do not type it. Outputs below show only the important response lines.
+78|Terminal 2 · Prepare your client
+79|If creating the folder fails, stop before creating cookie files. Request the score without a cookie.
+80|Terminal 2 · No cookie
+81|The server has no valid session ID for this request. It cannot identify the user, so it returns 401.
+82|Step 3 · Sign in as Andy and read your score (Terminal 2)
+83|For this lab only, §0§ tells the server to simulate a successful sign-in as Andy. In curl, §1§ sends the form data and makes a POST request; §2§ saves the returned cookie in a file specific to Andy.
+84|Terminal 2 · Sign in as the student
+85|Terminal 2 · Read Andy's Maths score
+86|With §0§, curl loads and sends Andy's session cookie. The server finds Andy's account. Its student role allows reading, and the score belongs to Andy. Both checks pass.
+87|Step 4 · Try to change your own score (Terminal 2)
+88|Now ask the school to update that same score. The data §0§ makes this a POST request. Use the same cookie as before.
+89|Terminal 2 · Student requests an update
+90|Terminal 2 · Check whether the score actually changed
+91|Andy is still signed in, but a student has no update permission. The server refused the request before modifying any data. The score is still 9/10.
+92|Step 5 · Try to read Mia's score (Terminal 2)
+93|Mia has the same role as Andy. Change only the target in the path from §0§ to §1§. Keep Andy's cookie.
+94|Terminal 2 · Student requests another student's score
+95|This time reading is allowed by Andy's role, but reading §0§Mia's§1§ score is outside Andy's scope. The action check passes, but the scope check fails. A role on its own is not enough.
+96|Step 6 · Sign in as the teacher and update Andy's score (Terminal 2)
+97|Simulate a teacher sign-in and save its cookie to a different file. Do not replace Andy's cookie. On a fresh server, the first two sign-ins receive A123 and A124; later sign-ins may receive different IDs.
+98|Terminal 2 · Sign in as the teacher
+99|Terminal 2 · Teacher requests the same update
+100|The request path and score are exactly the same as the rejected update in Step 4. Only the session cookie has changed. The server recognises the teacher, whose role permits updating and whose assigned students include Andy. This time the change is allowed.
+101|Step 7 · Return to Andy and confirm the change (Terminal 2)
+102|Use the original student cookie again to read Andy's score. You do not need to sign in again because both sessions are still stored on the school server.
+103|Terminal 2 · Read using the original student session
+104|Andy can read the new score, but still cannot update it. The teacher changed the shared score stored on the server, not the student's cookie.
+105|What did the school server do?
+106|<b>401</b> · No valid session. The server needs to know who you are.
+107|<b>403</b> · A valid session exists, but either the action or the target student is not permitted.
+108|<b>200</b> · The session is valid, the permission and scope checks passed, and the action succeeded.
+109|For one more comparison, try the teacher cookie with Mia's score. This teacher is assigned only to Andy, so the server returns 403 even though the teacher role allows reading scores.
+110|Terminal 2 · Teacher's access also has a scope
+111|When finished, press §0§ + §1§ in Terminal 1 to stop your practice server. The scores and sessions were held in memory, so restarting resets the experiment. The old fictional cookie files can be discarded.
+112|<b>Takeaway:</b> A cookie gives the server a session ID. The session identifies the account. The server then checks the account's role and the target resource before carrying out each request.
+113|Can another app use my school account?
+114|What if a timetable app wants to read your school timetable without asking for your school password? Or you want to sign in to the timetable app using your existing school account?

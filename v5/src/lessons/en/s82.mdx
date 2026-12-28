@@ -1,0 +1,56 @@
+import Figure from '../../components/Figure.astro'
+
+<small>8.2   /   EXPLORER</small>
+<h2>Audit logs and traces</h2>
+<h3>A new clue</h3>
+<p>At 01:47, thirteen minutes before the Gallery alert, Exam App saved a change to Andy’s Maths score. The school’s record shows a teacher’s account, T17. But was the teacher at the keyboard?</p>
+<Figure name="s82-0-pad509" alt="At 01:47, account T17 saved a score change from 78 to 87. The person using the account is unknown." width="380" height="173" />
+<p>How could the team follow the request from a browser to the database? Which part of the story would still be missing?</p>
+<details>
+<summary>Reveal the idea · One change, two views</summary>
+<p>An <strong>audit log</strong> records important actions so someone can review them later. Here it tells us which account changed which record, when it happened and whether the change succeeded.</p>
+<p>A <strong>trace</strong> follows the work done for one request. In this school, the browser sends a request to the <strong>API gateway</strong>, the front door that directs it to Exam App. The app checks permission and asks the database to save the score.</p>
+<p>Imagine two teachers pressing Save in the same second. A timestamp alone cannot tell us which request belongs to Andy. The school records a shared label, the <strong>Trace ID</strong>, in both the audit entry and the trace. Here we shorten it to <strong>T42</strong>.</p>
+</details>
+<details>
+<summary>Investigator · Was it really the teacher?</summary>
+<p>Start with the saved change. Work backwards to the sign-in. All times use the school’s local clock.</p>
+<p><strong>01:47 · Audit log</strong> — T17 updated Andy’s Maths record successfully. The entry points to trace T42 and sign-in reference R9.</p>
+<p><strong>01:45 · Sign-in log</strong> — T17 signed in successfully on a device the school had not seen before. That sign-in was assigned reference R9.</p>
+<p><strong>01:47 · Trace T42</strong> — The gateway passed the request to Exam App. The app called the database and received confirmation.</p>
+<p>Matching related records is called <strong>correlation</strong>. R9 connects two separate requests made during the same signed-in session. T42 follows only the update. R9 is a reference for investigators and cannot be used to sign in.</p>
+<p>A new device could be a replacement laptop. Ask the teacher through a trusted channel whether they made the correction and compare the change with the marked paper. The account name alone leaves that question open.</p>
+</details>
+<details>
+<summary>Engineer · How does one request keep its identity?</summary>
+<p>A <strong>span</strong> describes one timed operation. Its <strong>Span ID</strong> identifies that operation within the trace. A child span records its parent’s ID so we can tell which operation started it. Follow the yellow label down the page.</p>
+<Figure name="s82-1" alt="Trace T42. Gateway span A contains Exam App span B. B contains database call C." width="380" height="330" />
+<p>Notice that Exam App appears twice. B handles the request. C measures the database call made inside B. One service can create many spans. The database itself need not record a span for the app to time the call.</p>
+<p><strong>Read the times.</strong> A lasts 90 milliseconds. B and C happen inside it, so adding all three durations would count some time twice. Parent links show who started each operation. Start and end times show when operations overlapped.</p>
+<p><strong>Pass the context.</strong> The gateway sends tracing information with its request in an HTTP header called <code>traceparent</code>. In this simplified example Exam App keeps T42, records A as the parent and creates B. This handoff is called <strong>context propagation</strong>. The IDs in real headers are longer. Permission checks still use the authenticated identity.</p>
+<p><strong>Protect the evidence.</strong> Record the time, verified account, action, record reference, outcome and trace reference. Keep actual marks in restricted grade history. Leave passwords and login tokens out of logs. Send audit events to protected storage where the app can add entries but cannot rewrite earlier ones. Limit who can read them and monitor attempts to alter them.</p>
+<p>Some systems keep only a sample of traces. Keep the required audit record even when the trace is missing.</p>
+<p>Further reading · <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry traces</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a></p>
+</details>
+<h3>Lab · Follow the evidence</h3>
+<p>Find the successful change to Andy’s score in these simulated records. Select its Trace ID. Read the span labels to reconstruct the route. Then switch to R9 to find the earlier sign-in.</p>
+<label for="pick82">Show records by </label>
+<select id="pick82" style={'max-width:100%;padding:8px;font:inherit;color:#12453f;background:white;border-radius:8px'}><option value="">All records</option><option>T18</option><option>T31</option><option>T42</option><option>T57</option><option value="R9">Sign-in reference R9</option></select>
+<p role="status" id="status82">7 records · School local time</p>
+<ol id="records82" style={'padding:0;list-style:none'}>
+<li data-keys="T18 R9" style={'color:inherit;font-weight:400'}><strong>01:45:00</strong> · <mark style={'background:#ffe592'}>T18 · R9</mark><br />Sign-in · T17 · New device · Success</li>
+<li data-keys="T42" style={'color:inherit;font-weight:400'}><strong>01:47:00.000</strong> · <mark style={'background:#ffe592'}>T42</mark><br />A · Gateway receives update · 90 ms</li>
+<li data-keys="T31" style={'color:inherit;font-weight:400'}><strong>01:47:00.005</strong> · <mark style={'background:#ffe592'}>T31</mark><br />Timetable · Room lookup · Success</li>
+<li data-keys="T42" style={'color:inherit;font-weight:400'}><strong>01:47:00.010</strong> · <mark style={'background:#ffe592'}>T42</mark><br />B · Exam App handles update · Parent A · 60 ms</li>
+<li data-keys="T42" style={'color:inherit;font-weight:400'}><strong>01:47:00.030</strong> · <mark style={'background:#ffe592'}>T42</mark><br />C · Database call · Parent B · Ends at 01:47:00.050</li>
+<li data-keys="T42 R9" style={'color:inherit;font-weight:400'}><strong>01:47:00.055</strong> · <mark style={'background:#ffe592'}>T42 · R9</mark><br />Audit · T17 updated Andy’s Maths score · Saved</li>
+<li data-keys="T57" style={'color:inherit;font-weight:400'}><strong>01:55:00</strong> · <mark style={'background:#ffe592'}>T57</mark><br />Gallery · Read scores · Denied</li>
+</ol>
+<p>Which operation took 20 milliseconds? Why does the sign-in disappear when you filter by the update’s Trace ID?</p>
+<details>
+<summary>Compare your findings</summary>
+<p>Trace T42 links gateway A to Exam App B and its database call C. C ran from 01:47:00.030 to 01:47:00.050, a total of 20 milliseconds. The audit entry confirms the save. The earlier login had its own trace, T18. Both share R9.</p>
+<p>The change happened before Gallery’s denied reads. Nothing here identifies the person who used T17 or shows that Gallery changed a score.</p>
+</details>
+<h3>What should the school check first?</h3>
+<p>The teacher says, “I didn’t make that change.” Should the team check whether other scores changed, contact the account owner again or restrict access immediately? What would make this urgent?</p>

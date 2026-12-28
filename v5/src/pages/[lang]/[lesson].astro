@@ -1,0 +1,32 @@
+---
+import '../../base.css';
+import {modules, pages as catalog} from '../../catalog';
+export function getStaticPaths(){
+ const pages=import.meta.glob('../../lessons/*/*.mdx',{eager:true});
+ const scripts=import.meta.glob('../../{labs,vi}/*.ts',{query:'?worker&url',import:'default',eager:true});
+ return Object.entries(pages).map(([path,page])=>{
+ const [,lang,lesson]=path.match(/lessons\/(\w+)\/(\w+)\.mdx$/);
+ return {params:{lang,lesson},props:{page,js:scripts['../../'+(lang==='vi'?'vi':'labs')+'/'+lesson+'.ts']}};
+ });
+}
+const {lang,lesson}=Astro.params,vi=lang==='vi',l=vi?'vi':'en';
+const {page,js}=Astro.props,Content=page.default;
+const i=catalog.findIndex(p=>p.id===lesson),current=catalog[i];
+const module=modules.find(m=>m.n===current.module);
+const title=module?module[l]:(vi?'Nền tảng an ninh mạng':'Cybersecurity foundations'),map=vi?'Mục lục':'Course map';
+const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url=id=>base+lang+'/'+id+'/';
+const description=vi?`Tìm hiểu ${current[l]} trong notebook an ninh mạng dành cho người mới bắt đầu.`:`Learn about ${current[l]} in this beginner-friendly cybersecurity notebook.`;
+const next=catalog[i+1],prev=catalog[i-1];
+const label=p=>(p.number?p.number+' ':'')+p[l];
+---
+<!doctype html><html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><title>{current[l]} · {title}</title></head>
+<body id="start"><header><nav><a href={url('intro')}>STUDENT NOTEBOOK · V5</a><a id="switch" href={base+(vi?'en':'vi')+'/'+lesson+'/'} hreflang={vi?'en':'vi'}>{vi?'English':'Tiếng Việt'}</a><a class="burger" href="#map" aria-label={map}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5H20M2 11H20M2 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></nav>{module&&<small>MODULE {module.n}</small>}<h1>{title}</h1></header>
+<main><article><section id={lesson} class:list={[lesson.startsWith('overview')&&'module-intro']}><Content/>
+<footer>{prev&&<a href={url(prev.id)}>← {vi?'Trước':'Back'}</a>} {next?<a href={url(next.id)}>{vi?'Tiếp':'Next'} · {label(next)} →</a>:<span>{vi?'Dự kiến · 9. Kiến thức cơ bản về AI và tác tử':'Planned · Module 9 · AI and agent fundamentals'}</span>}<a href="#map">{map}</a><a href="#start">{vi?'Đầu trang':'Back to top'}</a></footer></section></article>
+<aside id="map"><div class="map-top"><small>{map}</small><a class="burger" href={'#'+lesson}>{vi?'Đóng':'Close'} ×</a></div>
+{modules.map(m=><details open={current.module===m.n||current.module===0&&m.n===1} class="map-module"><summary>{m.n}. {m[l]}</summary>{catalog.filter(p=>p.module===m.n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{label(p)}</a>)}</details>)}
+</aside></main>
+<script is:inline>try{localStorage.setItem('notebook.language',document.documentElement.lang)}catch{}</script>
+{js&&<script is:inline type="module" src={js}></script>}
+</body></html>

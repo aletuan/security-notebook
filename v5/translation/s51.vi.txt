@@ -1,0 +1,30 @@
+0|5.1 / KHÁM PHÁ
+1|Đăng nhập và xác thực đa yếu tố
+2|Làm sao trường biết đó là bạn?
+3|Hôm qua, bạn kiểm tra phòng thi. Trong §0§bài 4.5§1§, trình duyệt đã kiểm tra rằng nó kết nối tới §2§. Hôm nay, trong câu chuyện trường học tưởng tượng, bạn muốn xem điểm. Bây giờ trường có một câu hỏi của riêng mình.
+4|Bạn nhập mã học sinh 12345. Ở máy tính xách tay khác, một bạn cùng lớp nhập cùng số đó. Cả hai máy có kết nối an toàn đến trường.
+5|Hai máy tính gửi mã học sinh 12345 tới máy chủ trường. Cả hai đều tự nhận mình là Andy.
+6|<b>Trường nên kiểm tra gì trước khi cho bất kỳ ai xem điểm của bạn?</b>
+7|Khám phá ý chính · Danh tính và cách chứng minh
+8|<b>Tài khoản nào?</b> Mã học sinh cho trường biết cần tìm tài khoản nào. Việc cung cấp tên hoặc mã số được gọi là <b>định danh (identification)</b>. Ai biết số đó cũng có thể nhập.
+9|<b>Bạn có bằng chứng gì?</b> Khi gặp trực tiếp, giáo viên có thể đối chiếu gương mặt của bạn với ảnh trên thẻ học sinh. Trực tuyến, trường có thể kiểm tra bạn có biết mật khẩu tài khoản không. Kiểm tra bằng chứng cho thấy bạn có thể sử dụng tài khoản được gọi là <b>xác thực (authentication)</b>.
+10|Nếu ai đó biết mật khẩu của bạn thì sao?
+11|Hãy tưởng tượng trường còn yêu cầu một mã ngắn từ ứng dụng đã liên kết với tài khoản của bạn trước đó. Mã thường xuyên thay đổi. Bạn cùng lớp chỉ biết mật khẩu vẫn cần mã hiện tại.
+12|Mỗi loại bằng chứng được gọi là một <b>yếu tố (factor)</b>. Có ba loại sau.
+13|<b>Điều bạn biết</b>, chẳng hạn mật khẩu.
+14|<b>Thứ bạn có</b>, chẳng hạn điện thoại có ứng dụng đã liên kết. Mã giúp chứng minh bạn có quyền truy cập thiết bị đó.
+15|<b>Đặc điểm của chính bạn</b>, chẳng hạn dấu vân tay được thiết bị kiểm tra.
+16|Sử dụng hai hay nhiều loại bằng chứng khác nhau được gọi là <b>xác thực đa yếu tố (MFA)</b>. Ở đây trường kiểm tra điều bạn biết và thứ bạn có.
+17|Điều tra · Hai bước có luôn là hai yếu tố không?
+18|Vẽ hai cột trên giấy, ghi “Biết” và “Có”. Phân loại các manh mối bên dưới. Dùng ví dụ giả định, giữ riêng mật khẩu và các mã thật.
+19|<b>A.</b> Mật khẩu và một mã số bí mật mà bạn nhớ.
+20|<b>B.</b> Mật khẩu và mã thay đổi từ ứng dụng điện thoại đã liên kết.
+21|Cả hai đều có hai bước. Trường hợp nào dùng cả hai cột?
+22|Kiểm tra suy luận
+23|<b>B dùng cả hai.</b> Trong A, cả hai bí mật đều đến từ trí nhớ. Trong B, bạn nhớ mật khẩu và cần ứng dụng đã liên kết để lấy mã. Bạn nhập cả mã bí mật và mã thay đổi, nhưng nguồn gốc của chúng mới quan trọng.
+24|Kỹ sư · Bạn có thể thay đổi điểm của mình không?
+25|Hãy tưởng tượng bạn đăng nhập thành công. Bạn đọc được điểm của mình. Bạn có thể sửa thành 100 không? Bạn có được đọc điểm bạn cùng lớp không?
+26|Máy chủ của trường kiểm tra tài khoản được phép làm gì. Đó gọi là <b>phân quyền (authorization)</b>. Tại trường này, học sinh được đọc điểm của mình. Chỉ giáo viên được giao phụ trách mới được sửa.
+27|Hãy nhớ lại hai máy tính. Kết nối an toàn bảo vệ mỗi cuộc trò chuyện. Xác thực kiểm tra bằng chứng cho tài khoản. Phân quyền quyết định tài khoản có được thực hiện yêu cầu hay không.
+28|Vì sao bạn không phải đăng nhập ở từng trang?
+29|Bạn mở điểm Toán rồi bấm xem điểm Khoa học. Làm sao trường nhớ rằng bạn đã đăng nhập?

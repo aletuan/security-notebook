@@ -1,0 +1,40 @@
+0|6.3 / KHÁM PHÁ
+1|Injection và an ninh trình duyệt
+2|Các thẻ đã biến đi đâu?
+3|Andy mở thông báo trên website trường. Anh thấy “Please go to <b>Room 20</b>.” (Hãy đến Phòng 20.) Giáo viên vẫn thấy §0§ và §1§ trong ô chỉnh sửa.
+4|<b>Vì sao cùng một thông điệp lại trông khác nhau ở hai nơi?</b>
+5|Trước hết nhìn các từ trên hai màn hình. Nhãn vàng đặt tên cho hai cách ứng dụng có thể đưa thông điệp lên trang.
+6|Giáo viên gõ thông báo với thẻ in đậm quanh Room 20. Văn bản thuần hiển thị cả hai thẻ. Định dạng HTML làm Room 20 in đậm.
+7|Khám phá ý chính · Trình duyệt đọc thông báo thế nào?
+8|<b>HTML</b> là viết tắt HyperText Markup Language, ngôn ngữ đánh dấu siêu văn bản. Nó mô tả cấu trúc trang. Một <b>thẻ (tag)</b> là dấu đánh dấu trong dấu ngoặc nhọn. Trong HTML, §0§ bắt đầu đoạn văn và §1§ kết thúc nó.
+9|Khi ứng dụng yêu cầu trình duyệt đọc đây là HTML, hai thẻ §0§ đánh dấu các từ thường được in đậm. Khi yêu cầu đọc dưới dạng văn bản thuần, trình duyệt hiển thị từng ký tự, kể cả dấu ngoặc. Ứng dụng chọn cách trình bày thông điệp.
+10|Trang web có thể làm nhiều hơn định dạng chữ không?
+11|Hãy nghĩ đến nút “Show exam schedule” (Hiện lịch thi). HTML tạo nút. <b>CSS</b>, ngôn ngữ định kiểu cho trang, có thể làm nút màu xanh. <b>JavaScript</b>, ngôn ngữ lập trình chạy trong trình duyệt, có thể làm thời khóa biểu xuất hiện khi Andy bấm.
+12|Thông điệp giáo viên là <b>dữ liệu</b>. Các quy tắc cho trang biết phải hoạt động thế nào là <b>chỉ dẫn</b>. Khi dữ liệu bên ngoài bị diễn giải thành chỉ dẫn ngoài dự kiến, vấn đề gọi là <b>injection (chèn mã hoặc lệnh)</b>. Cơ sở dữ liệu có thể nhầm dữ liệu thành một phần truy vấn (SQL injection), còn trình thông dịch lệnh có thể nhầm thành một phần lệnh (command injection).
+13|Trong ví dụ, làm Room 20 in đậm không gây hại. Nếu trường chỉ định nhận văn bản thuần, định dạng bất ngờ cho thấy trang đang diễn giải HTML. Rủi ro nghiêm trọng hơn xuất hiện nếu ai đó có thể khiến trình duyệt chạy mã của họ như một phần website trường. Đó là <b>cross-site scripting (XSS)</b>.
+14|Điều tra · Vì sao vấn đề có thể xuất hiện vài giờ sau?
+15|Lúc 8 giờ sáng, giáo viên đăng thông báo. Buổi trưa Andy mở nó. Hãy tưởng tượng thông báo chứa nội dung không đáng tin có thể chạy thành mã nếu ứng dụng hiển thị không an toàn. Theo dõi mũi tên từ trên xuống.
+16|Máy chủ lưu thông báo trong cơ sở dữ liệu. Sau đó trình duyệt Andy hỏi thông báo và máy chủ lấy thông điệp. Hiển thị HTML không an toàn có thể chạy mã không đáng tin. Văn bản thuần chỉ hiển thị thông điệp.
+17|Cơ sở dữ liệu giữ thông báo giữa hai sự kiện. Nếu sau đó ứng dụng hiển thị nội dung đã lưu không an toàn và nó chạy thành mã trong trình duyệt Andy, đó là <b>stored XSS (XSS lưu trữ)</b>. Chỉ lưu thông điệp không làm nó chạy.
+18|Sự nhầm lẫn còn xảy ra ở đâu?
+19|<b>Reflected XSS (XSS phản chiếu).</b> Hãy tưởng tượng trang tìm kiếm của trường lặp lại từ tìm kiếm của Andy trong phản hồi. Nếu đưa dữ liệu đầu vào không đáng tin vào phản hồi một cách không an toàn, mã có thể chạy khi trình duyệt mở phản hồi. Trường không cần lưu tìm kiếm.
+20|<b>DOM-based XSS (XSS dựa trên DOM).</b> Trình duyệt giữ một mô hình làm việc của trang gọi là <b>Document Object Model (DOM)</b>. Nếu JavaScript cập nhật mô hình đó không an toàn bằng dữ liệu không đáng tin, nó có thể gây XSS. Điều này mô tả nơi xảy ra sai sót. Bản thân dữ liệu có thể đã được lưu trước đó hoặc phản chiếu trong phản hồi.
+21|HTTPS có bảo vệ Andy không?
+22|Hãy nhớ lại §0§bài 4.5§1§. HTTPS bảo vệ thông điệp trên đường truyền. Trường có thể chuyển chính xác nội dung đã lưu nhưng vẫn hiển thị không an toàn. Mã chạy trong trang trường có thể đổi phòng Andy nhìn thấy, đọc thông tin trên trang hoặc gửi yêu cầu bằng §2§phiên đăng nhập§3§ của Andy.
+23|Trường nên làm gì?
+24|<b>Kiểm tra dữ liệu đầu vào.</b> Trường có thể yêu cầu thông báo không trống và dưới 500 ký tự. Thông báo hoàn toàn hợp lệ vẫn có thể chứa dấu ngoặc nhọn, chẳng hạn bài học của giáo viên tin học.
+25|<b>Hiển thị thông báo thông thường dưới dạng văn bản.</b> Khi tạo HTML, dùng cơ chế escape tự động của công cụ tạo mẫu cho đúng ngữ cảnh. Đây là dạng <b>mã hóa đầu ra (output encoding)</b>. Nó cho phép dấu câu xuất hiện dưới dạng văn bản trên trang.
+26|<b>Chủ động cho phép định dạng.</b> Nếu giáo viên cần văn bản có định dạng phong phú, dùng bộ làm sạch HTML được duy trì. Quá trình làm sạch (sanitisation) giữ định dạng được chấp thuận và loại bỏ phần tử, thuộc tính không được phép trước khi hiển thị.
+27|Kỹ sư · Nhìn vào bên trong trình duyệt
+28|Trình duyệt xây dựng gì?
+29|DOM là một cây gồm các phần tử trang và các mẩu văn bản. Đây là phần cây mà trình duyệt tạo khi đọc đoạn văn của giáo viên dưới dạng HTML.
+30|JavaScript có thể thay đổi cây đó. Với đoạn văn thông thường gọi là §0§, dòng này chèn thông điệp giáo viên thành một mẩu văn bản duy nhất.
+31|Với §0§, dấu ngoặc nhọn vẫn nhìn thấy. Gán cho §1§ thay thế yêu cầu trình duyệt phân tích HTML và xây dựng phần tử. Tránh truyền trực tiếp chuỗi không đáng tin vào nó.
+32|Làm thế nào hiển thị một thẻ trên trang web?
+33|Trong văn bản của đoạn HTML, viết §0§ cho §1§, §2§ cho §3§ và §4§ cho §5§. Ví dụ, mã nguồn HTML chứa §6§ hiển thị các ký tự thật §7§. Với §8§, truyền trực tiếp văn bản gốc. Quy tắc mã hóa phụ thuộc vào nơi giá trị được đưa vào.
+34|Trình duyệt có thể thêm một lớp bảo vệ không?
+35|Một <b>Content Security Policy (CSP)</b> cho trình duyệt biết trang có thể sử dụng tài nguyên nào. Trường có thể gửi nó trong §0§tiêu đề phản hồi HTTP§1§. Đây là ví dụ đơn giản.
+36|Ví dụ này cho phép script tải từ cùng origin với trang (cùng giao thức, máy chủ và cổng) và chặn script nội tuyến thông thường. Nó không bảo đảm mọi script từ origin đó đều an toàn. Trường vẫn cần hiển thị nội dung an toàn.
+37|Đọc thêm · §0§Hướng dẫn XSS của MDN§1§ · §2§Hướng dẫn phòng ngừa của OWASP§3§
+38|Làm sao trường biết?
+39|Giả sử trường chặn thông báo đáng ngờ. Trường nên ghi gì để nhóm điều tra mà không sao chép thông điệp riêng tư vào nhật ký? Làm sao nhóm kiểm thử biện pháp bảo vệ vẫn hoạt động ngày mai?

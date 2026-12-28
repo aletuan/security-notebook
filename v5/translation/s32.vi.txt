@@ -1,0 +1,45 @@
+0|3.2 / KHÁM PHÁ
+1|Tiến trình và cô lập bộ nhớ
+2|Andy để sổ vẽ trong tủ số 12 ở phòng mỹ thuật. Khi vào phòng âm nhạc, Andy mở tủ số 12 và tìm thấy một cây vĩ cầm. Cả hai tủ đều đúng số. Sổ vẽ của Andy đâu rồi?
+3|<b>Chỉ dẫn “Mở tủ số 12” còn thiếu thông tin gì?</b>
+4|Khám phá ý chính
+5|Bạn cần biết cả phòng và số tủ. Mỗi phòng có bộ tủ riêng. Ngay cả khi Andy sử dụng cả hai phòng, hai tủ vẫn chứa những đồ vật khác nhau.
+6|Bây giờ hãy tưởng tượng Chrome và trình quản lý mật khẩu đang chạy dưới tài khoản của Andy. Nếu Chrome biết chính xác địa chỉ nơi trình quản lý lưu mật khẩu, nó có thể đọc trực tiếp không?
+7|<b>Không. Thông thường mỗi tiến trình có không gian địa chỉ riêng.</b> Địa chỉ giống như số tủ. Tiến trình cung cấp thông tin còn thiếu. Khác với Andy có thể đi từ phòng này sang phòng khác, chương trình không thể tùy ý chọn không gian địa chỉ của tiến trình khác khi đọc bộ nhớ.
+8|Điều gì thay đổi khi bạn khởi động chương trình?
+9|Một <b>chương trình (program)</b> là tập hợp các chỉ dẫn, thường được lưu trong một tệp. Một <b>tiến trình (process)</b> là phiên bản của chương trình đang chạy. Hệ điều hành cấp cho mỗi tiến trình đang hoạt động một mã tiến trình (<b>PID</b>) để phân biệt chúng. Mã người dùng (<b>UID</b>) cho biết tiến trình chạy dưới tài khoản nào.
+10|Một ứng dụng có thể sử dụng nhiều tiến trình. Chrome có thể chạy giao diện trình duyệt và mã hiển thị trang web trong các tiến trình riêng. Cả hai có thể chạy dưới tài khoản Andy với UID 501, trong khi mỗi tiến trình có PID và vùng bộ nhớ được nhìn thấy riêng.
+11|Chương trình đang chạy lưu công việc ở đâu?
+12|Hãy xem thiết bị lưu trữ như giá sách và <b>RAM</b> như bàn làm việc. Tài liệu đã lưu vẫn trên giá khi tắt nguồn. RAM tạm thời chứa chỉ dẫn và dữ liệu máy tính đang xử lý, bao gồm cả những chỉnh sửa chưa lưu.
+13|Đây là hình minh họa đơn giản về bộ nhớ của tiến trình. <b>Code</b> chứa các chỉ dẫn. <b>Data</b> chứa các dữ liệu như biến toàn cục. <b>Heap</b> cung cấp thêm không gian khi cần, chẳng hạn khi tài liệu lớn lên. Mỗi luồng thực thi có một <b>stack</b> để theo dõi các lời gọi hàm, bao gồm vị trí cần quay lại khi hàm kết thúc.
+14|Điều tra · Theo dõi trang ảo số 12
+15|Cùng một địa chỉ có thể dẫn đến dữ liệu khác nhau bằng cách nào?
+16|Tiến trình sử dụng <b>địa chỉ ảo (virtual address)</b>. Máy tính chia không gian địa chỉ ảo của tiến trình thành các khối gọi là <b>trang (page)</b>. Kernel, phần cốt lõi của hệ điều hành, quản lý <b>bảng trang (page table)</b> cho mỗi không gian địa chỉ. Bảng ghi lại vị trí của các trang đang nằm trong RAM và những thao tác được phép.
+17|Hãy tưởng tượng hai trang đều đang nằm trong RAM. Các số bên dưới là số minh họa. Hãy đọc byte đầu tiên của trang ảo số 12 trong mỗi tiến trình.
+18|<b>Chrome</b> · Trang ảo số 12 ánh xạ tới khối vật lý số 40 trong RAM. Chrome đọc một phần trang web.
+19|<b>Trình quản lý mật khẩu</b> · Trang ảo số 12 ánh xạ tới khối vật lý số 87 trong RAM. Trình quản lý đọc một phần mật khẩu.
+20|Kỹ sư · Cô lập bộ nhớ và tiến trình trên máy Mac
+21|<b>Đơn vị quản lý bộ nhớ (MMU)</b> của CPU sử dụng ánh xạ địa chỉ đang hoạt động để chuyển đổi địa chỉ và kiểm tra quyền truy cập. Khi Chrome đọc trang 12, phần cứng sử dụng ánh xạ của Chrome. Biết số trang của chương trình khác vẫn chỉ dẫn Chrome tới khối 40.
+22|Nếu không có ánh xạ hợp lệ thì sao?
+23|Phần cứng gián đoạn thao tác truy cập và yêu cầu kernel xử lý lỗi. Đôi khi một trang hợp lệ chỉ cần được đưa vào RAM. Kernel có thể cho phép thử lại chỉ dẫn đó. Nếu tiến trình không có quyền truy cập địa chỉ, thao tác bị chặn và tiến trình có thể đóng bất ngờ.
+24|Vậy tính năng tự động điền hoạt động thế nào?
+25|Hãy nghĩ đến khay tài liệu dùng chung ngoài phòng học. Giáo viên có thể đặt một tờ giấy ở đó mà không phải giao chìa khóa của mọi tủ. Tương tự, trình quản lý mật khẩu có thể gửi thông tin đăng nhập đã chọn cho tiện ích trình duyệt qua một kết nối được phép. Trình duyệt nhận dữ liệu đã chọn mà không có quyền truy cập toàn bộ bộ nhớ của trình quản lý.
+26|Đó là <b>giao tiếp liên tiến trình (IPC)</b>. Pipe (ống dẫn) và socket cho phép các tiến trình trao đổi dữ liệu. Với bộ nhớ dùng chung, hệ điều hành có thể ánh xạ các trang được chọn vào cả hai tiến trình, trong khi các trang khác vẫn riêng tư.
+27|Trang ảo số 12 ánh xạ tới khối RAM số 40 đối với trình duyệt và khối 87 đối với trình quản lý mật khẩu. Phong bì tượng trưng cho IPC.
+28|Mỗi tủ tượng trưng cho một tiến trình đang chạy. Trình duyệt và trình quản lý mật khẩu có bộ nhớ riêng biệt và có thể trao đổi dữ liệu được chọn thông qua IPC.
+29|Thử trên máy Mac · Một tài khoản, nhiều tiến trình
+30|Mở Activity Monitor, chọn thẻ Memory và tìm Chrome khi nó đang chạy. So sánh tên tiến trình, PID và lượng bộ nhớ sử dụng. Nếu không có Chrome, hãy thử trình duyệt khác. Số tiến trình có thể thay đổi khi bạn duyệt web.
+31|Trong Terminal, chạy §0§. Chỉ gõ lệnh sau dấu nhắc. Tên và mã tiến trình của bạn sẽ khác. Bắt đầu từ hàng cuối cùng bên dưới. Bạn có thể lần theo Node về tới shell không?
+32|<b>Cửa sổ Terminal mẫu</b> · Bốn hàng từ máy Mac của Andy, đã căn chỉnh khoảng cách giữa các cột.
+33|<b>Đọc từ tiến trình con tới tiến trình cha.</b> PID xác định tiến trình. PPID xác định tiến trình cha hiện tại. PPID của Node là 71504. Tìm 71504 trong cột PID và bạn sẽ đến npm đang chạy Playwright MCP. Lặp lại để tìm Claude (71423), rồi shell (68688). Cả bốn chạy dưới UID 501.
+34|<b>RSS cho biết điều gì?</b> Resident set size đo lượng bộ nhớ của một tiến trình hiện nằm trong RAM. Claude sử dụng 63.808 KiB, khoảng 62,3 MiB tại thời điểm này. RSS có thể bao gồm các trang dùng chung. Chỉ các con số này không cho biết trang nào riêng tư hoặc dùng chung.
+35|Claude có thể tự do đọc hoặc thay đổi bộ nhớ riêng của npm vì là tiến trình cha không?
+36|Không. Quan hệ cha con và cùng UID không tự động cấp quyền đó. Các tiến trình có thể trao đổi dữ liệu qua một kênh như pipe. Đọc trực tiếp bộ nhớ riêng cần quyền riêng biệt, chẳng hạn khi gỡ lỗi được cấp phép.
+37|Nếu Claude gặp sự cố, npm và Node có nhất thiết cũng dừng không?
+38|Không. Nếu npm tiếp tục chạy, hệ thống gán cho nó một tiến trình cha mới. Node vẫn có thể có npm làm cha. Một chương trình cũng có thể thoát khi kênh liên lạc đóng. Kết quả này chỉ cho thấy mối quan hệ tại một thời điểm nên không thể dự đoán điều gì sẽ xảy ra.
+39|Để xem trực tiếp, chạy §0§ và nhấn §1§ để thoát. Muốn khám phá vùng bộ nhớ của shell mình đang dùng, thử §2§. Shell thay §3§ bằng PID của chính nó. Nếu macOS hạn chế việc kiểm tra, hãy bỏ qua bước tùy chọn này.
+40|<b>Kiểm tra suy luận · Nếu hai tiến trình sử dụng cùng địa chỉ ảo, chúng có nhất thiết nhìn thấy dữ liệu khác nhau không?</b>
+41|Xem câu trả lời
+42|Không. Các trang riêng của chúng có thể trỏ tới các khối vật lý khác nhau, giống hai chiếc tủ. Nếu một trang được chủ động chia sẻ, cả hai ánh xạ có thể trỏ vào cùng một khối. Chỉ địa chỉ không đủ để biết trường hợp nào đang xảy ra.
+43|Từ bộ nhớ đến tệp
+44|Hai trình soạn thảo có bộ nhớ làm việc riêng biệt. Andy lưu tài liệu trong một trình soạn thảo. Trình soạn thảo còn lại có thể mở tệp đã lưu và thay đổi nó không? Trong bài 3.3, chúng ta sẽ tìm hiểu các quyền gắn với tệp.

@@ -1,0 +1,38 @@
+0|6.2 / KHÁM PHÁ
+1|Kiểm tra quyền truy cập cho từng tài khoản
+2|Giáo viên có thể thay đổi mọi kỳ thi không?
+3|Trong §0§bài 6.1§1§, giáo viên Toán của Andy chuyển kỳ thi sang Phòng 16. Bây giờ có phòng lớn hơn. Cô yêu cầu chuyển kỳ thi Toán sang Phòng 20.
+4|Giả sử cô gửi cùng yêu cầu cho kỳ thi Khoa học của Mia. Hai kỳ thi diễn ra ở thời điểm khác nhau. Phòng 20 trống và đủ lớn cho cả hai. Một giáo viên khác phụ trách kỳ thi Khoa học.
+5|<b>Cả hai yêu cầu chứa số phòng hợp lệ. Trường có nên chấp nhận cả hai không?</b>
+6|Cùng giáo viên Toán đã đăng nhập yêu cầu Phòng 20 cho hai kỳ thi. Cô được phân công kỳ thi Toán 101, nên máy chủ lưu thay đổi. Kỳ thi Khoa học 102 thuộc giáo viên khác, nên máy chủ trả 403 và giữ nguyên phòng.
+7|Khám phá ý chính · Điều gì thay đổi khi mã kỳ thi thay đổi?
+8|Một <b>đối tượng (object)</b> là một mục ứng dụng theo dõi, ví dụ bản ghi kỳ thi. <b>Mã định danh (identifier, ID)</b> cho máy chủ biết cần tra mục nào. Ở đây 101 xác định Toán và 102 xác định Khoa học.
+9|Trong §0§bài 5.3§1§, Andy có thể đọc điểm của mình. Trường biết đó là điểm của ai. Với kỳ thi, mối quan hệ liên quan là <b>phân công (assignment)</b>. Trường đã giao giáo viên nào phụ trách?
+10|Vai trò giáo viên cho phép đổi phòng. Phân công giới hạn những kỳ thi cô được đổi. Kiểm tra một tài khoản cụ thể được thực hiện một hành động cụ thể trên một bản ghi cụ thể không gọi là <b>phân quyền ở cấp đối tượng (object-level authorization)</b>.
+11|Nếu máy chủ chỉ kiểm tra vai trò giáo viên và cho cô chuyển mọi kỳ thi, đó là lỗ hổng bảo mật gọi là <b>Broken Object Level Authorization (BOLA)</b>. Biết mã kỳ thi cho máy chủ biết cần tìm bản ghi nào. Nó không cấp cho bên gọi quyền sửa bản ghi.
+12|Kỹ sư · Máy chủ kiểm tra phân công ở đâu?
+13|Máy chủ tìm tài khoản từ cookie phiên. Nó dùng ID kỳ thi trong địa chỉ để tra bản ghi của trường. Bản ghi chứa tên tài khoản giáo viên được phân công. Trình duyệt không thể quyết định ai được phân công.
+14|Đọc §0§ là “khác với”. Nếu một trong hai phép kiểm tra thất bại, hàm trả về ngay lập tức, trước khi lưu bất kỳ thay đổi nào.
+15|Mỗi thao tác cần quy tắc truy cập riêng. Ví dụ, học sinh có thể được xem giờ thi, còn chỉ giáo viên được giao phụ trách mới được sửa. Trong lab, cả đọc và thay đổi bản ghi đặt phòng dành cho nhân viên đều yêu cầu giáo viên được phân công. Cả hai đường dẫn dùng cùng phép kiểm tra.
+16|Thực hành Terminal · School Server Phần 4 — Cùng giáo viên, khác kỳ thi
+17|Dùng hai cửa sổ Terminal trên Mac với Python 3 và curl. Phiên bản ngắn này tái sử dụng mã phiên và chỉ cung cấp Phòng 20, đã được kiểm tra cho cả hai khung giờ. Điều đó giúp so sánh tập trung vào ID kỳ thi.
+18|<b>Chỉ thực hành cục bộ.</b> Đăng nhập được mô phỏng. Chỉ dùng tài khoản giả định trên chính máy tính của bạn. Giữ máy chủ tại 127.0.0.1 và không dùng thông tin đăng nhập thật.
+19|Khởi động máy chủ trường
+20|Nhấn Command + Space, gõ Terminal rồi nhấn Return. Dừng lab trước đó với Control + C nếu nó vẫn chạy. Chạy khối bên dưới trong Terminal 1. Nó tạo thư mục thực hành mới.
+21|Mở toàn bộ máy chủ Python và lệnh khởi động
+22|Terminal 1 · Sao chép toàn bộ khối
+23|Chờ “School lab ready on port 8765”. Nếu cổng đang dùng, dừng máy chủ thực hành trước đó và thử lại. Giữ Terminal 1 mở.
+24|So sánh hai yêu cầu
+25|Nhấn Command + N để mở Terminal 2. Tạo thư mục tạm cho hai tệp cookie. Dừng nếu lệnh thất bại.
+26|Terminal 2 · Chuẩn bị thư mục
+27|Chạy các dòng màu vàng theo thứ tự. Dòng trắng hiện kết quả được chọn. Tùy chọn §0§ lưu cookie phiên, §1§ chọn cookie để gửi. Trước hết ghi lại phòng Khoa học bằng tài khoản giáo viên được phân công. Sau đó dùng cùng cookie Toán cho cả hai yêu cầu thay đổi.
+28|Đăng nhập với giáo viên Khoa học
+29|Kiểm tra phòng Khoa học ban đầu
+30|Đăng nhập với giáo viên Toán
+31|Chuyển phòng thi Toán
+32|Chỉ thay đổi ID kỳ thi
+33|Kiểm tra lại với giáo viên Khoa học
+34|Giáo viên Khoa học thấy Phòng 9 cả hai lần. Lần đọc thứ hai kiểm tra dữ liệu đã lưu chứ không chỉ phản hồi 403. Nhấn Control + C trong Terminal 1 để kết thúc. Khởi động lại khôi phục các phòng ban đầu.
+35|Nếu giáo viên viết thông báo thì sao?
+36|Giáo viên Toán của Andy muốn mọi người biết về việc đổi phòng. Cô gõ §0§
+37|Andy sẽ thấy hai thẻ quanh số phòng, hay sẽ thấy <b>Room 20</b> được in đậm?

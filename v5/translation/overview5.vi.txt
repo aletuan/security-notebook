@@ -1,0 +1,7 @@
+0|MODULE 5 / TỔNG QUAN
+1|Danh tính và quyền truy cập
+2|Vì sao chỉ giáo viên được sửa điểm này?
+3|Andy và giáo viên Toán đều đăng nhập và mở kết quả của Andy. Andy được đọc điểm. Giáo viên còn được sửa điểm. Trường quyết định như thế nào?
+4|Danh tính — Ai đã đăng nhập? Yêu cầu — Tôi có được sửa không? Quyết định — Không được sửa.
+5|Danh tính cho ứng dụng biết tài khoản nào đang được sử dụng. Ứng dụng xác minh ai đã đăng nhập, rồi kiểm tra tài khoản đó được làm gì với một bản ghi cụ thể.
+6|Chúng ta sẽ theo dõi quá trình đăng nhập, xem ứng dụng ghi nhớ Andy như thế nào, sau đó cấp cho ứng dụng lịch quyền truy cập giới hạn vào thời khóa biểu.

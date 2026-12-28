@@ -1,0 +1,7 @@
+0|MODULE 6 / OVERVIEW
+1|Application security
+2|Should the school accept Room 999?
+3|The school has 30 rooms. A teacher can move an exam, but her request says Room 999. What should happen before the timetable changes?
+4|Request — Move the exam. Check — Does it exist?. Result — No change
+5|Application security means building checks into software to protect people and data. The server must check each request, even when a teacher has signed in.
+6|We’ll check room numbers and permissions, display notices safely, then use logs and tests to verify the rules.

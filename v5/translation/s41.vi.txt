@@ -1,0 +1,68 @@
+0|4.1 / KHÁM PHÁ
+1|Mã hóa và khóa bí mật dùng chung
+2|Tại sao chúng ta cần mã hóa?
+3|Hãy tưởng tượng máy tính xách tay của bạn có một tệp riêng tư chứa thông tin đề thi ngày mai. Trong bài trước, chúng ta đã học cách quyền truy cập tệp kiểm soát ai được mở tệp. Nhưng giả sử ai đó lấy được một bản sao của tệp bên ngoài máy tính của bạn. Các quyền trên tệp gốc có thể không còn bảo vệ được nội dung của nó nữa.
+4|Khám phá ý chính
+5|<b>Mật mã học (Cryptography)</b> là ngành nghiên cứu các kỹ thuật sử dụng toán học để bảo vệ thông tin. <b>Mã hóa (Encryption)</b> là một trong những kỹ thuật đó: nó biến đổi thông tin để người không có khóa phù hợp trên thực tế không thể đọc được thông điệp ban đầu.
+6|Mã hóa giúp bảo vệ <b>tính bí mật (confidentiality)</b>, dù dữ liệu được lưu trên thiết bị hay đang truyền qua mạng.
+7|Mã hóa hoạt động như thế nào?
+8|Giả sử máy tính xách tay của bạn cần gửi thông điệp §0§ một cách an toàn đến máy chủ trường học tại §1§ trong ví dụ tưởng tượng của chúng ta.
+9|<b>Bản rõ (Plaintext):</b> thông tin gốc, trước khi mã hóa.
+10|<b>Thuật toán mã hóa:</b> quy trình toán học biến đổi thông tin.
+11|<b>Khóa (Key):</b> giá trị điều khiển quá trình biến đổi. Trong mã hóa hiện đại, khóa được biểu diễn bằng một chuỗi bit (các số 0 và 1).
+12|<b>Bản mã (Ciphertext):</b> thông tin đã mã hóa, vẫn có thể được sao chép hoặc truyền đi.
+13|<b>Giải mã (Decryption):</b> quá trình đảo ngược để khôi phục thông tin gốc bằng khóa phù hợp.
+14|Máy tính xách tay của tôi mã hóa EXAM: 9 AM bằng khóa bí mật. Người quan sát đường truyền chỉ nhìn thấy bản mã minh họa. Máy chủ tại harvard.edu giải mã bằng cùng khóa bí mật và khôi phục EXAM: 9 AM. Làm sao hai bên có được cùng khóa bí mật một cách an toàn?
+15|Ví dụ đơn giản về mã hóa đối xứng. Bản mã trong hình chỉ để minh họa, không phải kết quả mã hóa thật. Người quan sát mạng vẫn có thể nhìn thấy địa chỉ và các siêu dữ liệu kết nối khác.
+16|Khi dùng cùng một khóa bí mật để mã hóa và giải mã thông điệp, ta gọi đó là <b>mã hóa đối xứng (symmetric encryption)</b>. Cả người gửi và người nhận đều cần có khóa, nhưng người quan sát thì không nên có.
+17|Điều tra · Tự mình thử nghiệm
+18|Thử ngay · Một phương pháp mã hóa đơn giản trong lịch sử
+19|<b>Mã Caesar (Caesar cipher)</b> dịch mỗi chữ cái tiến lên một số vị trí cố định trong bảng chữ cái, quay từ Z về A. Hãy dùng độ dịch ba vị trí làm khóa.
+20|<b>Bản rõ (Plaintext)</b> · §0§
+21|E → H X → A A → D M → P
+22|<b>Bản mã (Ciphertext)</b> · §0§
+23|Để giải mã §0§, dịch từng chữ cái lùi ba vị trí. Bạn khôi phục được §1§. Hãy thử mã hóa §2§ bằng cùng khóa.
+24|Xem kết quả
+25|§0§. Quy tắc là thuật toán; số ba là khóa. Mã Caesar rất dễ bị phá, nên chỉ dùng để hiểu ý tưởng, không bao giờ dùng bảo vệ dữ liệu thật.
+26|Kỹ sư · AES và trò chơi bốn bit
+27|Máy tính hiện đại sử dụng gì?
+28|<b>AES (Advanced Encryption Standard)</b> là thuật toán mã hóa đối xứng được sử dụng rộng rãi. AES hoạt động trên dữ liệu nhị phân và hỗ trợ khóa 128, 192 hoặc 256 bit. Thay vì dịch các chữ cái, AES sử dụng các phép biến đổi toán học để khiến việc khôi phục thông tin ban đầu khi không có khóa trở nên rất khó.
+29|Hãy nghĩ về AES như trò chơi với các công tắc tí hon. Mỗi công tắc là một <b>bit</b>: hoặc 0 hoặc 1. AES liên tục thay thế và trộn các bit bằng khóa bí mật. Mỗi vòng khiến thông điệp khó nhận ra hơn. Người nhận có thể dùng cùng khóa bí mật để đảo ngược các bước và khôi phục thông điệp ban đầu.
+30|Thử ngay · Trò chơi bốn bit (không phải AES thật và không an toàn)
+31|Thông điệp của chúng ta là §0§ và khóa bí mật là §1§. Ta sẽ dùng ba quy tắc đơn giản để giấu thông điệp.
+32|<b>Mã hóa</b>
+33|Đảo từng bit (1 thành 0, 0 thành 1): §0§.
+34|Đổi chỗ hai cặp bit: §0§.
+35|Kết hợp kết quả với khóa bằng phép <b>XOR</b>: so sánh từng cặp bit. Hai bit giống nhau cho 0; khác nhau cho 1.§0§§1§.
+36|<b>Bản mã:</b> §0§
+37|<b>Giải mã · Đảo ngược các bước theo thứ tự ngược lại</b>
+38|XOR với cùng khóa: §0§.
+39|Đổi chỗ hai cặp bit lần nữa: §0§.
+40|Đảo từng bit lần nữa: §0§.
+41|<b>Thông điệp được khôi phục:</b> §0§.
+42|Trò chơi này chỉ để học. Nó không phải AES và không an toàn. AES thật hoạt động trên các khối 128 bit, sử dụng quy tắc thay thế và trộn khác, đồng thời lặp lại các phép biến đổi qua nhiều vòng bằng các khóa vòng sinh từ khóa bí mật.
+43|Thuật toán không cần được giữ bí mật. Hệ thống an toàn phụ thuộc vào mã hóa mạnh, triển khai đúng và giữ khóa bí mật an toàn. Hệ thống hiện đại cũng cần khả năng bảo vệ chống sửa đổi, chứ không chỉ chống đọc trộm. Ta sẽ khám phá tính toàn vẹn trong bài 4.3.
+44|Terminal · Thử AES thật trên macOS
+45|Trò chơi bốn bit phía trên chỉ là mô hình minh họa. Bây giờ hãy sử dụng OpenSSL, công cụ mật mã, để mã hóa thông điệp thật bằng AES. Mở Terminal và chạy các lệnh sau (không gõ dấu nhắc §0§). Không cần tạo tệp.
+46|Bước 1 · Mã hóa thông điệp
+47|Terminal · Mã hóa (một kết quả đã quan sát được)
+48|Thông điệp đọc được §0§ trở thành dữ liệu mã hóa được hiển thị dưới dạng văn bản Base64. Kết quả của bạn thường khác vì OpenSSL mỗi lần tạo một <b>salt</b> ngẫu nhiên mới. Salt là giá trị ngẫu nhiên công khai được dùng khi sinh khóa và IV (giá trị khởi tạo) từ mật khẩu. Nó được lưu cùng dữ liệu mã hóa, không được giữ bí mật.
+49|Bước 2 · Giải mã thông điệp
+50|Sử dụng kết quả chính xác ở Bước 1 hoặc thay bằng toàn bộ kết quả của chính bạn. Dùng cùng mật khẩu và thiết lập mã hóa.
+51|Terminal · Giải mã kết quả đã quan sát
+52|Thông điệp gốc được khôi phục. Mật khẩu được dùng để sinh lại cùng khóa và IV; AES sau đó đảo ngược quá trình mã hóa.
+53|Các tùy chọn có ý nghĩa gì?
+54|§0§ gửi thông điệp hoặc văn bản mã hóa tới OpenSSL thông qua pipe (§1§). Ở Bước 2, §2§ in văn bản rồi thêm một ký tự xuống dòng.
+55|§0§ chạy công cụ mã hóa.
+56|§0§ chọn AES thật với khóa 256 bit và CBC (Cipher Block Chaining), một cách liên kết các khối đã mã hóa. AES vẫn sử dụng khối 128 bit.
+57|§0§ sử dụng Base64 để biểu diễn các byte mã hóa dưới dạng văn bản in được (và giải mã Base64 khi giải mã thông điệp). Bản thân Base64 không phải mã hóa bảo mật.
+58|§0§ dùng salt ngẫu nhiên mới khi mã hóa. Khi giải mã, salt đã lưu được đọc tự động.
+59|§0§ dùng hàm sinh khóa dựa trên mật khẩu để chuyển mật khẩu và salt thành dữ liệu dùng để tạo khóa.
+60|§0§ cung cấp mật khẩu ví dụ. Đó không phải khóa AES thô.
+61|§0§ chọn giải mã thay vì mã hóa.
+62|<b>Thử ngay:</b> Mã hóa §0§ hai lần với cùng mật khẩu. So sánh kết quả, rồi giải mã từng kết quả bằng toàn bộ văn bản tương ứng. Cả hai đều phải khôi phục §1§.
+63|<b>Chỉ để minh họa:</b> Mật khẩu hiển thị ngay trong lệnh và có thể được ghi vào lịch sử shell hoặc lộ cho tiến trình khác trên máy. Ví dụ AES-CBC này không kiểm tra tính toàn vẹn hay xác thực, nên không thể phát hiện sửa đổi một cách đáng tin cậy. Không dùng nó bảo vệ bí mật thật. Ứng dụng thực tế nên sử dụng phương thức mã hóa có xác thực đã được thẩm định, chẳng hạn AES-GCM, và quản lý khóa an toàn.
+64|Tham khảo: §0§NIST FIPS 197 · Tiêu chuẩn mã hóa nâng cao (AES)§1§.
+65|Làm sao hai bên có cùng một khóa?
+66|Máy tính xách tay và máy chủ trường cần một bí mật dùng chung trước khi có thể dùng mã hóa đối xứng trong ví dụ này. Nếu máy tính chỉ gửi khóa bí mật qua kết nối không được bảo vệ, người quan sát có thể sao chép khóa và dùng nó giải mã các thông điệp.
+67|Đây là <b>bài toán phân phối khóa (key distribution problem)</b>: hai bên làm sao có được một bí mật dùng chung một cách an toàn? Các kết nối an toàn hiện đại thiết lập khóa bằng các kỹ thuật mật mã bổ sung. Ta sẽ xây dựng nền tảng đó trong bài 4.2 và trở lại với cách TLS sử dụng nó trong bài 4.5.

@@ -1,0 +1,64 @@
+import Figure from '../../components/Figure.astro'
+
+<small>8.3   /   EXPLORER</small>
+<h2>Triage and investigation</h2>
+<h3>Is Andy the only one?</h3>
+<p>The teacher says, “I didn’t make that change.” The school checks account T17. In the ten minutes after Andy’s score changed, the same account changed marks for seventeen other students.</p>
+<p>It’s 02:03. Another change has just been saved. The engineer on duty also sees 150 denied requests from Gallery. Which needs attention first?</p>
+<details>
+<summary>Reveal the idea · What needs attention first?</summary>
+<p>In an emergency room, the first person to arrive may have a sprained ankle. Someone who arrives later struggling to breathe needs help sooner. This first assessment is called <strong>triage</strong>.</p>
+<p>The school uses three questions to decide where to start.</p>
+<p><strong>Impact · What could go wrong?</strong> Incorrect marks could affect who passes an exam.</p>
+<p><strong>Scope · How far does it reach?</strong> At least 18 students’ records changed. The latest update might be a second edit to one of those records. Count distinct students before reporting 19.</p>
+<p><strong>Urgency · What happens if we wait?</strong> Another change just succeeded. The team can start protecting records while it investigates the cause.</p>
+<p>The largest number on the screen is 150. All those reads failed. A smaller number of successful changes deserves attention first here.</p>
+</details>
+<details>
+<summary>Investigator · Which explanation fits the evidence?</summary>
+<p>Put the records in time order. All times use the school’s local clock.</p>
+<ol style={'list-style:none;padding:0'}>
+<li style={'color:inherit;font-weight:400'}><strong>01:45</strong> · T17 signs in from a new device. The sign-in reference is R9.</li>
+<li style={'color:inherit;font-weight:400'}><strong>01:47</strong> · Andy’s mark changes from 78 to 87. Trace T42 links the saved update to R9.</li>
+<li><strong>01:48–01:57</strong> · T17 changes marks for 17 more students.</li>
+<li><strong>02:00</strong> · The Gallery alert reports denied reads.</li>
+<li><strong>02:03</strong> · Another update under T17 succeeds.</li>
+</ol>
+<p>We know the account used for the later edits. We still need to check which sessions made them. A hypothesis is a possible explanation that we can test.</p>
+<h3>Could someone else be using T17?</h3>
+<p>The unfamiliar device and the teacher’s statement make this worth checking. Compare the sign-in references on the later edits and verify device ownership through the school’s trusted records.</p>
+<h3>Could these be approved corrections?</h3>
+<p>Ask the exams office for an approved correction list. Compare the affected students, expected marks and scheduled time. An approved batch might explain several changes even if the teacher never pressed Save that night.</p>
+<h3>Could Exam App have made a mistake?</h3>
+<p>Check whether a release or scheduled job started just before the edits. Compare what the app was asked to save with what the database recorded, using restricted records.</p>
+<p>The Gallery alert came later. To connect it to the updates, look for evidence such as a shared request path or a successful write. Timing alone leaves the connection unproven.</p>
+</details>
+<details>
+<summary>Engineer · Who takes charge at 02:03?</summary>
+<p>A saved change is an <strong>event</strong>, something the system observed. An <strong>alert</strong> draws attention to a condition such as repeated denials. The school treats the disputed, ongoing changes as an <strong>incident</strong>, a possible threat to the accuracy of records that needs a coordinated response.</p>
+<p><strong>Severity</strong> describes how serious the harm is or could be. <strong>Priority</strong> determines what gets attention first. The school provisionally rates this incident high because many official records may be wrong. The fresh update makes it urgent.</p>
+<p>An <strong>incident ticket</strong> is the shared record of this case. <strong>Escalation</strong> brings in people with the expertise or authority to help. A <strong>runbook</strong> is a set of instructions prepared in advance for a situation like this one.</p>
+<Figure name="s83-0" alt="At 02:03, Mei records the disputed edits in ticket INC-083, calls the security and exams teams and follows the runbook. She adds the findings to the ticket." width="380" height="369" />
+<h3>What would the next engineer need?</h3>
+<p><strong>Ticket INC-083 · Open · High severity</strong><br />Owner: Mei, the engineer on duty.<br />Known: T17 changed at least 18 students’ records. Latest update at 02:03.<br />Unknown: who used T17 and whether the changes were authorized.<br />Evidence: restricted audit records, R9 and T42.<br />Decision: escalate now because changes continue. Mei will check for new writes and update the team at 02:10.</p>
+<p><strong>Escalation message</strong> · “Security team, please check the active sessions for T17. Exams office, please verify the correction list. Confirm who is taking each task in INC-083.” Mei keeps ownership until someone explicitly takes over.</p>
+<p><strong>Runbook for disputed edits</strong> · Preserve the relevant records, identify affected accounts and students, and check whether edits continue. If they do, involve the person authorized to restrict access immediately. Record decisions and verify the result. Different people can do these checks in parallel.</p>
+<p>Keep student names and marks in the restricted system. Use references in the ticket and team messages. As new evidence arrives, update the ticket and reassess priority.</p>
+<p>Further reading · <a href="https://doi.org/10.6028/NIST.SP.800-61r3">NIST incident response guidance</a></p>
+</details>
+<h3>Lab · You are the on-call engineer</h3>
+<p>It’s 02:03. Rank the three alerts in the order you would examine them. Select one at a time, starting with the most urgent. What evidence supports your first choice?</p>
+<div id="rank83" style={'display:grid;gap:9px'}>
+<button type="button" data-case="login">One student · Five failed sign-ins</button>
+<button type="button" data-case="gallery">Gallery · 150 denied reads of exam scores</button>
+<button type="button" data-case="edits">T17 · Disputed score changes still succeeding</button>
+<output aria-live="polite" id="result83">Choose your first priority.</output>
+<button type="button" id="reset83">Start again</button>
+</div>
+<details>
+<summary>Compare your reasoning</summary>
+<p>Start with T17 because disputed changes are succeeding. Ask a colleague to check Gallery’s repeated attempts while you coordinate the response. One student’s unsuccessful sign-ins can follow if there are no other warning signs.</p>
+<p>Now imagine that Gallery successfully read the entire grade book. The risk has changed. Bring in another responder immediately to investigate possible exposure alongside the disputed edits.</p>
+</details>
+<h3>How do we stop the damage?</h3>
+<p>Should the school end one signed-in session, disable T17 or pause all score updates? How can it restore the correct marks without undoing legitimate corrections?</p>

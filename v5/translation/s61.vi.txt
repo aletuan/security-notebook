@@ -1,0 +1,44 @@
+0|6.1 / KHÁM PHÁ
+1|Kiểm tra dữ liệu đầu vào và quy tắc nghiệp vụ
+2|Làm sao yêu cầu Phòng 999 đến được trường?
+3|Giáo viên Toán của Andy cần chuyển kỳ thi lúc 9 giờ sáng khỏi Phòng 8. Cô đăng nhập và mở danh sách phòng. Danh sách chỉ cung cấp các phòng từ 1 tới 30. Tuy vậy, máy chủ trường nhận yêu cầu Phòng 999.
+4|<b>Nếu danh sách chỉ cung cấp phòng hợp lệ, vì sao máy chủ vẫn cần kiểm tra số phòng?</b>
+5|Theo hai đường dẫn đến đường nét đứt. Rồi theo dõi Phòng 999 và Phòng 15 qua các phép kiểm tra, giả sử giáo viên đã đăng nhập và được chuyển kỳ thi này.
+6|Danh sách phòng và yêu cầu API trực tiếp đi qua cùng ranh giới tin cậy. Máy chủ trường kiểm tra đăng nhập, quyền, số phòng và tình trạng phòng trước khi lưu. Kiểm tra thất bại trả về 401, 403, 400 hoặc 409. Thay đổi đã lưu trả 200.
+7|Khám phá ý chính · Vì sao máy chủ kiểm tra lại?
+8|Danh sách phòng giúp người dùng tránh nhầm lẫn. Chương trình cũng có thể gửi yêu cầu thẳng đến §0§API§1§ của trường, như curl đã làm ở §2§bài 5.3§3§. Cả hai đường dẫn vượt §4§ranh giới tin cậy§5§, nơi trường phải kiểm tra thông tin đến từ bên ngoài phạm vi kiểm soát.
+9|Số phòng có hợp lệ không?
+10|<b>Kiểm tra dữ liệu đầu vào (input validation)</b> kiểm tra giá trị có tuân thủ quy tắc của trường dữ liệu không. Trường yêu cầu đúng một số phòng, viết dưới dạng số nguyên từ 1 đến 30.
+11|Trường dữ liệu trống không có số. §0§ là văn bản, §1§ là số thập phân và §2§ ngoài phạm vi. Trong ví dụ, mỗi trường hợp nhận <b>400 Bad Request</b> (yêu cầu không hợp lệ). Phòng 15 qua phép kiểm tra này.
+12|Kỳ thi có thực sự diễn ra ở phòng đó được không?
+13|Một <b>quy tắc nghiệp vụ (business rule)</b> mô tả điều trường cho phép trong tình huống cụ thể. Phòng 15 đã có lớp lúc 9 giờ. Phòng 12 chỉ đủ chỗ cho 20 trong số 40 học sinh. Phòng 18 đóng để bảo trì. Cả ba số đều hợp lệ, nhưng trường không thể dùng các phòng này cho kỳ thi.
+14|API của trường sử dụng <b>409 Conflict</b> cho các xung đột lịch như vậy. Phòng 16 đang mở, trống và có 45 chỗ. Máy chủ lưu thay đổi và trả <b>200 OK</b>. Nếu yêu cầu thất bại, đặt phòng trước đó giữ nguyên.
+15|Kỹ sư · Nếu hai giáo viên cùng chọn Phòng 16 thì sao?
+16|<b>Frontend</b> là trang giáo viên nhìn thấy, có thể báo lỗi ngay lập tức. <b>Backend</b> là mã máy chủ kiểm tra mọi yêu cầu. <b>Cơ sở dữ liệu (database)</b> lưu các đặt phòng và có thể thực thi quy tắc khi lưu.
+17|Hãy tưởng tượng hai giáo viên mở lịch lúc 8:55. Cả hai thấy Phòng 16 trống lúc 9 giờ. Mỗi người gửi yêu cầu đặt phòng cho kỳ thi khác nhau trước khi thay đổi của người kia xuất hiện. Nếu cả hai kiểm tra tình trạng phòng trước khi một trong hai lưu, trường có thể có hai lượt đặt trùng. Vấn đề thời điểm này gọi là <b>race condition (điều kiện tranh chấp)</b>.
+18|Với khung giờ thi cố định, cơ sở dữ liệu có thể áp dụng <b>ràng buộc duy nhất (unique constraint)</b>, quy tắc chỉ cho phép một lượt đặt cho mỗi tổ hợp phòng, ngày và khung giờ. Một <b>giao dịch (transaction)</b> gom các thay đổi để tất cả thành công hoặc tất cả được hoàn tác. Nếu giáo viên thứ hai không đặt được khung giờ, ứng dụng giữ phòng gốc và yêu cầu cô chọn lại.
+19|Lab bên dưới xử lý từng yêu cầu một và giữ một kỳ thi trong bộ nhớ. Lab minh họa kiểm tra dữ liệu đầu vào. Ví dụ hai giáo viên giải thích điều hệ thống đặt phòng dùng chung còn cần.
+20|Thực hành Terminal · School Server Phần 3 — Chuyển phòng thi Toán
+21|Dùng hai cửa sổ Terminal trên Mac, Python 3 và curl. Nhấn Command + Space, gõ Terminal rồi nhấn Return. Dùng Command + N cho cửa sổ thứ hai. Nếu lab trước còn chạy, dừng bằng Control + C trong cửa sổ của nó trước.
+22|<b>Chỉ thực hành cục bộ.</b> Máy chủ mô phỏng đăng nhập bằng người dùng giả định trên máy tính của bạn. Chỉ dùng dữ liệu ví dụ. Giữ máy chủ tại 127.0.0.1 và không nhập thông tin đăng nhập thật.
+23|Khởi động máy chủ ở Terminal 1
+24|Bản này mở rộng máy chủ 5.3. Hàm §0§ mới theo bốn phép kiểm tra trong hình. Địa chỉ mới §1§ nhận yêu cầu đổi phòng cho một kỳ thi Toán.
+25|Mở toàn bộ máy chủ Python và lệnh khởi động
+26|Terminal 1 · Sao chép toàn bộ khối
+27|Giữ Terminal 1 chạy khi thấy §0§. Nếu địa chỉ đang được dùng, dừng máy chủ thực hành trước đó của bạn rồi thử lại.
+28|Theo dõi các yêu cầu ở Terminal 2
+29|Bắt đầu trong thư mục mới. Dừng nếu lệnh thất bại.
+30|Terminal 2 · Giữ cookie thực hành riêng biệt
+31|Chỉ chạy các dòng màu vàng theo thứ tự. Các dòng trắng hiện kết quả được chọn. Như bài 5.3, §0§ lưu cookie, §1§ gửi cookie, §2§ gửi dữ liệu biểu mẫu. Quan sát điều thay đổi khi bạn đổi tài khoản, sau đó giữ cookie giáo viên và chỉ đổi số phòng.
+32|Không có phiên
+33|Đăng nhập với Andy
+34|Andy thử Phòng 16
+35|Đăng nhập với giáo viên
+36|Giáo viên thử Phòng 999
+37|Giáo viên thử Phòng 15
+38|Giáo viên thử Phòng 12
+39|Giáo viên thử Phòng 18
+40|Giáo viên thử Phòng 16
+41|So sánh năm yêu cầu cuối. Những yêu cầu nào đến được bước kiểm tra lịch? Tất cả trừ Phòng 999. Khi hoàn tất, nhấn Control + C ở Terminal 1. Khởi động lại đặt kỳ thi về Phòng 8.
+42|Giáo viên này có thể đổi phòng kỳ thi nào?
+43|Phòng 16 còn trống. Giáo viên có thể chuyển kỳ thi Toán của Andy. Cô có nên được chuyển kỳ thi Khoa học của Mia chỉ vì biết mã kỳ thi không?

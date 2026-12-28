@@ -1,0 +1,47 @@
+0|5.4 / EXPLORER
+1|Sharing access and signing in across apps (OAuth and OpenID Connect)
+2|Would you give a calendar your school password?
+3|On Monday morning, Andy arrives at the wrong classroom. The school moved Maths to Room 12, but his calendar still says Room 8. He wants Calendar App to pick up changes from the school timetable automatically.
+4|Andy wants the Calendar App to read his timetable. Sharing his school password could also expose grades and profile information.
+5|Andy can see his timetable, grades and profile when he signs in. If the app could sign in as Andy, it might see all three.
+6|<b>How could Andy let the app read his timetable while keeping his grades private?</b>
+7|Reveal the idea · Give the app one job
+8|Andy chooses <b>Connect to my school</b>. His browser takes him to the school’s sign-in page. He enters his password there, or the school recognises his existing §0§session§1§. The school asks, “May Calendar App read your timetable?” Andy can allow or decline.
+9|Giving an app limited permission to act on your behalf is called <b>delegated authorization</b>. <b>OAuth 2.0</b> gives apps and services a common way to arrange that access. The school keeps Andy’s password private from Calendar App.
+10|How does permission reach the app?
+11|Andy is the <b>resource owner</b>, the person who can grant access. Calendar App is the <b>client</b>, the application asking for access. The school has two jobs. Its <b>authorization server</b> handles sign-in and issues credentials. Its <b>resource server</b> checks requests and supplies the timetable. One school system can do both jobs.
+12|After Andy agrees, the school sends his browser back to Calendar App with a short-lived, single-use <b>authorization code</b>. The app exchanges that code directly with the school for an <b>access token</b>, a credential it can present when asking for data.
+13|Read downwards. Andy’s browser follows redirects between the app and the school. The app exchanges a single-use code for an access token and uses it to request the timetable.
+14|Follow the yellow code until the exchange. Then follow the mint token to the data service. Only the final arrow carries the timetable, including the new room number.
+15|Could the same token reveal Andy’s grades?
+16|A <b>scope</b> names a permission an app can request. Our school calls permission to read a timetable §0§. Here is a fictional response to the code exchange.
+17|The token value is abbreviated. The school reports the granted scope and lifetime separately. Here, 3,600 seconds means one hour. A bearer token can be used by whoever holds it, so keep it private.
+18|A one-hour grant for timetable.read allows reading the timetable. Editing it and reading grades are denied.
+19|The data service checks that the token is valid for this service, still active and covers the requested action. It also checks whose timetable the app may read. Just as in §0§Lesson 5.3§1§, permission to read Andy’s timetable gives no access to Mia’s. The app only needs the smallest permission that does the job.
+20|Investigator · What if Andy chooses “Sign in with school”?
+21|Andy gets a new laptop. He wants Calendar App to recognise his account and restore his favourite colours. Which piece of information would help the app find the right account?
+22|<b>OpenID Connect (OIDC)</b> adds a way to confirm identity to OAuth 2.0. The app requests the special scope §0§. To request both sign-in and timetable access, it can send two names separated by a space.
+23|The school authenticates Andy. In this code flow, the app exchanges the code and receives an <b>ID token</b> alongside the access token. The ID token is a signed statement about the sign-in. Calendar App checks it before creating its own session for Andy.
+24|The timetable service checks the access token for permission. Calendar App checks the ID token to identify the signed-in user.
+25|<b>Try a prediction.</b> Andy signs in successfully but grants no timetable access. Can Calendar App still show his saved colours? Can it fetch the new classroom?
+26|Reveal the result
+27|The app can load preferences saved in Andy’s calendar account after verifying his identity. It needs permission to read his school timetable before it can fetch Room 12.
+28|Engineer · Follow the messages and verify the ID token
+29|What travels over HTTPS?
+30|In this example the calendar runs as a public client, an app that cannot keep a permanent client secret. The app prepares a fresh random value called a <b>verifier</b>. It keeps that value and sends a value derived from it, the <b>challenge</b>. Later the school checks that the verifier matches. This binds the code exchange to the app that started it. The technique is called <b>Proof Key for Code Exchange (PKCE)</b>.
+31|Here is the browser’s first request to the school, split across lines for reading. The addresses are fictional and the values ending in dots are placeholders.
+32|§0§ identifies the app. §1§ requests a code. §2§ represents a space. The registered return address, §3§, tells the school where to send the browser back.
+33|The app generates two fresh random values. It checks the returned §0§ to match the browser’s return to the request it started. It checks the §1§ inside the ID token to tie that token to this sign-in.
+34|After checking the response, the app sends the code and the original verifier to the school’s token endpoint, the address that handles the exchange. The school uses the S256 method to check the verifier against the earlier challenge.
+35|The app sends only the access token in the authorization header when it calls the timetable service.
+36|How can Calendar App trust the school’s statement?
+37|This signed ID token uses the <b>JSON Web Token (JWT)</b> format. Its header describes how it was signed. Its payload contains statements called claims. Its signature lets the app check the source and detect changes, as in §0§Lesson 4.4§1§.
+38|The school signs the ID token with its private key. Calendar App verifies the signature using the school’s trusted public key.
+39|Here is a fictional decoded payload. Anyone holding this example token could read its claims. Decoding alone proves nothing about who sent it.
+40|The app uses a trusted sign-in library to check the signature with the school’s public key and an allowed signing algorithm. It checks the expected issuer (§0§), intended recipient (§1§), expiry (§2§) and matching nonce. The issue time (§3§) and expiry are measured in seconds since 1 January 1970 UTC.
+41|Once the checks pass, the app uses the issuer together with the subject identifier (§0§) to find Andy’s account. Two schools could both have a student numbered 12345.
+42|What happens after an hour?
+43|If the school also issued a <b>refresh token</b>, Calendar App can present it to the school’s token endpoint to request a fresh access token. It keeps the refresh token private and away from the timetable service. If renewal is unavailable or refused, the app may need Andy to reconnect.
+44|Further reading · §0§OAuth 2.0§1§ · §2§OAuth security guidance§3§ · §4§OpenID Connect Core§5§
+45|Who checks the next request?
+46|Andy now sees Room 12. Suppose a teacher submits a room change for Room 999, but the building has only 30 rooms. Even if the teacher has permission, should the school accept the change?

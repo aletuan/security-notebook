@@ -1,0 +1,115 @@
+0|5.3 / KHÁM PHÁ
+1|Vai trò và quyền của tài khoản
+2|Ai có thể sửa điểm?
+3|Trường đã nhận biết bạn. Hãy tưởng tượng bạn và giáo viên đều đăng nhập website trường. Bạn có thể xem điểm Toán 9/10, giáo viên cũng thấy điểm đó. Nhưng cả hai có nên được phép sửa không?
+4|Cả hai tài khoản đã chứng minh danh tính. Cả hai gửi yêu cầu sửa cùng một điểm. Máy chủ trường đưa ra hai quyết định khác nhau.
+5|Một học sinh và một giáo viên đã đăng nhập đều yêu cầu máy chủ trường sửa điểm Toán. Máy chủ kiểm tra quyền, từ chối học sinh với 403 và cho phép giáo viên với 200.
+6|Học sinh nhận <b>403 Forbidden</b> (bị từ chối). Giáo viên nhận <b>200 OK</b> (thành công). Giáo viên được sửa điểm này, học sinh thì không.
+7|<b>Cả hai người dùng đều đã đăng nhập. Vì sao yêu cầu của họ được xử lý khác nhau?</b>
+8|Khám phá ý chính · Bạn là ai và bạn được làm gì?
+9|Trong §0§bài 5.1§1§, trường kiểm tra rằng bạn thực sự là bạn. Đó là <b>xác thực</b>. Trong §2§bài 5.2§3§, trường ghi nhớ lần đăng nhập qua một phiên. Chỉ riêng từng việc này không cho trường biết bạn có được sửa điểm không.
+10|<b>Phân quyền (Authorization)</b> là quyết định tài khoản đã được nhận diện có được thực hiện hành động trên thông tin hoặc dịch vụ cụ thể không. Một <b>quyền (permission)</b> là quy tắc cho phép thực hiện hành động, chẳng hạn đọc hoặc sửa điểm.
+11|Xác thực trả lời §0§Bạn là ai?§1§ Phân quyền trả lời §2§Bạn có được phép làm việc này không?§3§ Ta đã gặp sự khác biệt này ở §4§bài 1.6§5§.
+12|Vì sao tài khoản có vai trò?
+13|Hãy hình dung trường có 1.000 học sinh và 100 giáo viên. Cấp từng quyền giống nhau cho từng người sẽ khó quản lý. Thay vào đó, trường có thể gom quyền vào một <b>vai trò (role)</b>. Mỗi tài khoản được gán một hoặc nhiều vai trò cần thiết.
+14|Ví dụ, trường tưởng tượng có các vai trò sau:
+15|<b>Student (Học sinh)</b> · Đọc điểm và thời khóa biểu của chính mình.
+16|<b>Teacher (Giáo viên)</b> · Đọc và cập nhật điểm các lớp mình dạy.
+17|<b>Administrator (Quản trị viên)</b> · Tạo tài khoản và gán vai trò. Vai trò này không tự động bao gồm quyền sửa điểm.
+18|Đây là <b>kiểm soát truy cập dựa trên vai trò (Role-Based Access Control, RBAC)</b>: tài khoản nhận quyền qua các vai trò được gán, thay vì được gán từng quyền riêng biệt. Vai trò là một nhóm quyền, không phải danh tính hay phiên.
+19|Học sinh có được đọc điểm của học sinh khác không?
+20|Bạn và bạn cùng lớp đều là học sinh, tức là có cùng vai trò. Nhưng bạn có nên được mở điểm Toán của bạn ấy không?
+21|Không. Trường còn phải kiểm tra <b>điểm của học sinh nào</b> được yêu cầu. Học sinh chỉ đọc điểm của mình; giáo viên chỉ sửa điểm trong các lớp được giao. Quy tắc bổ sung này giới hạn phạm vi của quyền: quyền áp dụng ở đâu và đối với thông tin nào.
+22|Chỉ cấp cho mỗi tài khoản quyền cần thiết là nguyên tắc <b>đặc quyền tối thiểu (least privilege)</b>. Nếu không tìm thấy quy tắc cho phép yêu cầu, mặc định an toàn là từ chối.
+23|Kỹ sư · Theo dõi yêu cầu qua máy chủ trường
+24|Máy chủ quyết định thế nào?
+25|Bạn còn nhớ mã phiên §0§ ở bài trước không? Trình duyệt gửi lại mã trong cookie khi gửi yêu cầu. Máy chủ thực hiện các bước giống nhau dù yêu cầu đến từ website hay máy khách khác.
+26|<b>Kiểm tra phiên.</b> Tra mã phiên và tìm tài khoản đã đăng nhập. Nếu thiếu hoặc hết hạn, yêu cầu người dùng đăng nhập lại.
+27|<b>Tìm vai trò của tài khoản.</b> Tra tài khoản trên máy chủ để tìm vai trò được gán, chẳng hạn học sinh hoặc giáo viên.
+28|<b>Kiểm tra hành động và phạm vi yêu cầu.</b> Tài khoản có quyền sửa điểm Toán cụ thể này không?
+29|<b>Đưa ra quyết định.</b> Nếu quy tắc cho phép, thực hiện thay đổi và trả về thành công. Nếu không, từ chối yêu cầu mà không thay đổi điểm.
+30|Phản hồi HTTP cho biết gì?
+31|Trong ví dụ trường học, các phản hồi sau biểu thị những kết quả khác nhau:
+32|§0§ · Không tìm thấy phiên đăng nhập hợp lệ. Bạn cần xác thực.
+33|§0§ · Bạn có phiên hợp lệ nhưng trường không cho phép hành động này.
+34|§0§ · Hành động được cho phép và đã hoàn thành thành công.
+35|Ẩn nút Edit (Sửa) có đủ không?
+36|Trường có thể ẩn nút Edit đối với học sinh để trang dễ sử dụng. Nhưng như đã thấy ở §0§bài 1.5§1§, trình duyệt nằm ngoài ranh giới tin cậy của máy chủ. Ai đó vẫn có thể gửi yêu cầu HTTP trực tiếp đến máy chủ mà không bấm nút đó.
+37|Máy chủ phải kiểm tra phân quyền ở mọi yêu cầu liên quan. Không được tin vai trò hoặc mã tài khoản chỉ vì trình duyệt gửi tới. Máy chủ phải nhận diện tài khoản từ phiên hợp lệ và dùng thông tin đáng tin cậy phía máy chủ để áp dụng quy tắc.
+38|<b>Hãy nhớ:</b> Xác thực chứng minh danh tính. Phiên ghi nhớ danh tính. Phân quyền quyết định tài khoản được làm gì.
+39|Thực hành Terminal · School Server Phần 2 — Kiểm tra quyền tài khoản
+40|School Server Lab · Phần 2
+41|Hãy tiếp tục §0§School Server Lab từ bài 5.2§1§. Andy và giáo viên đều đăng nhập, gửi yêu cầu và quan sát máy chủ trường cho phép gì. Cơ chế phiên và cookie giữ nguyên. Ta mở rộng máy chủ Python để kiểm tra vai trò tài khoản, hành động được yêu cầu và điểm của ai là đối tượng của yêu cầu.
+42|<b>Bạn cần:</b> macOS Terminal, Python 3 và curl. Như trước, Terminal 1 chạy máy chủ, Terminal 2 đại diện trình duyệt. Nếu không thể chạy Python 3, hãy theo dõi các kết quả ví dụ.
+43|<b>Chỉ dùng để học:</b> Chạy máy chủ trường giả định trên máy tính của bạn tại §0§, không phải §1§ thật. Nó cố ý mô phỏng đăng nhập không mật khẩu, dùng HTTP cục bộ và mã phiên thực hành có thể đoán. Đây không phải hệ thống đăng nhập an toàn. Chỉ dùng các tài khoản và điểm giả định ở đây; không bao giờ đưa máy chủ thực hành ra mạng hoặc dùng thông tin đăng nhập thật.
+44|Trường ghi nhớ điều gì?
+45|Hãy tưởng tượng Andy đăng nhập trước, rồi đến giáo viên. Đọc ba thẻ như hướng dẫn nhanh về thông tin Python giữ trong bộ nhớ.
+46|Sau hai lần đăng nhập, phiên A123 nhận diện Andy, A124 nhận diện Teacher. Các tài khoản chứa vai trò và phân công. Permissions liệt kê hành động theo vai trò.
+47|<b>Xanh bạc hà · Tái sử dụng từ 5.2</b> Một dictionary ghép khóa với giá trị, giống tên bên cạnh số điện thoại. Trong dictionary phiên, số vé là khóa. Python gọi số vé là §0§.
+48|Sau khi Andy đăng nhập, tra §0§ nhận được §1§. Cookie mang số vé.
+49|<b>Màu vàng · Mới trong 5.3</b> Dùng tên tài khoản tìm bản ghi, rồi đọc vai trò. Với Andy, kết quả là §0§.
+50|Mỗi vai trò có tập hợp hành động được phép. Tài khoản giáo viên còn liệt kê học sinh được phân công cho giáo viên đó. Trong ví dụ, chỉ Andy có trong danh sách.
+51|Máy chủ quyết định như thế nào?
+52|Theo dõi yêu cầu đối với điểm Toán đang tồn tại với giá trị điểm hợp lệ. Phép kiểm tra đầu tiên diễn ra trong §0§. Hai phép kiểm tra màu vàng diễn ra trong §1§.
+53|Với yêu cầu điểm hợp lệ, thiếu phiên cho 401. Hành động bị từ chối hoặc học sinh ngoài phạm vi cho 403. Đọc hay cập nhật thành công cho 200.
+54|<b>Ai đang yêu cầu?</b> Máy chủ đọc mã phiên từ cookie và tra cứu. Nếu không tìm được ai, máy chủ trả lời 401 và dừng.
+55|<b>Điểm của ai?</b> Trong mã bên dưới, §0§ là người yêu cầu, §1§ là đọc hoặc cập nhật, §2§ là tên người có điểm được yêu cầu. Đọc §3§ như “dừng và nói không”.
+56|Đầu tiên, kiểm tra hành động. Vai trò không được nhận biết nhận một tập quyền rỗng. Sau đó kiểm tra học sinh. Với học sinh, §0§ hỏi hai tên có khớp không. Với giáo viên, §1§ hỏi học sinh có trong danh sách của giáo viên không.
+57|Andy thử đọc điểm của Mia thì vượt qua kiểm tra hành động. Hai tên khác nhau nên phép kiểm tra thứ hai thất bại. Nếu một trong hai kiểm tra thất bại, §0§ gửi 403.
+58|Theo dõi chiếc vé màu vàng
+59|Đọc trang từ trên xuống. Hai bên tham gia nằm ngang ở trên cùng. Mỗi vòng lặp nhỏ bên phải biểu thị công việc máy chủ thực hiện bên trong.
+60|Đọc từ trên xuống. Máy tính yêu cầu cập nhật với A123. Máy chủ tìm Andy, kiểm tra vai trò học sinh và từ chối cập nhật với 403. Điểm vẫn là 9/10.
+61|Yêu cầu cập nhật của Andy dừng ở kiểm tra hành động. Bây giờ tưởng tượng cùng yêu cầu với vé của giáo viên A124. Giáo viên được sửa điểm và Andy trong danh sách. Sau khi kiểm tra 10 là điểm hợp lệ, Python lưu thay đổi.
+62|<b>Màu xám · Python hỗ trợ</b> Khi máy chủ đã có kết quả, dòng này gửi trạng thái HTTP cho máy tính. Bạn có thể bỏ qua chi tiết gửi tiêu đề và định dạng văn bản khi đọc lần đầu.
+63|Bước 1 · Chuẩn bị máy chủ trường mở rộng (Terminal 1)
+64|Nếu máy chủ ở mục 5.2 ban đầu vẫn đang chạy, nhấn §0§ + §1§ trong cửa sổ Terminal của nó trước. Dùng thư mục tạm mới để bài tập ban đầu không bị thay đổi.
+65|Terminal 1 · Tạo thư mục thực hành mới
+66|Nếu lệnh tạo thư mục thất bại, hãy dừng. Nếu thành công, sao chép toàn bộ khối tiếp theo, gồm cả hai dòng chứa §0§. Nó tạo §1§ mở rộng rồi chạy. Chú thích SAME và NEW chỉ rõ phần nào được tái sử dụng và phần nào thay đổi.
+67|Mở toàn bộ mã máy chủ · Sao chép vào Terminal 1
+68|Terminal 1 · Sao chép toàn bộ khối mở rộng máy chủ
+69|Terminal 1 · Thông báo khởi động dự kiến
+70|Giữ Terminal 1 chạy. Nó hiện nhật ký mỗi khi yêu cầu đến. Nếu cổng 8765 đã được dùng, chỉ dừng máy chủ thực hành trước đó của chính bạn rồi thử lại. Không dừng dịch vụ không liên quan.
+71|Kỹ sư · Có gì thay đổi so với 5.2?
+72|<b>Giữ nguyên:</b> §0§ vẫn ánh xạ từng mã phiên tới một tài khoản. §1§ đọc mã từ cookie trình duyệt, §2§ gửi phản hồi và đăng xuất xóa phiên.
+73|<b>Mới:</b> §0§ gồm Andy và Mia (đều là học sinh) và Teacher (chỉ phụ trách Andy). §1§ gom các hành động mỗi vai trò được làm: học sinh được đọc, giáo viên được đọc và cập nhật. §2§ kiểm tra quyền cùng phạm vi. §3§ gọi phép kiểm tra đó trước khi đọc hay sửa điểm.
+74|<b>Đường dẫn yêu cầu mới:</b> §0§ trỏ đến điểm Toán của Andy. GET yêu cầu đọc điểm; POST tới cùng đường dẫn yêu cầu cập nhật. Đường dẫn §1§ và §2§ ban đầu vẫn hoạt động để học sinh đã đăng nhập xem điểm của mình.
+75|Bây giờ ta gửi biểu mẫu nhỏ khi đăng nhập hoặc cập nhật điểm. §0§ là công cụ Python đọc dữ liệu biểu mẫu như §1§ và §2§. Tên người dùng thử nghiệm được chọn chỉ mô phỏng kiểm tra danh tính; các phép kiểm tra quyền tiếp theo sử dụng bản ghi phiên và tài khoản của máy chủ.
+76|Bước 2 · Yêu cầu điểm trước khi đăng nhập (Terminal 2)
+77|Mở cửa sổ Terminal mới. Tạo thư mục tạm khác cho tệp cookie máy khách. Đặt §0§, tên ngắn cho địa chỉ máy chủ cục bộ, để không phải gõ toàn bộ địa chỉ mỗi lần. Chạy từng lệnh trong cùng cửa sổ Terminal 2. Dấu phần trăm trong ví dụ là dấu nhắc Terminal; đừng gõ nó. Kết quả dưới đây chỉ hiện những dòng phản hồi quan trọng.
+78|Terminal 2 · Chuẩn bị máy khách
+79|Nếu việc tạo thư mục thất bại, dừng trước khi tạo tệp cookie. Yêu cầu điểm không kèm cookie.
+80|Terminal 2 · Không có cookie
+81|Máy chủ không có mã phiên hợp lệ cho yêu cầu. Nó không nhận diện được người dùng nên trả 401.
+82|Bước 3 · Đăng nhập với Andy và đọc điểm của bạn (Terminal 2)
+83|Chỉ trong bài thực hành này, §0§ yêu cầu máy chủ mô phỏng đăng nhập thành công với Andy. Trong curl, §1§ gửi dữ liệu biểu mẫu và tạo yêu cầu POST; §2§ lưu cookie trả về vào tệp riêng của Andy.
+84|Terminal 2 · Đăng nhập với vai trò học sinh
+85|Terminal 2 · Đọc điểm Toán của Andy
+86|Với §0§, curl tải và gửi cookie phiên của Andy. Máy chủ tìm tài khoản Andy. Vai trò học sinh cho phép đọc, và điểm thuộc Andy. Cả hai phép kiểm tra thành công.
+87|Bước 4 · Thử sửa điểm của chính bạn (Terminal 2)
+88|Bây giờ yêu cầu trường cập nhật chính điểm đó. Dữ liệu §0§ khiến đây là yêu cầu POST. Dùng cùng cookie trước đó.
+89|Terminal 2 · Học sinh yêu cầu cập nhật
+90|Terminal 2 · Kiểm tra điểm có thực sự thay đổi không
+91|Andy vẫn đăng nhập, nhưng học sinh không có quyền cập nhật. Máy chủ đã từ chối yêu cầu trước khi sửa dữ liệu. Điểm vẫn là 9/10.
+92|Bước 5 · Thử đọc điểm của Mia (Terminal 2)
+93|Mia có cùng vai trò với Andy. Chỉ đổi đối tượng trong đường dẫn từ §0§ thành §1§. Giữ nguyên cookie Andy.
+94|Terminal 2 · Học sinh yêu cầu điểm của học sinh khác
+95|Lần này vai trò Andy cho phép đọc, nhưng đọc điểm của §0§Mia§1§ nằm ngoài phạm vi của Andy. Kiểm tra hành động thành công nhưng kiểm tra phạm vi thất bại. Chỉ vai trò là chưa đủ.
+96|Bước 6 · Đăng nhập với giáo viên và cập nhật điểm Andy (Terminal 2)
+97|Mô phỏng đăng nhập giáo viên và lưu cookie vào tệp khác. Không thay thế cookie của Andy. Trên máy chủ mới, hai lần đăng nhập đầu nhận A123 và A124; những lần sau có thể nhận mã khác.
+98|Terminal 2 · Đăng nhập với vai trò giáo viên
+99|Terminal 2 · Giáo viên yêu cầu cùng một cập nhật
+100|Đường dẫn yêu cầu và điểm giống hệt yêu cầu cập nhật bị từ chối ở Bước 4. Chỉ cookie phiên thay đổi. Máy chủ nhận biết giáo viên, vai trò được cập nhật và danh sách học sinh được giao có Andy. Lần này thay đổi được phép.
+101|Bước 7 · Quay lại Andy và xác nhận thay đổi (Terminal 2)
+102|Dùng lại cookie học sinh ban đầu để đọc điểm Andy. Không cần đăng nhập lại vì cả hai phiên vẫn lưu trên máy chủ trường.
+103|Terminal 2 · Đọc bằng phiên học sinh ban đầu
+104|Andy có thể đọc điểm mới nhưng vẫn không được cập nhật. Giáo viên đã sửa điểm dùng chung lưu trên máy chủ, không sửa cookie của học sinh.
+105|Máy chủ trường đã làm gì?
+106|<b>401</b> · Không có phiên hợp lệ. Máy chủ cần biết bạn là ai.
+107|<b>403</b> · Có phiên hợp lệ, nhưng hành động hoặc học sinh là đối tượng không được phép.
+108|<b>200</b> · Phiên hợp lệ, phép kiểm tra quyền và phạm vi thành công, hành động đã thực hiện thành công.
+109|Để so sánh thêm, thử cookie giáo viên với điểm Mia. Giáo viên này chỉ được giao Andy, nên máy chủ trả 403 dù vai trò giáo viên cho phép đọc điểm.
+110|Terminal 2 · Quyền truy cập của giáo viên cũng có phạm vi
+111|Khi hoàn tất, nhấn §0§ + §1§ trong Terminal 1 để dừng máy chủ thực hành. Điểm và phiên được giữ trong bộ nhớ, nên khởi động lại sẽ đặt lại thí nghiệm. Có thể bỏ các tệp cookie giả định cũ.
+112|<b>Điều cần nhớ:</b> Cookie cung cấp mã phiên cho máy chủ. Phiên nhận diện tài khoản. Máy chủ sau đó kiểm tra vai trò tài khoản và tài nguyên đích trước khi thực hiện từng yêu cầu.
+113|Ứng dụng khác có thể dùng tài khoản trường của tôi không?
+114|Nếu ứng dụng thời khóa biểu muốn đọc thời khóa biểu của trường mà không hỏi mật khẩu trường thì sao? Hoặc bạn muốn đăng nhập ứng dụng thời khóa biểu bằng tài khoản trường hiện có?

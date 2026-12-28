@@ -1,0 +1,44 @@
+0|7.2 / EXPLORER
+1|Network segmentation and zero trust
+2|Which doors should the photo gallery open?
+3|Andy opens a class photo and checks his exam room on the same school website. Behind that page, two services do different jobs. If someone takes control of the gallery, what stops them from reaching the exam database?
+4|Think of the school building. A visitor who passes the front gate can still find the exam office locked. A firewall at the edge of the school network checks traffic crossing that edge. Traffic between two internal servers may never pass through it.
+5|Four school network zones. School web routes requests to Exam App or Photo Gallery. The gallery can reach photo storage but is blocked from the exam database. The exam reader can read the timetable. Admin access is separate.
+6|Follow the red line first. Then ask why the yellow check is still needed on the other route.
+7|Reveal the idea
+8|Where can a request go?
+9|<b>Network segmentation</b> divides a network into zones and controls traffic between them. Here the public zone receives web requests, the application zone runs services, the data zone holds records and the admin zone keeps maintenance access separate.
+10|A <b>zone</b> groups systems. A <b>trust boundary</b> is a point where the rules or assumptions change and a check is needed. The two apps share a zone, so a rule allowing that entire zone to reach the exam database would be too broad. The school also restricts connections by service.
+11|What does the yellow check do?
+12|<b>Zero trust</b> means that being inside the school network gives no automatic right to access a resource. The school verifies which service is calling and checks what it may do. A service identity is like a staff badge for software. The name printed on the badge alone proves nothing.
+13|For Andy’s lookup, the app uses the identity §0§. The database lets it read the timetable and denies access to scores. This is <b>least privilege</b> — give each service just enough access for its job. The app still checks which timetable Andy may see.
+14|Investigator · What if a server is compromised?
+15|Assume the school enforces the rules in the picture. For each incident, predict which data is still at risk before opening the answer.
+16|1 · Someone controls the gallery. Can they read exam scores?
+17|The direct database connection is blocked. Photos the gallery can access are still at risk. The red line shows how the school limits the <b>blast radius</b>, the damage one incident can cause.
+18|2 · Someone controls the exam reader. Is the timetable safe?
+19|The allowed connection still works. Someone using that identity could read any timetable records it can reach, even if the app normally shows Andy just his own. Database permissions still block score access and timetable changes, provided the service has no stronger credentials. A separate teacher service would need its own narrowly limited update rights.
+20|Engineer · Which connections should we allow?
+21|Start with <b>deny by default</b>. Allow only the connections the school needs. These are the main routes for Andy’s two requests.
+22|From
+23|To
+24|Service or rule
+25|Browser
+26|School web
+27|HTTPS on port 443
+28|School web
+29|Exam App or Gallery
+30|HTTPS to the matching service API
+31|Exam App
+32|Exam database
+33|Database port only. Verify the reader and allow timetable reads.
+34|Gallery
+35|Photo storage
+36|Storage API for school photos only
+37|Gallery
+38|Exam database
+39|Block connection
+40|A network rule can restrict the destination and port. The receiving service can verify a caller’s identity using a certificate. Database permissions decide which records that identity can read or change. Maintenance uses a separate admin sign-in.
+41|<b>What should trigger an alert?</b> If the gallery repeatedly tries to reach the exam database, record the time, source, destination and decision. Alert the school team to check for a configuration mistake or a compromised service. Keep credentials out of logs.
+42|What if both apps run on the same computer?
+43|The network rules control connections. What keeps the gallery from opening the exam app’s files on that computer?

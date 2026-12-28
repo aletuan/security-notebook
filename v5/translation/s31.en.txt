@@ -1,0 +1,45 @@
+0|3.1 / EXPLORER
+1|Users and groups · Who can open the door?
+2|Why does a computer need accounts?
+3|Imagine two students sharing one computer. Both should be able to read the class timetable, but each wants to keep a private diary. How can the computer tell whose diary to open?
+4|Reveal the idea
+5|A <b>user account</b> gives a person or a program an identity the operating system can recognise. If both students use the same account, rules based on that account alone cannot tell them apart. Separate accounts let the system apply different rules to each student.
+6|Why have groups too?
+7|A <b>group</b> is a named collection of accounts. A student can belong to several groups, such as Class 7 and the school band. Without groups, a teacher could still grant access to each musician individually. But every time someone joined, the teacher might have to update dozens of music files.
+8|Instead, the teacher can let the band group read the music. Adding a student to the group then gives them access wherever that rule applies. The group tells the system who belongs together. The rule says what those members may do.
+9|How does the system decide?
+10|<b>Authentication</b> checks a claim about identity. When you sign in, a password can help prove that you control the account. <b>Authorisation</b> answers a separate question each time access is requested. May this account do this particular thing to this particular resource?
+11|A <b>resource</b> is something the system protects, such as a file. A <b>permission</b> allows an action on it, such as reading or editing. When an app asks to open a file, the operating system checks the identity and groups the app is running under against the access rules that apply.
+12|Suppose the band can read a song and only the teacher can edit it. A band member can open the song, but saving a change to the original file is denied. The account and file stayed the same. Only the requested action changed.
+13|Investigator · School badges and Terminal identities
+14|Try the same idea with a school badge
+15|Andy taps his school badge. The staff room opens. At the storeroom, the same badge gets a red light. The reader recognised Andy both times. Why did only one door open?
+16|The staff room admits members of the staff group. The storeroom admits the delivery team. Andy belongs to staff, but he isn’t on the delivery team. His badge identifies him. Each door has its own rule about who may enter.
+17|Which identity is Terminal using?
+18|On macOS, a user ID (UID) identifies an account and a group ID (GID) identifies a group. Look for both in the output below. The command shows the identity and group memberships in use. To decide whether you can edit a particular file, you also need its access rules.
+19|Open Terminal on a Mac, type §0§ and press Return. The % sign is the prompt. Type only §1§.
+20|<b>Sample Terminal window</b> · Shortened output from Andy’s Mac.
+21|<b>uid=501(andy)</b> means the account name is andy and its numeric user ID is 501 on this Mac.
+22|<b>gid=20(staff)</b> identifies the primary group, staff. The number 20 identifies a group. It says nothing about how much access Andy has.
+23|<b>groups</b> lists group memberships. Andy also belongs to admin, whose group ID is 80. Your names and numbers may differ. The dots stand for entries left out here.
+24|Is Andy root?
+25|No. Look at the user ID. Andy’s is 501. The special account called root has UID 0. On a Mac, an administrator can usually authorise a particular task to run as root. Simply opening Terminal as Andy still gives you Andy’s identity.
+26|Engineer · How the kernel checks access
+27|How does the operating system decide whether to open a file?
+28|Andy opens a text editor. A running instance of a program is called a <b>process</b>. When Andy selects a file, the editor’s process asks the <b>kernel</b>, the core of the operating system, to open it for reading.
+29|In this simplified example, the kernel checks three things. Which user and groups does the process represent? Who owns the file, and which group and permissions are assigned to it? What action is the process requesting?
+30|Imagine a school computer where Andy’s editor runs with UID 501 and belongs to the staff group (GID 20). The file §0§ belongs to the cook (UID 502). Its assigned group is staff. The owner can read and write, group members can only read, and everyone else has no access. Assume no other restrictions apply.
+31|<b>Open for reading — allowed.</b> Andy’s UID differs from the owner’s, but the process belongs to the file’s group. The group has permission to read the menu.
+32|<b>Open for writing — denied.</b> The same process asks to write to the same file. The group has no write permission, so the kernel refuses. Only the requested action changed.
+33|Can a program have its own account?
+34|Imagine a delivery robot with a school badge of its own. Its badge opens the storeroom. It cannot open the staff room. The robot represents a program that works automatically, and its badge represents a <b>service account</b>.
+35|Now suppose the school wants to show the lunch menu on its website even when Andy is logged out. The school can run the web service under a dedicated account called §0§. The service is the program doing the work. The account supplies the identity its process uses when it asks the kernel to open a file.
+36|Would the new account automatically have access to §0§? No. Under the rules above, an account outside staff has no access. The school could add a rule granting §1§ permission to read just that file, without giving it access to other staff documents.
+37|The kernel checks the service’s request using its own identity and permissions. The service can display the menu but cannot change it or read private student records. Giving a service only the access it needs to do its job is called <b>least privilege</b>.
+38|Check your understanding
+39|Andy joins the delivery team. Once his membership takes effect, can he open the storeroom? Does his UID change?
+40|Yes, the door now admits him under the delivery team rule. His UID stays 501. The group membership changed. His identity stayed the same.
+41|From identity to isolation
+42|We’ve seen how the operating system uses a process’s identity and a file’s permissions to decide whether the process can open that file. What about information a program is using in memory?
+43|Imagine your browser and your password manager are both running under your account. They share the same user ID. Does that mean the browser can read a password held in the password manager’s private memory?
+44|What keeps the two programs’ memory separate? We’ll explore that question in Lesson 3.2, <b>Processes and memory isolation</b>.

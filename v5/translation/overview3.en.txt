@@ -1,0 +1,7 @@
+0|MODULE 3 / OVERVIEW
+1|Operating system security
+2|Can a game open my exam file?
+3|Andy plays a game on a shared school laptop. His exam file is on the same laptop. What decides whether the game can read it?
+4|Operating system security
+5|The operating system manages programs, memory and files. It checks what a program may use. A game running with Andy’s permissions might be able to read his files.
+6|We’ll start with user accounts and groups, then see how the system separates programs and controls access to files.

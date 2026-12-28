@@ -1,0 +1,7 @@
+0|MODULE 3 / TỔNG QUAN
+1|An ninh hệ điều hành
+2|Trò chơi có thể mở tệp đề thi của mình không?
+3|Andy chơi trò chơi trên máy tính xách tay dùng chung của trường. Tệp đề thi của Andy cũng nằm trên máy đó. Điều gì quyết định trò chơi có được đọc tệp ấy hay không?
+4|An ninh hệ điều hành
+5|Hệ điều hành quản lý chương trình, bộ nhớ và tệp. Nó kiểm tra những gì một chương trình được phép sử dụng. Trò chơi chạy với quyền của Andy có thể đọc được các tệp của Andy.
+6|Chúng ta sẽ bắt đầu với tài khoản người dùng và nhóm, sau đó tìm hiểu cách hệ điều hành tách biệt các chương trình và kiểm soát quyền truy cập tệp.

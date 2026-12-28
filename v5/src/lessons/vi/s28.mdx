@@ -1,0 +1,18 @@
+<div class="migrated">
+<small>2.8 / KHÁM PHÁ</small>
+<h2>Ngăn xếp mạng · Mọi thứ kết hợp thế nào?</h2>
+<p>Tôi nhập https://harvard.edu vào trình duyệt ở Hà Nội. Một địa chỉ ngắn khởi động nhiều công việc. Bốn lớp của mô hình TCP/IP chia các công việc đó.</p>
+<div class={"prompt"}><strong>Laptop dùng Wi-Fi. Máy chủ trong hình dùng Ethernet. Làm sao chúng hiểu nhau?</strong></div>
+<p>Trước tiên trình duyệt cần địa chỉ IP của harvard.edu. Nếu không có câu trả lời lưu sẵn, nó dùng DNS tìm địa chỉ. Trong ví dụ, trình duyệt mở TCP tới cổng 443 và thiết lập TLS trước khi gửi HTTP.</p>
+<h3>Đi xuống laptop, qua mạng, đi lên máy chủ</h3>
+<img loading={"lazy"} decoding={"async"} style={"display:block;width:100%;height:auto;max-width:680px;margin:14px auto"} alt={"My laptop in Hanoi sends a TLS-protected HTTP request over TCP port 443, IP and Wi-Fi. Routers forward packets and a firewall allows this connection. The harvard.edu endpoint receives the packets over Ethernet and processes the layers in reverse."} src={"/art/m12-132987466334.webp"} width={"1448"} height={"1086"} />
+<details><summary>Khám phá ý chính</summary><p>Wi-Fi chỉ cần đưa dữ liệu của tôi tới điểm truy cập cục bộ. Mỗi liên kết có thể dùng công nghệ riêng. IP cho phép gói tin đi qua các liên kết khác nhau.</p></details>
+<h3>Mỗi lớp làm gì?</h3>
+<p><b>Application · Ứng dụng.</b> Trình duyệt hỏi trang bằng HTTP. TLS bảo vệ yêu cầu. DNS cũng thuộc đây, nhưng tra cứu là một cuộc trao đổi riêng.</p>
+<p><b>Transport · Vận chuyển.</b> TCP chuyển byte đúng thứ tự. Cổng đích giúp máy chủ đưa chúng tới đúng dịch vụ.</p>
+<p><b>Internet.</b> IP mang địa chỉ đích. Mỗi router chọn hop tiếp theo. Tường lửa trên đường kiểm tra lưu lượng có được phép không.</p>
+<p><b>Network access · Truy cập mạng.</b> Wi-Fi mang gói qua liên kết đầu. Tại mỗi router, gói nhận vỏ bọc cục bộ mới gọi là frame cho liên kết kế tiếp.</p>
+<p>Ở đầu kia, TCP sắp byte đúng thứ tự. TLS xác minh và giải mã dữ liệu, dịch vụ web đọc yêu cầu. Phản hồi đi xuống ngăn xếp máy chủ và đi lên ngăn xếp của tôi. Đường về có thể khác.</p>
+<details><summary>Điều tra · Tôi nhận 404. Mạng có hỏng không?</summary><p>HTTP 404 nghĩa là dịch vụ web đã trả lời. Kết nối hoạt động đủ để mang phản hồi. Tôi sẽ kiểm tra địa chỉ trang trước.</p></details>
+<details><summary>Kỹ sư · UDP nằm ở đâu?</summary><p>UDP và TCP đều ở lớp vận chuyển. Truy vấn DNS truyền thống thường dùng UDP. HTTP/3 dùng QUIC qua UDP. Hình cho thấy một kết nối HTTPS có thể dùng TCP, với thiết bị mạng và quy tắc tường lửa minh họa.</p></details>
+</div>

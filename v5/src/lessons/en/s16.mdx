@@ -1,0 +1,9 @@
+<div class="migrated">
+<small>1.6   /   EXPLORER</small>
+<h2>Who can edit the scoreboard?</h2>
+<p>You sign in to see the class scores. Only the coach can change them. A score must be a whole number from 0 to 10.</p>
+<div class={"prompt"}><strong>Does signing in let you give yourself a 10?</strong></div>
+<details><summary>Reveal the idea</summary><p>Signing in checks who you are. That is authentication. Checking whether you may edit is authorization. Checking whether the score makes sense is validation.</p></details>
+<details><summary>Investigator · Try it yourself</summary><p>A student submits 8. A coach submits 80. Should either update go through? Explain each decision.</p><details><summary>Check your reasoning</summary><p>Neither. The student lacks permission. The coach has permission but 80 is outside the allowed range.</p></details></details>
+<details><summary>Engineer · Transfer rules, safe errors and logs</summary><h2>Should this transfer go through?</h2> <p>Imagine a customer signs in and requests a $100 transfer from an account they can view but cannot take money from.</p> <section><div><b>Authentication</b>Who signed in?</div><div><b>Authorization</b>May this person move money out?</div><div><b>Validation</b>Are the amount, currency and destination valid?</div></section> <p>Authorization stops this transfer. A valid amount and a successful login do not grant permission. Separately, check business rules such as the cumulative daily limit.</p> <h3>Fail safely</h3><p>When permission cannot be confirmed, stop before moving money.</p> <div><b>Customer message</b>“We couldn’t authorize this transfer. No money was moved. Reference R42.”</div> <p><b>Internal log · A record for the support team</b>10:15 · Transfer denied · Debit permission missing · Request R42</p> <p>Use the reference to connect the report to the log. Leave out passwords, sign-in codes and full account numbers.</p> </details>
+</div>

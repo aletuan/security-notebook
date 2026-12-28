@@ -1,3 +1,3 @@
 import {defineConfig} from 'astro/config';
 import mdx from '@astrojs/mdx';
-export default defineConfig({integrations:[mdx()],build:{inlineStylesheets:'never'},devToolbar:{enabled:false}});
+export default defineConfig({markdown:{smartypants:false},integrations:[mdx({smartypants:false})],build:{inlineStylesheets:'never'},devToolbar:{enabled:false}});

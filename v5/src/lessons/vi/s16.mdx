@@ -1,0 +1,9 @@
+<div class="migrated">
+<small>1.6 / KHÁM PHÁ</small>
+<h2>Ai được sửa bảng điểm?</h2>
+<p>Bạn đăng nhập để xem điểm của lớp. Chỉ huấn luyện viên được sửa điểm. Điểm phải là số nguyên từ 0 đến 10.</p>
+<div class={"prompt"}><strong>Đăng nhập có cho phép bạn tự cho mình 10 điểm không?</strong></div>
+<details><summary>Khám phá ý chính</summary><p>Đăng nhập kiểm tra bạn là ai: xác thực (authentication). Kiểm tra bạn có được sửa không: phân quyền (authorization). Kiểm tra điểm có hợp lệ không: kiểm tra dữ liệu (validation).</p></details>
+<details><summary>Điều tra · Tự thử nhé</summary><p>Học sinh gửi điểm 8. Huấn luyện viên gửi điểm 80. Có cập nhật nào được chấp nhận không? Giải thích từng trường hợp.</p><details><summary>Kiểm tra suy luận</summary><p>Không trường hợp nào. Học sinh không có quyền. Huấn luyện viên có quyền nhưng 80 nằm ngoài khoảng cho phép.</p></details></details>
+<details><summary>Kỹ sư · Quy tắc chuyển tiền, lỗi an toàn và nhật ký</summary><h2>Có nên thực hiện giao dịch này không?</h2> <p>Giả sử khách đăng nhập, yêu cầu chuyển 100 USD từ tài khoản họ được xem nhưng không được rút tiền.</p> <section><div><b>Xác thực</b> Ai đã đăng nhập?</div><div><b>Phân quyền</b> Người này có được chuyển tiền ra không?</div><div><b>Kiểm tra dữ liệu</b> Số tiền, loại tiền và đích đến có hợp lệ không?</div></section> <p>Kiểm tra quyền chặn giao dịch này. Số tiền hợp lệ và đăng nhập thành công không tự cấp quyền. Cần kiểm tra riêng quy tắc nghiệp vụ như hạn mức cộng dồn trong ngày.</p> <h3>Thất bại an toàn</h3><p>Khi không xác nhận được quyền, hãy dừng trước khi chuyển tiền.</p> <div><b>Thông báo cho khách</b> “Chúng tôi không thể cấp phép giao dịch này. Tiền chưa được chuyển. Mã tham chiếu R42.”</div> <p><b>Nhật ký nội bộ · Bản ghi cho nhóm hỗ trợ</b>10:15 · Transfer denied · Debit permission missing · Request R42</p> <p>Dùng mã tham chiếu để nối báo cáo với nhật ký. Không ghi mật khẩu, mã đăng nhập và số tài khoản đầy đủ.</p> </details>
+</div>

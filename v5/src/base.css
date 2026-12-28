@@ -63,3 +63,26 @@ header nav{align-items:center;margin-bottom:18px;font-weight:650;font-size:14px}
  header nav .burger svg{display:block}
  header nav a:first-child{font-size:clamp(10px,3vw,12px)}
 }
+
+/* Module 1–2 use the original lesson markup, not the global card colors. */
+article .migrated{background:transparent;padding:0;border-radius:0;overflow-wrap:anywhere}
+.migrated img{display:block;height:auto;width:100%;max-width:560px;margin:20px auto;object-fit:contain}
+.migrated figure{max-width:none;margin:16px 0}
+.migrated figure img{margin:12px auto;max-width:100%}
+.migrated figcaption{font-size:14px;color:#365651}
+.migrated .prompt{background:#fff2d8}
+.migrated pre{max-width:100%;overflow:auto;white-space:pre;overflow-wrap:normal;box-sizing:border-box}
+.migrated code{overflow-wrap:anywhere}
+.migrated pre code{overflow-wrap:normal}
+.migrated section{margin:16px 0}
+.migrated details>div:not([style]){margin:8px 0}
+.migrated details>details:last-child{border-bottom:0}
+.migrated p>b{display:block}
+#map{max-height:calc(100dvh - 56px);overflow:auto}
+#map .map-top{display:flex;align-items:center;justify-content:space-between;background:none;padding:0}
+#map .map-module{border-bottom:1px solid #dae5e0;padding:10px 0}
+#map .map-module summary{font-weight:700}
+#map .map-module a{font-size:14px;margin-left:10px}
+#map .map-pending{font-size:14px;margin:10px 0;color:#536c69}
+#map .map-pending small{display:block;font-size:10px;letter-spacing:0;color:#687e79}
+@media(max-width:850px){aside#map:target{max-height:100dvh}#map .map-top .burger{padding:3px;line-height:1.5;font-size:14px}}

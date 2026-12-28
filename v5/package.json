@@ -1,6 +1,6 @@
 {
   "name": "security-notebook",
-  "version": "5.0.0-poc",
+  "version": "5.0.4-poc",
   "description": "",
   "main": "index.js",
   "scripts": {

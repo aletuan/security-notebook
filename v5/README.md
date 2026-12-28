@@ -1,47 +1,30 @@
-# Security Notebook V5 · Module 8
+# Security Notebook V5.0.4 PoC — Modules 1, 2 and 8
 
-Bản thử riêng cho phần tổng quan và bài 8.1–8.5. Giữ nguyên bản 4.71 để đối chiếu. Không cần backend.
+Bản review chuyển Module 1–2 từ V4.71 lên baseline V5.0.3. Chưa chuyển Module 3–7, chưa thay bản V4.71 public. Hai ngôn ngữ dùng cùng tài nguyên hình vẽ tiếng Anh, đã tách khỏi HTML từng bài. Mỗi bài là một MDX có tuyến riêng. Module 8 giữ nội dung và lab V5.0.3.
 
-## Xem trên máy
+## Xem ngay
+Mở Security-Notebook-V5.0.4-preview.html trong Chrome/Edge/Safari có JavaScript. Đây là bản đóng gói ngoại tuyến; không cần máy chủ. Mở course map bằng burger trên điện thoại. Trình duyệt lưu ngôn ngữ nếu được phép.
 
-Mở Module-8-V5-preview.html bằng trình duyệt có JavaScript. Bản này đóng gói cả hai ngôn ngữ để dùng ngoại tuyến. Kết quả đo hiệu năng chỉ áp dụng cho bản web tách trang.
-
-Nếu đã có Python 3, chạy lệnh sau trong thư mục đã giải nén. Mở http://127.0.0.1:4321/ và chọn ngôn ngữ ở góc phải. Có thể vào thẳng /vi/s81/ hoặc /en/s81/.
-
+Hoặc giải nén và chạy:
     python3 -m http.server 4321 --bind 127.0.0.1 --directory dist
 
+Vào http://127.0.0.1:4321/. Bản web tách trang mới là bản để đo hiệu năng.
+
 ## Phát triển
-
-Dùng Node 24 và npm. Chạy lần lượt
-
+Node 24 + npm:
     npm ci
     npm run dev
-
-Sau khi sửa, tạo lại trang và bản ngoại tuyến
-
     npm run build
     python3 offline.py
 
-- src/lessons/en và src/lessons/vi lưu MDX theo cùng ID. Duy trì cùng ID cho lab và điều hướng. Bản dịch cập nhật thủ công.
-- src/pages chứa bố cục dùng chung, điều hướng và lựa chọn ngôn ngữ. Trình duyệt lưu lựa chọn nếu được phép. Khi đổi ngôn ngữ, trang tương ứng mở lại với trạng thái lab ban đầu.
-- public/art chứa hình SVG chung. Biểu đồ tương tác dùng src/components/chart.svg. Giữ chữ bên trong hình bằng tiếng Anh.
-- src/labs và src/vi chứa mã lab tiếng Anh và tiếng Việt. PoC còn lặp logic giữa hai bản. Khi thay đổi hành vi cần kiểm thử cả hai.
-- dist chứa website đã build để chạy ở thư mục gốc của máy chủ. Nếu triển khai dưới đường dẫn con, cần cấu hình đường dẫn cơ sở cho tài nguyên và liên kết trước.
+- src/lessons/en và src/lessons/vi: MDX theo cùng ID, gồm intro, guide, overview1, s11–s16, overview2, s21–s28, overview8, s81–s85.
+- src/catalog.ts: danh mục dùng chung. Module 3–7 hiện là pending, không phải liên kết hỏng.
+- src/pages: bố cục, Course Map, chuyển ngôn ngữ.
+- public/art: SVG và WebP gốc dùng chung. Không nhúng ảnh vào từng trang web. Các hình giữ tiếng Anh.
+- src/labs và src/vi: lab Module 8 gốc.
+- offline.py: tạo bản HTML độc lập dùng chung một bản sao cho mỗi ảnh; mở từng bài trong iframe. Không dùng HTML này để đo performance web.
 
 ## Kiểm thử
+Sau khi build, chạy Python HTTP server cổng 8085, rồi node migration-test.mjs. Script kiểm tra 48 trang EN/VI ở 320/390/1280 px, hình ảnh, mobile menu và lab Module 8. Chạy node migration-offline-test.mjs để kiểm tra HTML ngoại tuyến. Các mẫu lệnh và output Terminal EN/VI của Module 2 được đối chiếu nguyên văn với V4.71.
 
-Trên Linux x64 với Python 3 và Node 24, chạy npm test sau khi build. Script dùng Chromium headless, cổng 8085 và hai độ rộng 390, 1280. Chạy node offline-test.mjs sau khi xuất HTML để thử chuyển trang, đổi ngôn ngữ và thanh trượt.
-
-Để đo lại bằng Lighthouse, đặt bản 4.71 gốc vào dist/baseline.html tạm thời, chạy máy chủ cục bộ tại cổng 8086 thay vì 4321, rồi chạy node bench.mjs. Xóa bản tham chiếu sau khi đo. Không dùng điểm Lighthouse của máy thử để dự đoán tốc độ trên thiết bị thật.
-
-## Kết quả thử nghiệm
-
-Lighthouse di động mô phỏng trên máy chủ Python nội bộ, không nén HTTP. Các lần đo sau khi sửa SVG.
-
-| Trang | Performance | Dữ liệu truyền | LCP mô phỏng |
-|---|---|---|---|
-| 4.71 nguyên cuốn | 25 | 8.318.878 byte | 41,3 giây |
-| 8.1 EN | 71, 94, 100 | 16.420 byte | 0,8 giây |
-| 8.1 VI | 95 | 17.519 byte | 0,8 giây |
-
-LCP là thời gian hiển thị phần tử nội dung lớn nhất trong vùng nhìn thấy. Mỗi trang chỉ tải tài nguyên cần khi mở. Bản gốc chứa cả cuốn, nên đây là so sánh chi phí mở ban đầu. Chưa chứng minh được mức 95 ổn định. Chưa thử Safari trên iPhone thật.
+Không tuyên bố điểm Lighthouse mới; chưa kiểm tra Safari/iPhone thật. Cần review bản dịch tiếng Việt trước khi merge. Các module 3–7 vẫn nằm trong notebook V4.71.

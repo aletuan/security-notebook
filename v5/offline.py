@@ -1,5 +1,6 @@
 """Build a self-contained review HTML; images are stored once for both languages."""
 import re,base64,json,pathlib,mimetypes
+from html.parser import HTMLParser
 P=pathlib.Path
 pages={}; arts={}
 def asset(p):return (P('dist')/p[1:]).read_bytes()
@@ -9,7 +10,16 @@ def art(m):
  return 'src="asset-placeholder:'+p+'"'
 for path in sorted(P('dist').glob('*/*/index.html')):
  s=path.read_text()
- s=re.sub(r'<link rel="stylesheet" href="(.*?)">',lambda m:'<style>'+asset(m[1]).decode()+'</style>',s)
+ def inline_css(m):
+  class Link(HTMLParser):
+   attrs={}
+   def handle_starttag(self,tag,attrs): self.attrs=dict(attrs)
+  link=Link();link.feed(m[0]);attrs=link.attrs
+  if 'stylesheet' not in attrs.get('rel','').split():return m[0]
+  return '<style>'+asset(attrs['href']).decode()+'</style>'
+ s=re.sub(r'<link\b[^>]*>',inline_css,s,flags=re.I)
+ assert '<style>' in s and '.notebook-header' in s, f'Missing notebook CSS: {path}'
+ assert not re.search(r'<link\b[^>]*rel=["\']stylesheet["\']',s,re.I), f'External stylesheet: {path}' 
  s=re.sub(r'src="(/art/[^"]+)"',art,s)
  s=re.sub(r'<script type="module" src="(.*?)"></script>',lambda m:'<script>'+asset(m[1]).decode()+'</script>',s)
  s=re.sub('href="(/(?:vi|en)/[^"]+)"',r'target="_parent" href="parent-placeholder#\1"',s)
@@ -25,7 +35,7 @@ for path in sorted(P('dist').glob('*/*/index.html')):
  pages['/'+str(path.parent.relative_to('dist'))+'/']=s
 assert len(pages)==104
 safe=lambda obj:json.dumps(obj,ensure_ascii=False).replace('</script>',r'<\/script>')
-P('Security-Notebook-V5.0.11-preview.html').write_text('''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Notebook V5.0.11</title><style>body{margin:0}iframe{border:0;width:100%;height:100dvh;display:block}</style><iframe title="Security Notebook"></iframe><script>
+P('Security-Notebook-V5.0.12-preview.html').write_text('''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Notebook V5.0.12</title><style>body{margin:0}iframe{border:0;width:100%;height:100dvh;display:block}</style><iframe title="Security Notebook"></iframe><script>
 const pages='''+safe(pages)+''';const arts='''+safe(arts)+''';
 function openPage(){let lang='vi';try{lang=localStorage.getItem('notebook.language')||lang}catch{}const [route,anchor]=location.hash.slice(1).split('#'),frame=document.querySelector('iframe');let page=pages[route]||pages['/'+lang+'/intro/']||pages['/vi/intro/'];page=page.replace(/asset-placeholder:(\/art\/[^"]+)/g,(_,p)=>arts[p]).replaceAll('parent-placeholder',location.href.split('#')[0]);frame.onload=()=>{if(anchor){let el=frame.contentDocument.getElementById(anchor);if(el)el.scrollIntoView()}};frame.srcdoc=page}
 window.onhashchange=openPage;openPage()

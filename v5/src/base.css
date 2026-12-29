@@ -96,3 +96,63 @@ img[data-art-bottom-pad="fffaf0"]{background-color:#fffaf0}
 img[data-art-bottom-pad="fef9eb"]{background-color:#fef9eb}
 img[data-art-bottom-pad="faf8ed"]{background-color:#faf8ed}
 img[data-art-bottom-pad="fbf4e4"]{background-color:#fbf4e4}
+
+/* V5.0.12: scope UI refinement to the shared shell and the learning guide.
+   Leave all lesson content, legacy illustration styles and lab controls alone. */
+.notebook-header{padding:24px 28px 25px}
+.notebook-header nav{gap:12px;margin-bottom:19px;flex-wrap:nowrap}
+.notebook-header .notebook-brand{font-size:14px;letter-spacing:.075em;font-weight:750;white-space:nowrap}
+.notebook-header #switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border:1px solid #427371;border-radius:8px;min-height:32px;box-sizing:border-box;white-space:nowrap}
+.notebook-header #switch:hover,.notebook-header .burger:hover{background:#205355}
+.notebook-header h1{margin:4px 0 5px;line-height:1.18;font-size:clamp(27px,4vw,36px)}
+.notebook-header .module-number{font-size:12px}
+.notebook-header .notebook-hint{font-size:15px;color:#d4ece5;margin:8px 0 0;line-height:1.45;max-width:64ch}
+#map{padding:24px 23px;overscroll-behavior:contain}
+#map .map-top{margin-bottom:9px}
+#map .map-top h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#127369;margin:0;line-height:1.5}
+#map .map-intro{display:grid;gap:3px;padding:0 0 11px;border-bottom:1px solid #dae5e0;margin-bottom:5px}
+#map .map-intro a{display:flex;align-items:center;gap:9px;margin:0;padding:8px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.35}
+#map .map-icon{flex:0 0 21px;color:#20695e;display:block}
+#map .map-module{padding:7px 0}
+#map .map-module summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:31px;font-size:14px;line-height:1.35;padding:4px 2px;box-sizing:border-box}
+#map .map-module summary::-webkit-details-marker{display:none}
+#map .map-module summary::before{content:"";display:block;width:6px;height:6px;border-right:1.7px solid #4c6b66;border-bottom:1.7px solid #4c6b66;transform:rotate(-45deg);flex:0 0 6px;margin-right:2px}
+#map .map-module[open] summary::before{transform:rotate(45deg)}
+#map .map-module-name{flex:1;min-width:0}
+#map .map-count{font-size:11px;font-weight:600;color:#55746e;flex:none;font-variant-numeric:tabular-nums}
+#map .map-module a{margin-left:29px;padding:6px 8px;text-decoration:none;line-height:1.4;border-radius:7px;overflow-wrap:anywhere}
+#map .map-module a:hover,#map .map-intro a:hover{background:#edf5f1;text-decoration:underline}
+#map a[aria-current]{background:#e1f4ec;color:#0b5146;font-weight:700;box-shadow:inset 3px 0 #4c9a87}
+#guide .guide-lead{color:#365651;margin:8px 0 18px}
+#guide .guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:0 0 20px;list-style:none}
+#guide .guide-step{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fcfdfb;border:1px solid #dbe7df;border-radius:13px;padding:15px;box-sizing:border-box;min-width:0;line-height:1.45}
+#guide .guide-art{display:block;width:116px;height:90px;max-width:100%;flex:none}
+#guide .guide-step-copy{display:block;min-width:0;overflow-wrap:normal}
+#guide .guide-step-number{color:#127369;font-weight:700;font-size:14px}
+#guide .guide-step strong{font-size:17px;color:#174542}
+#guide .guide-step-description{display:block;margin-top:6px;color:#365651;font-size:15px;font-weight:400}
+#guide .guide-safety{border-left:3px solid #d6b36a;background:#fff7e7;border-radius:7px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+#guide .guide-cta{display:inline-flex;align-items:center;gap:12px;background:#146657;color:#fff;padding:11px 17px;border-radius:9px;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box;margin-top:17px}
+#guide .guide-cta:hover{background:#0b4d43}
+@media(max-width:850px){
+ .notebook-header{padding:14px 5.55556% 20px}
+ .notebook-header nav{gap:4px;margin-bottom:13px}
+ .notebook-header .notebook-brand{font-size:clamp(10px,3.1vw,14px);letter-spacing:.035em}
+ .notebook-header #switch{min-height:44px;padding:5px 7px;gap:4px;font-size:12px;border-color:transparent}
+ .notebook-header #switch svg{width:15px;height:15px}
+ .notebook-header .burger{margin-right:-7px}
+ .notebook-header h1{font-size:clamp(25px,7vw,35px)}
+ .notebook-header .notebook-hint{font-size:14px}
+ aside#map:target,aside#map.open{box-sizing:border-box;padding:18px 18px 30px}
+ #map .map-top .burger{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px}
+ #map .map-intro a,#map .map-module a,#map .map-module summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+ #map .map-module a{padding:9px 8px}
+}
+@media(max-width:520px){
+ #guide .guide-steps{grid-template-columns:1fr;gap:10px}
+ #guide .guide-step{flex-direction:row;align-items:flex-start;gap:12px;padding:12px}
+ #guide .guide-art{width:clamp(72px,22vw,101px);height:auto}
+ #guide .guide-step strong{font-size:16px}
+ #guide .guide-step-description{font-size:14px}
+}
+@media(max-width:350px){.notebook-header #switch svg{display:none}}

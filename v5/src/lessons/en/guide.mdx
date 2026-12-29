@@ -1,7 +1,15 @@
+import GuideStep from "../../components/GuideStep.astro";
+
 <div class="migrated">
 <small>HOW TO USE THIS NOTEBOOK</small>
 <h2>How to use each lesson</h2>
-<ol style={"padding-left:1.5em"}> <li><p><strong>Explorer</strong> · Read the story. What do you think happened, and why?</p></li> <li><p><strong>Reveal the idea</strong> · Open this after you’ve made a guess. Compare your answer with the explanation and learn the name of the concept.</p></li> <li><p><strong>Investigator</strong> · Try the activity. Predict what will happen, then check the result. What clues support your answer?</p></li> <li><p><strong>Engineer</strong> · Curious about how it works? Open this optional example to explore the technical details.</p></li> </ol>
-<p>Use imaginary accounts. Keep real passwords and codes private.</p>
+<p class="guide-lead">Learn one idea at a time: think, discover, try and explore a little deeper.</p>
+<ol class="guide-steps">
+<GuideStep step={1} title="Explorer" description="Read the story. What do you think happened, and why?" />
+<GuideStep step={2} title="Reveal the idea" description="Open this after you’ve made a guess. Compare your answer with the explanation and learn the name of the concept." />
+<GuideStep step={3} title="Investigator" description="Try the activity. Predict what will happen, then check the result. What clues support your answer?" />
+<GuideStep step={4} title="Engineer" description="Curious about how it works? Open this optional example to explore the technical details." />
+</ol>
+<p class="guide-safety"><strong>Practise safely. </strong>Use imaginary accounts. Keep real passwords and codes private.</p>
 <details><summary>Teaching notes</summary><p>Before starting a new section, save the lesson and discussion, check the update, then share the current notebook link.</p><p>Start with a problem and a familiar comparison. Define each new term before using it, or link to its first explanation. Give an example, then let students try.</p><p>For a new tool, show how to open it, what to enter, how to read the result and what to do if it fails.</p></details>
 </div>

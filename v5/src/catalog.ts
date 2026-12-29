@@ -1,11 +1,13 @@
+export const module1LearningPath = [
+ {id:"s11", question:{en:"What are we protecting?",vi:"Chúng ta bảo vệ điều gì?"}, topic:{en:"Confidentiality, integrity and availability",vi:"Tính bí mật, toàn vẹn và sẵn sàng"}},
+ {id:"s12", question:{en:"What could cause harm?",vi:"Điều gì có thể gây hại?"}, topic:{en:"Threats, vulnerabilities, exposure and risk",vi:"Mối đe dọa, lỗ hổng, mức độ phơi lộ và rủi ro"}},
+ {id:"s13", question:{en:"How do we protect it?",vi:"Chúng ta bảo vệ bằng cách nào?"}, topic:{en:"Prevention, detection and recovery",vi:"Ngăn chặn, phát hiện và khôi phục"}},
+ {id:"s14", question:{en:"What if one layer of protection fails?",vi:"Nếu một lớp bảo vệ thất bại thì sao?"}, topic:{en:"Defense in depth",vi:"Phòng thủ nhiều lớp"}},
+ {id:"s15", question:{en:"Where should the system check?",vi:"Hệ thống cần kiểm tra ở đâu?"}, topic:{en:"Trust boundaries and server-side checks",vi:"Ranh giới tin cậy và kiểm tra phía máy chủ"}},
+ {id:"s16", question:{en:"What should the system check?",vi:"Hệ thống cần kiểm tra những gì?"}, topic:{en:"Authentication, authorization and data validation",vi:"Xác thực, phân quyền và kiểm tra tính hợp lệ của dữ liệu"}},
+] as const;
 export const modules = [
- {n:1,en:'Security fundamentals',vi:'Nền tảng an ninh',lessons:[
- ['Confidentiality, integrity and availability','Tính bí mật, toàn vẹn và sẵn sàng'],
- ['Threats, weaknesses, exposure and risk','Mối đe dọa, điểm yếu, phơi lộ và rủi ro'],
- ['Prevent, detect and recover','Ngăn chặn, phát hiện và khôi phục'],
- ['Defense in depth','Phòng thủ nhiều lớp'],
- ['Trust boundaries and server checks','Ranh giới tin cậy và kiểm tra máy chủ'],
- ['Authentication, authorization and safe errors','Xác thực, phân quyền và lỗi an toàn']]},
+ {n:1,en:'Security fundamentals',vi:'Nền tảng an ninh',lessons:module1LearningPath.map(({question})=>[question.en,question.vi])},
  {n:2,en:'Networking',vi:'Mạng máy tính',lessons:[
  ['Network addresses and the name directory','Địa chỉ mạng và DNS'],
  ['How websites protect messages','Website bảo vệ thông điệp thế nào'],

@@ -1,6 +1,8 @@
+import Module1LessonHeading from '../../components/Module1LessonHeading.astro';
+
 <div class="migrated">
 <small>1.5 / KHÁM PHÁ</small>
-<h2>Lá phiếu không thể tính thêm</h2>
+<Module1LessonHeading index={4} lang="vi" story={"Lá phiếu không thể tính thêm"} />
 <p>Lớp bạn bầu chọn linh vật. Nút bỏ phiếu biến mất sau một lần bấm. Sam mở tab thứ hai và nút vẫn xuất hiện.</p>
 <div class={"prompt"}><strong>Trường có nên tính thêm một phiếu của Sam không?</strong></div>
 <details><summary>Khám phá ý chính</summary><p>Không. Trình duyệt là ứng dụng Sam dùng để xem phiếu. Máy chủ là máy tính vận hành cuộc bầu chọn. Máy chủ phải kiểm tra bản ghi bỏ phiếu của chính mình. Nơi nhận thông tin mà nó không thể mặc nhiên tin tưởng gọi là ranh giới tin cậy (trust boundary).</p></details>

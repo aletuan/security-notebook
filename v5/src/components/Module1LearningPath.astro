@@ -1,0 +1,22 @@
+---
+import { module1LearningPath } from '../catalog';
+interface Props { lang: 'en' | 'vi' }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<nav class="module1-learning-path" aria-labelledby="module1-path-title">
+  <h3 id="module1-path-title">{lang === 'vi' ? 'Lộ trình học' : 'Learning path'}</h3>
+  <ol>
+    {module1LearningPath.map((lesson, index) =>
+      <li>
+        <a href={base + lang + '/' + lesson.id + '/'}>
+          <span class="path-number">1.{index + 1}</span>
+          <span class="path-text">
+            <span class="path-question">{lesson.question[lang]}</span>
+            <span class="path-topic">{lesson.topic[lang]}</span>
+          </span>
+        </a>
+      </li>
+    )}
+  </ol>
+</nav>

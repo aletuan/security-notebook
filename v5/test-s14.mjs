@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const root=process.env.NOTEBOOK_URL||'http://127.0.0.1:8085';
-const preview=pathToFileURL('Security-Notebook-V5.0.13-preview.html').href;
+const preview=pathToFileURL('Security-Notebook-V5.0.14-preview.html').href;
 const expected={
  vi:{headings:['Khám phá ý chính','Điều tra · Tự thử nhé','Kỹ sư · Phòng thủ nhiều lớp trong hệ thống trường học'],concept:'phòng thủ nhiều lớp (Defense in Depth)',transition:'Nhưng hệ thống nên thực hiện những kiểm tra này ở đâu?'},
  en:{headings:['Reveal the idea','Investigator · Try it yourself','Engineer · Defense in depth in the school system'],concept:'defense in depth',transition:'But where should the system perform these checks?'}

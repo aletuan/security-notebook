@@ -1,6 +1,8 @@
+import Module1LessonHeading from '../../components/Module1LessonHeading.astro';
+
 <div class="migrated">
 <small>1.6 / KHÁM PHÁ</small>
-<h2>Ai được sửa bảng điểm?</h2>
+<Module1LessonHeading index={5} lang="vi" story={"Ai được sửa bảng điểm?"} />
 <p>Bạn đăng nhập để xem điểm của lớp. Chỉ huấn luyện viên được sửa điểm. Điểm phải là số nguyên từ 0 đến 10.</p>
 <div class={"prompt"}><strong>Đăng nhập có cho phép bạn tự cho mình 10 điểm không?</strong></div>
 <details><summary>Khám phá ý chính</summary><p>Đăng nhập kiểm tra bạn là ai: xác thực (authentication). Kiểm tra bạn có được sửa không: phân quyền (authorization). Kiểm tra điểm có hợp lệ không: kiểm tra dữ liệu (validation).</p></details>

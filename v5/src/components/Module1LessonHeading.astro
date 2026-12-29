@@ -1,0 +1,9 @@
+---
+import { module1LearningPath } from '../catalog';
+interface Props { index: number; lang: 'en' | 'vi'; story: string }
+const { index, lang, story } = Astro.props;
+const lesson = module1LearningPath[index];
+---
+<h2 class="lesson-question">{lesson.question[lang]}</h2>
+<p class="lesson-topic">{lesson.topic[lang]}</p>
+<h3 class="lesson-story">{story}</h3>

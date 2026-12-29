@@ -1,4 +1,6 @@
-# Security Notebook V5.0.13 review candidate — Modules 1–8
+# Security Notebook V5.0.14 review candidate — Modules 1–8
+
+V5.0.14 proposes question-first Module 1 titles and navigation in both languages, technical subtitles, and a linked learning path on its overview. Original opening story headings, all lesson prose, prompts, art and labs are preserved. This is a separate, unpublished review candidate.
 
 V5.0.13 revises Lesson 1.4 (Defense in Depth) in both languages. It keeps the opening game story, teaches the core principle in Reveal the idea, connects the school example to Lesson 1.3, and leads into Lesson 1.5. All other lesson content, CSS, artwork and labs are unchanged from main at 0c4a7ef3bc75d89dfec812a8863ab5ac05bffa01.
 
@@ -16,7 +18,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.13-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.14-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 
@@ -43,7 +45,7 @@ Open http://127.0.0.1:8085/. The static web build serves separate pages for each
 
 After building, run python3 verify.py; with the HTTP server running on port 8085, run node migration-test.mjs to check page/viewport combinations across all eight modules. Run node test-57.mjs and node migration-offline-test.mjs to verify offline navigation, language switching, image decoding, code parity, and Module 8 labs.
 
-Run node test-81.mjs with the server on port 8085 and the offline file present to check all thresholds, filters and stable log rows in both languages. Chromium viewport checks are not a substitute for testing on a physical iPhone or Safari. Terminal command blocks have been preserved; Docker, Kubernetes and external network exercises have not been rerun. Run node test-prompts.mjs to check one visible opening question box per lesson on each viewport and in both languages. V5.0.13 is a local review candidate; the existing GitHub Pages site and V4 notebook remain unchanged until the user separately approves a release. Run node ui-qa.mjs for the new header, guide, mobile menu, language switching, and offline CSS checks.
+Run node test-81.mjs with the server on port 8085 and the offline file present to check all thresholds, filters and stable log rows in both languages. Chromium viewport checks are not a substitute for testing on a physical iPhone or Safari. Terminal command blocks have been preserved; Docker, Kubernetes and external network exercises have not been rerun. Run node test-prompts.mjs to check one visible opening question box per lesson on each viewport and in both languages. V5.0.14 is a local review candidate; the existing GitHub Pages site and V4 notebook remain unchanged until the user separately approves a release. Run node ui-qa.mjs for the new header, guide, mobile menu, language switching, and offline CSS checks.
 
 ## GitHub Pages release
 - Default build is root-hosted (`dist/`); `npm run build:pages` outputs `dist-pages/` with Astro base `/security-notebook`. A static HTML build hook prefixes legacy URL attributes, not lesson text or terminal code. The root redirect uses base-aware language links.

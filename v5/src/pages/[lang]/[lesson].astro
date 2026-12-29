@@ -1,5 +1,6 @@
 ---
 import '../../base.css';
+import MapIcon from '../../components/MapIcon.astro';
 import {modules, pages as catalog} from '../../catalog';
 export function getStaticPaths(){
  const pages=import.meta.glob('../../lessons/*/*.mdx',{eager:true});
@@ -19,13 +20,39 @@ const url=id=>base+lang+'/'+id+'/';
 const description=vi?`Tìm hiểu ${current[l]} trong notebook an ninh mạng dành cho người mới bắt đầu.`:`Learn about ${current[l]} in this beginner-friendly cybersecurity notebook.`;
 const next=catalog[i+1],prev=catalog[i-1];
 const label=p=>(p.number?p.number+' ':'')+p[l];
+const moduleHints = [
+ ['How can we keep information safe?','Làm sao để bảo vệ thông tin?'],
+ ['Follow a message from your laptop to the school website.','Theo dấu một thông điệp từ laptop đến website trường.'],
+ ['How does a computer keep apps and files apart?','Máy tính bảo vệ ứng dụng và tệp như thế nào?'],
+ ['How do we keep messages private and trustworthy?','Làm sao để giữ thông điệp bí mật và đáng tin cậy?'],
+ ['Who are you, and what are you allowed to do?','Bạn là ai và được phép làm những gì?'],
+ ['How does an app check requests before trusting them?','Ứng dụng kiểm tra yêu cầu trước khi tin cậy như thế nào?'],
+ ['How do we protect the systems behind the school website?','Làm sao bảo vệ các hệ thống phía sau website trường?'],
+ ['How do we spot problems and respond safely?','Làm sao phát hiện và xử lý sự cố an toàn?']
+];
+const hint=module?moduleHints[module.n-1][vi?1:0]:(vi?'Học cách bảo vệ thông tin, thiết bị và dịch vụ trực tuyến.':'Learn to protect information, devices and online services.');
+const guideLink=vi?'Cách học mỗi bài':'How to use each lesson';
+
 ---
 <!doctype html><html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><title>{current[l]} · {title}</title></head>
-<body id="start"><header><nav><a href={url('intro')}>STUDENT NOTEBOOK · V5</a><a id="switch" href={base+(vi?'en':'vi')+'/'+lesson+'/'} hreflang={vi?'en':'vi'}>{vi?'English':'Tiếng Việt'}</a><a class="burger" href="#map" aria-label={map}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5H20M2 11H20M2 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></nav>{module&&<small>MODULE {module.n}</small>}<h1>{title}</h1></header>
+<body id="start"><header class="notebook-header">
+<nav aria-label={vi?'Điều hướng chính':'Main navigation'}>
+  <a class="notebook-brand" href={url('intro')}>SECURITY NOTEBOOK</a>
+  <a id="switch" href={base+(vi?'en':'vi')+'/'+lesson+'/'} hreflang={vi?'en':'vi'} lang={vi?'en':'vi'}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18m0-18c5 4 5 14 0 18"/></svg><span>{vi?'English':'Tiếng Việt'}</span></a>
+  <a class="burger" href="#map" aria-label={map}><svg width="23" height="23" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5H20M2 11H20M2 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+</nav>
+{module&&<small class="module-number">MODULE {module.n}</small>}
+<h1>{title}</h1><p class="notebook-hint">{hint}</p>
+</header>
 <main><article><section id={lesson} class:list={[lesson.startsWith('overview')&&'module-intro']}><Content/>
-<footer>{prev&&<a href={url(prev.id)}>← {vi?'Trước':'Back'}</a>} {next?<a href={url(next.id)}>{vi?'Tiếp':'Next'} · {label(next)} →</a>:<span>{vi?'Dự kiến · 9. Kiến thức cơ bản về AI và tác tử':'Planned · Module 9 · AI and agent fundamentals'}</span>}<a href="#map">{map}</a><a href="#start">{vi?'Đầu trang':'Back to top'}</a></footer></section></article>
-<aside id="map"><div class="map-top"><small>{map}</small><a class="burger" href={'#'+lesson}>{vi?'Đóng':'Close'} ×</a></div>
-{modules.map(m=><details open={current.module===m.n||current.module===0&&m.n===1} class="map-module"><summary>{m.n}. {m[l]}</summary>{catalog.filter(p=>p.module===m.n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{label(p)}</a>)}</details>)}
+{lesson==='guide'&&<a class="guide-cta" href={url('overview1')}>{vi?'Bắt đầu Module 1':'Start Module 1'} <span aria-hidden="true">→</span></a>}
+<footer>{prev&&<a href={url(prev.id)}>← {vi?'Trước':'Back'}</a>} {next&&lesson==='guide'?null:next?<a href={url(next.id)}>{vi?'Tiếp':'Next'} · {label(next)} →</a>:<span>{vi?'Dự kiến · 9. Kiến thức cơ bản về AI và tác tử':'Planned · Module 9 · AI and agent fundamentals'}</span>}<a href="#map">{map}</a><a href="#start">{vi?'Đầu trang':'Back to top'}</a></footer></section></article>
+<aside id="map" aria-label={map}><div class="map-top"><h2>{map}</h2><a class="burger" href={'#'+lesson} aria-label={vi?'Đóng mục lục':'Close course map'}>{vi?'Đóng':'Close'} ×</a></div>
+<nav class="map-intro" aria-label={vi?'Bắt đầu':'Get started'}>
+  <a href={url('intro')} aria-current={lesson==='intro'?'page':undefined}><MapIcon icon={0}/>{vi?'Giới thiệu':'Introduction'}</a>
+  <a href={url('guide')} aria-current={lesson==='guide'?'page':undefined}><MapIcon icon={9}/>{guideLink}</a>
+</nav>
+{modules.map(m=><details open={current.module===m.n||current.module===0&&m.n===1} class="map-module"><summary><MapIcon icon={m.n}/><span class="map-module-name">{m.n}. {m[l]}</span><span class="map-count" title={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'} aria-label={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'}>{m.lessons.length}</span></summary>{catalog.filter(p=>p.module===m.n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{label(p)}</a>)}</details>)}
 </aside></main>
 <script is:inline>try{localStorage.setItem('notebook.language',document.documentElement.lang)}catch{}</script>
 {js&&<script is:inline type="module" src={js}></script>}

@@ -1,0 +1,23 @@
+---
+const {step,title,description}=Astro.props;
+---
+<li class="guide-step">
+<svg class="guide-art" viewBox="0 0 116 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke="#164b48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="3" width="110" height="84" rx="14" fill={step===2||step===4?'#fff3d9':'#e4f3e9'} stroke="none"/>
+  {step===1&&<g transform="translate(3 0)">
+    <path d="M16 24Q36 18 54 29Q72 18 91 24L91 65Q74 59 54 72Q36 60 16 65Z" fill="#fffdf6"/><path d="M54 29v43M24 34Q39 31 46 38M24 43q13-3 21 4M24 52q14-3 21 4M63 37q11-6 20-4M63 47q12-5 20-4"/>
+    <path d="M84 20q3-11 12-7 7 4 0 10l-5 4v4" stroke="#9b681e"/><circle cx="91" cy="37" r="1.5" fill="#9b681e" stroke="none"/>
+  </g>}
+  {step===2&&<g>
+    <path d="M44 57c0-7-10-11-10-24 0-13 10-21 24-21s24 9 24 21c0 13-10 17-10 24Z" fill="#ffe49c"/><path d="M49 57l-3-24 12 11 12-11-3 24M45 63h26M48 69h20M53 75h10"/><path d="M16 31h9M22 12l9 9M58 2v5M94 12l-9 9M91 31h10" stroke="#a77929"/>
+  </g>}
+  {step===3&&<g>
+    <rect x="21" y="14" width="48" height="61" rx="6" fill="#fffdf6"/><path d="M35 15v-4h21v7H35z" fill="#fff3c2"/><path d="m29 33 4 4 7-8M29 49l4 4 7-8M46 34h13M46 50h10M30 64h19"/>
+    <circle cx="73" cy="48" r="19" fill="#b7e5d3"/><circle cx="73" cy="48" r="13" fill="#fffdf6"/><path d="m86 62 15 15q3 4-1 6l-2 1q-2 0-4-3L80 66" fill="#f4ca75"/>
+  </g>}
+  {step===4&&<g>
+    <path d="M17 19q0-4 5-4h72q5 0 5 4v43H17z" fill="#a9ddca"/><rect x="24" y="23" width="68" height="33" rx="4" fill="#fffdf6"/><path d="m17 62-9 12q-1 4 5 4h90q6 0 5-4l-9-12z" fill="#fffdf6"/><path d="M47 72h22M44 33l-7 6 7 6m28-12 7 6-7 6M63 30l-10 18"/>
+  </g>}
+</svg>
+<span class="guide-step-copy"><span class="guide-step-number">{step}.</span> <strong>{title}</strong><span class="guide-step-description">{description}</span></span>
+</li>

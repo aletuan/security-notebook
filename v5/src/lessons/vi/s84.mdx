@@ -6,21 +6,18 @@ import Figure from '../../components/Figure.astro'
 <p>Lúc 02:05, điểm vẫn thay đổi dưới tài khoản T17. Một giáo viên khác vừa lưu một điều chỉnh được phê duyệt. Mei có thể dừng mọi cập nhật điểm, giới hạn T17 hoặc chờ đến khi biết ai đang sửa.</p>
 <div class="prompt"><strong>Làm sao ngăn thiệt hại mà vẫn để giáo viên khác làm việc? Nếu Mei khôi phục cả cơ sở dữ liệu về hôm qua, điều gì có thể mất?</strong></div>
 <details>
-<summary>Khám phá ý chính</summary><p><strong>Ngăn việc sửa rồi khôi phục hồ sơ</strong></p>
-<p><strong>Khoanh vùng (containment)</strong> hạn chế thiệt hại tiếp diễn. Trường có thể tạm rút quyền sửa điểm của T17 mà vẫn cho xem thời khóa biểu. <strong>Khôi phục (recovery)</strong> đưa dữ liệu về trạng thái đáng tin cậy và dịch vụ trở lại bình thường. Chỉ dừng sửa thì điểm Andy vẫn là 87.</p>
+<summary>Khám phá ý chính</summary><p>Làm sao ngăn các lần sửa mới rồi khôi phục hồ sơ?</p><p><strong>Khoanh vùng (containment)</strong> hạn chế thiệt hại tiếp diễn. Trường có thể tạm rút quyền sửa điểm của T17 mà vẫn cho xem thời khóa biểu. <strong>Khôi phục (recovery)</strong> đưa dữ liệu về trạng thái đáng tin cậy và dịch vụ trở lại bình thường. Chỉ dừng sửa thì điểm Andy vẫn là 87.</p>
 <Figure name="s84-0-pad509" alt="Restrict T17 Stop further writes Andy · 87 → 78 Repair verified error Other mark · 68 Keep approved edit" width="360" height="252" />
 <p><strong>Bản sao lưu (backup)</strong> lưu dữ liệu tại thời điểm trước đó. <strong>Hoàn tác (rollback)</strong> đưa hệ thống hoặc dữ liệu về trạng thái cũ. Hoàn tác toàn bộ có thể xóa lần điều chỉnh hợp lệ của giáo viên khác. Mei cần biết chính xác thay đổi nào cần đảo ngược.</p>
 </details>
 <details>
-<summary>Điều tra</summary><p><strong>Điểm nào đáng tin?</strong></p>
-<p>Mei bảo toàn nhật ký kiểm toán gốc và lịch sử đăng nhập trong kho giới hạn truy cập. Cô đưa mã tham chiếu vào INC-083 để đội xem xét mà không phát tán điểm. Một đồng nghiệp đồng thời bắt đầu khoanh vùng.</p>
+<summary>Điều tra</summary><p>Điểm nào đáng tin?</p><p>Mei bảo toàn nhật ký kiểm toán gốc và lịch sử đăng nhập trong kho giới hạn truy cập. Cô đưa mã tham chiếu vào INC-083 để đội xem xét mà không phát tán điểm. Một đồng nghiệp đồng thời bắt đầu khoanh vùng.</p>
 <p><strong>Kiểm tra truy cập.</strong> R9 nối lần đăng nhập với lần sửa của Andy. Các thay đổi sau có dùng cùng phiên? Kiểm tra phiên khác đang hoạt động, tài khoản và tác vụ theo lịch trước khi kết luận phạm vi.</p>
 <p><strong>Kiểm tra phạm vi.</strong> Liệt kê hồ sơ bị ảnh hưởng và lịch sử phiên bản. Một học sinh có thể xuất hiện nhiều lần. Tìm thay đổi sau khi giới hạn có hiệu lực.</p>
 <p><strong>Đối chiếu nguồn.</strong> Phòng khảo thí xác nhận 78 trên bài làm của Andy và không có điều chỉnh được duyệt. Một hồ sơ khác đổi từ 64 lên 68 có giấy duyệt. Khôi phục 78 cho Andy, giữ 68 và để riêng các trường hợp chưa rõ.</p>
 </details>
 <details>
-<summary>Kỹ sư</summary><p><strong>Nếu T17 đã đăng nhập thì sao?</strong></p>
-<p>Phiên cho phép người dùng duy trì đăng nhập giữa các yêu cầu. Chặn đăng nhập mới có thể vẫn để phiên cũ hoạt động. Đội có thẩm quyền chặn T17 ghi điểm tại Exam App, kết thúc các phiên và thử xem phiên cũ còn lưu được không. Họ cũng kiểm tra tác vụ đang chờ.</p>
+<summary>Kỹ sư</summary><p>Nếu T17 đã đăng nhập thì sao?</p><p>Phiên cho phép người dùng duy trì đăng nhập giữa các yêu cầu. Chặn đăng nhập mới có thể vẫn để phiên cũ hoạt động. Đội có thẩm quyền chặn T17 ghi điểm tại Exam App, kết thúc các phiên và thử xem phiên cũ còn lưu được không. Họ cũng kiểm tra tác vụ đang chờ.</p>
 <p>Nếu điểm vẫn đổi qua đường khác, hãy tạm dừng chức năng ghi trên phạm vi rộng hơn hoặc cô lập dịch vụ. Đánh giá ảnh hưởng đến người khác. Áp dụng <strong>quyền tối thiểu</strong> bằng cách chỉ cấp lại quyền từng giáo viên cần.</p>
 <p><strong>Trước khi mở lại</strong>, tìm hiểu vì sao có thể sửa điểm, xử lý rủi ro truy cập và xác minh chủ tài khoản. Khôi phục bản sao đáng tin trong môi trường cô lập rồi so với danh sách được duyệt. Lưu trạng thái hiện tại trước khi sửa. Dừng nếu hồ sơ lại thay đổi sau khi kiểm tra.</p>
 <p>Chỉ thực hiện sửa chữa đã duyệt. Phòng khảo thí kiểm tra từng kết quả. Thử một lần sửa được phép và một lần bị từ chối trên hồ sơ thử, xác nhận cả hai có trong nhật ký rồi mở lại từng bước. Nếu việc sửa đáng ngờ tái diễn, dừng ghi và điều tra lại.</p>

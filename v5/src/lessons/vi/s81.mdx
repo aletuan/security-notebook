@@ -14,14 +14,12 @@ import Figure from '../../components/Figure.astro'
 </details>
 <Figure name="s81-1" alt="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150." width="360" height="246" />
 <details>
-<summary>Điều tra</summary><p><strong>Có yêu cầu nào thành công không?</strong></p>
-<p>Xem các bản ghi đằng sau đoạn biểu đồ tăng vọt. Sau đó bỏ bộ lọc “Bị từ chối”. Biểu đồ chỉ đếm lỗi sẽ không cho thấy lần đọc thành công.</p>
+<summary>Điều tra</summary><p>Có yêu cầu nào thành công không?</p><p>Xem các bản ghi đằng sau đoạn biểu đồ tăng vọt. Sau đó bỏ bộ lọc “Bị từ chối”. Biểu đồ chỉ đếm lỗi sẽ không cho thấy lần đọc thành công.</p>
 <p>Trong dữ liệu giả lập, cứ hai giây Gallery lại yêu cầu cùng một dữ liệu. Có thể ứng dụng cấu hình sai nên cứ thử lại. Một cuộc tấn công tự động cũng có thể tạo ra nhịp này. Hãy so thời điểm đầu tiên với những lần triển khai gần đây.</p>
 <p>Một lần đọc thành công chỉ cho biết có người hoặc ứng dụng đã lấy dữ liệu. Muốn giải thích vì sao 78 thành 87, hãy tìm lần <strong>ghi</strong> thành công vào hồ sơ Andy và kiểm tra ai đã cho phép.</p>
 </details>
 <details>
-<summary>Kỹ sư</summary><p><strong>Vì sao điện thoại đổ chuông?</strong></p>
-<p>Cơ sở dữ liệu kiểm tra quyền rồi ghi thời gian, tài khoản, thao tác, tài nguyên, kết quả và lý do. Mật khẩu, mã truy cập và điểm số không được đưa vào nhật ký này. Bộ thu thập chuyển các bản ghi đến kho nhật ký chung.</p>
+<summary>Kỹ sư</summary><p>Vì sao điện thoại đổ chuông?</p><p>Cơ sở dữ liệu kiểm tra quyền rồi ghi thời gian, tài khoản, thao tác, tài nguyên, kết quả và lý do. Mật khẩu, mã truy cập và điểm số không được đưa vào nhật ký này. Bộ thu thập chuyển các bản ghi đến kho nhật ký chung.</p>
 <p>Một quy tắc lọc các lần Gallery bị từ chối đọc điểm, nhóm theo khoảng năm phút rồi gửi tổng số lên biểu đồ. Dịch vụ cũng có thể đếm trực tiếp. Hãy giữ từng bản ghi để điều tra.</p>
 <p>Lúc 02:00, hệ thống giám sát so sánh 150 với 100. Điều kiện được thỏa mãn. Kỹ sư trực nhận thông báo kèm khoảng thời gian và liên kết đến các bản ghi liên quan.</p>
 <p>Một phép thử vô hại có thể gây <strong>báo động nhầm (false positive)</strong>. Quá nhiều thông báo không cần thiết gây <strong>mệt mỏi vì cảnh báo (alert fatigue)</strong>, khiến người trực dễ bỏ sót sự cố khẩn cấp. Hãy nhóm các cảnh báo lặp và tìm nguyên nhân trước khi tăng ngưỡng.</p>

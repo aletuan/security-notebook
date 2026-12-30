@@ -31,6 +31,18 @@ for(const lang of ['vi','en']){
       for(const el of find(content,tag)) assert(!text(el).includes('·'),path+' '+text(el));
     const summaries=find(content,'summary').map(text);
     assert.equal(new Set(summaries).size,summaries.length,'Repeated label in '+path);
+    for(const disclosure of find(content,'details')){
+      const [summary,lead]=disclosure.childNodes.filter(n=>n.tagName);
+      if(summary?.tagName!=='summary'||!lead) continue;
+      const label=path+' '+text(summary);
+      if(lead.tagName==='p'){
+        for(const tag of ['strong','b'])
+          for(const emphasis of find(lead,tag))
+            assert.notEqual(text(emphasis).trim(),text(lead).trim(),'Fully bold introduction in '+label);
+      }
+      if(/^h[2-6]$/.test(lead.tagName))
+        assert(/^\d+\./.test(text(lead).trim()),'Heading directly after summary in '+label);
+    }
     total+=summaries.length;
     assert(!/^(?:Tiếp|Next) · /m.test(find(content,'p').map(text).join('\n')),path);
     const footer=find(content,'footer');

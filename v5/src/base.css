@@ -191,7 +191,7 @@ article :is(.tech-domain,.tech-url,.tech-ip,.tech-ipv6,.tech-port,.tech-command,
 article :is(.tech-domain,.tech-url){color:#10584e;background:#e4f4ed}
 article :is(.tech-ip,.tech-ipv6,.tech-port){color:#244978;background:#eaf0fc}
 article :is(.tech-ip,.tech-port){white-space:nowrap}
-article .tech-protocol{font-family:system-ui,sans-serif;font-weight:700}
+article .tech-protocol{font-family:inherit;font-weight:inherit}
 article kbd{color:#263d41;background:#f5f7f7;border:1px solid #c8d3d3}
 article :is(.tech-command,.tech-command-line){color:#eafbf3;background:#132d34}
 article .tech-command-line{display:block;margin:10px 0;padding:12px 15px;border-radius:10px}
@@ -215,3 +215,12 @@ article details:has(+ .lesson-footer),article .migrated:has(+ .lesson-footer)>de
  .lesson-footer a[href="#start"]>span:first-child::first-letter{text-transform:uppercase}
  .lesson-footer .lesson-forward{padding:14px;font-size:17px;gap:10px}
 }
+
+/* Keep lesson introductions in the reading flow. Preserve prompts, logs and controls. */
+article details > summary + p {font-weight:400}
+article details :is(h2,h3){font-size:1.125rem;line-height:1.4;font-weight:600}
+article details :is(p,li) > strong:not(pre *),article details b:not(pre *){font-weight:600}
+article details li:nth-child(2){font-weight:inherit}
+article .connection-recap{padding:14px;background:#e1f4ec}
+article .connection-recap p{margin:0}
+article .connection-recap p+p{margin-top:12px}

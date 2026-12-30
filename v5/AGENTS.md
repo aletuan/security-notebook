@@ -2,6 +2,16 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.20 • Giảm các dòng in đậm liền nhau
+
+Áp dụng cho 8 module ở cả hai ngôn ngữ. Khi mở một mục trên điện thoại, người đọc cần nhận ra ngay đâu là nhãn và đâu là nội dung.
+
+- Giữ nhãn ngắn theo V5.0.19 ở độ đậm 600. Viết câu dẫn bằng chữ thường ở độ đậm 400. Nếu câu dẫn và tiêu đề đầu tiên cùng giới thiệu một ý, gộp thành một câu hoặc đi thẳng vào nội dung. Đọc lại từng trường hợp để giữ đủ ý.
+- Ví dụ ở 2.2, sau “Kỹ sư” chỉ cần một câu dẫn trước khung xanh. Trong khung, nhấn DNS và TLS ở đầu hai ý để người học dễ so sánh. Tránh thêm một tiêu đề “Ghi nhớ” ngay trước khung.
+- Quy tắc này thay thế yêu cầu in đậm tên giao thức của V5.0.18. Lớp `.tech-protocol` kế thừa kiểu chữ xung quanh. Chỉ nhấn từ khóa có chủ đích. Giữ định dạng địa chỉ, tên miền và lệnh.
+- Giữ tiêu đề phân chia nội dung dài, số bước, điều kiện thiết bị, cảnh báo an toàn, hình và kết quả Terminal. Tránh giảm độ đậm đồng loạt bằng CSS trên toàn trang.
+- Sau khi dựng, chạy `node scripts/test-editorial.mjs` và `node scripts/test-technical-text.mjs`. Có thể truyền thư mục dist bản trước cho test đầu để đối chiếu hình và khối lệnh. Mở thử các mục trên điện thoại ở cả hai ngôn ngữ, kiểm tra nhãn, câu dẫn, khung màu và các bước thực hành.
+
 ## 2026-12-30 • V5.0.19 • Tiêu đề và điều hướng cuối bài
 
 Áp dụng cho cả 8 module bằng tiếng Việt và tiếng Anh. Mục này thay thế ghi chú của V5.0.18 về trạng thái đề xuất của điều hướng cuối bài. Các quy tắc định dạng kỹ thuật vẫn có hiệu lực.

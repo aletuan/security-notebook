@@ -14,14 +14,12 @@ import Figure from '../../components/Figure.astro'
 </details>
 <Figure name="s81-1" alt="Denied reads per five minutes from 01:30 to 02:00. Counts are 0, 1, 0, 2, 1, 0 and 150." width="360" height="246" />
 <details>
-<summary>Investigator</summary><p><strong>Did any request succeed?</strong></p>
-<p>Start with the records behind the spike. Then remove the “denied” filter. A chart that counts only failures would hide a successful read.</p>
+<summary>Investigator</summary><p>Did any request succeed?</p><p>Start with the records behind the spike. Then remove the “denied” filter. A chart that counts only failures would hide a successful read.</p>
 <p>In the simulated records below, Gallery asks for the same data every two seconds. A misconfigured app might retry that regularly. An automated attack could do the same. Compare the first attempt with recent deployment changes.</p>
 <p>Even a successful read would only show that someone retrieved data. To explain 78 becoming 87, look for a successful <strong>write</strong> to Andy’s record and check who authorized it.</p>
 </details>
 <details>
-<summary>Engineer</summary><p><strong>How did the phone ring?</strong></p>
-<p>The database checks permissions and records the time, account, operation, resource, result and reason. It leaves out passwords, tokens and score values. A collector forwards those records to a shared log store.</p>
+<summary>Engineer</summary><p>How did the phone ring?</p><p>The database checks permissions and records the time, account, operation, resource, result and reason. It leaves out passwords, tokens and score values. A collector forwards those records to a shared log store.</p>
 <p>A counting rule selects Gallery’s denied reads of exam scores, groups them into five-minute intervals and sends the totals to the chart. A service can also count events directly. Keep individual records available for investigation.</p>
 <p>At 02:00 the monitoring system compares 150 with 100. The rule fires and a notification goes to the engineer on duty. The message includes the time window and a link to matching records.</p>
 <p>If a harmless test repeatedly triggers a security warning, the team may be seeing a <strong>false positive</strong>. Too many unnecessary messages can cause <strong>alert fatigue</strong>, making urgent warnings easier to miss. Group repeats and investigate the cause before raising the threshold.</p>

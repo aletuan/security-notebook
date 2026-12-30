@@ -7,14 +7,12 @@ import Figure from '../../components/Figure.astro'
 <Figure name="s82-0-pad509" alt="At 01:47, account T17 saved a score change from 78 to 87. The person using the account is unknown." width="380" height="173" />
 <div class="prompt"><strong>How could the team follow the request from a browser to the database? Which part of the story would still be missing?</strong></div>
 <details>
-<summary>Reveal the idea</summary><p><strong>One change, two views</strong></p>
-<p>An <strong>audit log</strong> records important actions so someone can review them later. Here it tells us which account changed which record, when it happened and whether the change succeeded.</p>
+<summary>Reveal the idea</summary><p>What can an audit log and a request trace tell us about the same change?</p><p>An <strong>audit log</strong> records important actions so someone can review them later. Here it tells us which account changed which record, when it happened and whether the change succeeded.</p>
 <p>A <strong>trace</strong> follows the work done for one request. In this school, the browser sends a request to the <strong>API gateway</strong>, the front door that directs it to Exam App. The app checks permission and asks the database to save the score.</p>
 <p>Imagine two teachers pressing Save in the same second. A timestamp alone cannot tell us which request belongs to Andy. The school records a shared label, the <strong>Trace ID</strong>, in both the audit entry and the trace. Here we shorten it to <strong>T42</strong>.</p>
 </details>
 <details>
-<summary>Investigator</summary><p><strong>Was it really the teacher?</strong></p>
-<p>Start with the saved change. Work backwards to the sign-in. All times use the school’s local clock.</p>
+<summary>Investigator</summary><p>Was it really the teacher?</p><p>Start with the saved change. Work backwards to the sign-in. All times use the school’s local clock.</p>
 <p><strong>01:47 · Audit log</strong> — T17 updated Andy’s Maths record successfully. The entry points to trace T42 and sign-in reference R9.</p>
 <p><strong>01:45 · Sign-in log</strong> — T17 signed in successfully on a device the school had not seen before. That sign-in was assigned reference R9.</p>
 <p><strong>01:47 · Trace T42</strong> — The gateway passed the request to Exam App. The app called the database and received confirmation.</p>
@@ -22,8 +20,7 @@ import Figure from '../../components/Figure.astro'
 <p>A new device could be a replacement laptop. Ask the teacher through a trusted channel whether they made the correction and compare the change with the marked paper. The account name alone leaves that question open.</p>
 </details>
 <details>
-<summary>Engineer</summary><p><strong>How does one request keep its identity?</strong></p>
-<p>A <strong>span</strong> describes one timed operation. Its <strong>Span ID</strong> identifies that operation within the trace. A child span records its parent’s ID so we can tell which operation started it. Follow the yellow label down the page.</p>
+<summary>Engineer</summary><p>How does one request keep its identity?</p><p>A <strong>span</strong> describes one timed operation. Its <strong>Span ID</strong> identifies that operation within the trace. A child span records its parent’s ID so we can tell which operation started it. Follow the yellow label down the page.</p>
 <Figure name="s82-1" alt="Trace T42. Gateway span A contains Exam App span B. B contains database call C." width="380" height="330" />
 <p>Notice that Exam App appears twice. B handles the request. C measures the database call made inside B. One service can create many spans. The database itself need not record a span for the app to time the call.</p>
 <p><strong>Read the times.</strong> A lasts 90 milliseconds. B and C happen inside it, so adding all three durations would count some time twice. Parent links show who started each operation. Start and end times show when operations overlapped.</p>

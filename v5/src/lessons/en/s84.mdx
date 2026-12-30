@@ -6,21 +6,18 @@ import Figure from '../../components/Figure.astro'
 <p>It’s 02:05. Scores are still changing under T17. Another teacher has just saved an approved correction. Mei can pause all score updates, restrict T17 or wait until she knows who is behind the edits.</p>
 <div class="prompt"><strong>What would stop the damage while letting other teachers work? What might disappear if Mei simply restored yesterday’s database?</strong></div>
 <details>
-<summary>Reveal the idea</summary><p><strong>Stop the edits, then repair the records</strong></p>
-<p><strong>Containment</strong> limits further harm. The school can temporarily remove T17’s permission to change scores while keeping timetables available. <strong>Recovery</strong> means returning to trustworthy data and normal service. Stopping the edits alone leaves Andy’s score at 87.</p>
+<summary>Reveal the idea</summary><p>How can you stop further edits and then restore the records?</p><p><strong>Containment</strong> limits further harm. The school can temporarily remove T17’s permission to change scores while keeping timetables available. <strong>Recovery</strong> means returning to trustworthy data and normal service. Stopping the edits alone leaves Andy’s score at 87.</p>
 <Figure name="s84-0-pad509" alt="Restrict T17 Stop further writes Andy · 87 → 78 Repair verified error Other mark · 68 Keep approved edit" width="360" height="252" />
 <p>A <strong>backup</strong> is a saved copy from an earlier time. A <strong>rollback</strong> takes something back to an earlier state. A full rollback could erase the other teacher’s approved correction. Mei needs to know exactly which changes to reverse.</p>
 </details>
 <details>
-<summary>Investigator</summary><p><strong>Which marks can we trust?</strong></p>
-<p>Mei preserves the original audit entries and sign-in history in restricted storage. She puts references in INC-083 so the team can review them without circulating grades. A colleague starts containment immediately.</p>
+<summary>Investigator</summary><p>Which marks can we trust?</p><p>Mei preserves the original audit entries and sign-in history in restricted storage. She puts references in INC-083 so the team can review them without circulating grades. A colleague starts containment immediately.</p>
 <p><strong>Check access.</strong> R9 connects the sign-in to Andy’s edit. Do later changes use the same session? Check other active sessions, accounts and scheduled jobs before deciding how far the problem extends.</p>
 <p><strong>Check scope.</strong> List each affected record and its version history. A single student may appear several times. Look for changes after the restriction took effect.</p>
 <p><strong>Check the source.</strong> The exams office confirms 78 on Andy’s marked paper and finds no approved correction. A second record went from 64 to 68 with documented approval. Restore Andy’s 78 and keep the approved 68. Set aside unresolved cases for review.</p>
 </details>
 <details>
-<summary>Engineer</summary><p><strong>What if T17 is already signed in?</strong></p>
-<p>A session lets someone stay signed in between requests. Blocking new sign-ins may leave existing sessions usable. The authorized team blocks T17’s score writes at Exam App, ends active sessions and checks that an old session can no longer save. It checks for queued work too.</p>
+<summary>Engineer</summary><p>What if T17 is already signed in?</p><p>A session lets someone stay signed in between requests. Blocking new sign-ins may leave existing sessions usable. The authorized team blocks T17’s score writes at Exam App, ends active sessions and checks that an old session can no longer save. It checks for queued work too.</p>
 <p>If updates continue through another route, pause the affected write function more broadly or isolate the service. Check the impact on other users. Apply <strong>least privilege</strong> by restoring only the access each teacher needs.</p>
 <p><strong>Before reopening</strong>, investigate how the changes were possible, address the access risk and verify the account owner. Restore a trusted backup into an isolated copy. Compare it with approved corrections. Save the current state before repair and stop if a record has changed since review.</p>
 <p>Apply only approved repairs. Have the exams office verify each result. Test an allowed edit and a denied edit on test records, confirm both appear in the audit log, then reopen gradually. Monitor for fresh disputed updates. If they recur, pause writes again and reopen the investigation.</p>

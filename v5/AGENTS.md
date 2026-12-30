@@ -2,6 +2,12 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.26 • Từ đăng nhập đến đổi phòng thi ở Module 5 và 6
+
+- Đọc liền 4.5, 5.1–5.4, 6.1–6.4 và 7.1. Andy có mã học sinh 12345. A123 là mã phiên mẫu của Andy trong 5.2 và được cấp lại khi Andy đăng nhập đầu tiên trên máy chủ mới ở 5.3. A124 là phiên của giáo viên đăng nhập thứ hai. Không dùng điểm 100 khi thang điểm là 10. Đối chiếu điểm Toán 9/10, Khoa học 8/10 và điểm Toán sau khi giáo viên sửa 10/10.
+- Tách quyền của Calendar App khỏi tài khoản học sinh. Phòng 12 ở 5.4 là tiết học. Kỳ thi Toán 101 lúc 9 giờ bắt đầu ở Phòng 8, chuyển sang 16 rồi 20. Phòng 12 chỉ có 20 chỗ nên không đủ cho kỳ thi 40 người. Kỳ thi Khoa học 102 của Mia vẫn ở Phòng 9. Đối chiếu tài khoản maths, science ở 6.2 với T17, T22 ở 6.4.
+- Phân biệt việc lưu phòng, xem trước và đăng thông báo. Mã N42 chỉ yêu cầu đăng bị từ chối. Tình huống lưu rồi hiển thị ở 6.3 là giả định riêng. Mỗi ca kiểm thử ở 6.4 khởi đầu từ phòng 16 và 9, độc lập với lịch hiện hành ở 7.1. Khi sửa kiểm tra hình, alt, mã lệnh, kết quả, liên kết và bản ngoại tuyến Việt–Anh để tránh thay đổi trạng thái ngầm.
+
 ## 2026-12-30 • V5.0.25 • Thông báo thi trong Module 4
 
 - Nối bài 3.5 với 4.1 bằng bản sao notice.txt của cô Mai. Trường gửi thông báo, Andy xác nhận giờ thi EXAM: 9 AM ở 4.1 và 4.2. Phân biệt minh họa mã hóa khóa công khai và thỏa thuận khóa trong TLS.

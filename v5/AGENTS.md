@@ -2,6 +2,14 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.34 • Tôn trọng giá trị của mọi nội dung học tập
+
+- Mọi nội dung được giữ lại phải có mục đích học tập rõ ràng. Không dùng nhãn hoặc câu dẫn “Bạn có thể bỏ qua phần này”, “Phần này không bắt buộc”, “This section is optional” hay câu tương đương để mô tả kiến thức. Nếu nội dung không đủ giá trị học tập độc lập, cân nhắc gộp hoặc loại bỏ khi được duyệt.
+- Phân biệt việc học với điều kiện thực hành. Nếu chưa có thiết bị hoặc phần mềm phù hợp, hướng dẫn đọc kết quả mẫu. Nếu hệ điều hành hạn chế quyền, dừng thao tác và dùng phần giải thích trong bài. Không hướng học sinh nâng quyền chỉ để chạy lệnh minh họa.
+- Giữ cảnh báo trước thao tác liên hệ dịch vụ bên ngoài, ví dụ ipify ở 2.1. Học sinh có thể dùng kết quả mẫu mà không gửi yêu cầu hay chia sẻ địa chỉ IP. Giữ những từ “tùy chọn”, “bỏ qua”, “optional”, “skip” khi có nghĩa kỹ thuật chính xác, ví dụ tham số lệnh hoặc bỏ dấu nhắc Terminal.
+- Dùng câu dẫn nêu mục đích học tập hoặc liên hệ bài học sau. Phần Kỹ sư giúp hiểu cơ chế sâu hơn. Không yêu cầu học thuộc dữ liệu tham khảo, nhưng giúp học sinh biết dùng chúng.
+- Quyết định này thay cho cách gắn nhãn tùy chọn trong V5.0.19, V5.0.32 và V5.0.33. Giữ nguyên điều kiện thiết bị và quyền lựa chọn khi có tác động đến quyền riêng tư. Rà soát cả 8 module, hướng dẫn cách học và hai ngôn ngữ. So sánh nguyên văn hình, caption, code, khối Terminal, liên kết, CSS và cấu trúc mục với bản trước; chạy CI.
+
 ## 2026-12-30 • V5.0.33 • Giảm số mục mở rộng ở bài 2.1
 
 - Chỉ tách mục khi câu hỏi có giá trị học tập độc lập. Gộp ý giải thích được trong một hoặc hai câu vào ví dụ liên quan. Phần Kỹ sư thường chỉ cần 3–4 mục mở rộng, có thể thêm nếu cần cho việc học.

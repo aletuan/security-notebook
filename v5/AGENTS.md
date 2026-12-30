@@ -2,6 +2,13 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.33 • Giảm số mục mở rộng ở bài 2.1
+
+- Chỉ tách mục khi câu hỏi có giá trị học tập độc lập. Gộp ý giải thích được trong một hoặc hai câu vào ví dụ liên quan. Phần Kỹ sư thường chỉ cần 3–4 mục mở rộng, có thể thêm nếu cần cho việc học.
+- Ưu tiên suy luận từ ví dụ và tra cứu khi cần. Dùng bảng ba dải IPv4 riêng để đối chiếu, không yêu cầu học thuộc. Giữ 127.0.0.1 cho bài 2.4 khi thực hành trên chính máy mình. Không đưa chi tiết của bài sau vào sớm.
+- Trong bài 2.1, giải thích hai thiết bị cùng tải ngay ở NAT. Gộp IPv6 với cấu trúc địa chỉ, mặt nạ với bài tập xác định cùng mạng, bước xem IP công cộng với thực hành Mac. Giữ lời nhắc tùy chọn trước khi liên hệ ipify.
+- Kiểm tra mỗi ngôn ngữ có ba mục con trong Điều tra và ba trong Kỹ sư. So sánh nguyên văn sáu hình và bốn khung Terminal với V5.0.32, kiểm tra bảng trên màn hình hẹp và giữ câu hỏi chuyển sang DNS.
+
 ## 2026-12-30 • V5.0.32 • Gateway và Terminal ở bài 2.1
 
 - Giữ cùng một mạng nhà Andy. Phân biệt địa chỉ đích với chặng kế tiếp bằng hai việc in thời khóa biểu trong mạng nhà và tải từ website trường. Phân biệt router với vai trò gateway mặc định. Dùng mặt nạ mạng để xét cùng mạng, tránh suy từ IP riêng hay đuôi .1. Để tra tuyến đến từng đích cho bài 2.8.

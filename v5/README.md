@@ -1,4 +1,6 @@
-# Security Notebook V5.0.39 — Modules 1–8
+# Security Notebook V5.0.40 — Modules 1–8
+
+V5.0.40 improves Modules 7–8 in both languages: infrastructure foundations, Docker lab phases, Kubernetes hierarchy and YAML, Secret handling, log/metric/alert, trace correlation, incident prioritization and recovery. Existing figures, lab datasets, routes, and visual style remain.
 
 V5.0.39 explains numeric Unix permissions in both versions of Lesson 3.3, maps `-rw-r-----` to `640`, demonstrates equivalent symbolic and numeric `chmod` commands, and connects the warning about `777` to least privilege.
 
@@ -66,7 +68,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.39-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.40-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

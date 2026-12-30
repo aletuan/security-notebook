@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.39 (2026-12-30).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.40 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -108,6 +108,9 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 - Phân biệt mã nguồn với phiên Terminal chứa lệnh và đầu ra. Dùng Prism khi build để tô màu offline: `<pre><code class="language-bash syntax-dark">` và thẻ đóng đủ, syntax-light trên nền sáng. Chọn đúng ngôn ngữ bash, python, javascript, html, http, json hoặc yaml. Escape ký tự đúng, không tô span thủ công trong mã nguồn. PY trong heredoc chứa Python, END chứa Bash khi đúng với mẫu.
 - Giữ màu theo vai trò đang dùng cho Terminal (lệnh vàng, IP xanh lá, gateway xanh dương), chữ/nhãn để phân biệt. Giữ nguyên command, prompt, output, khoảng trắng và xuống dòng khi chỉ sửa lời giải thích; bảo đảm bản sao chạy đúng và lệnh xuất hiện đầy đủ qua cuộn ngang trong khối. Nếu code thay đổi có chủ đích, cập nhật output, caption, bài kiểm tra liên quan và cả hai bản.
 - Với sửa nội dung, kiểm tra sơ đồ có còn đúng dữ kiện, hướng mũi tên, cổng và vai trò. Sửa minh họa nếu cần và có trong phạm vi. Khi chỉ đổi hình hoặc style, đối chiếu nội dung nguyên bản; không sửa kết quả quan sát để khớp hình.
+
+- Giới thiệu mối quan hệ và cách đọc trước cấu hình, output và dữ liệu thực hành: phạm vi lớn đến nhỏ (cluster/node/Pod/container), các trường YAML và đơn vị thời gian, danh tính/tài khoản/phiên/trace/span. Không đồng nhất mã tham chiếu với thông tin xác thực, tên Role với tài khoản cơ sở dữ liệu, hoặc quyền mạng với quyền dữ liệu. Khi hai phép so sánh khác nhau (ví dụ > và >=), chỉ rõ trường hợp bằng ngưỡng. Dùng bảng nhỏ hoặc sơ đồ HTML theo palette hiện hành nếu giúp đối chiếu; không lặp lại hình có sẵn.
+- Với lab dài, gom thao tác theo mục tiêu học tập và giữ thứ tự phụ thuộc, điều kiện thiết bị, lệnh và output. Nếu chưa có môi trường, hướng dẫn đọc kết quả mẫu và kiểm chứng sau, không hạ thấp kiến thức. Phân biệt bước chặn khẩn cấp và lưu bằng chứng có thể diễn ra đồng thời; không buộc người học trì hoãn bảo vệ dữ liệu để hoàn thành sao chép. Tách tín hiệu, bằng chứng, giả thuyết và kết luận.
 
 ## 10. Checklist kiểm tra chất lượng
 

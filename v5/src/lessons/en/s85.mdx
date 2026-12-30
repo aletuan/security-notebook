@@ -8,7 +8,7 @@ import Figure from '../../components/Figure.astro'
 <details>
 <summary>Reveal the idea</summary><p>What can the team learn from this incident?</p><p>An <strong>incident review</strong> is a meeting and a written account of what happened, what helped and what should change. A <strong>blameless review</strong> asks what people could see and do at the time. Each improvement still needs someone responsible for it.</p>
 <Figure name="s85-0-pad509" alt="01:47 · Saved Score change 02:00 · Alert Denied reads only Next test Watch writes too" width="360" height="252" />
-<p>Risk depends on how likely harm is and how serious it could be. Requiring approval for unusual batches can reduce the chance of a bad change. Earlier detection and selective recovery can reduce the harm if one gets through.</p>
+<p>Risk depends on how likely harm is and how serious it could be. Requiring approval for unusual batches can reduce the chance of a bad change. Earlier detection and selective recovery can reduce the harm if one gets through.</p><p>This applies the three control types from <a href="/en/s13/">Lesson 1.3</a>: preventive, detective, and corrective and recovery controls.</p>
 </details>
 <details>
 <summary>Investigator</summary><p>What can the timeline prove?</p><p><strong>01:47</strong> · The first known disputed change was saved. <strong>02:00</strong> · Gallery triggered an alert about failed reads. <strong>02:03</strong> · Another edit appeared. <strong>02:05</strong> · The team was deciding how to contain the changes.</p>
@@ -24,7 +24,7 @@ import Figure from '../../components/Figure.astro'
 <p>Attach test results to the follow-up tasks. Revisit failures, update the runbook and agree who will watch for remaining risks. Track the times of first recognition, containment and verified recovery separately.</p>
 </details>
 <h3>Replay the same ten minutes</h3>
-<p>Try a rule that alerts when one account changes records for <strong>at least</strong> the selected number of students in ten minutes. Count each student once. Compare three separate windows. The first models the 18 students in Lesson 8.3. The others are an approved batch of 12 and a disputed batch of 5.</p>
+<p>Try a rule that alerts when one account changes records for <strong>at least</strong> the selected number of students in ten minutes. Count each student once. Compare three separate windows. The first models the 18 students in Lesson 8.3. The others are an approved batch of 12 and a disputed batch of 5.</p><p>Lesson 8.1 uses <code>&gt;</code> (strictly greater than). Here the rule uses <code>&gt;=</code> (greater than or equal to), so a batch equal to the threshold triggers an alert too.</p>
 <div id="test85">
 <label for="threshold85">Alert at <strong id="value85">10</strong> or more students</label>
 <input type="range" min="1" max="22" value="10" id="threshold85" style={'display:block;width:100%;accent-color:#126354'} />

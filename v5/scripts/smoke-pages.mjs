@@ -37,6 +37,28 @@ try {
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+lang+' '+width);
   }
  }
+ // Modules 7–8: layouts, key lesson data and interactive filters.
+ for (const lang of ['en','vi']) {
+  for (const id of ['s72','s73','s74','s81','s82','s83','s84']) {
+   await page.goto(host+base+'/'+lang+'/'+id+'/');
+   await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
+   if(id==='s73') assert.equal(await page.locator('article .lab-step').count(),9);
+   else {
+    const aids=page.locator('article .study-map, article .study-table');
+    assert(await aids.count()>=1,'missing study aid '+lang+' '+id);
+    for(const width of [320,390,1280]) {
+     await page.setViewportSize({width,height:844});
+     assert(await aids.evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+2 && el.getBoundingClientRect().right<=el.closest('article').getBoundingClientRect().right+2)),'study aid overflow '+lang+' '+id+' '+width);
+    }
+   }
+   if(id==='s82') {
+    for(const [value,count] of [['T42',4],['R9',2],['',7]]) {
+     await page.locator('#pick82').selectOption(value);
+     assert.equal(await page.locator('#records82 li:visible').count(),count);
+    }
+   }
+  }
+ }
  await page.setViewportSize({width:390,height:844});
  await page.goto(host+base+'/Security-Notebook-v4.html#s81');assert.equal(await page.locator('#s81').count(),1);
  assert.deepEqual(errors,[]);console.log('Project entry redirects, language persistence, course map, image decode and V4 deep link OK');

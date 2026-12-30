@@ -2,6 +2,13 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.40 • Kiến thức nền và cách đọc Module 7–8
+
+- Song ngữ, 2 tổng quan và 10 bài. 7.1 phân biệt máy vật lý, VM, cloud và load balancer; 7.2 phân biệt đường mạng, xác minh danh tính và quyền; 7.3 gom chín bước Docker theo ba mục tiêu, giữ lệnh/output và lưu ý pull image không bị giới hạn bởi mạng của container; 7.4 thêm lớp chú giải hierarchy và YAML; 7.5 phân biệt tên Secret, token và mật khẩu, core API group và mã hóa khi lưu trữ.
+- 8.1 so sánh log/metric/alert; 8.2 trực quan T17/R9/T18/T42 và span, đọc mili giây; 8.3 trình bày impact/scope/urgency thành bảng, phân biệt tín hiệu, bằng chứng, giả thuyết; 8.4 thể hiện lưu bằng chứng và containment song song; 8.5 đối chiếu > với >=, nối Module 1. Giữ dữ kiện, hình, mockup và các bài thực hành tương tác; không thêm ví dụ mới.
+- Lý do: học sinh hiểu quan hệ và điều kiện trước khi đọc config, log hoặc chuỗi lệnh; tránh kết luận từ tên giống nhau hoặc cảnh báo, phân biệt ngưỡng bằng nhau. Bảng/sơ đồ HTML nhỏ dùng màu hiện hành và điều chỉnh cho mobile, không thêm asset mới.
+- Nguồn: [Docker](https://docs.docker.com/learn/paths/get-started-with-docker-containers/), [Kubernetes components](https://kubernetes.io/docs/concepts/overview/components/), [Admission controllers](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/), [Secrets good practices](https://kubernetes.io/docs/concepts/security/secrets-good-practices/), [RBAC good practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/), [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/), [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final).
+
 ## 2026-12-30 • V5.0.39 • Biểu diễn quyền Unix bằng số
 
 - Bài 3.3 song ngữ bổ sung giá trị r/w/x = 4/2/1 và cách cộng từng nhóm; ánh xạ notice.txt từ -rw-r----- sang 640 trước lab. Dùng palette quyền hiện hành, không đổi hình hoặc tình huống. Dấu chỉ loại tệp không tham gia phép tính. Không thêm bit đặc biệt vào bài nền tảng.

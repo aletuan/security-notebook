@@ -9,9 +9,7 @@ import Figure from '../../components/Figure.astro'
 <details>
 <summary>Reveal the idea</summary><p>What needs attention first?</p><p>Mei received the Gallery alert first. While she investigates, score changes under T17 keep succeeding. This quick assessment of what to address first is called <strong>triage</strong>.</p>
 <p>The school uses three questions to decide where to start.</p>
-<p><strong>Impact · What could go wrong?</strong> Incorrect marks could affect who passes an exam.</p>
-<p><strong>Scope · How far does it reach?</strong> At least 18 students’ records changed. The latest update might be a second edit to one of those records. Count distinct students before reporting 19.</p>
-<p><strong>Urgency · What happens if we wait?</strong> Another change just succeeded. The team can start protecting records while it investigates the cause.</p>
+<div class="study-table"><table aria-label="Assessing priority"><thead><tr><th scope="col">Criterion</th><th scope="col">Applied to this case</th></tr></thead><tbody><tr><th scope="row">Impact — What could go wrong?</th><td>Incorrect marks could affect who passes an exam.</td></tr><tr><th scope="row">Scope — How far does it reach?</th><td>At least 18 students’ records changed. The latest update might be a second edit to one of those records. Count distinct students before reporting 19.</td></tr><tr><th scope="row">Urgency — What happens if we wait?</th><td>Another change just succeeded. The team can start protecting records while it investigates the cause.</td></tr></tbody></table></div>
 <p>The largest number on the screen is 150. All those reads failed. A smaller number of successful changes deserves attention first here.</p>
 </details>
 <details>
@@ -23,7 +21,7 @@ import Figure from '../../components/Figure.astro'
 <li><strong>02:00</strong> · The Gallery alert reports denied reads.</li>
 <li><strong>02:03</strong> · Another update under T17 succeeds.</li>
 </ol>
-<p>We know the account used for the later edits. We still need to check which sessions made them. A hypothesis is a possible explanation that we can test.</p>
+<p>We know the account used for the later edits. We still need to check which sessions made them. A hypothesis is a possible explanation that we can test.</p><p>Evidence is something that can be checked against records or a trusted source; a hypothesis explains that evidence. An alert is a signal to investigate; an incident is a case requiring response because there are indications or evidence of harm or risk of harm.</p>
 <h3>Could someone else be using T17?</h3>
 <p>The unfamiliar device and the teacher’s statement make this worth checking. Compare the sign-in references on the later edits and verify device ownership through the school’s trusted records.</p>
 <h3>Could these be approved corrections?</h3>

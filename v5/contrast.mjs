@@ -8,7 +8,7 @@ t.on('pageerror',e=>errors.push(e.message))
 t.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
 try{
 for(const width of [390,1280])for(const lang of ['vi','en']){
-await t.setViewportSize({width,height:844});await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.36-preview.html#/'+lang+'/s81/')
+await t.setViewportSize({width,height:844});await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.37-preview.html#/'+lang+'/s81/')
 const f=t.frameLocator('iframe')
 for(const [index,n] of [150,1,151].entries()){
 await f.locator('#filter81').selectOption({index})

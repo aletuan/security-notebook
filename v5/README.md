@@ -1,4 +1,6 @@
-# Security Notebook V5.0.36 — Modules 1–8
+# Security Notebook V5.0.37 — Modules 1–8
+
+V5.0.37 improves learning progression across Modules 3–4 in both languages, keeping the existing diagrams, Terminal captures, routes and visual style. It separates the core security questions from detailed mechanisms and updates the TLS 1.3 reference.
 
 V5.0.36 clarifies Module 2’s progression in both languages: macOS DNS practice, a concise TLS introduction with all existing diagrams, separate transport and TLS handshakes, and the network stack synthesis. Detailed cryptography remains in Module 4.
 

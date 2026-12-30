@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.36 (2026-12-30).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.37 (2026-12-30).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -18,6 +18,10 @@
 - Bắt đầu từ thiết bị, hành vi hoặc dữ liệu quen thuộc. Làm rõ đối tượng là gì, nằm ở đâu, ai quản lý và vì sao cần nó. Sau đó mới giải thích cách tìm, truyền, kiểm tra hoặc bảo vệ. Chỉ thêm kiến thức phục vụ mục tiêu hiện tại.
 - Với Module 2, giới thiệu TLS qua mục đích (xác minh tên miền, bí mật, toàn vẹn) ở 2.3. Giải thích ngắn chứng chỉ và bằng chứng mới; dẫn tới 4.3–4.5 cho hàm băm, chữ ký số và cấu trúc lần bắt tay. Sơ đồ HTTPS qua TCP phải nêu nếu lược bỏ bước TCP; phân biệt bắt tay TCP với bắt tay TLS, không suy ra mọi HTTPS đều dùng TCP. Bài 2.4 nêu cổng theo giao thức vận chuyển trước khi giải thích khác biệt TCP/UDP ở 2.5; 2.9 ghép lại toàn bộ hành trình.
 - Ví dụ 2.1: học sinh giải thích được IP nguồn/đích, phân biệt IP riêng và công cộng, xác định vai trò router/gateway, đọc cấu hình mạng. Phần DNS ở 2.2; tra tuyến đến từng đích ở 2.8. Không mặc định cổng mặc định có đuôi .1 hoặc mọi kết nối đều dùng NAT.
+- Với Module 3, ưu tiên danh tính của tiến trình và tài nguyên cần bảo vệ, sau đó mới đi sâu vào bảng trang, MMU, vùng nhớ và IPC. Phân biệt PID với UID, bộ nhớ riêng với tệp đã lưu; 3.1 giới thiệu kiểm tra quyền, 3.3 giải thích bộ quyền, 3.5 giải thích cách giới hạn tác động và sửa lỗ hổng.
+- Với Module 4, theo notice.txt từ mã hóa, thiết lập khóa, băm, chữ ký đến TLS. Tách rõ nhiệm vụ của khóa mã hóa, giá trị thỏa thuận khóa, khóa ký và khóa xác minh; không suy ra tính hiện hành từ chữ ký hoặc TLS. Giữ các minh họa nâng cao trong phần Kỹ sư với tiêu đề tự mô tả; không mô tả chúng là kiến thức có thể bỏ qua.
+- Khi bài thực hành có nhiều mục tiêu, tách dự đoán kết quả khỏi thao tác kiểm tra quyền/cơ chế. Với bản ghi Terminal nhiều trường, hướng dẫn đọc các trường cần cho câu hỏi chính trước, gom diễn giải chuyên sâu vào mục riêng; không thay đổi lệnh, output hoặc dữ kiện quan sát để đơn giản hóa.
+- Kiểm tra quy tắc dọn lab (chỉ đúng thư mục tạm đã tạo, không động dữ liệu có sẵn) và cảnh báo trước lệnh liên lạc dịch vụ bên ngoài; dùng bản ghi để học mà không phải gửi yêu cầu.
 - Ưu tiên một câu hỏi suy luận có giá trị dẫn đến một kết luận có thể kiểm tra. Phản hồi giải thích vì sao, điều kiện nào làm kết quả thay đổi và điều gì chưa thể kết luận.
 
 ## 3. Cấu trúc bài và cách viết

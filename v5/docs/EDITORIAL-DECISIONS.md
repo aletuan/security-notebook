@@ -2,6 +2,13 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-30 • V5.0.37 • Thứ tự tiếp nhận kiến thức trong Module 3–4
+
+- Hai tổng quan và 10 bài, cả hai ngôn ngữ: duy trì notice.txt, Andy/Mia/cô Mai, cùng máy Mac và thông báo thi. 3.1 giới thiệu kiểm tra danh tính/quyền, dẫn tới 3.3; 3.2 đưa bảng trang và hình minh họa vào Điều tra, chuyển các vùng bộ nhớ xuống Kỹ sư, đọc PID/UID/RSS trước rồi lần theo PPID. 3.3–3.5 làm rõ dự đoán, quyền thực thi và giới hạn tác động so với vá lỗi, nhắc dọn đúng lab đã tạo.
+- 4.1 gom trò chơi bốn bit và tham chiếu tùy chọn lệnh vào mục riêng; dùng từ TIME trong bài Caesar theo ngữ cảnh giờ thi. Giữ cảnh báo AES-CBC demo trước thao tác. 4.2 phân biệt mã hóa khóa công khai và thỏa thuận khóa; 4.3 nhấn mạnh đầu vào byte và nguồn tham chiếu tin cậy; 4.4 phân biệt chữ ký thông báo với chứng chỉ website. 4.5 giữ năm giai đoạn, gom phân tích thuật toán/chữ ký trong bản ghi vào mục chuyên sâu; kiểm chứng theo [RFC 9846](https://www.rfc-editor.org/info/rfc9846) (tháng 7/2026, thay thế RFC 8446), giữ bản ghi thực tế không sửa.
+- Lý do: học sinh hiểu câu hỏi an ninh trước cơ chế, không phải nhớ mọi thuật ngữ và trường output cùng lúc. Không thêm checkpoint, không đổi trình bày chung, không bỏ cơ chế chuyên sâu. Tách cảnh báo an toàn/riêng tư khỏi thủ tục học và giữ quyền tối thiểu.
+- Trạng thái: bản cập nhật chuẩn bị preview, chưa commit hoặc deploy. Đã kiểm tra tĩnh 24 trang song ngữ, 46 khối pre và 30 hình nguyên byte, 138 liên kết nội bộ preview, cấu trúc HTML và cú pháp JS. Preview dùng CSS hiện tại; chưa chạy kiểm tra viewport/tương tác vì Chromium cục bộ thiếu binary. Tô màu Bash trong preview dùng palette hiện có; bản phát hành vẫn dùng Prism. Build Astro/CI và deploy xác minh khi phát hành sau duyệt.
+
 ## 2026-12-30 • V5.0.36 • Đúng kiến thức, đúng thời điểm trong Module 2
 
 - Tạo định hướng bốn việc trong tổng quan (địa chỉ, dịch vụ, bảo vệ, phản hồi); giữ nguyên chín bài, cấu trúc, ví dụ, asset và khối code/Terminal.

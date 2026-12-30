@@ -5,10 +5,10 @@ import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const root=process.env.NOTEBOOK_URL||'http://127.0.0.1:8085';
-const preview=pathToFileURL('Security-Notebook-V5.0.16-preview.html').href;
+const preview=pathToFileURL('Security-Notebook-V5.0.17-preview.html').href;
 const expected={
- vi:{headings:['Khám phá ý chính','Điều tra · Tự thử nhé','Kỹ sư · Kiểm tra tại trình duyệt, máy chủ và cơ sở dữ liệu'],concept:'Ranh giới tin cậy (Trust Boundary)',transition:'máy chủ cần kiểm tra những thông tin gì?'},
- en:{headings:['Reveal the idea','Investigator · Try it yourself','Engineer · Browser, server and database checks'],concept:'trust boundary',transition:'what information must the server check to make the right decision?'}
+ vi:{headings:['Khám phá ý chính','Điều tra · Tự thử nhé','Kỹ sư · Trình duyệt, máy chủ và cơ sở dữ liệu'],concept:'Ranh giới tin cậy (Trust Boundary)',transition:'Máy chủ cần kiểm tra những gì'},
+ en:{headings:['Reveal the idea','Investigator · Try it yourself','Engineer · Browser, server and database'],concept:'trust boundary',transition:'What must the server check'}
 };
 const webText=new Map();
 async function check(lang,w,offline){
@@ -34,7 +34,7 @@ async function check(lang,w,offline){
  assert.equal(await engineer.locator(':scope > div').nth(1).evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 240, 215)');
  assert.equal(await engineer.locator(':scope > div').nth(2).evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(230, 239, 255)');
  assert.equal(await engineer.locator('a').count(),1);
- assert(!/bank|ngân hàng|\bSam\b|5,000 USD|5\.000 USD/i.test(await main.innerText()));
+ assert(/bank|ngân hàng/i.test(await engineer.innerText())); assert(!/mascot|linh vật/i.test(await main.innerText()));
  assert(await main.evaluate(e=>e.ownerDocument.documentElement.scrollWidth<=e.ownerDocument.defaultView.innerWidth),'horizontal overflow');
  assert.equal(await main.locator(':scope > details[open]').count(),3);
  const content=await main.textContent(),key=lang+'-'+w;

@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const root=process.env.NOTEBOOK_URL||'http://127.0.0.1:8085';
-const preview=pathToFileURL('Security-Notebook-V5.0.16-preview.html').href;
+const preview=pathToFileURL('Security-Notebook-V5.0.17-preview.html').href;
 const expected={
- vi:{title:'Hệ thống cần kiểm tra những gì?',headings:['Khám phá ý chính','Điều tra · Tự thử nhé','Kỹ sư · Kiểm tra yêu cầu, lỗi an toàn và nhật ký'],concepts:['Xác thực (Authentication)','Phân quyền (Authorization)','Kiểm tra tính hợp lệ của dữ liệu (Data Validation)'],reject:'Từ chối.',accept:'Chấp nhận.',transition:'làm thế nào yêu cầu đó tìm được đúng máy chủ của trường và được bảo vệ trên đường đi?',fail:'Nếu bất kỳ kiểm tra nào không đạt'},
- en:{title:'What should the system check?',headings:['Reveal the idea','Investigator · Try it yourself','Engineer · Request checks, safe errors and logs'],concepts:['Authentication','Authorization','Data validation'],reject:'Reject.',accept:'Accept.',transition:'how does it find the right school server and stay protected along the way?',fail:'If any check fails'}
+ vi:{title:'Hệ thống cần kiểm tra những gì?',headings:['Khám phá ý chính','Điều tra · Tự thử nhé','Kỹ sư · Kiểm tra yêu cầu, lỗi an toàn và nhật ký hệ thống'],concepts:['Xác thực (Authentication)','Phân quyền (Authorization)','Kiểm tra tính hợp lệ của dữ liệu (Data Validation)'],reject:'Từ chối.',accept:'Chấp nhận.',transition:'Làm thế nào yêu cầu tìm đến đúng máy chủ và được bảo vệ trên đường đi?',fail:'Nếu một điều kiện không đạt'},
+ en:{title:'What should the system check?',headings:['Reveal the idea','Investigator · Try it yourself','Engineer · Request checks, safe errors and logs'],concepts:['Authentication','Authorization','Data validation'],reject:'Reject.',accept:'Accept.',transition:'How does the request reach the right server and stay protected along the way?',fail:'If a check fails'}
 };
 const webText=new Map();
 async function check(lang,w,offline){
@@ -28,19 +28,19 @@ async function check(lang,w,offline){
  for(const summary of await main.locator('details > summary').all())await summary.click();
  for(const concept of exp.concepts)assert((await sections.first().innerText()).includes(concept));
  const investigator=sections.nth(1);
- assert.deepEqual(await investigator.locator('tbody td:last-child').allTextContents(),['8','8','80','8']);
+ assert.deepEqual(await investigator.locator('tbody td:last-child').allTextContents(),['500','500',lang==='vi'?'8.000':'8,000','500','500']);
  const responses=await investigator.locator('details > p > strong').allTextContents();
- assert.equal(responses.length,4);
- assert(responses.slice(0,3).every(s=>s.includes(exp.reject)));
- assert(responses[3].includes(exp.accept));
+ assert.equal(responses.length,5);
+ assert(responses.slice(0,4).every(s=>s.includes(exp.reject)));
+ assert(responses[4].includes(exp.accept));
  const engineer=sections.nth(2);
  assert.equal(await engineer.locator(':scope > div').count(),7);
- assert.equal(await engineer.locator(':scope > p').filter({hasText:lang==='vi'?'MÁY CHỦ TRƯỜNG HỌC':'SCHOOL SERVER'}).evaluate(e=>getComputedStyle(e).borderTopStyle),'dashed');
+ assert.equal(await engineer.locator(':scope > p').filter({hasText:lang==='vi'?'MÁY CHỦ NGÂN HÀNG':'BANK SERVER'}).evaluate(e=>getComputedStyle(e).borderTopStyle),'dashed');
  assert((await engineer.innerText()).includes(exp.fail));
  assert((await engineer.innerText()).includes('R42'));
- assert.equal(await engineer.locator('pre code').textContent(),'10:15 · Update grade\nResult: DENIED\nReason: Permission missing\nRequest ID: R42');
+ assert.equal(await engineer.locator('pre code').textContent(),'10:15 · Transfer\nResult: DENIED\nReason: DAILY_LIMIT\nRequest ID: R42');
  assert((await main.innerText()).includes(exp.transition));
- assert(!/bank|ngân hàng|huấn luyện viên|coach|USD|transfer|chuyển tiền/i.test(await main.innerText()));
+ assert(/bank|ngân hàng/i.test(await engineer.innerText())); assert(!/school|bảng điểm/i.test(await main.innerText()));
  assert(await main.evaluate(e=>e.ownerDocument.documentElement.scrollWidth<=e.ownerDocument.defaultView.innerWidth),'horizontal overflow');
  assert.equal(await main.locator(':scope > details[open]').count(),3);
  const content=await main.textContent(),key=lang+'-'+w;
@@ -48,7 +48,7 @@ async function check(lang,w,offline){
  else{webText.set(key,content);if(w!==320&&process.env.UI_QA_SCREENSHOTS){await p.screenshot({path:process.env.UI_QA_SCREENSHOTS+'/s16-'+lang+'-'+w+'.png',fullPage:true});}}
  if(w===390&&offline){const target=lang==='vi'?'en':'vi';await f.locator('#switch').click();await f.locator('html[lang="'+target+'"] #s16').waitFor();}
  assert.deepEqual(errors,[]);
- console.log(lang,w,offline?'offline':'web','OK — 3 sections, 4 cases, request checks, log, transition, no overflow');
+ console.log(lang,w,offline?'offline':'web','OK — 3 sections, 5 cases, request checks, log, transition, no overflow');
  }finally{await p.close()}
 }
 try{for(const offline of [false,true])for(const lang of ['vi','en'])for(const w of [320,390,1280])await check(lang,w,offline)}finally{await b.close()}

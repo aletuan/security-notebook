@@ -180,3 +180,19 @@ img[data-art-bottom-pad="fbf4e4"]{background-color:#fbf4e4}
  .module1-learning-path .path-number { width: 40px; height: 40px; font-size: 15px; border-radius: 10px; }
  .module1-learning-path li:not(:last-child)::after { width: 40px; }
 }
+
+/* Bilingual lesson prose only. No global code/pre rules or terminal resets. */
+article :is(.tech-domain,.tech-url,.tech-ip,.tech-ipv6,.tech-port,.tech-command,.tech-command-line,kbd){
+  font:500 .94em/1.45 "SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  letter-spacing:normal;padding:2px 5px;border-radius:5px;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  overflow-wrap:anywhere;hyphens:none
+}
+article :is(.tech-domain,.tech-url){color:#10584e;background:#e4f4ed}
+article :is(.tech-ip,.tech-ipv6,.tech-port){color:#244978;background:#eaf0fc}
+article :is(.tech-ip,.tech-port){white-space:nowrap}
+article .tech-protocol{font-family:system-ui,sans-serif;font-weight:700}
+article kbd{color:#263d41;background:#f5f7f7;border:1px solid #c8d3d3}
+article :is(.tech-command,.tech-command-line){color:#eafbf3;background:#132d34}
+article .tech-command-line{display:block;margin:10px 0;padding:12px 15px;border-radius:10px}
+article a[href] :is(.tech-domain,.tech-url,.tech-ip,.tech-port){text-decoration:underline;text-underline-offset:2px}

@@ -2,6 +2,14 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-30 • V5.0.38 • Quyền truy cập, token và kiểm thử ứng dụng
+
+- Bài 3.3 dùng ma trận r/w/x, tách 10 ký tự Unix thành loại tệp, chủ sở hữu, nhóm, người khác; không thay dữ kiện, sơ đồ hay output Terminal; chỉ gia cố lệnh tạo thư mục tạm. Bài 5.3 dùng cùng kiểu so sánh vai trò và phạm vi, gom phần đọc các đoạn Python vào mục mở rộng. Sửa trích dẫn f-string từ hai dấu ngoặc thành một cặp; code đầy đủ đã đúng.
+- 5.1 làm rõ giới hạn MFA (OTP có thể bị lừa nhập); 5.2 phân biệt nơi lưu cookie/phiên, quy tắc trình duyệt và curl, đóng phiên phía server. Dùng lab_dir=$(mktemp -d) && cd "$lab_dir" ở 3.3, 5.2–5.3, 6.1–6.2 để dừng nếu tạo thư mục tạm thất bại; cd với chuỗi rỗng có thể thành công mà không đổi thư mục. Bảo vệ toàn bộ khối tạo file bằng điều kiện chuyển thư mục tạm thành công. 5.4 so sánh token truy cập, ID token, refresh token và cookie phiên, giữ flow PKCE và dữ liệu mẫu.
+- 6.1 phân biệt kiểm tra dữ liệu và nghiệp vụ, chỉ rõ lab phản hồi HTTP chưa tự chứng minh trạng thái đã lưu; 6.2 cùng giáo viên, hành động, phòng 20, chỉ đổi ID; sửa câu tiếng Việt về phân quyền cấp đối tượng. 6.3 đặt nguyên tắc dữ liệu/chỉ dẫn và phòng ngừa trước phân loại XSS, giữ toàn bộ ví dụ kỹ thuật; 6.4 ba bằng chứng (phản hồi, dữ liệu, log), không đồng nhất mô phỏng với kiểm thử ứng dụng thực tế.
+- Nguồn: [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [OAuth Security BCP RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html), [OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html), [OWASP BOLA](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/), [XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
+- Không đổi dữ kiện trong SCENARIOS.md, số bài, điều hướng hoặc asset; kiểm tra song ngữ và lab trước khi duyệt preview. Build và CI sau khi duyệt commit.
+
 ## 2026-12-30 • V5.0.37 • Thứ tự tiếp nhận kiến thức trong Module 3–4
 
 - Hai tổng quan và 10 bài, cả hai ngôn ngữ: duy trì notice.txt, Andy/Mia/cô Mai, cùng máy Mac và thông báo thi. 3.1 giới thiệu kiểm tra danh tính/quyền, dẫn tới 3.3; 3.2 đưa bảng trang và hình minh họa vào Điều tra, chuyển các vùng bộ nhớ xuống Kỹ sư, đọc PID/UID/RSS trước rồi lần theo PPID. 3.3–3.5 làm rõ dự đoán, quyền thực thi và giới hạn tác động so với vá lỗi, nhắc dọn đúng lab đã tạo.

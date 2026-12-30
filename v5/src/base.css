@@ -279,3 +279,47 @@ article:has(.lesson-bridge) .lesson-footer {
   border-top: 0;
 }
 .lesson-forward .protocol-pair {display:inline-block}
+
+/* V5.0.38 — role, permission and evidence comparisons. */
+article .permission-panel{display:block;margin:16px 0 20px;padding:14px 12px;border-radius:13px;background:#fbf8ef;min-width:0}
+.permission-panel .permission-mode{display:grid;grid-template-columns:.7fr 1fr 1fr 1fr;gap:5px;margin:0 0 14px;padding:0;background:transparent;border-radius:0}
+.permission-mode .mode-group{display:grid;grid-template-rows:auto 1fr;gap:4px;min-width:0;text-align:center;align-items:end}
+.mode-group .mode-title{font-size:clamp(10px,3vw,12px);font-weight:600;color:#365651;line-height:1.25;overflow-wrap:normal}
+.mode-group code{display:block;background:#e4e9e5;border-radius:7px;padding:8px 0;color:#233d3f;font-size:clamp(17px,5vw,23px);font-weight:600;line-height:1.2;letter-spacing:0;white-space:nowrap}
+.mode-group .read{color:#115e50}.mode-group .write{color:#25497a}.mode-group .none{color:#637771}
+.mode-group.owner code{background:#e1f4ec}.mode-group.group code{background:#e1f4ec}
+.mode-group.others code{background:#e8ebe7}
+article .permission-panel .mode-note{font-size:13px;line-height:1.5;margin:0 0 15px;color:#365651}
+article .permission-panel .permission-table{display:table;width:100%;border-collapse:separate;border-spacing:0;margin:0;table-layout:fixed;font-size:14px;line-height:1.35}
+.permission-table th,.permission-table td{text-align:center;vertical-align:middle;padding:8px 2px;border-bottom:1px solid #d9e2dc}
+.permission-table thead th{font-weight:500;color:#365651;font-size:11px;overflow-wrap:normal}
+.permission-table thead th:first-child,.permission-table tbody th{width:43%;text-align:left;padding-left:4px}
+.permission-table tbody th{font-weight:600;overflow-wrap:normal;color:#233d3f}
+.permission-table tbody th span{display:block;font-size:12px;line-height:1.3;color:#536b65;font-weight:400;margin-top:2px}
+.permission-table thead code{display:block;border-radius:5px;margin:0 auto 4px;width:25px;padding:4px 0;font-size:16px;font-weight:600}
+.permission-table .head-r{background:#e1f4ec;color:#115e50}
+.permission-table .head-w{background:#e6edfa;color:#25497a}
+.permission-table .head-x{background:#f6ead0;color:#705615}
+.permission-table td .grant,.permission-table td .deny{display:grid;place-items:center;width:29px;height:29px;border-radius:7px;margin:auto;font-size:17px;font-weight:600;line-height:1}
+.permission-table td .grant.read{background:#e1f4ec;color:#115e50}
+.permission-table td .grant.write{background:#e6edfa;color:#25497a}
+.permission-table td .deny{background:#e9ede8;color:#5c7069}
+.permission-table tbody tr:last-child :is(th,td){border-bottom:none}
+article .permission-panel .legend{margin:10px 0 0;font-size:12px;color:#536b65;line-height:1.5}
+article .permission-panel p{overflow-wrap:normal}
+
+article .permission-panel .role-table thead th:first-child,article .permission-panel .role-table tbody th{width:25%}
+article .role-table td{font-size:12px;overflow-wrap:anywhere;padding:6px 2px}
+article .role-table .role-granted{display:block;background:#e1f4ec;color:#115e50;border-radius:6px;padding:5px 3px;line-height:1.35}
+article .role-table .role-denied{display:inline-block;background:#e9ede8;color:#5c7069;border-radius:6px;padding:4px 9px}
+article .comparison-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fbf8ef;border-radius:10px;margin:14px 0 18px;font-size:clamp(12px,3.4vw,14px);line-height:1.4}
+article .comparison-table :is(th,td){text-align:left;vertical-align:top;padding:9px 6px;border-bottom:1px solid #d9e2dc;overflow-wrap:anywhere}
+article .comparison-table thead th{font-weight:600;color:#365651}
+article .comparison-table tbody th{font-weight:600;color:#233d3f}
+article .comparison-table tbody tr:last-child :is(th,td){border-bottom:0}
+article .concept-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0;padding:0;background:transparent;border-radius:0}
+article .concept-comparison p{padding:10px;margin:0;background:#e1f4ec;border-radius:9px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+article .concept-comparison p:nth-child(2){background:#e6edfa}
+article .evidence-checks{grid-template-columns:repeat(3,minmax(0,1fr))}
+article .evidence-checks p:nth-child(3){background:#fbf1d8}
+@media(max-width:360px){article .permission-panel{padding:12px 8px}.permission-mode{gap:3px}.permission-table thead th{font-size:10px}.permission-table tbody th{font-size:12px}.permission-table tbody th span{font-size:11px}article .evidence-checks{grid-template-columns:1fr}}

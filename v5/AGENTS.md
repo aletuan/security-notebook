@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.37 (2026-12-30).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.38 (2026-12-30).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -20,6 +20,7 @@
 - Ví dụ 2.1: học sinh giải thích được IP nguồn/đích, phân biệt IP riêng và công cộng, xác định vai trò router/gateway, đọc cấu hình mạng. Phần DNS ở 2.2; tra tuyến đến từng đích ở 2.8. Không mặc định cổng mặc định có đuôi .1 hoặc mọi kết nối đều dùng NAT.
 - Với Module 3, ưu tiên danh tính của tiến trình và tài nguyên cần bảo vệ, sau đó mới đi sâu vào bảng trang, MMU, vùng nhớ và IPC. Phân biệt PID với UID, bộ nhớ riêng với tệp đã lưu; 3.1 giới thiệu kiểm tra quyền, 3.3 giải thích bộ quyền, 3.5 giải thích cách giới hạn tác động và sửa lỗ hổng.
 - Với Module 4, theo notice.txt từ mã hóa, thiết lập khóa, băm, chữ ký đến TLS. Tách rõ nhiệm vụ của khóa mã hóa, giá trị thỏa thuận khóa, khóa ký và khóa xác minh; không suy ra tính hiện hành từ chữ ký hoặc TLS. Giữ các minh họa nâng cao trong phần Kỹ sư với tiêu đề tự mô tả; không mô tả chúng là kiến thức có thể bỏ qua.
+- Với Module 5–6, phân biệt tài khoản, phiên, cookie, vai trò, quyền và đối tượng; OAuth cấp quyền, OIDC xác minh đăng nhập. Nêu đích và mục đích của từng token; không coi access token là ID token, không giả định curl mô phỏng mọi quy tắc cookie trình duyệt. Giữ ví dụ điểm thang 10 và đổi phòng thi độc lập; kiểm tra từng hành động/đối tượng, đầu vào, quy tắc nghiệp vụ trước khi lưu. Kiểm thử so sánh phản hồi, dữ liệu và log; phân biệt logic mô phỏng với kiểm thử HTTP/hệ thống thật.
 - Khi bài thực hành có nhiều mục tiêu, tách dự đoán kết quả khỏi thao tác kiểm tra quyền/cơ chế. Với bản ghi Terminal nhiều trường, hướng dẫn đọc các trường cần cho câu hỏi chính trước, gom diễn giải chuyên sâu vào mục riêng; không thay đổi lệnh, output hoặc dữ kiện quan sát để đơn giản hóa.
 - Kiểm tra quy tắc dọn lab (chỉ đúng thư mục tạm đã tạo, không động dữ liệu có sẵn) và cảnh báo trước lệnh liên lạc dịch vụ bên ngoài; dùng bản ghi để học mà không phải gửi yêu cầu.
 - Ưu tiên một câu hỏi suy luận có giá trị dẫn đến một kết luận có thể kiểm tra. Phản hồi giải thích vì sao, điều kiện nào làm kết quả thay đổi và điều gì chưa thể kết luận.
@@ -50,6 +51,7 @@ Mỗi tiêu đề diễn đạt một ý, ưu tiên câu hỏi cho vấn đề c
 - Kiểm chứng các khẳng định mới, dễ sai, phụ thuộc phiên bản hoặc có hệ quả về bảo mật bằng nguồn phù hợp: RFC/IETF cho giao thức, NIST cho hướng dẫn chuẩn, OWASP cho an ninh ứng dụng, IANA và RIR cho địa chỉ, tài liệu chính thức của hệ điều hành, Kubernetes và công cụ. Ghi phiên bản hoặc điều kiện khi cần; dùng liên kết nguồn cụ thể khi giúp người đọc kiểm chứng. Không tạo nguồn, trích dẫn hoặc kết quả kiểm thử giả.
 - Phân biệt đặc tả, cấu hình thường gặp, lựa chọn của ứng dụng và giả định minh họa. Nêu rõ trường hợp đặc biệt nếu thiếu nó sẽ gây hiểu sai. Sơ đồ không nhất thiết biểu diễn mọi trường hoặc gói tin, nhưng phải đúng vai trò, thứ tự và giới hạn mô hình.
 - Phân biệt định danh, xác thực, phân quyền và kiểm tra dữ liệu. Kết nối được/kiểm tra danh tính máy chủ không tự cấp quyền vào ứng dụng hay bảo đảm trang vô hại. TLS bảo vệ kết nối, không chứng minh dữ liệu hiện tại đúng hoặc mới nhất. Chữ ký số không phải mã hóa bằng khóa riêng; phân biệt chữ ký CA và bằng chứng của máy chủ. Log hoặc IP đơn lẻ không xác định thủ phạm.
+- Đối chiếu đoạn code trích dẫn với mã thực hành hoàn chỉnh (kể cả dấu ngoặc, escape và f-string); nếu sửa snippet, kiểm tra ý nghĩa và mã đầy đủ cả hai ngôn ngữ. Với khối lệnh có ghi tệp, bảo vệ toàn bộ thao tác sau bước tạo/chuyển thư mục tạm để lỗi không ghi vào thư mục hiện tại.
 - Với code và lab, kiểm tra bằng môi trường phù hợp khi có thể, xem lại từng lệnh, đầu vào, kết quả và giới hạn. Nếu không chạy được, mô tả rõ đó là kiểm tra tĩnh, kết quả giả lập hoặc mẫu đã ghi và nêu phần còn chưa xác minh. Không nói đã chạy trên Mac, Docker, Kubernetes hay website nếu chỉ kiểm tra source/CI.
 
 ## 6. Thực hành an toàn và đạo đức
@@ -79,6 +81,7 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 
 ## 8. UI/UX và định dạng kỹ thuật
 
+- Dùng ma trận quyền để so sánh các đối tượng và hành động. Với Unix, giữ nguyên 10 ký tự và phân nhóm loại tệp, chủ sở hữu, nhóm, người khác; chỉ gán một bộ quyền. Với RBAC, biểu diễn cả phạm vi quyền; dấu gạch nghĩa là quyền không được cấp từ vai trò đó, không phải lỗi. Có ký hiệu và nhãn ngoài màu, bảng phải đọc được trên mobile. Không lặp cả bảng thành nhiều đoạn văn.
 - Giữ phong cách hiện hành và dùng component/CSS chung. Màu nền, nét, phông chữ, khoảng cách, kích thước, độ đậm cần có vai trò; giữ độ tương phản và khả năng đọc trên thiết bị nhỏ. Chỉ sửa trình bày khi không đổi phạm vi kiến thức đã duyệt.
 - Tiêu đề module 700, bài thường 400, nhãn và bài hiện tại 600 theo thiết kế menu. Một liên kết có `aria-current="page"`, nền mint #e1f4ec và không có vạch trái hay bóng; giữ focus-visible độc lập. Tách số bài và tên trong cùng liên kết; tên dài xuống dòng thẳng cột. Vùng nhấn tối thiểu 44px.
 - Giữ tiêu đề, nút đóng mục lục trong vùng cuộn mobile; khi mở, cuộn đến bài hiện tại nếu đủ chỗ. Không giành lại vị trí khi người đọc đang duyệt module khác. Kiểm tra #map, menu offline, Tab, trạng thái mở lại, tiêu đề dài.

@@ -80,6 +80,7 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 - Giữ tiêu đề, nút đóng mục lục trong vùng cuộn mobile; khi mở, cuộn đến bài hiện tại nếu đủ chỗ. Không giành lại vị trí khi người đọc đang duyệt module khác. Kiểm tra #map, menu offline, Tab, trạng thái mở lại, tiêu đề dài.
 - Dùng `src/components/LessonFooter.astro` và thứ tự `src/catalog.ts`. Giữ một thẻ bài tiếp theo, điều hướng trước/mục lục/đầu trang. Cuối module dẫn tổng quan module sau, cuối khóa về mục lục. Không thêm liên kết hoặc câu tiếp trùng.
 - Khi có câu hỏi chuyển tiếp, đặt `p.lesson-bridge` ngoài details ngay trước điều hướng hoặc cuối .migrated, với `span.bridge-question` cho câu hỏi chính. Lời dẫn ngắn, giữ tình huống, nét vàng mảnh, không thêm đường kẻ thừa. Không thêm câu hỏi vào bài đã kết thúc trọn ý.
+- Khi sửa bài MDX dạng .migrated với details lồng nhau trên cùng dòng, giữ toàn bộ khối details (kể cả phần lồng) trên một dòng để tránh lỗi parser MDX; kiểm tra build thật, không chỉ HTML preview. Không thay xuống dòng bên trong literal code/Terminal.
 - Dùng định dạng kỹ thuật tập trung trong `scripts/technical-text.mjs`, `scripts/project-paths.mjs`, `src/base.css`. Không thay chuỗi HTML diện rộng.
 
 | Thành phần | Kiểu đang dùng |

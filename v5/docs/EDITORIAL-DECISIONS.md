@@ -8,6 +8,7 @@
 - 2.2: hướng dẫn thực hành DNS bằng macOS, cho phép đọc mẫu nếu thiếu thiết bị hoặc không muốn gửi truy vấn. 2.3: giải thích TLS theo mục đích, giữ bảy sơ đồ và kết quả Terminal; rút gọn phần chứng chỉ/bằng chứng, dẫn tới 4.3–4.5. Nêu rằng sơ đồ giản lược bỏ bước TCP. Không dạy lại toàn bộ thuật toán trước Module 4.
 - 2.4: phân biệt địa chỉ, cổng đích và giao thức vận chuyển. Trong ví dụ, TCP 443 và UDP 53 là các cổng theo giao thức; DNS cũng dùng TCP. 2.5: giải thích bắt tay TCP và TLS là hai việc khác nhau trong kết nối HTTPS qua TCP. 2.9: ghép chuỗi hoạt động và nêu HTTPS qua QUIC/UDP là trường hợp khác.
 - Lý do: học sinh hiểu cơ chế ở đúng thời điểm, giảm đoạn lặp, không làm mất minh họa đã duyệt. Đối chiếu [TLS 1.3 CertificateVerify (RFC 8446)](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.3), [DNS (RFC 1035)](https://www.rfc-editor.org/rfc/rfc1035.html#section-4.2), [HTTP/3 (RFC 9114)](https://www.rfc-editor.org/rfc/rfc9114.html) và [TLS trong QUIC (RFC 9001)](https://www.rfc-editor.org/rfc/rfc9001.html).
+- CI lần đầu báo lỗi parser MDX ở 2.3; giữ mỗi khối details của 2.3–2.4 trên một dòng như bản trước. Đối chiếu text, ảnh, liên kết và code không đổi với preview đã duyệt. Không thay nội dung học tập.
 - Kiểm tra hai ngôn ngữ, đường dẫn, khối code, ảnh, mobile và desktop trong preview. Không đổi các bài ngoài phạm vi. Duyệt preview trước khi commit/push; CI và kiểm tra deploy chỉ sau khi được duyệt.
 
 ## 2026-12-30 • V5.0.35 • Chuẩn hóa hướng dẫn người viết và agent

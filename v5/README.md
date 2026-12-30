@@ -1,4 +1,6 @@
-# Security Notebook V5.0.35 — Modules 1–8
+# Security Notebook V5.0.36 — Modules 1–8
+
+V5.0.36 clarifies Module 2’s progression in both languages: macOS DNS practice, a concise TLS introduction with all existing diagrams, separate transport and TLS handshakes, and the network stack synthesis. Detailed cryptography remains in Module 4.
 
 V5.0.35 reorganizes the active authoring guidelines, the scenario reference, and the editorial history. Lesson sources, illustrations, code examples, and presentation remain unchanged. See [AGENTS.md](AGENTS.md), [scenario reference](docs/SCENARIOS.md), and [editorial decisions](docs/EDITORIAL-DECISIONS.md).
 

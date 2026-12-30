@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.35 (2026-12-30).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.36 (2026-12-30).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -16,6 +16,7 @@
 - Trước khi viết hoặc sửa, xác định một vấn đề trọng tâm và 2–4 kết quả học tập có thể quan sát được (ví dụ giải thích, so sánh, dự đoán, xác định lỗi hoặc đọc kết quả). Đây là công cụ biên tập, không bắt buộc thêm một khối mục tiêu hoặc checkpoint vào giao diện.
 - Xem tổng quan module, bài liên quan trước/sau và các điều kiện tiên quyết. Giải thích hoặc dẫn đến lần giải thích đầu tiên của thuật ngữ trước khi dùng. Nếu cần giới thiệu một cơ chế trước bài chuyên sâu, giới hạn mức chi tiết, nêu giả định và dẫn tới bài theo chủ đề hiện hành.
 - Bắt đầu từ thiết bị, hành vi hoặc dữ liệu quen thuộc. Làm rõ đối tượng là gì, nằm ở đâu, ai quản lý và vì sao cần nó. Sau đó mới giải thích cách tìm, truyền, kiểm tra hoặc bảo vệ. Chỉ thêm kiến thức phục vụ mục tiêu hiện tại.
+- Với Module 2, giới thiệu TLS qua mục đích (xác minh tên miền, bí mật, toàn vẹn) ở 2.3. Giải thích ngắn chứng chỉ và bằng chứng mới; dẫn tới 4.3–4.5 cho hàm băm, chữ ký số và cấu trúc lần bắt tay. Sơ đồ HTTPS qua TCP phải nêu nếu lược bỏ bước TCP; phân biệt bắt tay TCP với bắt tay TLS, không suy ra mọi HTTPS đều dùng TCP. Bài 2.4 nêu cổng theo giao thức vận chuyển trước khi giải thích khác biệt TCP/UDP ở 2.5; 2.9 ghép lại toàn bộ hành trình.
 - Ví dụ 2.1: học sinh giải thích được IP nguồn/đích, phân biệt IP riêng và công cộng, xác định vai trò router/gateway, đọc cấu hình mạng. Phần DNS ở 2.2; tra tuyến đến từng đích ở 2.8. Không mặc định cổng mặc định có đuôi .1 hoặc mọi kết nối đều dùng NAT.
 - Ưu tiên một câu hỏi suy luận có giá trị dẫn đến một kết luận có thể kiểm tra. Phản hồi giải thích vì sao, điều kiện nào làm kết quả thay đổi và điều gì chưa thể kết luận.
 
@@ -52,7 +53,7 @@ Mỗi tiêu đề diễn đạt một ý, ưu tiên câu hỏi cho vấn đề c
 - Chỉ kiểm thử tấn công, thay đổi cấu hình, quét, khai thác hoặc thử quyền trên môi trường thuộc quyền kiểm soát của người học hoặc được cho phép rõ ràng. Ưu tiên lab cục bộ, localhost, sandbox hoặc ví dụ có dữ liệu giả. Có thể tra cứu DNS, xem chứng chỉ và quan sát phản hồi HTTP thông thường của dịch vụ công khai theo phạm vi bài.
 - Không dùng mật khẩu, token, khóa, cookie phiên, điểm, hồ sơ cá nhân thật trong ví dụ. Không yêu cầu học sinh chia sẻ IP công cộng hoặc ảnh Terminal chứa thông tin riêng. Nếu cần gọi dịch vụ bên ngoài, nói trước dịch vụ nhận thông tin gì và cách học qua mẫu mà không cần gửi yêu cầu. Không tự chạy lệnh bên ngoài trong giao diện.
 - Giải thích tác động, điều kiện và thư mục/máy đích trước thao tác ghi, cài, đổi quyền, dùng bí mật hoặc triển khai dịch vụ. Chọn quyền tối thiểu. Nếu bị từ chối quyền, dừng và dùng cách quan sát đã hướng dẫn; không yêu cầu nâng quyền chỉ để chạy minh họa. Giữ hướng dẫn dừng, reset và dọn lab khi có thay đổi trạng thái. Tránh làm mất dữ liệu của người học.
-- Nếu thiếu thiết bị/phần mềm, đưa kết quả mẫu và hướng dẫn cách đọc; không mô tả kiến thức là không quan trọng. Terminal 2.1 dạy macOS; các bài có điều kiện nền tảng riêng ghi rõ và kiểm tra tính tương thích.
+- Nếu thiếu thiết bị/phần mềm, đưa kết quả mẫu và hướng dẫn cách đọc; không mô tả kiến thức là không quan trọng. Thực hành Terminal trong Module 2 dùng macOS; hướng dẫn đọc mẫu nếu thiếu thiết bị hoặc không muốn gửi yêu cầu. Các bài có điều kiện nền tảng riêng ghi rõ và kiểm tra tính tương thích.
 - Với mỗi lỗ hổng được dạy, làm rõ điều kiện, hậu quả, cách phòng ngừa, phát hiện hoặc xử lý phù hợp với bài. Không suy ra người thực hiện từ một dấu vết; tôn trọng quyền riêng tư và phạm vi được cấp phép.
 
 ## 7. Ngôn ngữ và thuật ngữ

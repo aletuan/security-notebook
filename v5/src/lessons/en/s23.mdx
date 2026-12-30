@@ -8,21 +8,19 @@
 <p>Write Room 12 on the books and Room 18 on the paints. A port number plays a similar part on a network.</p>
 <p>A <strong>service</strong> is a job a program does for another computer over a network, such as sending a timetable page. The <a href={"/en/s21/"}>IP address</a> helps the data reach the right computer. The <strong>destination port</strong> is a number that helps the receiving computer deliver the data to the right service.</p>
 <div><b>Two services on one server</b> 192.0.2.10 · Port 443 → School website (HTTPS)<br />192.0.2.10 · Port 53 → Domain name lookup (DNS)</div>
-<p>Here the browser uses port 443 to fetch the timetable over HTTPS. Ports 443 and 53 are conventional choices for HTTPS and DNS. An administrator can also configure a service to use another port.</p>
-</details>
+<p>Here the browser uses port 443 to fetch the timetable over HTTPS. Ports 443 and 53 are conventional choices for HTTPS and DNS. An administrator can also configure a service to use another port.</p></details>
 <details><summary>Investigator</summary>
 <p>Suppose the school website has the two addresses below. Compare them on paper. You don’t need to open a browser.</p>
 <p><code>{"https://school.example:443"}</code><br /><code>{"https://school.example:8443"}</code></p>
 <p>The number after the final colon is the destination port. What changes if Andy uses the second address? Will the browser necessarily receive the same page?</p>
 <details><summary>Check your reasoning</summary>
 <p>The domain name and HTTPS stay the same. The destination port changes from 443 to 8443. If Andy leaves out the port, the browser uses 443 by default for HTTPS.</p>
-<p>For the second address to work, the browser must be able to reach an HTTPS service on port 8443. That service may return a different page.</p>
-</details>
+<p>For the second address to work, the browser must be able to reach an HTTPS service on port 8443. That service may return a different page.</p></details>
 <details id={"mac-ports"}><summary>Which programs are listening on your Mac?</summary>
 <p><em>This exercise is optional. You can read the sample output below.</em></p>
 <p>Now switch from the school server to your own Mac. TCP (Transmission Control Protocol) is a protocol that lets two computers exchange data in order. When a program is ready to accept TCP connections on a port, we say it is <strong>listening</strong> on that port.</p>
-<p><b>1. Open Terminal</b>Terminal is an app where you type commands and read the results. Press Command + Space, type Terminal and press Return.</p>
-<p><b>2. Find listening ports</b>Type the following command with the capital letters exactly as shown and press Return.</p>
+<p><b>1. Open Terminal</b> Terminal is an app where you type commands and read the results. Press Command + Space, type Terminal and press Return.</p>
+<p><b>2. Find listening ports</b> Type the following command with the capital letters exactly as shown and press Return.</p>
 <pre style={"background:#101d29;color:#ffda81;padding:12px;border-radius:10px;overflow:auto"}><code class="language-bash syntax-dark">{"lsof -nP -iTCP -sTCP:LISTEN"}</code></pre>
 <p><code>{"lsof"}</code> lists open files, including the endpoints programs use for network connections (sockets). <code>{"-n"}</code> keeps IP addresses numeric and <code>{"-P"}</code> shows port numbers instead of service names. <code>{"-iTCP"}</code> selects TCP and <code>{"-sTCP:LISTEN"}</code> limits the results to sockets waiting for connections.</p>
 <b>3. Read the sample output</b>
@@ -33,8 +31,7 @@
 <p>In the green row, Python listens on port 8000 at <code>{"127.0.0.1"}</code>. This address points back to the computer using it. Only programs on this Mac can connect directly to this listener.</p>
 <details><summary>Can someone on the internet reach port 3000?</summary>
 <p>We can’t tell from this output. It only shows what is listening on the Mac. A firewall or another network device along the way could still block outside connections.</p></details>
-<p>If you see no rows, check the spelling and capital letters. Your account may have no visible TCP listeners. An empty list does not prove that every port is closed.</p>
-</details></details>
+<p>If you see no rows, check the spelling and capital letters. Your account may have no visible TCP listeners. An empty list does not prove that every port is closed.</p></details></details>
 <h3>Who can connect to the grades database?</h3>
 <p>At school, a student can ask about a grade at reception. Walking through the front gate doesn’t give the student permission to open the filing cabinet.</p>
 <p>On the same website he used for his timetable, Andy signs in to check his Maths score. Ms Mai teaches Andy Maths and may correct his score. Both use the website over HTTPS on port 443.</p>
@@ -45,13 +42,11 @@
 <p>Ms Mai can correct her students’ scores through the app. A direct connection to the database would bypass the app’s check on whose scores she may change.</p>
 <p>The school therefore blocks direct connections from teacher and student laptops. That route stays blocked even if a laptop gets infected with malware or falls into the wrong hands.</p>
 <p><strong>Zero Trust.</strong> Being on the school network alone doesn’t establish trust. The system still needs to verify which person or application is requesting access and check their permissions.</p>
-<p><strong>Least privilege.</strong> Grant only the access needed for the task. Andy may read his own score. Ms Mai may correct Maths scores for the students she teaches. Neither needs a direct database connection.</p>
-</details>
+<p><strong>Least privilege.</strong> Grant only the access needed for the task. Andy may read his own score. Ms Mai may correct Maths scores for the students she teaches. Neither needs a direct database connection.</p></details>
 <details><summary>Engineer</summary>
 <p>What does an open port mean?</p>
 <p>If Ms Mai’s laptop can establish a TCP connection to the website on port 443, that port is open from her laptop. A program is listening on the server and the network path allows the connection.</p>
 <p>Connecting does not grant access to grades. Ms Mai still has to sign in and the app still checks her permissions. Likewise, port 5432 can be open to the application server yet blocked from her laptop.</p>
-<p>Port 443 alone cannot prove a website is genuine. Revisit <a href={"/en/s22/"}>how the browser verifies a website</a>.</p>
-</details>
+<p>Port 443 alone cannot prove a website is genuine. Revisit <a href={"/en/s22/"}>how the browser verifies a website</a>.</p></details>
 <p>Back to Andy’s timetable. The request reached the right service. What if part of the file arrives late or goes missing?</p>
 </div>

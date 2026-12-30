@@ -2,6 +2,12 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.25 • Thông báo thi trong Module 4
+
+- Nối bài 3.5 với 4.1 bằng bản sao notice.txt của cô Mai. Trường gửi thông báo, Andy xác nhận giờ thi EXAM: 9 AM ở 4.1 và 4.2. Phân biệt minh họa mã hóa khóa công khai và thỏa thuận khóa trong TLS.
+- Ở 4.3 và 4.4 chỉ băm hoặc ký đúng chuỗi Room 12. Room 13 là bản sao chưa xác minh. Tệp exam.txt và khóa trong thư mục tạm chỉ dùng để thực hành. Giữ nguyên dữ liệu lệnh để kết quả vẫn đối chiếu được.
+- Ở 4.5 school.example là trường giả định. Lịch chính thức vẫn ghi Phòng 12. Không coi TLS là bằng chứng lịch còn mới. Chỉ dùng Harvard cho ví dụ chứng chỉ và quan sát thật. Đối chiếu hình, alt, chú thích, Terminal và bước chuyển sang đăng nhập ở 5.1 cho cả hai ngôn ngữ.
+
 ## 2026-12-30 • V5.0.24 • Ví dụ xuyên suốt Module 2 và 3
 
 - Mở rộng quy tắc bài 2.4. Andy xem thời khóa biểu để tìm phòng thi rồi lưu trên laptop dùng chung. Khi chuyển sang Harvard hoặc Harvard Dataverse, giải thích mục đích quan sát dịch vụ thật để tránh nhầm với hệ thống của trường. Giữ bài thực hành và ví dụ ngân hàng để đối chiếu.

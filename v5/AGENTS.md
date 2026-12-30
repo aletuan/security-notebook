@@ -2,6 +2,12 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.24 • Ví dụ xuyên suốt Module 2 và 3
+
+- Mở rộng quy tắc bài 2.4. Andy xem thời khóa biểu để tìm phòng thi rồi lưu trên laptop dùng chung. Khi chuyển sang Harvard hoặc Harvard Dataverse, giải thích mục đích quan sát dịch vụ thật để tránh nhầm với hệ thống của trường. Giữ bài thực hành và ví dụ ngân hàng để đối chiếu.
+- Cô Mai (UID 502) sở hữu notice.txt. Andy (UID 501) chỉ đọc qua nhóm staff (GID 20). Quyền vào phòng và quyền trên máy độc lập. Trong bài thực hành 3.3 người học tự tạo tệp và đóng vai chủ sở hữu.
+- Phân biệt notice.sh ở 3.4 chỉ in lời nhắc với dịch vụ ở 3.5 dùng notice-reader để đọc notice.txt. Kiểm tra lời kể, kết quả lệnh, hình tổng quan và ba hình 3.1, 3.4, 3.5 cùng nhau để tránh gán nhầm quyền hay hành vi cho chương trình. Đối chiếu alt và chú thích Việt, Anh, kiểm tra điện thoại và bản ngoại tuyến.
+
 ## 2026-12-30 • V5.0.23 • TCP và UDP trong bài 2.4
 
 - Giữ mục tiêu của Andy từ 2.1 đến 2.5 là xem thời khóa biểu. Tệp lịch và bộ đếm người xem minh họa hai nhu cầu trên cùng trang. Bộ đếm nhận UDP là giả định để so sánh, không phải mô tả cách trình duyệt nhận dữ liệu trực tiếp từ UDP.

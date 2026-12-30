@@ -1,7 +1,7 @@
 <div class="migrated">
 <small>2.8 / KHÁM PHÁ</small>
 <h2>Các lớp mạng phối hợp với nhau như thế nào?</h2>
-<p>Tôi nhập https://harvard.edu vào trình duyệt ở Hà Nội. Một địa chỉ ngắn khởi động nhiều công việc. Bốn lớp của mô hình TCP/IP chia các công việc đó.</p>
+<p>Khi Andy xem thời khóa biểu, các bước vừa học phối hợp với nhau ra sao? Hãy ghép chúng lại bằng ví dụ quen thuộc.</p><p>Tôi nhập https://harvard.edu vào trình duyệt ở Hà Nội. Một địa chỉ ngắn khởi động nhiều công việc. Bốn lớp của mô hình TCP/IP chia các công việc đó.</p>
 <div class={"prompt"}><strong>Laptop dùng Wi-Fi. Máy chủ trong hình dùng Ethernet. Làm sao chúng hiểu nhau?</strong></div>
 <p>Trước tiên trình duyệt cần địa chỉ IP của harvard.edu. Nếu không có câu trả lời lưu sẵn, nó dùng DNS tìm địa chỉ. Trong ví dụ, trình duyệt mở TCP tới cổng 443 và thiết lập TLS trước khi gửi HTTP.</p>
 <h3>Đi xuống laptop, qua mạng, đi lên máy chủ</h3>
@@ -15,4 +15,5 @@
 <p>Ở đầu kia, TCP sắp byte đúng thứ tự. TLS xác minh và giải mã dữ liệu, dịch vụ web đọc yêu cầu. Phản hồi đi xuống ngăn xếp máy chủ và đi lên ngăn xếp của tôi. Đường về có thể khác.</p>
 <details><summary>Điều tra</summary><p>Tôi nhận 404. Mạng có hỏng không?</p><p>HTTP 404 nghĩa là dịch vụ web đã trả lời. Kết nối hoạt động đủ để mang phản hồi. Tôi sẽ kiểm tra địa chỉ trang trước.</p></details>
 <details><summary>Kỹ sư</summary><p>UDP nằm ở đâu?</p><p>UDP và TCP đều ở lớp vận chuyển. Truy vấn DNS truyền thống thường dùng UDP. HTTP/3 dùng QUIC qua UDP. Hình cho thấy một kết nối HTTPS có thể dùng TCP, với thiết bị mạng và quy tắc tường lửa minh họa.</p></details>
+<p>Andy lưu thời khóa biểu trên laptop dùng chung của trường. Ai khác có thể đọc hoặc sửa tệp đó?</p>
 </div>

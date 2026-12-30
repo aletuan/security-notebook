@@ -2,6 +2,12 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.29 • Câu hỏi chuyển tiếp cuối bài
+
+- Áp dụng cho hai ngôn ngữ trong 8 module. Chỉ đánh dấu câu hỏi thực sự dẫn sang nội dung sau. Giữ nguyên câu hỏi mở bài, bài tập và câu tự kiểm tra trong mục mở rộng. Không tự thêm câu hỏi khi bài đã kết thúc trọn ý.
+- Đặt một đoạn p.lesson-bridge ngoài details, ngay trước điều hướng hoặc cuối khối .migrated. Viết lời dẫn ngắn bằng chữ thường, giữ tình huống đang học. Đặt câu hỏi chính trong span.bridge-question. Nếu ngữ cảnh đã đủ, chỉ cần câu hỏi. Không lặp tiêu đề bài sau hoặc thêm liên kết trùng với thẻ điều hướng.
+- Dùng chung src/base.css. Nét vàng mảnh phân biệt câu chuyển ý với phần giải thích. Chỉ nhấn vừa câu hỏi, bỏ đường kẻ thừa phía dưới. Kiểm tra khi đóng và mở các mục, trên màn hình hẹp, bản offline và cả hai ngôn ngữ. Giữ tên TCP và UDP trên cùng một dòng trong thẻ dẫn sang bài 2.4.
+
 ## 2026-12-30 • V5.0.28 • Cổng, dịch vụ và quyền truy cập trong bài 2.3
 
 - Giữ mạch Andy xem thời khóa biểu từ bài 2.2 sang 2.4 ở cả hai ngôn ngữ. Dùng school.example để so sánh cổng 443 và 8443 trên giấy. Tách bài thực hành trên máy Mac để người học không nhầm địa chỉ giả định với dịch vụ thật.

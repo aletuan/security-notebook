@@ -250,3 +250,24 @@ article pre code .token:is(.variable,.property,.key,.attr-name,.header-name,.par
 article pre code .token:is(.string,.attr-value,.url,.regex) {color:var(--string)}
 article pre code .token:is(.builtin,.function,.number,.constant,.class-name) {color:var(--value)}
 article pre code .token:is(.operator,.punctuation) {color:var(--symbol)}
+
+/* A reading prompt, separate from the next-lesson link. */
+article p.lesson-bridge {
+  margin: 22px 0 0;
+  padding: 2px 0 2px 14px;
+  border-inline-start: 3px solid #e5b74b;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+article .lesson-bridge .bridge-question {
+  display: block;
+  margin-top: 8px;
+  color: #193939;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+article:has(.lesson-bridge) .lesson-footer {
+  padding-top: 0;
+  border-top: 0;
+}
+.lesson-forward .protocol-pair {display:inline-block}

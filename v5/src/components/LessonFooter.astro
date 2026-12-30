@@ -13,12 +13,13 @@ const caption = !next ? ((vi ? 'Kết thúc Module ' : 'End of Module ') + curre
   : (vi ? 'Tiếp theo' : 'Next');
 const title = !next ? (vi ? 'Quay lại mục lục' : 'Return to course map')
   : next.number ? next[lang] : module ? module[lang] : next[lang];
+const pairStart = next?.id === 's24' ? title.indexOf('(') : -1;
 const back = prev?.number ? (vi ? 'Bài ' : 'Lesson ') + prev.number
   : prev?.module ? (vi ? 'Tổng quan' : 'Overview') : (vi ? 'Trước' : 'Back');
 ---
 <footer class="lesson-footer">
   <a class:list={['lesson-forward',{'guide-cta':current.id==='guide'}]} href={next ? url(next.id) : '#map'}>
-    <span><small>{caption}</small>{title}</span>
+    <span><small>{caption}</small>{pairStart < 0 ? title : <>{title.slice(0, pairStart)}<span class="protocol-pair">{title.slice(pairStart)}</span></>}</span>
     <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d={next ? 'M3 12h17m-7-7 7 7-7 7' : 'M21 12H4m7-7-7 7 7 7'}/>
     </svg>

@@ -2,6 +2,44 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.23 • TCP và UDP trong bài 2.4
+
+- Giữ mục tiêu của Andy từ 2.1 đến 2.5 là xem thời khóa biểu. Tệp lịch và bộ đếm người xem minh họa hai nhu cầu trên cùng trang. Bộ đếm nhận UDP là giả định để so sánh, không phải mô tả cách trình duyệt nhận dữ liệu trực tiếp từ UDP.
+- Cả hai ngôn ngữ dùng thứ tự đến 1, 3, 2 với các giá trị tương ứng 24, 21, 27. Ứng dụng giữ 21 vì bản 3 mới nhất. Số thứ tự bản tin do ứng dụng đặt khác với vị trí byte của TCP. Đặt hình giải thích sau câu hỏi trong Kiểm tra suy luận.
+- Dùng s24-late.svg cho dữ liệu đến muộn và s24-loss.svg cho dữ liệu bị mất. Chỉ vẽ truyền lại trong tình huống mất. Giữ hai hình bắt tay TCP và HTTPS. Khi sửa, kiểm tra 2.3 về cổng, 2.5 về logo và 2.8 về UDP. Giữ liên kết cũ và kiểm tra cả hai ngôn ngữ trên điện thoại và bản ngoại tuyến.
+
+## 2026-12-30 • Quy tắc chọn ví dụ sau khi rà soát V5.0.22
+
+Áp dụng khi viết, dịch hoặc sửa nội dung ở cả tám module. Mục này mở rộng quy tắc Module 1 của V5.0.17. Đây là hướng dẫn biên tập, không phải thông báo đã sửa các bài.
+
+### Chọn tình huống trước khi viết
+
+- Đọc tổng quan module, cuối bài trước và đầu bài sau. Ghi một câu trả lời cho ba câu hỏi. Ai đang làm gì? Với dữ liệu nào? Người học cần dự đoán điều gì? Tái sử dụng nhân vật, nhiệm vụ và dữ liệu đã có nếu chúng giải thích được khái niệm.
+- Theo cùng tình huống từ mở bài qua Khám phá ý chính, Điều tra, Kiểm tra suy luận đến Kỹ sư. Phần Điều tra cho người học quyết định dựa trên dữ kiện đã có. Phần đáp án giải thích đúng quyết định đó. Phần Kỹ sư có thể cho thấy cơ chế bên trong hệ thống hoặc ứng dụng thực tế đã được giới thiệu.
+- Khi so sánh, cố định sự kiện đầu vào và chỉ rõ điểm khác biệt cần quan sát. Nếu phần 2 đến muộn, đừng mô tả nó như đã mất. Nếu muốn dạy cả hai, đặt hai câu hỏi riêng. Phân biệt hành vi giao thức với lựa chọn của ứng dụng.
+- Dùng phép ví von ngắn khi cần giải thích điều khó nhìn thấy. Nêu vật nào tương ứng với thành phần nào rồi quay lại câu chuyện chính. Đừng yêu cầu người học nhớ một dàn nhân vật mới để giải bài tập. Ví dụ đối chứng có mục đích như ngân hàng ở Module 1 được giữ.
+- Khi chuyển sang dữ liệu thật, bài thực hành độc lập hoặc bộ dữ liệu được đặt lại, báo trước điều gì thay đổi và vì sao. Phân biệt trường giả định, miền minh họa school.example, quan sát thực tế trên harvard.edu và dữ liệu giả lập cục bộ. Không gán tài khoản, phòng thi hay sự cố giả định cho một tổ chức thật.
+
+### Mạch ví dụ ưu tiên
+
+| Module | Điểm tựa để viết tiếp |
+| --- | --- |
+| 1 | Nhật ký giấy → nhật ký trực tuyến → quyền sửa trang hình mèo. Dùng ngân hàng để áp dụng lại cùng nguyên tắc ở phần Kỹ sư. |
+| 2 | Andy xem thời khóa biểu trên website trường. Dùng ví dụ công khai cho các bước quan sát DNS, TLS, HTTP và tuyến mạng khi cần. |
+| 3 | Andy dùng máy tính chung, chạy chương trình và đọc thông báo. Giữ quan hệ giữa tài khoản, tiến trình và quyền trên tệp. |
+| 4 | Bảo vệ thông báo thi, kiểm tra bản sao và xác minh nguồn. Phân biệt bản sao ghi Phòng 13 với quyết định đổi phòng chính thức. |
+| 5 | Andy đăng nhập, dùng phiên, xem điểm và chia sẻ lịch. Tách danh tính học sinh, giáo viên và ứng dụng lịch. |
+| 6 | Giáo viên đổi phòng thi Toán của Andy. Phân biệt kỳ thi Khoa học của Mia, yêu cầu bị từ chối và thay đổi đã lưu. |
+| 7 | Andy tra phòng thi. Theo dõi Exam App và Gallery qua các lớp hạ tầng. |
+| 8 | Cảnh báo Gallery và thay đổi điểm của Andy là hai dấu vết cần đối chiếu. Không suy ra thủ phạm từ tên tài khoản hoặc thời điểm gần nhau. |
+
+### Kiểm tra trước khi bàn giao
+
+1. Đọc liền các đoạn mở đầu, câu hỏi, đáp án và bước chuyển bài. Nếu bất chợt phải giải thích một bối cảnh mới, thử thay bằng ví dụ sẵn có. Nếu vẫn cần đổi, thêm một câu chuyển có lý do.
+2. Đối chiếu bản Việt và Anh về vai trò, thời điểm, đơn vị, tên tệp, mã phiên, số phòng, trạng thái trước và sau. Phân biệt hai sự kiện độc lập có cùng số hiệu. Nêu rõ nếu lab khởi động lại từ trạng thái ban đầu.
+3. Kiểm tra cả tổng quan, mục lục, hình, nhãn trong hình, alt, caption, lệnh, kết quả mẫu và lab tương tác. Không sửa dữ liệu quan sát thực tế chỉ để khớp truyện. Đánh dấu phần chưa kiểm chứng.
+4. Khi đổi ví dụ, liệt kê bài trước và sau cần đối chiếu, lý do giữ từng ngoại lệ và những tài sản cần cập nhật ở cả hai ngôn ngữ. Không tự đổi liên kết, phát hành hay triển khai khi chỉ được yêu cầu rà soát.
+
 ## 2026-12-30 • V5.0.22 • Chú thích hình và hướng dẫn thực hành
 
 Áp dụng cho cả 8 module tiếng Việt và tiếng Anh. Người học cần phân biệt hướng dẫn trước khi chạy lệnh với lời giải thích kết quả sau khi đọc.

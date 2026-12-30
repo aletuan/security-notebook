@@ -1,13 +1,45 @@
 <div class="migrated">
 <small>2.4   /   EXPLORER</small>
-<h2>A missing page or a missed goal?</h2>
-<p>Page four of your ten-page report goes missing. During a live football match, a moment of video goes missing too.</p>
-<div class={"prompt"}><strong>When would you wait for the missing piece? When would you keep going?</strong></div>
-<details><summary>Reveal the idea</summary><p><strong>Transmission Control Protocol (TCP)</strong> delivers data in order and retries missing pieces. It suits a report where every word matters. If delivery fails, the connection can end with an error.</p> <p><strong>User Datagram Protocol (UDP)</strong> sends separate messages called datagrams. It leaves retries and ordering to the app. A live app may skip a late moment to stay current. Video apps can use different delivery methods.</p></details>
-<details><summary>Investigator</summary><p>Hand a partner paper slips numbered 1, 3 and 2, in that order. First make them pages of a story. Then imagine each slip is a new player position in a game.</p><details><summary>Check your reasoning</summary><p>For the story, wait for 2 before reading 3. For the game, once you have position 3, applying an older position could make the player jump backward.</p></details></details>
-<h3>Why three messages?</h3>
-<p>A handshake is an opening exchange. Imagine two friends checking that each can hear the other. In TCP, SYN means synchronize, or agree on where to start counting data. ACK means acknowledgment, or “I received it.”</p>
-<img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/m12-859b78a688ef-pad509.svg"} alt={"Device sends SYN, server replies SYN-ACK, device confirms with ACK."} />
-<details><summary>What does the third message tell the server?</summary><p>It confirms the server’s reply reached the device. Each side has now acknowledged the other’s starting number.</p></details>
-<details><summary>Engineer</summary><p>Follow a request to the school website over a new secure web connection using TCP.</p><figure style={"margin:16px 0"}><img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/m12-d742f2bb9471.webp"} alt={"DNS returns an IP address. TCP exchanges SYN, SYN-ACK and ACK. The browser sends ClientHello. After ServerHello, the server sends its certificate and fresh proof. Both sides finish TLS, then exchange the encrypted timetable request and reply."} width={"1080"} height={"1630"} /><figcaption>In step 3, highlighted in yellow, the server sends its certificate during TLS after the TCP handshake. Only the main messages of a first visit are shown.</figcaption></figure> <p><b>1. Find the address</b><a href={"/en/s21/"}>DNS</a> looks up the school website’s IP address.</p> <p><b>2. Connect</b>TCP performs its handshake, usually on <a href={"/en/s23/"}>port 443</a> for a secure website.</p> <p><b>3. Protect the conversation</b><a href={"/en/s22/"}>TLS</a> checks the website’s identity using its certificate and fresh proof. It encrypts messages so outsiders cannot read them and detects changes in transit.</p> <p><b>4. Ask for the timetable</b>HTTP carries the browser’s request and the server’s reply inside that protected connection.</p> <p>Remember the difference. TCP checks that the two sides can communicate. TLS checks who answered and protects the conversation.</p></details>
+<h2>When should you wait for late data?</h2>
+<p>Andy opens the school website to download his timetable. Imagine a counter next to the download button showing how many people are looking at the timetable right now.</p>
+<p>Part of the file arrives late. So does one update to the viewer count.</p>
+<div class={"prompt"}><strong>Does Andy need to wait in both cases?</strong></div>
+<details>
+<summary>Reveal the idea</summary>
+<p>Andy needs the complete file to read his timetable correctly. For the counter, he only needs the current number of viewers.</p>
+<p>Let’s compare two transport protocols, or ways for programs to send and receive data over a network.</p>
+<p>TCP (Transmission Control Protocol) establishes a connection and delivers data to the application in order. If some data goes missing, the sender can retransmit it. If delivery still fails, the connection can end with an error.</p>
+<p>UDP (User Datagram Protocol) sends separate messages called datagrams. UDP does not guarantee that every message will arrive or that messages will arrive in order. If the application needs ordering or retries, it must handle them itself or use another protocol on top of UDP.</p>
+<p>In this example the file travels over TCP. For comparison, imagine the app receives viewer counts over UDP. Each update carries a sequence number and the total number of viewers at that moment.</p>
+</details>
+<details>
+<summary>Investigator</summary>
+<p>The server sends three parts of the file in order 1, 2, 3. It also sends three counter updates in that order. Here’s how they reach Andy’s computer in each case.</p>
+<ul><li>Part 1 arrives first. Update 1 reports 24 viewers.</li><li>Part 3 arrives next. Update 3 reports 21 viewers.</li><li>Part 2 arrives last. Update 2 reports 27 viewers.</li></ul>
+<p>Can TCP deliver part 3 to the app before part 2?</p>
+<p>When update 2 arrives, should the counter stay at 21 or change to 27? How can you tell which update is newer?</p>
+<details>
+<summary>Check your reasoning</summary>
+<p>TCP can deliver part 1 immediately. Part 3 must wait for part 2 so the app receives the data in order 1, 2, 3. We number the parts to make them easy to follow. TCP actually tracks byte positions in a stream of data.</p>
+<p>The counter stays at 21. Update 3 is newer than update 2 even though it reports fewer viewers. The app compares the sequence numbers and ignores the stale update. UDP leaves that choice to the app.</p>
+<figure><img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/s24-late.svg"} alt={"File parts arrive in order 1, 3, 2. TCP delivers them in order 1, 2, 3. The counter receives 24, 21, 27 but keeps 21 because update 3 is newer than update 2."} width={"540"} height={"480"} /><figcaption>The number above each box identifies the update. The number inside counts viewers.</figcaption></figure>
+<p>What if part 2 never arrives?</p>
+<p>For the timetable file, TCP on the sending side will try to retransmit the missing data. UDP does not automatically resend a lost update. The counter can still use update 3 because it contains the full viewer count.</p>
+<figure><img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/s24-loss.svg"} alt={"TCP retransmits missing part 2. UDP does not automatically resend update 2. The counter uses update 3 and shows 21 viewers."} width={"540"} height={"480"} /><figcaption>This time part 2 is lost in transit. The curved arrow shows TCP retransmitting it.</figcaption></figure>
+
+</details>
+</details>
+<h3>How does TCP establish a connection?</h3>
+<p>Go back to the moment Andy clicks Download. Before the file travels over a new TCP connection, Andy’s computer and the server exchange three messages. This is called a handshake.</p>
+<p>Each side chooses an initial sequence number to track the data it sends. In the diagram, SYN (synchronize) announces that starting number. ACK (acknowledgment) confirms receipt of information from the other side.</p>
+<img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/m12-859b78a688ef-pad509.svg"} alt={"Andy’s computer sends SYN, the server replies with SYN-ACK and the computer confirms with ACK."} />
+<p>Andy’s computer sends SYN. The server replies with SYN-ACK to acknowledge Andy’s starting number and announce its own.</p>
+<details>
+<summary>Why is the third message needed?</summary><p>The final ACK tells the server that Andy’s computer received the server’s initial sequence number. Each side has now acknowledged the other’s starting number.</p>
+</details>
+<p>UDP does not need this three-way handshake before sending a datagram.</p>
+<details>
+<summary>Engineer</summary><p>Follow Andy’s timetable request over a new HTTPS connection using TCP.</p><figure style={"margin:16px 0"}><img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/m12-d742f2bb9471.webp"} alt={"DNS returns an IP address. TCP exchanges SYN, SYN-ACK and ACK. The browser sends ClientHello. After ServerHello, the server sends its certificate and fresh proof. Both sides finish TLS, then exchange the encrypted timetable request and reply."} width={"1080"} height={"1630"} /><figcaption>In step 3, highlighted in yellow, the server sends its certificate during TLS after the TCP handshake. Only the main messages of a first visit are shown.</figcaption></figure> <p><b>1. Find the address</b><a href={"/en/s21/"}>DNS</a> looks up the school website’s IP address.</p> <p><b>2. Connect</b>TCP performs its handshake, usually on <a href={"/en/s23/"}>port 443</a> for a secure website.</p> <p><b>3. Protect the conversation</b><a href={"/en/s22/"}>TLS</a> checks the website’s identity using its certificate and fresh proof. It encrypts messages so outsiders cannot read them and detects changes in transit.</p> <p><b>4. Ask for the timetable</b>HTTP carries the browser’s request and the server’s reply inside that protected connection.</p> <p>TCP delivers data to the app in order. TCP by itself neither encrypts the content nor verifies the website’s identity. TLS does both in this HTTPS connection.</p>
+</details>
+<p>Andy can read his timetable. So why is the school logo still missing?</p>
 </div>

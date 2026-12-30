@@ -6,7 +6,7 @@ const t=await b.newPage({viewport:{width:390,height:844}}),errors=[]
 t.on('pageerror',e=>errors.push(e.message))
 t.setDefaultTimeout(5000)
 try{
-await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.29-preview.html')
+await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.30-preview.html')
 const frame=t.frameLocator('iframe')
 await frame.locator('#intro').waitFor()
 await frame.locator('header .burger').click()

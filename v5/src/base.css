@@ -26,7 +26,7 @@ header h1{font-size:clamp(26px,7.5vw,36px);line-height:1.15;overflow-wrap:anywhe
 header p{margin-bottom:6px}
 }
 article>section.module-intro{border-top:4px solid #55aa98}article>section.module-intro h3{margin:14px 0 8px}figure{max-width:490px;margin:24px auto}figure img,figure svg{display:block;width:100%;height:auto}figure svg{background:#fff9ea;border-radius:15px}
-header nav{align-items:center;margin-bottom:18px;font-weight:650;font-size:14px}header nav a{text-decoration:none}#switch{margin-left:auto}aside a[aria-current]{background:#e1f4ec;font-weight:650;border-radius:8px;padding:8px}footer{display:flex;gap:14px;flex-wrap:wrap}aside{position:sticky;top:16px}.burger{display:none}#records82 li[hidden]{display:none}
+header nav{align-items:center;margin-bottom:18px;font-weight:650;font-size:14px}header nav a{text-decoration:none}#switch{margin-left:auto}footer{display:flex;gap:14px;flex-wrap:wrap}aside{position:sticky;top:16px}.burger{display:none}#records82 li[hidden]{display:none}
 @media(max-width:850px){body{margin-top:0}header{margin:0 -5.55556%;border-radius:0 0 18px 18px;padding:14px 5%}header nav{gap:10px;font-size:12px}.burger{display:block;font-size:21px}aside#map{display:none}aside#map:target{display:block;position:fixed;z-index:6;top:0;right:0;width:min(92vw,400px);height:100dvh;overflow:auto;box-shadow:0 0 0 100vw #10373988}aside a{padding:9px}article section{min-width:0}}
 
 /* Keep the 8.1 log readable independently of the notebook card colors. */
@@ -116,8 +116,8 @@ img[data-art-bottom-pad="fbf4e4"]{background-color:#fbf4e4}
 .notebook-header h1{margin:4px 0 5px;line-height:1.18;font-size:clamp(27px,4vw,36px)}
 .notebook-header .module-number{font-size:12px}
 .notebook-header .notebook-hint{font-size:15px;color:#d4ece5;margin:8px 0 0;line-height:1.45;max-width:64ch}
-#map{padding:24px 23px;overscroll-behavior:contain}
-#map .map-top{margin-bottom:9px}
+#map{padding:0 23px 24px;overscroll-behavior:contain;scroll-padding-block-start:64px}
+#map .map-top{position:sticky;top:0;z-index:1;background:#fff;padding:18px 0 10px;margin-bottom:4px}
 #map .map-top h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#127369;margin:0;line-height:1.5}
 #map .map-intro{display:grid;gap:3px;padding:0 0 11px;border-bottom:1px solid #dae5e0;margin-bottom:5px}
 #map .map-intro a{display:flex;align-items:center;gap:9px;margin:0;padding:8px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.35}
@@ -130,8 +130,14 @@ img[data-art-bottom-pad="fbf4e4"]{background-color:#fbf4e4}
 #map .map-module-name{flex:1;min-width:0}
 #map .map-count{font-size:11px;font-weight:600;color:#55746e;flex:none;font-variant-numeric:tabular-nums}
 #map .map-module a{margin-left:29px;padding:6px 8px;text-decoration:none;line-height:1.4;border-radius:7px;overflow-wrap:anywhere}
-#map .map-module a:hover,#map .map-intro a:hover{background:#edf5f1;text-decoration:underline}
-#map a[aria-current]{background:#e1f4ec;color:#0b5146;font-weight:700;box-shadow:inset 3px 0 #4c9a87}
+@media (hover:hover){
+ #map :is(.map-module,.map-intro) a:not([aria-current]):hover{background:#edf5f1;text-decoration:underline}
+}
+#map :is(a,summary):focus-visible{outline:2px solid #12685b;outline-offset:2px}
+#map .map-module a:has(.map-number){display:grid;grid-template-columns:3.3ch minmax(0,1fr);gap:7px;align-items:baseline;align-content:center}
+#map .map-number{font-variant-numeric:tabular-nums;white-space:nowrap}
+#map .map-title{min-width:0}
+#map a[aria-current]{background:#e1f4ec;color:#0b5146;font-weight:600}
 #guide .guide-lead{color:#365651;margin:8px 0 18px}
 #guide .guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:0 0 20px;list-style:none}
 #guide .guide-step{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fcfdfb;border:1px solid #dbe7df;border-radius:13px;padding:15px;box-sizing:border-box;min-width:0;line-height:1.45}
@@ -152,8 +158,10 @@ img[data-art-bottom-pad="fbf4e4"]{background-color:#fbf4e4}
  .notebook-header .burger{margin-right:-7px}
  .notebook-header h1{font-size:clamp(25px,7vw,35px)}
  .notebook-header .notebook-hint{font-size:14px}
- aside#map:target,aside#map.open{box-sizing:border-box;padding:18px 18px 30px}
- #map .map-top .burger{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px}
+ aside#map:target,aside#map.open{box-sizing:border-box;padding:0 18px 30px}
+ #map .map-top{padding:6px 0;background:white}
+ #map .map-top h2{font-size:18px;letter-spacing:normal;text-transform:none;color:#183939;font-weight:650}
+ #map .map-top .burger{width:44px;box-sizing:border-box;margin-right:-8px;color:#286457;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px}
  #map .map-intro a,#map .map-module a,#map .map-module summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
  #map .map-module a{padding:9px 8px}
 }

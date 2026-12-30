@@ -2,6 +2,13 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.30 • Mục lục song ngữ, phương án A
+
+- Chỉ một liên kết có aria-current="page". Dùng nền mint #e1f4ec và chữ 600, bỏ vạch trái và bóng để tránh nhấn quá nhiều. Tiêu đề module giữ độ đậm 700, tên bài thường 400. Hover nhẹ trên thiết bị có chuột. Giữ viền :focus-visible riêng cho bàn phím, kể cả trên bài hiện tại.
+- Tách số bài và tiêu đề thành hai cột trong cùng một liên kết. Dòng tiếp theo của tên bài dài phải thẳng với tên bài. Giữ mục Tổng quan ở đầu hàng và vùng chạm tối thiểu 44 px trên mobile.
+- Cố định tiêu đề và nút đóng trong vùng cuộn của mục lục. Khi mở trên mobile, mở lại module của bài hiện tại và căn bài vào giữa phần nhìn thấy nếu còn đủ chỗ. Không kéo trang nội dung hoặc giành lại vị trí khi người đọc đang duyệt module khác.
+- Kiểm tra cả liên kết #map trên web và lớp .open trong bản offline. Thử hai ngôn ngữ, đầu và cuối danh sách, bài 2.4, màn hình hẹp, tên nhiều dòng, mở lại sau khi thu gọn và di chuyển bằng Tab.
+
 ## 2026-12-30 • V5.0.29 • Câu hỏi chuyển tiếp cuối bài
 
 - Áp dụng cho hai ngôn ngữ trong 8 module. Chỉ đánh dấu câu hỏi thực sự dẫn sang nội dung sau. Giữ nguyên câu hỏi mở bài, bài tập và câu tự kiểm tra trong mục mở rộng. Không tự thêm câu hỏi khi bài đã kết thúc trọn ý.

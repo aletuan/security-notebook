@@ -28,14 +28,15 @@ for path in sorted(P('dist').glob('*/*/index.html')):
  const a=e.target.closest('a[href^="#"]');if(!a)return;
  e.preventDefault();const map=document.getElementById('map'),open=a.hash==='#map'&&matchMedia('(max-width:850px)').matches;
  map.classList.toggle('open',open);
- if(open)map.querySelector('.burger').focus();else if(a.closest('aside'))document.querySelector('header .burger').focus();else document.querySelector(a.hash)?.scrollIntoView();
+ if(open)return;
+ if(a.closest('aside'))document.querySelector('header .burger').focus();else document.querySelector(a.hash)?.scrollIntoView();
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('map').classList.remove('open');document.querySelector('header .burger').focus()}});
  </script></body>""")
  pages['/'+str(path.parent.relative_to('dist'))+'/']=s
 assert len(pages)==104
 safe=lambda obj:json.dumps(obj,ensure_ascii=False).replace('</script>',r'<\/script>')
-P('Security-Notebook-V5.0.29-preview.html').write_text('''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Notebook V5.0.29</title><style>body{margin:0}iframe{border:0;width:100%;height:100dvh;display:block}</style><iframe title="Security Notebook"></iframe><script>
+P('Security-Notebook-V5.0.30-preview.html').write_text('''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Notebook V5.0.30</title><style>body{margin:0}iframe{border:0;width:100%;height:100dvh;display:block}</style><iframe title="Security Notebook"></iframe><script>
 const pages='''+safe(pages)+''';const arts='''+safe(arts)+''';
 function openPage(){let lang='vi';try{lang=localStorage.getItem('notebook.language')||lang}catch{}const [route,anchor]=location.hash.slice(1).split('#'),frame=document.querySelector('iframe');let page=pages[route]||pages['/'+lang+'/intro/']||pages['/vi/intro/'];page=page.replace(/asset-placeholder:(\/art\/[^"]+)/g,(_,p)=>arts[p]).replaceAll('parent-placeholder',location.href.split('#')[0]);frame.onload=()=>{if(anchor){let el=frame.contentDocument.getElementById(anchor);if(el)el.scrollIntoView()}};frame.srcdoc=page}
 window.onhashchange=openPage;openPage()

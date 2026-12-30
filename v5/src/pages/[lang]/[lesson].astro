@@ -20,7 +20,6 @@ const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url=id=>base+lang+'/'+id+'/';
 const description=vi?`Tìm hiểu ${current[l]} trong notebook an ninh mạng dành cho người mới bắt đầu.`:`Learn about ${current[l]} in this beginner-friendly cybersecurity notebook.`;
 
-const label=p=>(p.number?p.number+' ':'')+p[l];
 const moduleHints = [
  ['How can we keep information safe?','Làm sao để bảo vệ thông tin?'],
  ['Follow a message from your laptop to the school website.','Theo dấu một thông điệp từ laptop đến website trường.'],
@@ -47,13 +46,37 @@ const guideLink=vi?'Cách học mỗi bài':'How to use each lesson';
 </header>
 <main><article><section id={lesson} class:list={[lesson.startsWith('overview')&&'module-intro']}><Content/>
 <LessonFooter index={i} lang={l} /></section></article>
-<aside id="map" aria-label={map}><div class="map-top"><h2>{map}</h2><a class="burger" href={'#'+lesson} aria-label={vi?'Đóng mục lục':'Close course map'}>{vi?'Đóng':'Close'} ×</a></div>
+<aside id="map" aria-label={map}><div class="map-top"><h2>{map}</h2><a class="burger" href={'#'+lesson} aria-label={vi?'Đóng mục lục':'Close course map'}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M5 19L19 5"/></svg></a></div>
 <nav class="map-intro" aria-label={vi?'Bắt đầu':'Get started'}>
   <a href={url('intro')} aria-current={lesson==='intro'?'page':undefined}><MapIcon icon={0}/>{vi?'Giới thiệu':'Introduction'}</a>
   <a href={url('guide')} aria-current={lesson==='guide'?'page':undefined}><MapIcon icon={9}/>{guideLink}</a>
 </nav>
-{modules.map(m=><details open={current.module===m.n||current.module===0&&m.n===1} class="map-module"><summary><MapIcon icon={m.n}/><span class="map-module-name">{m.n}. {m[l]}</span><span class="map-count" title={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'} aria-label={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'}>{m.lessons.length}</span></summary>{catalog.filter(p=>p.module===m.n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{label(p)}</a>)}</details>)}
+{modules.map(m=><details open={current.module===m.n||current.module===0&&m.n===1} class="map-module"><summary><MapIcon icon={m.n}/><span class="map-module-name">{m.n}. {m[l]}</span><span class="map-count" title={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'} aria-label={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'}>{m.lessons.length}</span></summary>{catalog.filter(p=>p.module===m.n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{p.number && <span class="map-number">{p.number}</span>}<span class="map-title">{p[l]}</span></a>)}</details>)}
 </aside></main>
+<script is:inline>
+(() => {
+  const map = document.getElementById('map');
+  const mobile = matchMedia('(max-width:850px)');
+  const current = map.querySelector('a[aria-current="page"]');
+  const heading = map.querySelector('.map-top');
+  const close = heading.querySelector('.burger');
+  function revealLesson() {
+    if (!mobile.matches || !current || !map.matches(':target, .open')) return;
+    const group = current.closest('details');
+    if (group) group.open = true;
+    close.focus({preventScroll:true});
+    const row = current.getBoundingClientRect();
+    const top = heading.getBoundingClientRect().bottom;
+    const bottom = map.getBoundingClientRect().bottom;
+    map.scrollTop += (row.top + row.bottom - top - bottom) / 2;
+  }
+  // The web page uses :target. The standalone preview toggles .open.
+  window.addEventListener('hashchange', revealLesson);
+  mobile.addEventListener('change', revealLesson);
+  new MutationObserver(revealLesson).observe(map, {attributes:true, attributeFilter:['class']});
+  if (location.hash === '#map') window.addEventListener('load', revealLesson, {once:true});
+})();
+</script>
 <script is:inline>try{localStorage.setItem('notebook.language',document.documentElement.lang)}catch{}</script>
 {js&&<script is:inline type="module" src={js}></script>}
 </body></html>

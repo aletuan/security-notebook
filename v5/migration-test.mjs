@@ -15,7 +15,37 @@ for(const lang of ['vi','en'])for(const id of ids){
  await t.evaluate(()=>document.querySelectorAll('article details').forEach(x=>x.open=true))
  let status=await t.evaluate(async()=>{for(const im of document.images){im.loading='eager';try{await im.decode()}catch{return 'image '+im.src}}return document.documentElement.scrollWidth<=innerWidth?'ok':'overflow '+document.documentElement.scrollWidth})
  if(status!=='ok')issues.push([width,lang,id,status])
- if(width===390){await t.click('header .burger');assert(await t.locator('#map').isVisible());await t.click('aside .burger');assert(!await t.locator('#map').isVisible())}
+ if(width===390 || (width===320 && id==='s24')){
+   await t.click('header .burger')
+   const map=t.locator('#map')
+   await map.locator('.map-top .burger:focus').waitFor()
+   const active=map.locator('a[aria-current="page"]')
+   assert.equal(await active.count(),1)
+   const result=await active.evaluate(a=>{
+     const menu=a.closest('#map'), head=menu.querySelector('.map-top')
+     const row=a.getBoundingClientRect(), top=head.getBoundingClientRect().bottom
+     const bottom=menu.getBoundingClientRect().bottom, style=getComputedStyle(a)
+     const offset=(row.top+row.bottom-top-bottom)/2
+     const target=Math.max(0,Math.min(menu.scrollHeight-menu.clientHeight,menu.scrollTop+offset))
+     return [style.fontWeight,style.boxShadow,style.backgroundColor,row.height>=44,
+       row.top>=top-1 && row.bottom<=bottom+1,Math.abs(menu.scrollTop-target)<2,
+       menu.scrollWidth<=menu.clientWidth,getComputedStyle(head).position]
+   })
+   assert.deepEqual(result,['600','none','rgb(225, 244, 236)',true,true,true,true,'sticky'],lang+id)
+   if(id==='s24'){
+     assert.equal(await active.locator('.map-number').innerText(),'2.4')
+     assert.equal(await active.evaluate(a=>getComputedStyle(a).display),'grid')
+     await t.keyboard.press('Tab')
+     assert(await map.locator('.map-intro a:first-child').evaluate(a=>a===document.activeElement && getComputedStyle(a).outlineStyle==='solid'))
+     await map.evaluate(el=>{el.querySelector('details[open]').open=false;el.scrollTop=el.scrollHeight})
+     assert(await map.locator('.map-top').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<1))
+     await t.click('aside .burger')
+     await t.click('header .burger')
+     await active.waitFor()
+   }
+   await t.click('aside .burger')
+   assert(!await map.isVisible())
+ }
  if(id==='s81'){await t.locator('#lab81').scrollIntoViewIfNeeded();await t.locator('#rows81>div').first().waitFor({state:'attached'});await t.fill('#limit81','149');for(let [i,n] of [150,1,151].entries()){await t.selectOption('#filter81',{index:i});assert.equal(await t.locator('#rows81>div').count(),n)}}
  if(id==='s82'){for(const [v,n] of [['T42',4],['R9',2]]){await t.selectOption('#pick82',v);assert.equal(await t.locator('#records82 li:visible').count(),n)}}
  if(id==='s83'||id==='s84'){let sel=id==='s83'?'#rank83':'#plan84';for(const btn of await t.locator(sel+' button').all())await btn.click();assert.equal(await t.locator(sel+' button:disabled').count(),0)}

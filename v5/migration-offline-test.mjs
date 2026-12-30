@@ -6,7 +6,7 @@ const t=await b.newPage({viewport:{width:390,height:844}}),errors=[]
 t.on('pageerror',e=>errors.push(e.message))
 t.setDefaultTimeout(5000)
 try{
-await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.29-preview.html')
+await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.30-preview.html')
 const frame=t.frameLocator('iframe')
 await frame.locator('#intro').waitFor()
 await frame.locator('header .burger').click()
@@ -22,6 +22,13 @@ assert((await frame.locator('pre').innerText()).includes("curl -i 'https://datav
 await frame.locator('header .burger').click()
 await frame.locator('aside details').filter({hasText:'Security operations'}).locator('summary').click()
 await frame.locator('aside a[href$="/en/s81/"]').click()
+await frame.locator('header .burger').click()
+await frame.locator('#map .burger:focus').waitFor()
+assert(await frame.locator('#map a[aria-current="page"]').evaluate(a=>{
+ const rect=a.getBoundingClientRect()
+ return rect.top>=document.querySelector('.map-top').getBoundingClientRect().bottom && rect.bottom<=innerHeight
+}))
+await frame.locator('aside .burger').click()
 await frame.locator('#limit81').fill('149')
 assert((await frame.locator('#out81').innerText()).includes('Alert'))
 assert.deepEqual(errors,[])

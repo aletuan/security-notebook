@@ -7,13 +7,13 @@ import Figure from '../../components/Figure.astro'
 <Figure name="s82-0-pad509" alt="At 01:47, account T17 saved a score change from 78 to 87. The person using the account is unknown." width="380" height="173" />
 <div class="prompt"><strong>Đội kỹ thuật có thể lần theo yêu cầu từ trình duyệt đến cơ sở dữ liệu thế nào? Chi tiết nào vẫn còn thiếu?</strong></div>
 <details>
-<summary>Khám phá ý chính · Một thay đổi, hai góc nhìn</summary>
+<summary>Khám phá ý chính</summary><p><strong>Một thay đổi, hai góc nhìn</strong></p>
 <p><strong>Nhật ký kiểm toán (audit log)</strong> ghi lại những hành động quan trọng để kiểm tra về sau. Ở đây ta biết tài khoản nào sửa hồ sơ nào, lúc nào và thao tác có thành công không.</p>
 <p><strong>Dấu vết (trace)</strong> nối các công việc phục vụ một yêu cầu. Trình duyệt gửi yêu cầu đến <strong>cổng API (API gateway)</strong>, nơi chuyển yêu cầu vào Exam App. Ứng dụng kiểm tra quyền rồi yêu cầu cơ sở dữ liệu lưu điểm.</p>
 <p>Hai giáo viên có thể nhấn Lưu cùng một giây. Chỉ nhìn thời gian thì chưa biết yêu cầu nào liên quan đến Andy. Trường ghi cùng một <strong>mã truy vết (Trace ID)</strong> vào nhật ký kiểm toán và dấu vết. Ở đây mã được viết gọn là T42.</p>
 </details>
 <details>
-<summary>Điều tra · Có thật là giáo viên không?</summary>
+<summary>Điều tra</summary><p><strong>Có thật là giáo viên không?</strong></p>
 <p>Bắt đầu từ thay đổi đã lưu rồi lần ngược về lần đăng nhập. Mọi mốc đều theo giờ địa phương của trường.</p>
 <p><strong>01:47 · Nhật ký kiểm toán</strong> — T17 cập nhật điểm Toán của Andy thành công. Bản ghi dẫn đến T42 và mã tham chiếu đăng nhập R9.</p>
 <p><strong>01:45 · Nhật ký đăng nhập</strong> — T17 đăng nhập thành công trên thiết bị trường chưa từng ghi nhận. Lần đăng nhập nhận mã R9.</p>
@@ -22,7 +22,7 @@ import Figure from '../../components/Figure.astro'
 <p>Thiết bị mới có thể là máy tính vừa được thay. Hãy hỏi giáo viên qua kênh đáng tin cậy và đối chiếu với bài đã chấm. Riêng tên tài khoản chưa giải đáp được câu hỏi.</p>
 </details>
 <details>
-<summary>Kỹ sư · Làm sao nhận ra cùng một yêu cầu?</summary>
+<summary>Kỹ sư</summary><p><strong>Làm sao nhận ra cùng một yêu cầu?</strong></p>
 <p>Một <strong>span</strong> mô tả một thao tác có thời điểm bắt đầu và kết thúc. <strong>Span ID</strong> nhận diện thao tác trong trace. Span con ghi mã span cha để biết thao tác nào đã khởi tạo nó. Hãy theo nhãn màu vàng.</p>
 <Figure name="s82-1" alt="Trace T42. Gateway span A contains Exam App span B. B contains database call C." width="380" height="330" />
 <p>Exam App xuất hiện hai lần. B xử lý yêu cầu, C đo thời gian gọi cơ sở dữ liệu bên trong B. Một dịch vụ có thể tạo nhiều span. Ứng dụng có thể đo lời gọi dù cơ sở dữ liệu không tự ghi span.</p>
@@ -32,7 +32,7 @@ import Figure from '../../components/Figure.astro'
 <p>Có hệ thống chỉ lưu một phần trace để lấy mẫu. Vẫn phải giữ bản ghi kiểm toán cần thiết ngay cả khi thiếu trace.</p>
 <p>Đọc thêm · <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry traces</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a></p>
 </details>
-<h3>Thực hành · Lần theo bằng chứng</h3>
+<h3>Lần theo bằng chứng</h3>
 <p>Tìm thay đổi thành công của Andy trong dữ liệu giả lập. Chọn Trace ID tương ứng, đọc nhãn span để dựng lại hành trình. Sau đó chọn R9 để tìm lần đăng nhập trước đó.</p>
 <label for="pick82">Lọc bản ghi theo</label>
 <select id="pick82" style={'max-width:100%;padding:8px;font:inherit;color:#12453f;background:white;border-radius:8px'}><option value="">Tất cả bản ghi</option><option>T18</option><option>T31</option><option>T42</option><option>T57</option><option value="R9">Mã đăng nhập R9</option></select>

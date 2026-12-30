@@ -2,6 +2,25 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.19 • Tiêu đề và điều hướng cuối bài
+
+Áp dụng cho cả 8 module bằng tiếng Việt và tiếng Anh. Mục này thay thế ghi chú của V5.0.18 về trạng thái đề xuất của điều hướng cuối bài. Các quy tắc định dạng kỹ thuật vẫn có hiệu lực.
+
+### Biên tập tiêu đề
+
+- Mỗi tiêu đề diễn đạt một ý. Dùng câu hỏi cho vấn đề cần tìm hiểu, động từ cho thao tác. Ưu tiên một hoặc hai dòng trên điện thoại. Cho phép xuống dòng tự nhiên để giữ đủ nghĩa.
+- Dùng các nhãn “Khám phá ý chính”, “Điều tra”, “Kỹ sư” và “Kiểm tra suy luận” tương ứng với “Reveal the idea”, “Investigator”, “Engineer” và “Check your reasoning”. Chuyển câu hỏi dẫn nhập có giá trị vào phần mở rộng. Giữ cấu trúc riêng của bài thực hành.
+- Nếu một bài có nhiều hoạt động cùng vai trò, dùng câu hỏi hoặc tên việc cần làm cho các mục bổ sung. Người đọc cần phân biệt được các mục khi chúng đang đóng.
+- Đặt thông tin tùy chọn, yêu cầu thiết bị và bài liên quan ở đầu phần mở rộng nếu cần. Giữ cảnh báo, điều kiện và chỉ dẫn thực hành. Ví dụ ở 2.2, giữ ghi chú về Module 4 bên trong hai phần đọc thêm.
+- Dùng “1. Mở Terminal” cho bước có thứ tự. Dấu giữa “·” phù hợp cho số bài trên thẻ điều hướng hoặc thông tin kèm theo như thời gian bản ghi. Tránh ghép nhãn và câu hỏi vào một tiêu đề bằng dấu câu. Không thay dấu hàng loạt trong lệnh, log, dữ liệu, địa chỉ hoặc chú thích hình.
+
+### Điều hướng
+
+- Dùng chung `src/components/LessonFooter.astro` và thứ tự trong `src/catalog.ts`. Mỗi trang có một thẻ chuyển tiếp màu teal trong luồng đọc. Không thêm liên kết “Tiếp” trùng ở cuối nội dung. Giữ câu hỏi chuyển ý và liên kết tham khảo có giá trị học tập.
+- Khi kết thúc module, thẻ dẫn đến tổng quan module tiếp theo. Khi hết khóa, thẻ trở về mục lục. Không tạo liên kết đến module dự kiến. Các liên kết phụ có vùng nhấn cao tối thiểu 44 px. Giữ tên truy cập đầy đủ khi rút gọn chữ trên màn hình nhỏ.
+- Kiểm tra cả hai ngôn ngữ, kể cả trang đầu, hướng dẫn, tổng quan, bài cuối module và cuối khóa. Kiểm tra bằng bàn phím, mục lục trên mobile, liên kết trong bản offline và đường dẫn GitHub Pages.
+- Sau khi dựng trang, chạy `node scripts/test-editorial.mjs`. Có thể truyền thêm đường dẫn tới thư mục dist của bản trước để đối chiếu khối Terminal, hình minh họa và số mục mở rộng. Bài có thay đổi tiêu đề có chủ đích cần kiểm tra riêng phần nội dung giữ nguyên thay vì yêu cầu toàn bộ HTML phải trùng khớp.
+
 ## 2026-12-30 • V5.0.18 • Định dạng văn bản kỹ thuật
 
 Áp dụng cho bài học tiếng Việt và tiếng Anh, trên web, GitHub Pages và bản HTML ngoại tuyến. Mục đích là giúp người mới nhận ra từng loại dữ liệu khi đọc trên điện thoại.

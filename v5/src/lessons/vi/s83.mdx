@@ -7,7 +7,7 @@ import Figure from '../../components/Figure.astro'
 <p>Lúc 02:03, một thay đổi nữa vừa được lưu. Kỹ sư trực cũng thấy 150 yêu cầu từ Gallery bị từ chối.</p>
 <div class="prompt"><strong>Việc nào cần chú ý trước?</strong></div>
 <details>
-<summary>Khám phá ý chính · Việc nào cần xử lý trước?</summary>
+<summary>Khám phá ý chính</summary><p><strong>Việc nào cần xử lý trước?</strong></p>
 <p>Ở phòng cấp cứu, người đến trước có thể bị bong gân. Một người đến sau nhưng đang khó thở cần được giúp sớm hơn. Đánh giá ban đầu này gọi là <strong>phân loại ưu tiên (triage)</strong>.</p>
 <p>Trường bắt đầu bằng ba câu hỏi.</p>
 <p><strong>Tác động (impact)</strong> · Hậu quả là gì? Điểm sai có thể thay đổi kết quả đỗ hoặc trượt.</p>
@@ -16,7 +16,7 @@ import Figure from '../../components/Figure.astro'
 <p>150 là con số lớn nhất trên màn hình, nhưng toàn bộ lần đọc đó đều thất bại. Trong tình huống này, số lần sửa thành công ít hơn lại cần được xem trước.</p>
 </details>
 <details>
-<summary>Điều tra · Lời giải thích nào phù hợp?</summary>
+<summary>Điều tra</summary><p><strong>Lời giải thích nào phù hợp?</strong></p>
 <p>Xếp bản ghi theo giờ địa phương của trường.</p>
 <ol style={'list-style:none;padding:0'}>
 <li style={'color:inherit;font-weight:400'}><strong>01:45</strong> · T17 đăng nhập trên thiết bị mới, tham chiếu R9.</li>
@@ -35,7 +35,7 @@ import Figure from '../../components/Figure.astro'
 <p>Cảnh báo Gallery đến sau. Muốn liên hệ hai việc, hãy tìm bằng chứng như đường đi chung của yêu cầu hoặc một lần ghi thành công. Thời điểm gần nhau chưa đủ để kết luận.</p>
 </details>
 <details>
-<summary>Kỹ sư · Ai phụ trách lúc 02:03?</summary>
+<summary>Kỹ sư</summary><p><strong>Ai phụ trách lúc 02:03?</strong></p>
 <p>Một lần lưu là <strong>sự kiện (event)</strong> mà hệ thống quan sát được. <strong>Cảnh báo (alert)</strong> thu hút chú ý đến một điều kiện như nhiều lần bị từ chối. Trường coi các lần sửa chưa rõ nguồn gốc đang tiếp diễn là <strong>sự cố (incident)</strong> vì tính chính xác của điểm bị đe dọa và cần phối hợp xử lý.</p>
 <p><strong>Mức độ nghiêm trọng (severity)</strong> mô tả thiệt hại thực tế hoặc tiềm tàng. <strong>Ưu tiên (priority)</strong> xác định việc cần làm trước. Trường tạm đánh giá mức cao vì nhiều hồ sơ chính thức có thể sai. Lần sửa mới khiến việc xử lý trở nên khẩn cấp.</p>
 <p><strong>Phiếu sự cố (incident ticket)</strong> lưu thông tin chung về vụ việc. <strong>Chuyển cấp (escalation)</strong> huy động người có chuyên môn hay thẩm quyền. <strong>Sổ tay xử lý (runbook)</strong> hướng dẫn các bước đã chuẩn bị cho tình huống này.</p>
@@ -47,7 +47,7 @@ import Figure from '../../components/Figure.astro'
 <p>Giữ tên và điểm trong hệ thống giới hạn truy cập. Chỉ dùng mã tham chiếu trong phiếu và tin nhắn. Khi có bằng chứng mới, cập nhật phiếu và đánh giá lại ưu tiên.</p>
 <p>Đọc thêm · <a href="https://doi.org/10.6028/NIST.SP.800-61r3">NIST incident response guidance</a></p>
 </details>
-<h3>Thực hành · Đến ca trực của bạn</h3>
+<h3>Thử trực ca xử lý sự cố</h3>
 <p>Bây giờ là 02:03. Chọn từng cảnh báo theo thứ tự ưu tiên, bắt đầu từ việc khẩn cấp nhất. Bằng chứng nào ủng hộ lựa chọn đầu tiên?</p>
 <div id="rank83" style={'display:grid;gap:9px'}>
 <button type="button" data-case="login">Một học sinh · Đăng nhập thất bại năm lần</button>

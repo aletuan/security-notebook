@@ -25,7 +25,7 @@ html.locked{overflow:hidden}
 header h1{font-size:clamp(26px,7.5vw,36px);line-height:1.15;overflow-wrap:anywhere}
 header p{margin-bottom:6px}
 }
-article>section.module-intro{border-top:4px solid #55aa98}article>section.module-intro h3{margin:14px 0 8px}article>section.module-intro footer a:first-child{font-weight:600}figure{max-width:490px;margin:24px auto}figure img,figure svg{display:block;width:100%;height:auto}figure svg{background:#fff9ea;border-radius:15px}
+article>section.module-intro{border-top:4px solid #55aa98}article>section.module-intro h3{margin:14px 0 8px}figure{max-width:490px;margin:24px auto}figure img,figure svg{display:block;width:100%;height:auto}figure svg{background:#fff9ea;border-radius:15px}
 header nav{align-items:center;margin-bottom:18px;font-weight:650;font-size:14px}header nav a{text-decoration:none}#switch{margin-left:auto}aside a[aria-current]{background:#e1f4ec;font-weight:650;border-radius:8px;padding:8px}footer{display:flex;gap:14px;flex-wrap:wrap}aside{position:sticky;top:16px}.burger{display:none}#records82 li[hidden]{display:none}
 @media(max-width:850px){body{margin-top:0}header{margin:0 -5.55556%;border-radius:0 0 18px 18px;padding:14px 5%}header nav{gap:10px;font-size:12px}.burger{display:block;font-size:21px}aside#map{display:none}aside#map:target{display:block;position:fixed;z-index:6;top:0;right:0;width:min(92vw,400px);height:100dvh;overflow:auto;box-shadow:0 0 0 100vw #10373988}aside a{padding:9px}article section{min-width:0}}
 
@@ -132,8 +132,8 @@ img[data-art-bottom-pad="fbf4e4"]{background-color:#fbf4e4}
 #guide .guide-step strong{font-size:17px;color:#174542}
 #guide .guide-step-description{display:block;margin-top:6px;color:#365651;font-size:15px;font-weight:400}
 #guide .guide-safety{border-left:3px solid #d6b36a;background:#fff7e7;border-radius:7px;padding:12px 14px;margin:0 0 12px;font-size:14px}
-#guide .guide-cta{display:inline-flex;align-items:center;gap:12px;background:#146657;color:#fff;padding:11px 17px;border-radius:9px;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box;margin-top:17px}
-#guide .guide-cta:hover{background:#0b4d43}
+
+
 @media(max-width:850px){
  .notebook-header{padding:14px 5.55556% 20px}
  .notebook-header nav{gap:4px;margin-bottom:13px}
@@ -196,3 +196,22 @@ article kbd{color:#263d41;background:#f5f7f7;border:1px solid #c8d3d3}
 article :is(.tech-command,.tech-command-line){color:#eafbf3;background:#132d34}
 article .tech-command-line{display:block;margin:10px 0;padding:12px 15px;border-radius:10px}
 article a[href] :is(.tech-domain,.tech-url,.tech-ip,.tech-port){text-decoration:underline;text-underline-offset:2px}
+/* Shared end-of-lesson navigation, in normal reading order. */
+.lesson-footer{display:block;margin:22px 0 0;padding-top:18px;border-top:1px solid #dae5e0}
+article details:has(+ .lesson-footer),article .migrated:has(+ .lesson-footer)>details:last-child{border-bottom:0}
+.lesson-footer a{display:flex;align-items:center;gap:5px;min-height:44px;text-decoration:none;line-height:1.4}
+.lesson-footer .lesson-forward{background:#104d48;color:#fff;padding:16px 18px;border-radius:14px;font-size:18px;font-weight:600;justify-content:space-between;gap:18px;overflow-wrap:anywhere}
+.lesson-forward small{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#b2ebd9;margin-bottom:6px}
+.lesson-footer svg{flex:none}
+.lesson-forward:hover{background:#0b403d}
+.lesson-footer nav{margin:8px 0 -7px;justify-content:space-between;gap:0 8px;align-items:center}
+.lesson-footer nav a{font-size:14px;color:#205e55;font-weight:600}
+.lesson-footer nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.lesson-footer a:focus-visible{outline:3px solid #127369;outline-offset:3px}
+.lesson-footer .planned{margin:14px 0 0;color:#536c69;font-size:13px}
+@media(max-width:385px){
+ .lesson-footer nav a{font-size:13px;gap:3px}
+ .lesson-footer nav svg,.lesson-footer .top-prefix{display:none}
+ .lesson-footer a[href="#start"]>span:first-child::first-letter{text-transform:uppercase}
+ .lesson-footer .lesson-forward{padding:14px;font-size:17px;gap:10px}
+}

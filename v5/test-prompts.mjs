@@ -48,7 +48,7 @@ try{
  }
  // Open the actual portable HTML. Validate all 36 changed lesson pages at mobile width.
  const offline=await browser.newPage({viewport:{width:390,height:844}})
- const file=pathToFileURL('Security-Notebook-V5.0.18-preview.html').href
+ const file=pathToFileURL('Security-Notebook-V5.0.19-preview.html').href
  const errs=[]
  offline.on('pageerror',e=>errs.push(e.message))
  const changed=['s31','s33','s34','s35','s41','s42','s43','s44','s45','s72','s73','s74','s75','s81','s82','s83','s84','s85']

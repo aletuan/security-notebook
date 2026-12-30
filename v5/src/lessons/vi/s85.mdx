@@ -6,27 +6,27 @@ import Figure from '../../components/Figure.astro'
 <p>Sáng hôm sau, Mei đề nghị cả đội hình dung đêm qua nếu Gallery không liên tục đọc thất bại. Bảng theo dõi sẽ im lặng trong khi điểm vẫn đổi.</p>
 <div class="prompt"><strong>Ta thiếu gì?</strong></div>
 <details>
-<summary>Khám phá ý chính · Học từ sự cố</summary>
+<summary>Khám phá ý chính</summary><p><strong>Học từ sự cố</strong></p>
 <p><strong>Đánh giá sau sự cố (incident review)</strong> gồm buổi trao đổi và bản ghi về diễn biến, điều hữu ích và việc cần cải thiện. <strong>Đánh giá không đổ lỗi</strong> tìm hiểu mỗi người đã thấy gì và có thể làm gì lúc đó. Mỗi cải tiến vẫn cần người chịu trách nhiệm.</p>
 <Figure name="s85-0-pad509" alt="01:47 · Saved Score change 02:00 · Alert Denied reads only Next test Watch writes too" width="360" height="252" />
 <p>Rủi ro phụ thuộc vào khả năng xảy ra và mức độ thiệt hại. Yêu cầu phê duyệt đợt cập nhật bất thường có thể giảm khả năng sai. Phát hiện sớm và khôi phục có chọn lọc có thể hạn chế hậu quả.</p>
 </details>
 <details>
-<summary>Điều tra · Dòng thời gian chứng minh điều gì?</summary>
+<summary>Điều tra</summary><p><strong>Dòng thời gian chứng minh điều gì?</strong></p>
 <p><strong>01:47</strong> · Lần sửa đáng ngờ đầu tiên được biết đến. <strong>02:00</strong> · Gallery gây cảnh báo về các lần đọc bị từ chối. <strong>02:03</strong> · Thêm một lần sửa. <strong>02:05</strong> · Đội đang quyết định cách khoanh vùng.</p>
 <p>Lần sửa đầu tiên đã biết cách cảnh báo Gallery 13 phút. Mei có thể báo rằng đội mất 13 phút để phát hiện sự cố điểm thi không? Cảnh báo đó về việc khác. Cần biết lúc nào có người nhận ra những lần sửa đáng ngờ.</p>
 <p><strong>Điều gì hữu ích?</strong> Lịch sử kiểm toán và bài đã chấm giúp sửa đúng hồ sơ. <strong>Điều gì gây chậm?</strong> Quy tắc theo dõi lần đọc thất bại đã bỏ qua các lần ghi thành công.</p>
 <p><strong>Yếu tố góp phần</strong> khiến thiệt hại dễ xảy ra hơn hoặc khó phát hiện hơn. Thiếu cảnh báo giúp giải thích sự chậm trễ. Ai dùng T17 vẫn là câu hỏi mở cho tới khi có đủ bằng chứng.</p>
 </details>
 <details>
-<summary>Kỹ sư · Làm sao biết biện pháp có hiệu quả?</summary>
+<summary>Kỹ sư</summary><p><strong>Làm sao biết biện pháp có hiệu quả?</strong></p>
 <p>Mei chuyển kết quả đánh giá thành ba việc. Mỗi việc có người phụ trách, thời hạn và phép thử.</p>
 <p><strong>Phòng ngừa · Đội Exam App, trong hai tuần.</strong> Cần người thứ hai có thẩm quyền duyệt sửa hàng loạt. Thử xem người gửi có thể tự duyệt không và yêu cầu hợp lệ có tiếp tục được không.</p>
 <p><strong>Phát hiện · Mei, trước thứ Sáu.</strong> Thử cảnh báo khi một tài khoản sửa số lượng hồ sơ học sinh khác nhau bất thường trong mười phút. Phát lại đợt sửa đáng ngờ và một đợt hợp lệ. Kiểm tra ai nhận thông báo và sau bao lâu.</p>
 <p><strong>Khôi phục · Đội cơ sở dữ liệu, trong một tuần.</strong> Tập phục hồi bản sao với điểm giả lập. Xác nhận điểm sai được sửa, thay đổi hợp lệ sau đó vẫn còn và lần sửa được ghi lại.</p>
 <p>Gắn kết quả kiểm thử vào từng việc. Xem lại thử nghiệm thất bại, cập nhật sổ tay và thống nhất người theo dõi rủi ro còn lại. Ghi riêng thời điểm nhận ra sự cố, khoanh vùng và xác minh khôi phục.</p>
 </details>
-<h3>Thực hành · Phát lại mười phút</h3>
+<h3>Phát lại mười phút</h3>
 <p>Thử cảnh báo khi một tài khoản thay đổi hồ sơ của <strong>ít nhất</strong> số học sinh đã chọn trong mười phút. So sánh ba khoảng giả lập. Đợt đã duyệt là hoạt động dự kiến.</p>
 <div id="test85">
 <label for="threshold85">Cảnh báo từ <strong id="value85">10</strong> học sinh trở lên</label>

@@ -6,27 +6,27 @@ import Figure from '../../components/Figure.astro'
 <p>The next morning, Mei asks the team to imagine the same night without Gallery’s failed requests. The dashboard would have stayed quiet while the marks changed.</p>
 <div class="prompt"><strong>What was missing?</strong></div>
 <details>
-<summary>Reveal the idea · Learn from the incident</summary>
+<summary>Reveal the idea</summary><p><strong>Learn from the incident</strong></p>
 <p>An <strong>incident review</strong> is a meeting and a written account of what happened, what helped and what should change. A <strong>blameless review</strong> asks what people could see and do at the time. Each improvement still needs someone responsible for it.</p>
 <Figure name="s85-0-pad509" alt="01:47 · Saved Score change 02:00 · Alert Denied reads only Next test Watch writes too" width="360" height="252" />
 <p>Risk depends on how likely harm is and how serious it could be. Requiring approval for unusual batches can reduce the chance of a bad change. Earlier detection and selective recovery can reduce the harm if one gets through.</p>
 </details>
 <details>
-<summary>Investigator · What can the timeline prove?</summary>
+<summary>Investigator</summary><p><strong>What can the timeline prove?</strong></p>
 <p><strong>01:47</strong> · The first known disputed change was saved. <strong>02:00</strong> · Gallery triggered an alert about failed reads. <strong>02:03</strong> · Another edit appeared. <strong>02:05</strong> · The team was deciding how to contain the changes.</p>
 <p>Thirteen minutes passed between the first known edit and the Gallery alert. Can Mei report that the team detected the score incident in thirteen minutes? The alert concerned a different event. She needs the time someone first recognized the disputed edits.</p>
 <p><strong>What helped?</strong> The audit history and marked papers allowed a selective repair. <strong>What slowed us down?</strong> The rule watched failed reads and missed successful writes.</p>
 <p>A <strong>contributing factor</strong> is something that made harm more likely or harder to detect. The missing alert helps explain the delay. It does not explain who used T17. Keep that question open until the evidence supports an answer.</p>
 </details>
 <details>
-<summary>Engineer · How will we know the fix works?</summary>
+<summary>Engineer</summary><p><strong>How will we know the fix works?</strong></p>
 <p>Mei turns the review into three tasks. Each has an owner, a deadline and a test.</p>
 <p><strong>Prevent · Exam App team, within two weeks.</strong> Require a second authorized reviewer for bulk corrections. Test that the submitter cannot approve their own batch and a valid correction can still proceed.</p>
 <p><strong>Detect · Mei, by Friday.</strong> Test an alert for unusual numbers of distinct student records changed by one account within ten minutes. Replay the disputed edits and a legitimate batch. Check who receives the alert and how quickly.</p>
 <p><strong>Recover · Database team, within a week.</strong> Practise restoring a copy with synthetic marks. Verify that an incorrect mark is repaired, a later approved change survives and the repair is recorded.</p>
 <p>Attach test results to the follow-up tasks. Revisit failures, update the runbook and agree who will watch for remaining risks. Track the times of first recognition, containment and verified recovery separately.</p>
 </details>
-<h3>Lab · Replay the same ten minutes</h3>
+<h3>Replay the same ten minutes</h3>
 <p>Try a rule that alerts when one account changes <strong>at least</strong> the selected number of distinct student records in ten minutes. Compare three simulated windows. An approved batch is expected activity.</p>
 <div id="test85">
 <label for="threshold85">Alert at <strong id="value85">10</strong> or more students</label>

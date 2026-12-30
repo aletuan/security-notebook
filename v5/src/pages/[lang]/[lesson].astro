@@ -1,5 +1,6 @@
 ---
 import '../../base.css';
+import LessonFooter from '../../components/LessonFooter.astro';
 import MapIcon from '../../components/MapIcon.astro';
 import {modules, pages as catalog} from '../../catalog';
 export function getStaticPaths(){
@@ -18,7 +19,7 @@ const title=module?module[l]:(vi?'Nền tảng an ninh mạng':'Cybersecurity fo
 const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url=id=>base+lang+'/'+id+'/';
 const description=vi?`Tìm hiểu ${current[l]} trong notebook an ninh mạng dành cho người mới bắt đầu.`:`Learn about ${current[l]} in this beginner-friendly cybersecurity notebook.`;
-const next=catalog[i+1],prev=catalog[i-1];
+
 const label=p=>(p.number?p.number+' ':'')+p[l];
 const moduleHints = [
  ['How can we keep information safe?','Làm sao để bảo vệ thông tin?'],
@@ -45,8 +46,7 @@ const guideLink=vi?'Cách học mỗi bài':'How to use each lesson';
 <h1>{title}</h1><p class="notebook-hint">{hint}</p>
 </header>
 <main><article><section id={lesson} class:list={[lesson.startsWith('overview')&&'module-intro']}><Content/>
-{lesson==='guide'&&<a class="guide-cta" href={url('overview1')}>{vi?'Bắt đầu Module 1':'Start Module 1'} <span aria-hidden="true">→</span></a>}
-<footer>{prev&&<a href={url(prev.id)}>← {vi?'Trước':'Back'}</a>} {next&&lesson==='guide'?null:next?<a href={url(next.id)}>{vi?'Tiếp':'Next'} · {label(next)} →</a>:<span>{vi?'Dự kiến · 9. Kiến thức cơ bản về AI và tác tử':'Planned · Module 9 · AI and agent fundamentals'}</span>}<a href="#map">{map}</a><a href="#start">{vi?'Đầu trang':'Back to top'}</a></footer></section></article>
+<LessonFooter index={i} lang={l} /></section></article>
 <aside id="map" aria-label={map}><div class="map-top"><h2>{map}</h2><a class="burger" href={'#'+lesson} aria-label={vi?'Đóng mục lục':'Close course map'}>{vi?'Đóng':'Close'} ×</a></div>
 <nav class="map-intro" aria-label={vi?'Bắt đầu':'Get started'}>
   <a href={url('intro')} aria-current={lesson==='intro'?'page':undefined}><MapIcon icon={0}/>{vi?'Giới thiệu':'Introduction'}</a>

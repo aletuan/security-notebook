@@ -2,6 +2,12 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.32 • Gateway và Terminal ở bài 2.1
+
+- Giữ cùng một mạng nhà Andy. Phân biệt địa chỉ đích với chặng kế tiếp bằng hai việc in thời khóa biểu trong mạng nhà và tải từ website trường. Phân biệt router với vai trò gateway mặc định. Dùng mặt nạ mạng để xét cùng mạng, tránh suy từ IP riêng hay đuôi .1. Để tra tuyến đến từng đích cho bài 2.8.
+- Thực hành Terminal bài 2.1 chỉ dùng macOS, đọc cấu hình trước khi thử dịch vụ bên ngoài. Giải thích tên dịch vụ Wi-Fi, tên thiết bị và tuyến mặc định có thể khác nhau. Không mặc định en0. Đặt cảnh báo trước lệnh liên hệ bên thứ ba, cho phép bỏ qua và không tự chạy lệnh.
+- Giữ khung Terminal của 2.2. Đồng bộ lệnh và kết quả mẫu hai ngôn ngữ, tô vàng lệnh, xanh lá IP, xanh dương gateway. Ghi rõ nhãn để người học không phải dựa vào màu. Đối chiếu địa chỉ với hình, kiểm tra alt, chú thích, xuống dòng, cuộn ngang và liên kết chuyển bài trên cả hai bản.
+
 ## 2026-12-30 • V5.0.31 • Địa chỉ IP trước DNS
 
 - Bắt đầu từ thiết bị của học sinh. Trước khi giải thích cách tìm, truyền hoặc bảo vệ một thứ, làm rõ đó là gì, nằm ở đâu, ai cấp hoặc quản lý và vì sao cần nó trong câu chuyện.

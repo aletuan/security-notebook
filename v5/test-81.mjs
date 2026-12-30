@@ -10,7 +10,7 @@ try {
   page.on('pageerror',e=>errors.push(e.message))
   page.setDefaultTimeout(5000)
   for(const offline of [false,true]){
-   await page.goto(offline ? pathToFileURL('Security-Notebook-V5.0.31-preview.html').href+'#/'+lang+'/s81/' : 'http://127.0.0.1:8085'+(process.env.NOTEBOOK_BASE||'')+'/'+lang+'/s81/')
+   await page.goto(offline ? pathToFileURL('Security-Notebook-V5.0.32-preview.html').href+'#/'+lang+'/s81/' : 'http://127.0.0.1:8085'+(process.env.NOTEBOOK_BASE||'')+'/'+lang+'/s81/')
    const f=offline?page.frameLocator('iframe'):page
    await f.locator('#lab81').waitFor({state:'attached'})
    await f.locator('body').evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))

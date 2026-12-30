@@ -23,7 +23,7 @@ function prose(raw) {
 
 // Whole commands that a lesson asks readers to enter. Other inline code may be
 // a flag, a filename, output or a fragment, and should never imply "run this".
-const commands = new Set(['nslookup harvard.edu','ps -o pid,ppid,uid,rss,comm',
+const commands = new Set(['networksetup -listallnetworkservices','nslookup harvard.edu','ps -o pid,ppid,uid,rss,comm',
   'vmmap $$','top','id','bash notice.sh','sw_vers -productVersion','softwareupdate --list','ls -l']);
 export function technicalEdits(document, html) {
   const edits=[];
@@ -35,7 +35,7 @@ export function technicalEdits(document, html) {
       const {startOffset:start,endOffset:end}=node.sourceCodeLocation;
       const raw=html.slice(start,end);
       let output=raw;
-      if (code && commands.has(raw)) output=wrap(raw==='nslookup harvard.edu'?'command-line':'command',raw);
+      if (code && commands.has(raw)) output=wrap((raw==='nslookup harvard.edu'||raw==='networksetup -listallnetworkservices')?'command-line':'command',raw);
       else if (code && raw==='q') output='<kbd>q</kbd>';
       else if (!code || /^(?:https?:\/\/|[\w.-]+\.(?:edu|example)$|#53$)/.test(raw) || isIP(raw))
         output=prose(raw);

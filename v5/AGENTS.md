@@ -2,6 +2,13 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.28 • Cổng, dịch vụ và quyền truy cập trong bài 2.3
+
+- Giữ mạch Andy xem thời khóa biểu từ bài 2.2 sang 2.4 ở cả hai ngôn ngữ. Dùng school.example để so sánh cổng 443 và 8443 trên giấy. Tách bài thực hành trên máy Mac để người học không nhầm địa chỉ giả định với dịch vụ thật.
+- Tiêu đề cần nêu rõ kết nối nào bị chặn. Trên cùng laptop của cô Mai, vẽ đường liền qua website trường ở cổng 443 và đường đứt bị chặn khi đi thẳng tới cơ sở dữ liệu ở cổng 5432. Tránh làm người đọc hiểu rằng trường chặn cả thiết bị.
+- Phân biệt chương trình chờ kết nối trên máy, đường mạng qua tường lửa, quyền của người dùng trong ứng dụng và quyền của ứng dụng trong cơ sở dữ liệu. Nêu việc Andy và cô Mai được làm trước khi gọi tên Zero Trust và quyền tối thiểu. Một dòng LISTEN không chứng minh máy khác kết nối được.
+- Khi kiểm tra, đối chiếu cổng, vai trò, chiều mũi tên, chú thích và văn bản thay thế của hai bản. Giữ nguyên lệnh và kết quả Terminal mẫu khi chỉ sửa lời giải thích. Kiểm tra bố cục trên điện thoại và liên kết sang bài liền kề.
+
 ## 2026-12-30 • V5.0.27 • Hạ tầng và vận hành trong Module 7 và 8
 
 - Nối 6.4 với 7.1 lúc 8:55. Máy chủ B trả Phòng 20 cho kỳ thi Toán 101 lúc 9 giờ. Phòng 16 chỉ minh họa bản sao dữ liệu chưa cập nhật. A123 là mã phiên minh họa. Tách thông báo chia sẻ khỏi đề thi riêng ở 7.3–7.4.

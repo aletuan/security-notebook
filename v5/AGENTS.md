@@ -2,6 +2,13 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.21 • Minh họa TLS trong bài 2.2
+
+- Chèn từng sơ đồ ngay sau phần giải thích tương ứng. Theo thứ tự, trình duyệt kiểm tra chứng chỉ, máy chủ ký, trình duyệt xác minh chữ ký, rồi so sánh hai lần bắt tay. Giữ nguyên văn bản và cấu trúc đóng mở để người học tự chọn mức độ chi tiết.
+- Dùng chung SVG với nhãn tiếng Anh ngắn và viết alt riêng cho từng ngôn ngữ. Dùng nền ngà, nét xanh đậm, chữ Caveat và khoảng cách như hình DNS/TLS. Giữ cùng biểu tượng cho cùng khái niệm để dễ theo dõi giữa các hình. Khóa công khai màu bạc hà, khóa riêng màu vàng, chữ ký màu xanh lam. Kết quả cần cả chữ và ký hiệu để đọc được khi khó phân biệt màu.
+- Phân biệt chữ ký của CA trên chứng chỉ với chữ ký của máy chủ cho lần bắt tay. Giữ khóa riêng ở phía máy chủ. Khi minh họa việc dùng lại chữ ký, giữ nguyên chứng chỉ và chữ ký A, thay bản ghi bắt tay. Không vẽ chữ ký như thao tác mã hóa.
+- Kiểm tra thứ tự hình, nhãn, alt, đường dẫn khi xuất Pages và hiển thị ngoại tuyến. Mở cả hai bản ở chiều rộng 320 và 390 px, kiểm tra chữ không bị cắt và hình không tràn ngang. Đối chiếu văn bản với bản trước khi chỉ thay đổi minh họa.
+
 ## 2026-12-30 • V5.0.20 • Giảm các dòng in đậm liền nhau
 
 Áp dụng cho 8 module ở cả hai ngôn ngữ. Khi mở một mục trên điện thoại, người đọc cần nhận ra ngay đâu là nhãn và đâu là nội dung.

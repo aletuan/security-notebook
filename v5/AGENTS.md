@@ -2,6 +2,14 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.31 • Địa chỉ IP trước DNS
+
+- Bắt đầu từ thiết bị của học sinh. Trước khi giải thích cách tìm, truyền hoặc bảo vệ một thứ, làm rõ đó là gì, nằm ở đâu, ai cấp hoặc quản lý và vì sao cần nó trong câu chuyện.
+- Theo Andy tải thời khóa biểu trong cả hai ngôn ngữ. Dùng cùng sơ đồ mạng nhà với laptop 192.168.1.10 và điện thoại 192.168.1.11. Đánh dấu dải địa chỉ tài liệu là ví dụ. Không gọi địa chỉ IP là định danh cố định của người dùng, không coi NAT là xác thực hoặc là điều kiện của mọi kết nối.
+- 2.1 giải thích địa chỉ, DHCP và NAT. 2.2 giải thích máy chủ, tên miền, bản ghi và tra cứu DNS. Phân biệt school.example trên giấy với harvard.edu trong Terminal. Giữ lệnh và kết quả mẫu. Sơ đồ chia sẻ dùng nhãn ngắn, alt và chú thích riêng từng ngôn ngữ.
+- Chỉ mục hiện hành thay cho số bài ở các ghi chú cũ của Module 2. IP 2.1, DNS 2.2, HTTPS 2.3, cổng 2.4, TCP/UDP 2.5, HTTP 2.6, API 2.7, định tuyến 2.8, ngăn xếp 2.9. Không đổi tên tài nguyên cũ chỉ vì tên tệp có số bài.
+- Khi tách bài, lập bảng chuyển theo chủ đề. Kiểm tra catalog, nhãn, tham chiếu trong cả 8 module, đoạn dịch, liên kết có fragment, thẻ chuyển bài, bộ đổi ngôn ngữ, menu và kiểm thử offline. Không thay số hàng loạt trong IP, lệnh, dữ liệu hoặc lịch sử phiên bản. Hiện có 43 bài, 53 trang mỗi ngôn ngữ, 107 trang gồm cả gốc.
+
 ## 2026-12-30 • V5.0.30 • Mục lục song ngữ, phương án A
 
 - Chỉ một liên kết có aria-current="page". Dùng nền mint #e1f4ec và chữ 600, bỏ vạch trái và bóng để tránh nhấn quá nhiều. Tiêu đề module giữ độ đậm 700, tên bài thường 400. Hover nhẹ trên thiết bị có chuột. Giữ viền :focus-visible riêng cho bàn phím, kể cả trên bài hiện tại.

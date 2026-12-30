@@ -5,7 +5,7 @@
 4|Hãy nghĩ về công viên giải trí. Tại cổng, bạn nhận vòng tay ghi <b>A123</b>. Ở mỗi trò chơi, bạn đưa vòng tay ra. Công viên có thể tra cứu số này để biết vé của bạn còn hiệu lực không.
 5|<b>Trình duyệt có thể đưa thông tin gì cho trường mỗi khi bạn mở trang mới?</b>
 6|Khám phá ý chính · Theo dõi A123
-7|Bạn còn nhớ HTTP ở §0§bài 2.5§1§ không? Mỗi yêu cầu độc lập với các yêu cầu khác. HTTP không tự động liên kết yêu cầu xem điểm Khoa học với lần đăng nhập trước đó. Đây là ý nghĩa của <b>không lưu trạng thái (stateless)</b>.
+7|Bạn còn nhớ HTTP ở §0§bài 2.6§1§ không? Mỗi yêu cầu độc lập với các yêu cầu khác. HTTP không tự động liên kết yêu cầu xem điểm Khoa học với lần đăng nhập trước đó. Đây là ý nghĩa của <b>không lưu trạng thái (stateless)</b>.
 8|Trong ví dụ trường học, máy chủ giữ một bản ghi về lần đăng nhập của bạn, giống bản ghi vé của công viên. Bản ghi đó là <b>phiên (session)</b>. Mã tra cứu A123 là <b>mã phiên (session ID)</b>. Trình duyệt giữ mã trong một mẩu dữ liệu nhỏ gọi là <b>cookie</b>. Đó chính là chiếc vòng tay.
 9|Đọc hình từ trên xuống. Theo dõi A123 màu vàng từ trường đến trình duyệt rồi quay lại. Ổ khóa nghĩa là HTTPS bảo vệ thông điệp theo cả hai chiều.
 10|Trường tạo phiên A123 cho Andy. Trình duyệt lưu A123 và gửi cùng yêu cầu Toán và Khoa học. Đăng xuất kết thúc phiên và xóa cookie.

@@ -1,0 +1,19 @@
+<div class="migrated">
+<small>2.9   /   EXPLORER</small>
+<h2>How do the network layers work together?</h2>
+<p>How do all these steps fit together when Andy checks the timetable? Let’s trace them using a familiar example.</p><p>I type <strong>https://harvard.edu</strong> into my browser in Hanoi. One short address sets several jobs in motion. The four layers of the TCP/IP model divide those jobs between them.</p>
+<div class={"prompt"}><strong>My laptop uses Wi-Fi. The server in the drawing uses Ethernet. How can they understand each other?</strong></div>
+<p>First, my browser needs an IP address for harvard.edu. If it has no saved answer, it uses <a href={"/en/s22/"}>DNS</a> to find one. In this example, my browser opens a TCP connection to port 443 and sets up TLS before sending the HTTP request.</p>
+<h3>Down my laptop, across the network, up the server</h3>
+<img loading={"lazy"} decoding={"async"} style={"display:block;width:100%;height:auto;max-width:680px;margin:14px auto"} alt={"My laptop in Hanoi sends a TLS-protected HTTP request over TCP port 443, IP and Wi-Fi. Routers forward packets and a firewall allows this connection. The harvard.edu endpoint receives the packets over Ethernet and processes the layers in reverse."} src={"/art/m12-132987466334.webp"} width={"1448"} height={"1086"} />
+<details><summary>Reveal the idea</summary><p>Wi-Fi only needs to get my data to the local access point. Each link can use its own technology. IP lets packets travel across those different links.</p></details>
+<h3>What does each layer do?</h3>
+<p><strong>Application.</strong> My browser asks for a page with HTTP. <a href={"/en/s23/"}>TLS</a> protects the request. DNS also belongs here, but its lookup is a separate conversation.</p>
+<p><strong>Transport.</strong> TCP delivers bytes in order. The destination <a href={"/en/s24/"}>port</a> helps the server direct them to the right service.</p>
+<p><strong>Internet.</strong> IP carries the destination address. Each router chooses the next hop. A firewall along the way checks whether the traffic is allowed.</p>
+<p><strong>Network access.</strong> Wi-Fi carries the packet over the first link. At each router, the packet gets a new local wrapper, called a frame, for the next link.</p>
+<p>At the other end, TCP puts the bytes in order. TLS verifies and decrypts the data, and the web service reads my request. The response travels down the server’s stack and up mine. The route back can be different.</p>
+<details><summary>Investigator</summary><p>I get a 404. Did the network fail?</p><p>An <a href={"/en/s26/"}>HTTP 404</a> means a web service answered. The connection worked well enough to carry a reply. I would check the page address first.</p></details>
+<details><summary>Engineer</summary><p>Where does UDP fit?</p><p><a href={"/en/s25/"}>UDP and TCP</a> both belong to the transport layer. A traditional DNS query often uses UDP. HTTP/3 uses QUIC over UDP. The drawing shows one possible HTTPS connection over TCP, with illustrative network equipment and firewall rules.</p></details>
+<p class="lesson-bridge">Andy saves the timetable on a shared school laptop. <span class="bridge-question">Who else can read or change that file?</span></p>
+</div>

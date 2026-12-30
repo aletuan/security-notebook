@@ -17,12 +17,12 @@ assert.ok(rendered.includes('Command Prompt') && rendered.includes('Enter this c
 assert.ok(rendered.includes('<pre><code>harvard.edu DNS</code></pre><footer>DNS</footer>'));
 assert.ok(rendered.includes('tech-command-line'));
 const pages=globSync('dist/*/*/index.html');
-assert.equal(pages.length,104);
+assert.equal(pages.length,106);
 for(const path of pages){
  const html=readFileSync(path,'utf8');
  const article=html.match(/<article>.*?<\/article>/s)[0];
  assert.doesNotMatch(article,/<pre\b(?:(?!<\/pre>)[\s\S])*?(?:class="tech-|<kbd>)/);
- if(path.includes('/s21/')){
+ if(path.includes('/s22/')){
    for(const kind of ['domain','ip','protocol','command-line'])assert.ok(article.includes('tech-'+kind));
    assert.ok(article.includes('<kbd>Command</kbd> + <kbd>Space</kbd>'));
  }

@@ -1,4 +1,6 @@
-# Security Notebook V5.0.30 — Modules 1–8
+# Security Notebook V5.0.31 — Modules 1–8
+
+V5.0.31 splits Module 2 into nine lessons. IP addresses are in 2.1 and DNS in 2.2. Earlier lessons 2.2–2.8 move to 2.3–2.9. Old numbered bookmarks may open a different topic.
 
 V5.0.30 keeps the course map heading visible, aligns lesson numbers and highlights the current page in both languages, online and offline.
 
@@ -50,7 +52,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.30-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.31-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 
@@ -60,7 +62,7 @@ Node 24 + npm:
     python3 offline.py
     python3 -m http.server 8085 --bind 127.0.0.1 --directory dist
 
-Open http://127.0.0.1:8085/. The static web build serves separate pages for each lesson and language. Use this build for performance measurements, not the offline review bundle. There are 104 localized routes plus the root. If the ZIP includes dist, no npm installation is needed just to serve the prebuilt pages.
+Open http://127.0.0.1:8085/. The static web build serves separate pages for each lesson and language. Use this build for performance measurements, not the offline review bundle. There are 106 localized routes plus the root. If the ZIP includes dist, no npm installation is needed just to serve the prebuilt pages.
 
 ## Source
 
@@ -79,7 +81,7 @@ After building, run python3 verify.py; with the HTTP server running on port 8085
 
 Run node test-s16.mjs to check the bilingual Lesson 1.6 layout, four cases, request checks, safe failure, logs and transition. Run node test-s15.mjs with the server on port 8085 and the offline preview present to verify the bilingual Lesson 1.5 structure, prompt and diagram styles, desktop/mobile layout, and language switching.
 
-Run node test-81.mjs with the server on port 8085 and the offline file present to check all thresholds, filters and stable log rows in both languages. Chromium viewport checks are not a substitute for testing on a physical iPhone or Safari. Terminal command blocks have been preserved; Docker, Kubernetes and external network exercises have not been rerun. Run node test-prompts.mjs to check one visible opening question box per lesson on each viewport and in both languages. V5.0.30 is a content update; deploy through the existing manual GitHub Pages workflow only when approved. Run node ui-qa.mjs for the new header, guide, mobile menu, language switching, and offline CSS checks.
+Run node test-81.mjs with the server on port 8085 and the offline file present to check all thresholds, filters and stable log rows in both languages. Chromium viewport checks are not a substitute for testing on a physical iPhone or Safari. Terminal command blocks have been preserved; Docker, Kubernetes and external network exercises have not been rerun. Run node test-prompts.mjs to check one visible opening question box per lesson on each viewport and in both languages. V5.0.31 is a content update; deploy through the existing manual GitHub Pages workflow only when approved. Run node ui-qa.mjs for the new header, guide, mobile menu, language switching, and offline CSS checks.
 
 ## GitHub Pages release
 - Default build is root-hosted (`dist/`); `npm run build:pages` outputs `dist-pages/` with Astro base `/security-notebook`. A static HTML build hook prefixes legacy URL attributes, not lesson text or terminal code. The root redirect uses base-aware language links.

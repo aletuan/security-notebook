@@ -1,10 +1,45 @@
 <div class="migrated">
 <small>2.5 / KHÁM PHÁ</small>
-<h2>Vì sao logo trường bị mất?</h2>
-<p>Andy mở được thời khóa biểu. Tên môn thi, giờ và phòng thi đều hiện đủ, nhưng logo trường lại biến mất.</p>
-<div class={"prompt"}><strong>Vì sao Andy đọc được thời khóa biểu mà không thấy logo?</strong></div>
-<details><summary>Khám phá ý chính</summary><p>Với <a href={"/vi/s22/"}>HTTP</a>, trình duyệt gửi yêu cầu (request) để hỏi một thứ. Máy chủ gửi phản hồi (response) với kết quả ba chữ số gọi là mã trạng thái. Trang và logo có thể có yêu cầu và phản hồi riêng.</p> <p>GET yêu cầu đọc một thứ. Đường dẫn (path) xác định thứ cần hỏi. Ở đây / là trang chủ và <code>{"/logo.png"}</code> là tên ảnh.</p></details>
-<details><summary>Điều tra</summary><p>Theo các mũi tên theo thứ tự để theo dõi việc tải trang. Bạn sẽ điều tra yêu cầu nào trước?</p><img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px"} src={"/art/m12-86cdee275235-pad509.svg"} alt={"GET / returns 200 OK. GET /logo.png returns 404 Not Found."} /> <details><summary>Kiểm tra suy luận</summary><p>Bắt đầu từ mã trạng thái như bạn đề xuất. Trang chủ trả 200 OK. Ảnh trả 404 Not Found. Kiểm tra chính tả đường dẫn ảnh và xem tệp có bị chuyển đi không. Chỉ 404 không cho biết lý do ảnh không có.</p></details></details>
-<details id={"logo-lab"} open={true}><summary>Tìm logo bị mất trong Terminal (Mac)</summary> <p>Thời khóa biểu tải được nhưng logo trường mất. Yêu cầu nào thất bại? Dùng website công khai của notebook này thay cho trường. Ta hỏi trang chủ rồi thử một đường dẫn ảnh cố ý không tồn tại.</p> <b>1. Mở Terminal</b><p>Nhấn Command + Space, nhập Terminal rồi nhấn Return. Cửa sổ này cho phép nhập chỉ dẫn và đọc phản hồi.</p> <b>2. Kiểm tra từng địa chỉ</b><p><code>{"curl"}</code> hỏi thông tin từ website. Chữ hoa <code>{"-I"}</code> gửi yêu cầu gọi là HEAD. Nó hỏi mã trạng thái và thông tin bổ sung mà không tải trang hay ảnh. Nhập mỗi lệnh vàng sau dấu % và nhấn Return. Không nhập dấu nhắc lệnh.</p> <figure style={"margin:16px 0"}> <div style={"background:#253444;color:#e9eff8;padding:9px 14px;border-radius:12px 12px 0 0;margin-top:8px;font-size:14px"}><span aria-hidden={"true"} style={"color:#ffa788"}>●</span> <span aria-hidden={"true"} style={"color:#ffda81"}>●</span> <span aria-hidden={"true"} style={"color:#80d9b0"}>●</span>　 Terminal</div> <pre style={"margin:0;background:#101d29;color:white;border-radius:0 0 12px 12px;padding:16px 10px;overflow:auto;line-height:1.65;font-size:clamp(12px,2.9vw,16px)"}><code><span style={"color:#ffda81"}>{"% curl -I https://aletuan.github.io/security-notebook/"}</span>{"\n"}<span style={"color:#80d9b0"}>{"HTTP/2 200"}</span>{"\n\n"}<span style={"color:#ffda81"}>{"% curl -I https://aletuan.github.io/security-notebook/logo.png"}</span>{"\n"}<span style={"color:#ffa788"}>{"HTTP/2 404"}</span></code></pre><figcaption>Các phản hồi minh họa đã được rút gọn. Phiên bản HTTP bạn thấy có thể khác.</figcaption></figure> <b>3. So sánh ba chữ số cuối</b><p><b>Xanh lá (200 OK)</b> — Yêu cầu trang chủ thành công.<br /><b>Cam (404 Not Found)</b> — Máy chủ không tìm thấy ảnh ở đường dẫn đó.</p> <p>Nếu số khác, kiểm tra chính tả và dấu gạch chéo cuối của địa chỉ trang chủ. Nếu không có mã HTTP, đọc thông báo lỗi trước.</p> <details><summary>Một bạn nói cả website bị sập. Bạn đưa bằng chứng nào?</summary><p>Trang chủ trả 200. Mã 404 thuộc yêu cầu logo riêng. Kiểm tra tên tệp, chữ hoa/thường và thư mục ảnh. Chỉ mã trạng thái không cho biết ảnh đã chuyển đi hay liên kết nhập sai.</p></details></details>
-<details><summary>Kỹ sư</summary><p>Một yêu cầu đi qua những bước nào?</p><p>Với kết nối mới như <a href={"/vi/s24/"}>2.4</a>, DNS tìm địa chỉ, TCP kết nối cổng 443 và TLS bảo vệ trao đổi. Sau đó trình duyệt gửi yêu cầu HTTP.</p><p>Từ chỉ hành động gọi là method (phương thức). POST gửi dữ liệu như bình luận. Máy chủ có thể trả 201 Created nếu tạo được bình luận.</p><p>Headers (phần đầu) mang thông tin như loại nội dung. Body (phần thân) mang nội dung như bình luận hoặc trang viết bằng HTML (Hypertext Markup Language), mô tả cấu trúc trang.</p><p>500 Internal Server Error nghĩa là máy chủ gặp vấn đề ngoài dự kiến. Nếu không có mã trạng thái, kiểm tra việc tra địa chỉ, kết nối hay thiết lập an toàn có thất bại trước khi nhận phản hồi không.</p></details>
+<h2>Khi nào cần chờ dữ liệu đến muộn?</h2>
+<p>Andy mở website trường để tải thời khóa biểu. Giả sử ngay bên cạnh nút tải có một bộ đếm cho biết bao nhiêu người đang xem lịch.</p>
+<p>Một phần của tệp đến muộn. Một lần cập nhật số người xem cũng đến muộn.</p>
+<div class={"prompt"}><strong>Andy có cần chờ trong cả hai trường hợp không?</strong></div>
+<details>
+<summary>Khám phá ý chính</summary>
+<p>Andy cần đủ dữ liệu để đọc đúng thời khóa biểu. Với bộ đếm, Andy chỉ cần biết hiện có bao nhiêu người đang xem.</p>
+<p>Hãy so sánh hai giao thức vận chuyển, tức hai cách để các chương trình gửi và nhận dữ liệu qua mạng.</p>
+<p>TCP (Transmission Control Protocol) thiết lập kết nối và chuyển dữ liệu cho ứng dụng theo đúng thứ tự. Nếu một đoạn bị mất, phía gửi có thể gửi lại. Nếu vẫn không chuyển được dữ liệu, kết nối có thể kết thúc với lỗi.</p>
+<p>UDP (User Datagram Protocol) gửi từng thông điệp riêng, gọi là datagram. UDP không đảm bảo mọi thông điệp đều tới nơi hay tới đúng thứ tự. Nếu cần sắp xếp hoặc gửi lại, ứng dụng phải tự xử lý hoặc dùng thêm một giao thức khác.</p>
+<p>Trong ví dụ này, tệp được tải qua TCP. Để so sánh, ta giả sử ứng dụng nhận số người xem qua UDP. Mỗi bản cập nhật ghi cả số thứ tự và tổng số người đang xem tại thời điểm đó.</p>
+</details>
+<details>
+<summary>Điều tra</summary>
+<p>Máy chủ gửi ba phần của tệp theo thứ tự 1, 2, 3. Ba bản cập nhật của bộ đếm cũng được gửi theo thứ tự đó. Nhưng ở cả hai trường hợp, dữ liệu đến máy Andy theo thứ tự sau.</p>
+<ul><li>Phần 1 đến trước. Bản cập nhật 1 ghi 24 người.</li><li>Phần 3 đến tiếp theo. Bản cập nhật 3 ghi 21 người.</li><li>Phần 2 đến cuối cùng. Bản cập nhật 2 ghi 27 người.</li></ul>
+<p>TCP có thể giao phần 3 cho ứng dụng trước phần 2 không?</p>
+<p>Khi bản 2 đến, bộ đếm nên giữ 21 hay đổi thành 27? Làm sao biết bản nào mới hơn?</p>
+<details>
+<summary>Kiểm tra suy luận</summary>
+<p>TCP có thể giao phần 1 ngay. Phần 3 phải chờ phần 2 để ứng dụng nhận dữ liệu theo thứ tự 1, 2, 3. Ta đánh số các phần cho dễ theo dõi. TCP thực tế theo dõi vị trí từng byte trong luồng dữ liệu.</p>
+<p>Bộ đếm giữ 21. Bản 3 mới hơn bản 2 dù số người xem ít hơn. Chính ứng dụng so sánh số thứ tự và bỏ qua bản cũ. UDP không quyết định thay ứng dụng.</p>
+<figure><img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/s24-late.svg"} alt={"Các phần tệp đến theo thứ tự 1, 3, 2. TCP giao cho ứng dụng theo thứ tự 1, 2, 3. Bộ đếm nhận lần lượt 24, 21, 27 nhưng giữ 21 vì bản 3 mới hơn bản 2."} width={"540"} height={"480"} /><figcaption>Số phía trên mỗi ô là thứ tự cập nhật. Số trong ô là số người đang xem.</figcaption></figure>
+<p>Nếu phần 2 mất hẳn thì sao?</p>
+<p>Với tệp thời khóa biểu, TCP ở phía gửi sẽ thử gửi lại dữ liệu bị thiếu. UDP không tự gửi lại bản cập nhật bị mất. Bộ đếm vẫn dùng được bản 3 vì bản này đã chứa toàn bộ số người đang xem.</p>
+<figure><img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/s24-loss.svg"} alt={"Phía gửi dùng TCP truyền lại phần 2 bị mất. UDP không tự gửi lại bản 2. Bộ đếm dùng bản 3 và hiển thị 21 người."} width={"540"} height={"480"} /><figcaption>Lần này phần 2 bị mất trên đường truyền. Mũi tên cong chỉ lần gửi lại của TCP.</figcaption></figure>
+
+</details>
+</details>
+<h3>TCP thiết lập kết nối như thế nào?</h3>
+<p>Quay lại lúc Andy bấm tải lịch. Trước khi gửi tệp qua một kết nối TCP mới, máy tính của Andy và máy chủ trao đổi ba thông điệp. Quá trình này gọi là bắt tay (handshake).</p>
+<p>Mỗi bên chọn một số thứ tự ban đầu để theo dõi dữ liệu mình gửi. Trong hình, SYN (synchronize) dùng để báo số bắt đầu của mình. ACK (acknowledgment) xác nhận đã nhận thông tin từ bên kia.</p>
+<img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/m12-859b78a688ef-pad509.svg"} alt={"Máy Andy gửi SYN, máy chủ trả lời SYN-ACK và máy Andy xác nhận bằng ACK."} />
+<p>Máy Andy gửi SYN. Máy chủ trả lời bằng SYN-ACK để vừa xác nhận số của Andy vừa gửi số của mình.</p>
+<details>
+<summary>Vì sao cần thông điệp thứ ba?</summary><p>ACK cuối cùng cho máy chủ biết máy Andy đã nhận được số thứ tự ban đầu của máy chủ. Đến đây, mỗi bên đã xác nhận số của bên kia.</p>
+</details>
+<p>UDP không cần thực hiện ba bước bắt tay này trước khi gửi một datagram.</p>
+<details>
+<summary>Kỹ sư</summary><p>Hãy theo dõi yêu cầu tải thời khóa biểu của Andy qua một kết nối HTTPS mới dùng TCP.</p><figure style={"margin:16px 0"}><img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/m12-d742f2bb9471.webp"} alt={"DNS returns an IP address. TCP exchanges SYN, SYN-ACK and ACK. The browser sends ClientHello. After ServerHello, the server sends its certificate and fresh proof. Both sides finish TLS, then exchange the encrypted timetable request and reply."} width={"1080"} height={"1630"} /><figcaption>Ở bước 3 tô vàng, máy chủ gửi chứng chỉ trong quá trình bắt tay TLS, sau khi TCP đã kết nối. Hình chỉ thể hiện các thông điệp chính của lần truy cập đầu tiên.</figcaption></figure> <p><b>1. Tìm địa chỉ</b><a href={"/vi/s22/"}>DNS</a> tra địa chỉ IP của website trường.</p> <p><b>2. Kết nối</b>TCP bắt tay, thường trên <a href={"/vi/s24/"}>cổng 443</a> với website an toàn.</p> <p><b>3. Bảo vệ cuộc trò chuyện</b><a href={"/vi/s23/"}>TLS</a> kiểm tra danh tính website bằng chứng chỉ và bằng chứng mới. Nó mã hóa thông điệp để người ngoài không đọc được, và phát hiện thay đổi trên đường truyền.</p> <p><b>4. Hỏi thời khóa biểu</b>HTTP mang yêu cầu của trình duyệt và phản hồi của máy chủ bên trong kết nối được bảo vệ.</p> <p>TCP giúp dữ liệu đến ứng dụng đúng thứ tự. Bản thân TCP không mã hóa nội dung hay xác minh danh tính website. Trong kết nối HTTPS này, TLS đảm nhiệm cả hai việc.</p>
+</details>
+<p class="lesson-bridge">Andy đã đọc được thời khóa biểu. <span class="bridge-question">Vậy vì sao logo trường vẫn không hiện?</span></p>
 </div>

@@ -5,7 +5,7 @@
 4|Think of a theme park. At the gate you get a wristband marked <b>A123</b>. At each ride you show the band. The park can look up the number to see whether your pass is still valid.
 5|<b>What could your browser show the school each time you open a new page?</b>
 6|Reveal the idea · Follow A123
-7|Remember HTTP from §0§Lesson 2.5§1§? Each request stands on its own. HTTP doesn’t automatically connect your Science request to your earlier sign-in. This is what <b>stateless</b> means.
+7|Remember HTTP from §0§Lesson 2.6§1§? Each request stands on its own. HTTP doesn’t automatically connect your Science request to your earlier sign-in. This is what <b>stateless</b> means.
 8|In our school example, the server keeps a record of your sign-in, like the park’s record of your pass. That record is your <b>session</b>. Its lookup code, A123, is the <b>session ID</b>. Your browser keeps the code in a small piece of data called a <b>cookie</b>. That’s the wristband.
 9|Read down the picture. Follow the yellow A123 from the school to your browser and back. The padlock means HTTPS protects the messages in both directions.
 10|The school creates session A123 for Andy. The browser saves A123 and sends it with the Maths and Science requests. Signing out ends the session and clears the cookie.

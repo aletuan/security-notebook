@@ -13,7 +13,7 @@ const caption = !next ? ((vi ? 'Kết thúc Module ' : 'End of Module ') + curre
   : (vi ? 'Tiếp theo' : 'Next');
 const title = !next ? (vi ? 'Quay lại mục lục' : 'Return to course map')
   : next.number ? next[lang] : module ? module[lang] : next[lang];
-const pairStart = next?.id === 's24' ? title.indexOf('(') : -1;
+const pairStart = next?.id === 's25' ? title.indexOf('(') : -1;
 const back = prev?.number ? (vi ? 'Bài ' : 'Lesson ') + prev.number
   : prev?.module ? (vi ? 'Tổng quan' : 'Overview') : (vi ? 'Trước' : 'Back');
 ---

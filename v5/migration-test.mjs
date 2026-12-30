@@ -7,7 +7,7 @@ const t=await b.newPage(),errors=[],issues=[]
 t.setDefaultTimeout(20000)
 t.on('pageerror',e=>errors.push(e.message))
 t.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
-const ids=['intro','guide','overview1',...Array.from({length:6},(_,i)=>'s1'+(i+1)),'overview2',...Array.from({length:8},(_,i)=>'s2'+(i+1)),'overview3',...Array.from({length:5},(_,i)=>'s3'+(i+1)),'overview4',...Array.from({length:5},(_,i)=>'s4'+(i+1)),'overview5',...Array.from({length:4},(_,i)=>'s5'+(i+1)),'overview6',...Array.from({length:4},(_,i)=>'s6'+(i+1)),'overview7',...Array.from({length:5},(_,i)=>'s7'+(i+1)),'overview8','s81','s82','s83','s84','s85']
+const ids=['intro','guide','overview1',...Array.from({length:6},(_,i)=>'s1'+(i+1)),'overview2',...Array.from({length:9},(_,i)=>'s2'+(i+1)),'overview3',...Array.from({length:5},(_,i)=>'s3'+(i+1)),'overview4',...Array.from({length:5},(_,i)=>'s4'+(i+1)),'overview5',...Array.from({length:4},(_,i)=>'s5'+(i+1)),'overview6',...Array.from({length:4},(_,i)=>'s6'+(i+1)),'overview7',...Array.from({length:5},(_,i)=>'s7'+(i+1)),'overview8','s81','s82','s83','s84','s85']
 for(const lang of ['vi','en'])for(const id of ids){
  await t.setViewportSize({width,height:844});await t.goto('http://127.0.0.1:8085'+(process.env.NOTEBOOK_BASE||'')+'/'+lang+'/'+id+'/')
  assert.equal(await t.getAttribute('html','lang'),lang)
@@ -15,7 +15,7 @@ for(const lang of ['vi','en'])for(const id of ids){
  await t.evaluate(()=>document.querySelectorAll('article details').forEach(x=>x.open=true))
  let status=await t.evaluate(async()=>{for(const im of document.images){im.loading='eager';try{await im.decode()}catch{return 'image '+im.src}}return document.documentElement.scrollWidth<=innerWidth?'ok':'overflow '+document.documentElement.scrollWidth})
  if(status!=='ok')issues.push([width,lang,id,status])
- if(width===390 || (width===320 && id==='s24')){
+ if(width===390 || (width===320 && id==='s25')){
    await t.click('header .burger')
    const map=t.locator('#map')
    await map.locator('.map-top .burger:focus').waitFor()
@@ -32,8 +32,8 @@ for(const lang of ['vi','en'])for(const id of ids){
        menu.scrollWidth<=menu.clientWidth,getComputedStyle(head).position]
    })
    assert.deepEqual(result,['600','none','rgb(225, 244, 236)',true,true,true,true,'sticky'],lang+id)
-   if(id==='s24'){
-     assert.equal(await active.locator('.map-number').innerText(),'2.4')
+   if(id==='s25'){
+     assert.equal(await active.locator('.map-number').innerText(),'2.5')
      assert.equal(await active.evaluate(a=>getComputedStyle(a).display),'grid')
      await t.keyboard.press('Tab')
      assert(await map.locator('.map-intro a:first-child').evaluate(a=>a===document.activeElement && getComputedStyle(a).outlineStyle==='solid'))
@@ -51,7 +51,7 @@ for(const lang of ['vi','en'])for(const id of ids){
  if(id==='s83'||id==='s84'){let sel=id==='s83'?'#rank83':'#plan84';for(const btn of await t.locator(sel+' button').all())await btn.click();assert.equal(await t.locator(sel+' button:disabled').count(),0)}
  if(id==='s85'){await t.fill('#threshold85','19');assert.equal(await t.innerText('#value85'),'19')}
 }
-console.log(width+' px: 104 routes checked',issues,errors)
+console.log(width+' px: 106 routes checked',issues,errors)
 assert.deepEqual(issues,[]);assert.deepEqual(errors,[])
  await t.close()
 }

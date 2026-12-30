@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 import fs from 'node:fs'
 const browser=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(a=>a!=='--single-process')})
-const lessonIds=[6,8,5,5,4,4,5,5].flatMap((n,i)=>Array.from({length:n},(_,j)=>`s${i+1}${j+1}`))
+const lessonIds=[6,9,5,5,4,4,5,5].flatMap((n,i)=>Array.from({length:n},(_,j)=>`s${i+1}${j+1}`))
 const routes=process.env.NOTEBOOK_BASE||''
 const base='http://127.0.0.1:8085'+routes
 const verify=async (root,lang,id,width)=>{
@@ -43,12 +43,12 @@ try{
    }
   }
   assert.deepEqual(errors,[])
-  console.log(width+'px: 84 opening question boxes, styles and no overflow OK')
+  console.log(width+'px: 86 opening question boxes, styles and no overflow OK')
   await page.close()
  }
  // Open the actual portable HTML. Validate all 36 changed lesson pages at mobile width.
  const offline=await browser.newPage({viewport:{width:390,height:844}})
- const file=pathToFileURL('Security-Notebook-V5.0.30-preview.html').href
+ const file=pathToFileURL('Security-Notebook-V5.0.31-preview.html').href
  const errs=[]
  offline.on('pageerror',e=>errs.push(e.message))
  const changed=['s31','s33','s34','s35','s41','s42','s43','s44','s45','s72','s73','s74','s75','s81','s82','s83','s84','s85']

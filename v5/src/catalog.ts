@@ -9,7 +9,8 @@ export const module1LearningPath = [
 export const modules = [
  {n:1,en:'Security fundamentals',vi:'Nền tảng an ninh',lessons:module1LearningPath.map(({question})=>[question.en,question.vi])},
  {n:2,en:'Networking',vi:'Mạng máy tính',lessons:[
- ['Network addresses and the name directory','Địa chỉ mạng và DNS'],
+ ['Private and public IP addresses','Địa chỉ IP riêng và công cộng'],
+ ['Domain names and DNS','Tên miền và DNS'],
  ['How websites protect messages','Website bảo vệ thông điệp thế nào'],
  ['Ports and services','Cổng và dịch vụ'],
  ['Two ways to deliver data (TCP and UDP)','Hai cách chuyển dữ liệu (TCP và UDP)'],

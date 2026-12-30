@@ -3,7 +3,7 @@ import Figure from '../../components/Figure.astro'
 <small>8.2   /   EXPLORER</small>
 <h2>Audit logs and traces</h2>
 <h3>A new clue</h3>
-<p>At 01:47, thirteen minutes before the Gallery alert, Exam App saved a change to Andy’s Maths score. The school’s record shows a teacher’s account, T17. But was the teacher at the keyboard?</p>
+<p>Mei finds a successful write at 01:47, thirteen minutes before the Gallery alert. Exam App saved a change to Andy’s Maths score from 78 to 87 under teacher account T17. Does the record identify the person using that account?</p>
 <Figure name="s82-0-pad509" alt="At 01:47, account T17 saved a score change from 78 to 87. The person using the account is unknown." width="380" height="173" />
 <div class="prompt"><strong>How could the team follow the request from a browser to the database? Which part of the story would still be missing?</strong></div>
 <details>
@@ -14,7 +14,7 @@ import Figure from '../../components/Figure.astro'
 <details>
 <summary>Investigator</summary><p>Was it really the teacher?</p><p>Start with the saved change. Work backwards to the sign-in. All times use the school’s local clock.</p>
 <p><strong>01:47 · Audit log</strong> — T17 updated Andy’s Maths record successfully. The entry points to trace T42 and sign-in reference R9.</p>
-<p><strong>01:45 · Sign-in log</strong> — T17 signed in successfully on a device the school had not seen before. That sign-in was assigned reference R9.</p>
+<p><strong>01:45 · Sign-in log</strong> — Account T17 signed in successfully on a device the school had not seen before. The sign-in request has trace ID T18. Reference R9 links requests in the same session.</p>
 <p><strong>01:47 · Trace T42</strong> — The gateway passed the request to Exam App. The app called the database and received confirmation.</p>
 <p>Matching related records is called <strong>correlation</strong>. R9 connects two separate requests made during the same signed-in session. T42 follows only the update. R9 is a reference for investigators and cannot be used to sign in.</p>
 <p>A new device could be a replacement laptop. Ask the teacher through a trusted channel whether they made the correction and compare the change with the marked paper. The account name alone leaves that question open.</p>
@@ -47,7 +47,7 @@ import Figure from '../../components/Figure.astro'
 <details>
 <summary>Compare your findings</summary>
 <p>Trace T42 links gateway A to Exam App B and its database call C. C ran from 01:47:00.030 to 01:47:00.050, a total of 20 milliseconds. The audit entry confirms the save. The earlier login had its own trace, T18. Both share R9.</p>
-<p>The change happened before Gallery’s denied reads. Nothing here identifies the person who used T17 or shows that Gallery changed a score.</p>
+<p>T17 identifies an account. T18 and T42 identify two different requests. The update preceded the spike in denied reads. These records do not establish who used T17 or show that Gallery changed a score.</p>
 </details>
 <h3>What should the school check first?</h3>
 <p>The teacher says, “I didn’t make that change.” Should the team check whether other scores changed, contact the account owner again or restrict access immediately? What would make this urgent?</p>

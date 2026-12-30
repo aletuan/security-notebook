@@ -233,3 +233,20 @@ article details li:nth-child(2){font-weight:inherit}
 article .connection-recap{padding:14px;background:#e1f4ec}
 article .connection-recap p{margin:0}
 article .connection-recap p+p{margin-top:12px}
+
+/* Source only. The surrounding mint/yellow lesson panels and Terminal keep their meaning. */
+article pre > code:is(.syntax-dark,.syntax-light) {font-size:clamp(.875rem,3.55vw,1rem)}
+article pre > code.syntax-dark {
+  color:#f1f6fc; --keyword:#e1b2ff; --name:#92dafa; --string:#98ebbc;
+  --value:#ffca82; --note:#afc3d3; --symbol:#cee0ee;
+}
+article pre > code.syntax-light {
+  color:#193438; --keyword:#70278a; --name:#035880; --string:#095c3b;
+  --value:#8b390c; --note:#465665; --symbol:#364a5a;
+}
+article pre code .token:is(.comment,.shebang,.prolog) {color:var(--note)}
+article pre code .token:is(.keyword,.atrule,.tag,.request-method,.boolean,.delimiter) {color:var(--keyword)}
+article pre code .token:is(.variable,.property,.key,.attr-name,.header-name,.parameter) {color:var(--name)}
+article pre code .token:is(.string,.attr-value,.url,.regex) {color:var(--string)}
+article pre code .token:is(.builtin,.function,.number,.constant,.class-name) {color:var(--value)}
+article pre code .token:is(.operator,.punctuation) {color:var(--symbol)}

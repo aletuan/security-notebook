@@ -3,7 +3,7 @@ import Figure from '../../components/Figure.astro'
 <small>8.5   /   EXPLORER</small>
 <h2>Incident reviews and risk reduction</h2>
 <h3>Would we notice next time?</h3>
-<p>The next morning, Mei asks the team to imagine the same night without Gallery’s failed requests. The dashboard would have stayed quiet while the marks changed.</p>
+<p>During the review of INC-083, Mei asks what would have happened without Gallery’s 150 read requests. The writes under T17 would still have succeeded. Which alert rule would have notified the team?</p>
 <div class="prompt"><strong>What was missing?</strong></div>
 <details>
 <summary>Reveal the idea</summary><p>What can the team learn from this incident?</p><p>An <strong>incident review</strong> is a meeting and a written account of what happened, what helped and what should change. A <strong>blameless review</strong> asks what people could see and do at the time. Each improvement still needs someone responsible for it.</p>
@@ -24,7 +24,7 @@ import Figure from '../../components/Figure.astro'
 <p>Attach test results to the follow-up tasks. Revisit failures, update the runbook and agree who will watch for remaining risks. Track the times of first recognition, containment and verified recovery separately.</p>
 </details>
 <h3>Replay the same ten minutes</h3>
-<p>Try a rule that alerts when one account changes <strong>at least</strong> the selected number of distinct student records in ten minutes. Compare three simulated windows. An approved batch is expected activity.</p>
+<p>Try a rule that alerts when one account changes records for <strong>at least</strong> the selected number of students in ten minutes. Count each student once. Compare three separate windows. The first models the 18 students in Lesson 8.3. The others are an approved batch of 12 and a disputed batch of 5.</p>
 <div id="test85">
 <label for="threshold85">Alert at <strong id="value85">10</strong> or more students</label>
 <input type="range" min="1" max="22" value="10" id="threshold85" style={'display:block;width:100%;accent-color:#126354'} />
@@ -36,4 +36,4 @@ import Figure from '../../components/Figure.astro'
 <p>At 5, all three trigger. At 10, the smaller disputed batch slips through and the approved batch still triggers. At 19, all three stay quiet. A count alone cannot separate these cases. Check whether each edit matches an independently approved list, then test again. An approval alone can also be wrong.</p>
 </details>
 <h3>Could an AI assistant help Mei?</h3>
-<p>Imagine an assistant that reads a redacted timeline and drafts a summary. How would Mei check its claims? Should it be able to change a student’s score?</p>
+<p>Suppose an AI assistant reads the redacted timeline and says Gallery changed Andy’s score. Which records should Mei check against that claim? Does an assistant asked only to summarise events need permission to change marks?</p>

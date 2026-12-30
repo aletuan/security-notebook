@@ -3,11 +3,11 @@ import Figure from '../../components/Figure.astro'
 <small>8.5   /   KHÁM PHÁ</small>
 <h2>Rút kinh nghiệm và giảm rủi ro</h2>
 <h3>Lần sau chúng ta có phát hiện ra không?</h3>
-<p>Sáng hôm sau, Mei đề nghị cả đội hình dung đêm qua nếu Gallery không liên tục đọc thất bại. Bảng theo dõi sẽ im lặng trong khi điểm vẫn đổi.</p>
+<p>Trong buổi rà soát sự cố INC-083, Mei hỏi điều gì sẽ xảy ra nếu Gallery không gửi 150 yêu cầu đọc đó. Các lần ghi dưới tài khoản T17 vẫn thành công. Quy tắc cảnh báo nào sẽ báo cho nhóm biết?</p>
 <div class="prompt"><strong>Ta thiếu gì?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary><p>Nhóm có thể học được gì từ sự cố này?</p><p><strong>Đánh giá sau sự cố (incident review)</strong> gồm buổi trao đổi và bản ghi về diễn biến, điều hữu ích và việc cần cải thiện. <strong>Đánh giá không đổ lỗi</strong> tìm hiểu mỗi người đã thấy gì và có thể làm gì lúc đó. Mỗi cải tiến vẫn cần người chịu trách nhiệm.</p>
-<Figure name="s85-0-pad509" alt="01:47 · Saved Score change 02:00 · Alert Denied reads only Next test Watch writes too" width="360" height="252" />
+<Figure name="s85-0-pad509" alt="Lúc 01:47, điểm đã thay đổi. Cảnh báo lúc 02:00 chỉ đếm lần đọc bị từ chối. Lần thử tiếp theo cần theo dõi cả thao tác ghi." width="360" height="252" />
 <p>Rủi ro phụ thuộc vào khả năng xảy ra và mức độ thiệt hại. Yêu cầu phê duyệt đợt cập nhật bất thường có thể giảm khả năng sai. Phát hiện sớm và khôi phục có chọn lọc có thể hạn chế hậu quả.</p>
 </details>
 <details>
@@ -24,7 +24,7 @@ import Figure from '../../components/Figure.astro'
 <p>Gắn kết quả kiểm thử vào từng việc. Xem lại thử nghiệm thất bại, cập nhật sổ tay và thống nhất người theo dõi rủi ro còn lại. Ghi riêng thời điểm nhận ra sự cố, khoanh vùng và xác minh khôi phục.</p>
 </details>
 <h3>Phát lại mười phút</h3>
-<p>Thử cảnh báo khi một tài khoản thay đổi hồ sơ của <strong>ít nhất</strong> số học sinh đã chọn trong mười phút. So sánh ba khoảng giả lập. Đợt đã duyệt là hoạt động dự kiến.</p>
+<p>Hãy thử quy tắc cảnh báo khi một tài khoản sửa hồ sơ của <strong>ít nhất</strong> số học sinh bạn chọn trong mười phút. Mỗi học sinh chỉ được tính một lần. So sánh ba khoảng thời gian riêng biệt. Khoảng đầu mô phỏng 18 học sinh ở bài 8.3. Hai khoảng còn lại là một đợt đã duyệt gồm 12 học sinh và một đợt cần xác minh gồm 5 học sinh.</p>
 <div id="test85">
 <label for="threshold85">Cảnh báo từ <strong id="value85">10</strong> học sinh trở lên</label>
 <input type="range" min="1" max="22" value="10" id="threshold85" style={'display:block;width:100%;accent-color:#126354'} />
@@ -36,4 +36,4 @@ import Figure from '../../components/Figure.astro'
 <p>Ở 5, cả ba đều báo. Ở 10, đợt đáng ngờ nhỏ bị bỏ sót nhưng đợt đã duyệt vẫn báo. Ở 19, cả ba đều im lặng. Chỉ đếm số lượng không thể phân biệt các trường hợp này. Hãy kiểm tra từng lần sửa với danh sách được duyệt độc lập rồi thử lại. Bản thân phê duyệt cũng có thể sai.</p>
 </details>
 <h3>Trợ lý AI có thể giúp Mei không?</h3>
-<p>Hình dung một trợ lý đọc dòng thời gian đã ẩn thông tin nhạy cảm và soạn bản tóm tắt. Mei sẽ kiểm tra các nhận định thế nào? Trợ lý có nên được phép sửa điểm học sinh không?</p>
+<p>Giả sử trợ lý AI đọc dòng thời gian đã ẩn dữ liệu nhạy cảm và viết rằng Gallery đã sửa điểm của Andy. Mei cần đối chiếu kết luận đó với bản ghi nào? Một trợ lý chỉ được giao tóm tắt có cần quyền sửa điểm không?</p>

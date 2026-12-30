@@ -2,6 +2,19 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.27 • Hạ tầng và vận hành trong Module 7 và 8
+
+- Nối 6.4 với 7.1 lúc 8:55. Máy chủ B trả Phòng 20 cho kỳ thi Toán 101 lúc 9 giờ. Phòng 16 chỉ minh họa bản sao dữ liệu chưa cập nhật. A123 là mã phiên minh họa. Tách thông báo chia sẻ khỏi đề thi riêng ở 7.3–7.4.
+- Nêu rõ cấu hình thay đổi giữa các ví dụ. Ở 7.2 mạng chặn Gallery trước cơ sở dữ liệu. Bài 8.1 giả lập yêu cầu tới cơ sở dữ liệu và bị từ chối quyền đọc. Không tự suy ra đường đi. Phân biệt danh tính đọc lịch với Role Kubernetes cùng tên exam-reader và tách namespace photos ở 7.4 khỏi school ở 7.5.
+- Điểm thi 78 → 87 trên thang 100 độc lập với điểm bài tập ở Module 5. T17 là tài khoản, T18 là dấu vết đăng nhập, R9 nối các yêu cầu trong phiên, T42 theo lần ghi lúc 01:47. Cảnh báo Gallery lúc 02:00 không xác định người sửa điểm hay thời điểm phát hiện lần ghi. Đếm 18 học sinh riêng biệt, chưa đủ căn cứ để tính 19. Khôi phục 78 đã xác minh, giữ 68 đã duyệt.
+- Kiểm tra ngưỡng nghiêm ngặt ở 8.1 (150 vượt 149, không vượt 150) và ngưỡng bao gồm giá trị bằng ở 8.5 (18, 12, 5). Đối chiếu tổng quan, hình, alt và nhãn biểu đồ SVG nội tuyến, mốc giờ, bộ lọc, thứ tự thao tác và nút đặt lại ở cả hai ngôn ngữ, trực tuyến và ngoại tuyến. Giữ nguyên khối lệnh và dữ liệu mô phỏng.
+
+### Tô màu cú pháp trong cả tám module
+
+- Bổ sung quy tắc định dạng V5.0.18 để tránh mã nguồn đơn sắc như script ở 3.4. Đánh dấu khối nguồn bằng `<pre><code class="language-bash syntax-dark">` trong HTML (đóng đủ hai thẻ). Dùng syntax-light trên nền sáng. Chọn bash, python, javascript, html, http, json hoặc yaml theo nội dung. Giữ thẻ và dấu đặc biệt dưới dạng văn bản đã escape, không chèn span màu thủ công. Cả hai ngôn ngữ dùng cùng lựa chọn.
+- Tô màu bằng Prism khi dựng trang để dùng được ngoại tuyến. Với heredoc của bài học, PY chứa Python, END chứa Bash. Giữ nguyên từng ký tự, dấu nhắc, khoảng trắng, xuống dòng và nội dung sao chép. Tách mã nguồn khỏi phiên Terminal có cả lệnh và kết quả. Giữ màu lệnh, đầu ra, chú thích và định dạng kỹ thuật nội dòng hiện có.
+- Khi thêm ngôn ngữ hoặc mẫu mới, cập nhật bộ tô màu và kiểm tra song ngữ. Kiểm tra script 3.4, Python nhúng, nền sáng 5.3, mã HTML hiển thị như chữ và khối dài trên điện thoại. So sánh textContent trước và sau, kiểm tra độ tương phản, cuộn ngang trong khối và kết quả trên Pages lẫn bản ngoại tuyến.
+
 ## 2026-12-30 • V5.0.26 • Từ đăng nhập đến đổi phòng thi ở Module 5 và 6
 
 - Đọc liền 4.5, 5.1–5.4, 6.1–6.4 và 7.1. Andy có mã học sinh 12345. A123 là mã phiên mẫu của Andy trong 5.2 và được cấp lại khi Andy đăng nhập đầu tiên trên máy chủ mới ở 5.3. A124 là phiên của giáo viên đăng nhập thứ hai. Không dùng điểm 100 khi thang điểm là 10. Đối chiếu điểm Toán 9/10, Khoa học 8/10 và điểm Toán sau khi giáo viên sửa 10/10.

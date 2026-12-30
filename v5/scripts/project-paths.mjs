@@ -1,3 +1,4 @@
+import {syntaxEdit} from './syntax.mjs';
 // Prefix authored, root-relative HTML URLs in the static build.
 // Legacy MDX includes literal and raw HTML from the original notebook. Use
 // parse5 source offsets rather than replacing text in code samples or scripts.
@@ -24,8 +25,10 @@ export function projectPaths() {
             const document = parse(html,{sourceCodeLocationInfo:true});
             const edits = technicalEdits(document,html);
             function walk(node) {
+              const syntax = syntaxEdit(node);
+              if (syntax) edits.push(syntax);
               for (const attr of node.attrs ?? []) {
-                if (!['href','src','poster','action'].includes(attr.name)) continue;
+                if (!base || !['href','src','poster','action'].includes(attr.name)) continue;
                 const value = attr.value;
                 if (!value.startsWith('/') || value.startsWith('//') ||
                     value === base || value.startsWith(base+'/')) continue;
@@ -41,7 +44,7 @@ export function projectPaths() {
               for (const child of node.childNodes ?? []) walk(child);
               if (node.content) walk(node.content);
             }
-            if (base) walk(document);
+            walk(document);
             let result = html;
             for (const {start,end,output} of edits.sort((a,b)=>b.start-a.start))
               result = result.slice(0,start)+output+result.slice(end);

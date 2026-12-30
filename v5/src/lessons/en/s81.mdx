@@ -3,12 +3,12 @@ import Figure from '../../components/Figure.astro'
 <small>8.1   /   EXPLORER</small>
 <h2>Logs, metrics and alerts</h2>
 <h3>The 2 AM mystery</h3>
-<p>At 02:00 the school’s on-call engineer gets a message. “Gallery tried to read exam scores 150 times in the last five minutes. All 150 requests were denied.”</p>
+<p>At 02:00, Mei, the school’s on-call engineer, gets an alert. In the last five minutes the database denied all 150 requests to read scores under Gallery’s service account.</p>
 <div class="prompt"><strong>How did the school count them? Why did the phone ring?</strong></div>
 <Figure name="s81-0-pad509" alt="Individual log records are counted into a metric. A rule checks the count and triggers an alert." width="360" height="123" />
 <details>
 <summary>Reveal the idea</summary>
-<p>A <strong>log</strong> records an event. One entry tells us that at 01:55:00 the database denied a read request from Gallery’s service account, the identity the app uses.</p>
+<p>A <strong>log</strong> records an event. At 01:55:00 the database recorded a denied read under Gallery’s service account, the identity the app uses.</p><p>In Lesson 7.2 the network blocked the direct connection. In this separate simulation the requests reached the database, which denied read access. Mei would need network records to establish the actual route.</p>
 <p>A <strong>metric</strong> measures something over time. Here each dot counts denied reads during the five minutes ending at that time. The last dot represents 150 requests across five minutes, even though it sits at 02:00.</p>
 <p>An <strong>alert</strong> flags a condition worth checking. Every five minutes our rule asks whether the count is <strong>greater than 100</strong>. The dashed line marks that threshold.</p>
 </details>
@@ -36,11 +36,11 @@ import Figure from '../../components/Figure.astro'
 <p>Switch to “All results”. Which account succeeded? Could that operation explain a changed score?</p>
 <details>
 <summary>Compare your findings</summary>
-<p>Gallery had 150 denied reads. Exam App had one allowed read. Neither shows a score change. With a threshold of 150 the count equals the limit, so the rule stays quiet. At 149 it fires. The underlying events stayed exactly the same.</p>
+<p>Gallery had 150 denied reads. At 01:56:01 Exam App had one allowed read. Neither result shows a score change. The rule fires only when the denied count exceeds the threshold, so 150 stays quiet and 149 triggers an alert. The events themselves stayed the same.</p>
 </details>
 </div>
 <h3>How everything fits together</h3>
 <p>Follow one request from the database to the person on duty. The engineer can go back to the original records to check what the chart leaves out.</p>
 <Figure name="s81-2-pad509" alt="Database sends logs to a shared store. A count feeds the alert rule, which notifies the engineer. The engineer returns to the store to investigate." width="372" height="242" />
-<h3>But who actually changed Andy’s score?</h3>
-<p>Gallery tried to read scores 150 times. Every attempt was denied. Yet Andy saw 78 yesterday and 87 today. Which record could show when the school saved the change, and how could we follow that request across services?</p>
+<h3>Which record shows the score was changed?</h3>
+<p>The chart counts only denied reads. To explain Andy’s change from 78 to 87, Mei needs a successful write. How can she follow that request across services?</p>

@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {mkdirSync} from 'node:fs';
 const browser=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const url=process.env.NOTEBOOK_URL||'http://127.0.0.1:8086';
-const offlineFile=pathToFileURL('Security-Notebook-V5.0.21-preview.html').href;
+const offlineFile=pathToFileURL('Security-Notebook-V5.0.22-preview.html').href;
 const screenshotDir=process.env.UI_QA_SCREENSHOTS;
 if(screenshotDir)mkdirSync(screenshotDir,{recursive:true});
 const questions={

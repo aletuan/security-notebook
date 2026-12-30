@@ -2,6 +2,16 @@
 
 Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
 
+## 2026-12-30 • V5.0.22 • Chú thích hình và hướng dẫn thực hành
+
+Áp dụng cho cả 8 module tiếng Việt và tiếng Anh. Người học cần phân biệt hướng dẫn trước khi chạy lệnh với lời giải thích kết quả sau khi đọc.
+
+- Chỉ thêm chú thích khi giúp đọc hình, hiểu ký hiệu hoặc biết điều kiện của kết quả mẫu. Giữ alt riêng theo ngôn ngữ. Hình kể chuyện hoặc hình đã được giải thích đầy đủ có thể đứng riêng.
+- Dùng một figcaption ở cuối figure cho sơ đồ hoặc kết quả Terminal. Căn trái, chữ nghiêng 14px, độ đậm 400, chiều cao dòng 1.5, màu #536B65. Cách hình hoặc khối lệnh 8px và đặt lề dưới figure 20px. Giữ nguyên định dạng kỹ thuật bên trong.
+- Ưu tiên một đến hai câu. Bỏ nhãn lặp như “Cửa sổ Terminal mẫu” và dấu giữa dùng để ghép nhãn. Giữ nguồn, ngày ghi, điều kiện, phần bị lược bỏ và các giới hạn của ví dụ dù cần thêm câu.
+- Đặt hướng dẫn thao tác ở đầu figure bằng figcaption.lab-step, chữ đứng. Dùng span cho tên cửa sổ Terminal 1 hoặc Terminal 2. Giữ số cửa sổ và thứ tự thao tác để người học không chạy nhầm lệnh.
+- Chạy test-editorial.mjs với thư mục dist của bản trước để so sánh hình và khối lệnh. Kiểm tra cả hai ngôn ngữ ở 320, 390 và 1280px, nhất là hình có lề nội tuyến, kết quả Terminal dài và các bài dùng hai cửa sổ.
+
 ## 2026-12-30 • V5.0.21 • Minh họa TLS trong bài 2.2
 
 - Chèn từng sơ đồ ngay sau phần giải thích tương ứng. Theo thứ tự, trình duyệt kiểm tra chứng chỉ, máy chủ ký, trình duyệt xác minh chữ ký, rồi so sánh hai lần bắt tay. Giữ nguyên văn bản và cấu trúc đóng mở để người học tự chọn mức độ chi tiết.

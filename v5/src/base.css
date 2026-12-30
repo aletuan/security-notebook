@@ -69,7 +69,16 @@ article .migrated{background:transparent;padding:0;border-radius:0;overflow-wrap
 .migrated img{display:block;height:auto;width:100%;max-width:560px;margin:20px auto;object-fit:contain}
 .migrated figure{max-width:none;margin:16px 0}
 .migrated figure img{margin:12px auto;max-width:100%}
-.migrated figcaption{font-size:14px;color:#365651}
+/* Descriptions follow their image or sample. Lab instructions precede commands.
+   Override the margins embedded in legacy figures without changing the assets. */
+.migrated figure:has(> figcaption:last-child){margin-bottom:20px!important}
+.migrated figure:has(> figcaption:last-child)>:is(img,pre){margin-bottom:0!important}
+.migrated figure>figcaption:last-child{
+  margin:8px 0 0;color:#536b65;font:italic 400 14px/1.5 system-ui;text-align:start
+}
+.migrated figure>figcaption:last-child code{font-style:normal}
+.migrated figure>.lab-step{font:400 14px/1.5 system-ui;color:#365651;margin:0 0 8px}
+.migrated .lab-step>span{font-weight:600;margin-inline-end:.4em;white-space:nowrap}
 .migrated .prompt{background:#fff2d8}
 .migrated pre{max-width:100%;overflow:auto;white-space:pre;overflow-wrap:normal;box-sizing:border-box}
 .migrated code{overflow-wrap:anywhere}

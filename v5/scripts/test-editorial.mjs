@@ -43,6 +43,15 @@ for(const lang of ['vi','en']){
       if(/^h[2-6]$/.test(lead.tagName))
         assert(/^\d+\./.test(text(lead).trim()),'Heading directly after summary in '+label);
     }
+    for(const caption of find(content,'figcaption')){
+      const figure=caption.parentNode;
+      assert.equal(figure.tagName,'figure',path);
+      const elements=figure.childNodes.filter(n=>n.tagName);
+      const step=caption.attrs.some(a=>a.name==='class'&&a.value.split(/\s+/).includes('lab-step'));
+      assert.equal(caption===elements[step?0:elements.length-1],true,'Caption position in '+path);
+      if(step) assert(find(figure,'pre').length,'Lab step without commands in '+path);
+      assert(!text(caption).includes(' · '),'Repeated caption label in '+path);
+    }
     total+=summaries.length;
     assert(!/^(?:Tiếp|Next) · /m.test(find(content,'p').map(text).join('\n')),path);
     const footer=find(content,'footer');

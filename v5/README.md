@@ -1,4 +1,6 @@
-# Security Notebook V5.0.38 — Modules 1–8
+# Security Notebook V5.0.39 — Modules 1–8
+
+V5.0.39 explains numeric Unix permissions in both versions of Lesson 3.3, maps `-rw-r-----` to `640`, demonstrates equivalent symbolic and numeric `chmod` commands, and connects the warning about `777` to least privilege.
 
 V5.0.38 introduces readable permission matrices in Lessons 3.3 and 5.3 and refines learning progression across Modules 5–6 in both languages. It keeps the existing example data, diagrams, routes and visual style, corrects a Python snippet, and guards temporary-directory setup in the affected labs against creation or directory-change failures.
 
@@ -64,7 +66,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.35-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.39-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

@@ -8,7 +8,7 @@ t.on('pageerror',e=>errors.push(e.message))
 t.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
 try{
 for(const width of [320,390,850])for(const lang of ['vi','en']){
-await t.setViewportSize({width,height:844});await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.38-preview.html#/'+lang+'/s81/')
+await t.setViewportSize({width,height:844});await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.39-preview.html#/'+lang+'/s81/')
 const f=t.frameLocator('iframe')
 const nav=f.locator('header nav')
 const diff=await nav.evaluate(el=>{const center=x=>{const r=el.querySelector(x).getBoundingClientRect();return r.y+r.height/2};return center('#switch')-center('svg')})

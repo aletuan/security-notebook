@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-30 • V5.0.39 • Biểu diễn quyền Unix bằng số
+
+- Bài 3.3 song ngữ bổ sung giá trị r/w/x = 4/2/1 và cách cộng từng nhóm; ánh xạ notice.txt từ -rw-r----- sang 640 trước lab. Dùng palette quyền hiện hành, không đổi hình hoặc tình huống. Dấu chỉ loại tệp không tham gia phép tính. Không thêm bit đặc biệt vào bài nền tảng.
+- Terminal cho thấy chmod u=rw,g=r,o= và chmod 640 tạo cùng bộ quyền, g-r đổi 640 thành 600. Kỹ sư so sánh 600/640/644/777, giải thích vì sao tránh cấp mọi quyền và nối nguyên tắc quyền tối thiểu. Không hướng dẫn chạy chmod 777.
+- Lý do: không để học sinh gặp biểu diễn số khi chưa biết cách ánh xạ ký tự và nhóm. Quy tắc hiện hành áp dụng cho các biểu diễn tương đương trên toàn notebook. Kiểm tra ma trận, thứ tự nhóm, lệnh/output song ngữ, CSS mobile và các trang dựng trong CI; giữ nguyên phạm vi và địa chỉ bài.
+
 ## 2026-12-30 • V5.0.38 • Quyền truy cập, token và kiểm thử ứng dụng
 
 - Bài 3.3 dùng ma trận r/w/x, tách 10 ký tự Unix thành loại tệp, chủ sở hữu, nhóm, người khác; không thay dữ kiện, sơ đồ hay output Terminal; chỉ gia cố lệnh tạo thư mục tạm. Bài 5.3 dùng cùng kiểu so sánh vai trò và phạm vi, gom phần đọc các đoạn Python vào mục mở rộng. Sửa trích dẫn f-string từ hai dấu ngoặc thành một cặp; code đầy đủ đã đúng.

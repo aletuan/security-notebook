@@ -18,6 +18,26 @@ try {
  await page.waitForURL(host+base+'/vi/overview2/');
  await page.locator('article img').evaluate(i=>i.decode());
  await page.locator('#switch').click();await page.waitForURL(host+base+'/en/overview2/');
+ // Lesson 3.3: check both languages and the narrow-phone layout.
+ for (const lang of ['en','vi']) {
+  await page.goto(host+base+'/'+lang+'/s33/');
+  await page.locator('article .migrated > details').nth(0).evaluate(el=>el.open=true);
+  await page.locator('article .migrated > details').nth(1).evaluate(el=>el.open=true);
+  await page.locator('article .migrated > details').nth(2).evaluate(el=>el.open=true);
+  assert.deepEqual(await page.locator('.permission-weight strong').allTextContents(),['4','2','1']);
+  assert.deepEqual(await page.locator('.numeric-mode .mode-digit').allTextContents(),['6','4','0']);
+  assert.equal(await page.locator('.numeric-result code').textContent(),'640');
+  const terminal=await page.locator('article pre').innerText();
+  assert.match(terminal,/chmod u=rw,g=r,o= notice\.txt[\s\S]*-rw-r-----[\s\S]*chmod 640 notice\.txt[\s\S]*-rw-r-----[\s\S]*chmod g-r notice\.txt[\s\S]*-rw-------/);
+  assert.deepEqual(await page.locator('.numeric-compare tbody th').allTextContents(),['600','640','644','777']);
+  for (const width of [320,390,1280]) {
+   await page.setViewportSize({width,height:844});
+   assert(await page.locator('.permission-numeric').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'numeric permissions overflow '+lang+' '+width);
+   assert(await page.locator('.numeric-compare').evaluate(el=>el.getBoundingClientRect().right<=el.closest('article').getBoundingClientRect().right+1),'permission comparison overflow '+lang+' '+width);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+lang+' '+width);
+  }
+ }
+ await page.setViewportSize({width:390,height:844});
  await page.goto(host+base+'/Security-Notebook-v4.html#s81');assert.equal(await page.locator('#s81').count(),1);
  assert.deepEqual(errors,[]);console.log('Project entry redirects, language persistence, course map, image decode and V4 deep link OK');
 }finally{await b.close()}

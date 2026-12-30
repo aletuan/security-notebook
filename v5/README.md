@@ -1,4 +1,6 @@
-# Security Notebook V5.0.34 — Modules 1–8
+# Security Notebook V5.0.35 — Modules 1–8
+
+V5.0.35 reorganizes the active authoring guidelines, the scenario reference, and the editorial history. Lesson sources, illustrations, code examples, and presentation remain unchanged. See [AGENTS.md](AGENTS.md), [scenario reference](docs/SCENARIOS.md), and [editorial decisions](docs/EDITORIAL-DECISIONS.md).
 
 V5.0.34 removes dismissive optional-learning cues across all eight modules and clarifies practice prerequisites in both languages.
 
@@ -28,11 +30,11 @@ V5.0.22 standardizes bilingual figure captions and keeps lab instructions above 
 
 V5.0.21 adds four shared TLS diagrams to lesson 2.2 with Vietnamese and English alternative text.
 
-V5.0.20 consolidates bilingual section introductions and reserves bold type for headings, key terms and important guidance. See [the decision log](AGENTS.md).
+V5.0.20 consolidates bilingual section introductions and reserves bold type for headings, key terms and important guidance. See [the decision log](docs/EDITORIAL-DECISIONS.md).
 
-V5.0.19 simplifies lesson headings and introduces shared end-of-lesson navigation in both languages. See [the editorial log](AGENTS.md).
+V5.0.19 simplifies lesson headings and introduces shared end-of-lesson navigation in both languages. See [the editorial log](docs/EDITORIAL-DECISIONS.md).
 
-V5.0.18 adds shared technical text formatting for both languages. See [design decisions](AGENTS.md) before changing lesson presentation.
+V5.0.18 adds shared technical text formatting for both languages. See [design decisions](docs/EDITORIAL-DECISIONS.md) before changing lesson presentation.
 
 V5.0.17 connects Lessons 1.2–1.6 in English and Vietnamese through a diary and a bank account. Two new illustrations show the drawer at a party and the move to an online diary.
 
@@ -58,7 +60,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.34-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.35-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 
@@ -83,11 +85,13 @@ Open http://127.0.0.1:8085/. The static web build serves separate pages for each
 
 ## Verification
 
+See the [active QA checklist](AGENTS.md#10-checklist-kiểm-tra-chất-lượng). Run `node scripts/test-editorial.mjs` and `node scripts/test-technical-text.mjs` after a static build when editorial or formatting changes are in scope. These checks are separate from the current CI workflow.
+
 After building, run python3 verify.py; with the HTTP server running on port 8085, run node migration-test.mjs to check page/viewport combinations across all eight modules. Run node test-57.mjs and node migration-offline-test.mjs to verify offline navigation, language switching, image decoding, code parity, and Module 8 labs.
 
 Run node test-s16.mjs to check the bilingual Lesson 1.6 layout, four cases, request checks, safe failure, logs and transition. Run node test-s15.mjs with the server on port 8085 and the offline preview present to verify the bilingual Lesson 1.5 structure, prompt and diagram styles, desktop/mobile layout, and language switching.
 
-Run node test-81.mjs with the server on port 8085 and the offline file present to check all thresholds, filters and stable log rows in both languages. Chromium viewport checks are not a substitute for testing on a physical iPhone or Safari. Terminal command blocks have been preserved; Docker, Kubernetes and external network exercises have not been rerun. Run node test-prompts.mjs to check one visible opening question box per lesson on each viewport and in both languages. V5.0.34 is a content update; deploy through the existing manual GitHub Pages workflow only when approved. Run node ui-qa.mjs for the new header, guide, mobile menu, language switching, and offline CSS checks.
+Run node test-81.mjs with the server on port 8085 and the offline file present to check all thresholds, filters and stable log rows in both languages. Chromium viewport checks are not a substitute for testing on a physical iPhone or Safari. Terminal command blocks have been preserved; Docker, Kubernetes and external network exercises have not been rerun. Run node test-prompts.mjs to check one visible opening question box per lesson on each viewport and in both languages. V5.0.35 is an authoring-guidance and version-metadata update; deploy through the existing manual GitHub Pages workflow only when approved. Run node ui-qa.mjs for the new header, guide, mobile menu, language switching, and offline CSS checks.
 
 ## GitHub Pages release
 - Default build is root-hosted (`dist/`); `npm run build:pages` outputs `dist-pages/` with Astro base `/security-notebook`. A static HTML build hook prefixes legacy URL attributes, not lesson text or terminal code. The root redirect uses base-aware language links.

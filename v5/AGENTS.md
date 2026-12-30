@@ -1,198 +1,129 @@
-# Security Notebook • Nhật ký quyết định cho agent
+# Security Notebook · Hướng dẫn làm việc hiện hành
 
-Đọc trước khi chỉnh sửa V5. Ghi thêm ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra khi có thay đổi đã được duyệt. Nếu quyết định mới thay thế quyết định cũ, dẫn lại mục cũ và nêu lý do. Phân biệt đề xuất với tính năng đã triển khai.
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.35 (2026-12-30).
 
-## 2026-12-30 • V5.0.34 • Tôn trọng giá trị của mọi nội dung học tập
+Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
-- Mọi nội dung được giữ lại phải có mục đích học tập rõ ràng. Không dùng nhãn hoặc câu dẫn “Bạn có thể bỏ qua phần này”, “Phần này không bắt buộc”, “This section is optional” hay câu tương đương để mô tả kiến thức. Nếu nội dung không đủ giá trị học tập độc lập, cân nhắc gộp hoặc loại bỏ khi được duyệt.
-- Phân biệt việc học với điều kiện thực hành. Nếu chưa có thiết bị hoặc phần mềm phù hợp, hướng dẫn đọc kết quả mẫu. Nếu hệ điều hành hạn chế quyền, dừng thao tác và dùng phần giải thích trong bài. Không hướng học sinh nâng quyền chỉ để chạy lệnh minh họa.
-- Giữ cảnh báo trước thao tác liên hệ dịch vụ bên ngoài, ví dụ ipify ở 2.1. Học sinh có thể dùng kết quả mẫu mà không gửi yêu cầu hay chia sẻ địa chỉ IP. Giữ những từ “tùy chọn”, “bỏ qua”, “optional”, “skip” khi có nghĩa kỹ thuật chính xác, ví dụ tham số lệnh hoặc bỏ dấu nhắc Terminal.
-- Dùng câu dẫn nêu mục đích học tập hoặc liên hệ bài học sau. Phần Kỹ sư giúp hiểu cơ chế sâu hơn. Không yêu cầu học thuộc dữ liệu tham khảo, nhưng giúp học sinh biết dùng chúng.
-- Quyết định này thay cho cách gắn nhãn tùy chọn trong V5.0.19, V5.0.32 và V5.0.33. Giữ nguyên điều kiện thiết bị và quyền lựa chọn khi có tác động đến quyền riêng tư. Rà soát cả 8 module, hướng dẫn cách học và hai ngôn ngữ. So sánh nguyên văn hình, caption, code, khối Terminal, liên kết, CSS và cấu trúc mục với bản trước; chạy CI.
+## 1. Triết lý và đối tượng học
 
-## 2026-12-30 • V5.0.33 • Giảm số mục mở rộng ở bài 2.1
+- Viết cho học sinh THCS, THPT, sinh viên và người mới học an ninh mạng. Giả định người học chưa quen mạng, hệ điều hành, Terminal hoặc lập trình. Dùng giọng rõ ràng, tôn trọng trí tò mò, không nói giọng dạy đời, hù dọa hay đổ lỗi.
+- Cho người học hiểu tài sản cần bảo vệ, điều kiện có thể gây hại, cơ chế và giới hạn của biện pháp bảo vệ. Dạy cách suy luận từ bằng chứng, kể cả khi kết quả không như dự đoán.
+- Mỗi nội dung giữ lại phải phục vụ việc học. Tránh lời dẫn “Bạn có thể bỏ qua phần này”, “Phần này không bắt buộc”, “This section is optional” hoặc cách diễn đạt tương tự về kiến thức. Nếu ý giải thích được bằng một hoặc hai câu, cân nhắc gộp vào ví dụ phù hợp. Dùng chỉ dẫn về thiết bị, quyền và lựa chọn riêng tư khi liên quan đến thực hành.
+- Chia độ sâu theo mục đích. Khám phá ý chính cung cấp nền tảng, Điều tra giúp vận dụng, Kỹ sư làm rõ cơ chế và giới hạn. Không đòi học thuộc dữ liệu tham khảo. Giúp người học biết cách tra cứu và sử dụng.
 
-- Chỉ tách mục khi câu hỏi có giá trị học tập độc lập. Gộp ý giải thích được trong một hoặc hai câu vào ví dụ liên quan. Phần Kỹ sư thường chỉ cần 3–4 mục mở rộng, có thể thêm nếu cần cho việc học.
-- Ưu tiên suy luận từ ví dụ và tra cứu khi cần. Dùng bảng ba dải IPv4 riêng để đối chiếu, không yêu cầu học thuộc. Giữ 127.0.0.1 cho bài 2.4 khi thực hành trên chính máy mình. Không đưa chi tiết của bài sau vào sớm.
-- Trong bài 2.1, giải thích hai thiết bị cùng tải ngay ở NAT. Gộp IPv6 với cấu trúc địa chỉ, mặt nạ với bài tập xác định cùng mạng, bước xem IP công cộng với thực hành Mac. Giữ lời nhắc tùy chọn trước khi liên hệ ipify.
-- Kiểm tra mỗi ngôn ngữ có ba mục con trong Điều tra và ba trong Kỹ sư. So sánh nguyên văn sáu hình và bốn khung Terminal với V5.0.32, kiểm tra bảng trên màn hình hẹp và giữ câu hỏi chuyển sang DNS.
+## 2. Mục tiêu học tập và thứ tự kiến thức
 
-## 2026-12-30 • V5.0.32 • Gateway và Terminal ở bài 2.1
+- Trước khi viết hoặc sửa, xác định một vấn đề trọng tâm và 2–4 kết quả học tập có thể quan sát được (ví dụ giải thích, so sánh, dự đoán, xác định lỗi hoặc đọc kết quả). Đây là công cụ biên tập, không bắt buộc thêm một khối mục tiêu hoặc checkpoint vào giao diện.
+- Xem tổng quan module, bài liên quan trước/sau và các điều kiện tiên quyết. Giải thích hoặc dẫn đến lần giải thích đầu tiên của thuật ngữ trước khi dùng. Nếu cần giới thiệu một cơ chế trước bài chuyên sâu, giới hạn mức chi tiết, nêu giả định và dẫn tới bài theo chủ đề hiện hành.
+- Bắt đầu từ thiết bị, hành vi hoặc dữ liệu quen thuộc. Làm rõ đối tượng là gì, nằm ở đâu, ai quản lý và vì sao cần nó. Sau đó mới giải thích cách tìm, truyền, kiểm tra hoặc bảo vệ. Chỉ thêm kiến thức phục vụ mục tiêu hiện tại.
+- Ví dụ 2.1: học sinh giải thích được IP nguồn/đích, phân biệt IP riêng và công cộng, xác định vai trò router/gateway, đọc cấu hình mạng. Phần DNS ở 2.2; tra tuyến đến từng đích ở 2.8. Không mặc định cổng mặc định có đuôi .1 hoặc mọi kết nối đều dùng NAT.
+- Ưu tiên một câu hỏi suy luận có giá trị dẫn đến một kết luận có thể kiểm tra. Phản hồi giải thích vì sao, điều kiện nào làm kết quả thay đổi và điều gì chưa thể kết luận.
 
-- Giữ cùng một mạng nhà Andy. Phân biệt địa chỉ đích với chặng kế tiếp bằng hai việc in thời khóa biểu trong mạng nhà và tải từ website trường. Phân biệt router với vai trò gateway mặc định. Dùng mặt nạ mạng để xét cùng mạng, tránh suy từ IP riêng hay đuôi .1. Để tra tuyến đến từng đích cho bài 2.8.
-- Thực hành Terminal bài 2.1 chỉ dùng macOS, đọc cấu hình trước khi thử dịch vụ bên ngoài. Giải thích tên dịch vụ Wi-Fi, tên thiết bị và tuyến mặc định có thể khác nhau. Không mặc định en0. Đặt cảnh báo trước lệnh liên hệ bên thứ ba, cho phép bỏ qua và không tự chạy lệnh.
-- Giữ khung Terminal của 2.2. Đồng bộ lệnh và kết quả mẫu hai ngôn ngữ, tô vàng lệnh, xanh lá IP, xanh dương gateway. Ghi rõ nhãn để người học không phải dựa vào màu. Đối chiếu địa chỉ với hình, kiểm tra alt, chú thích, xuống dòng, cuộn ngang và liên kết chuyển bài trên cả hai bản.
+## 3. Cấu trúc bài và cách viết
 
-## 2026-12-30 • V5.0.31 • Địa chỉ IP trước DNS
+Dùng bố cục đang có. Thứ tự mặc định linh hoạt theo loại bài, không tự thêm phần nếu bài hiện hành đã đủ ý.
 
-- Bắt đầu từ thiết bị của học sinh. Trước khi giải thích cách tìm, truyền hoặc bảo vệ một thứ, làm rõ đó là gì, nằm ở đâu, ai cấp hoặc quản lý và vì sao cần nó trong câu chuyện.
-- Theo Andy tải thời khóa biểu trong cả hai ngôn ngữ. Dùng cùng sơ đồ mạng nhà với laptop 192.168.1.10 và điện thoại 192.168.1.11. Đánh dấu dải địa chỉ tài liệu là ví dụ. Không gọi địa chỉ IP là định danh cố định của người dùng, không coi NAT là xác thực hoặc là điều kiện của mọi kết nối.
-- 2.1 giải thích địa chỉ, DHCP và NAT. 2.2 giải thích máy chủ, tên miền, bản ghi và tra cứu DNS. Phân biệt school.example trên giấy với harvard.edu trong Terminal. Giữ lệnh và kết quả mẫu. Sơ đồ chia sẻ dùng nhãn ngắn, alt và chú thích riêng từng ngôn ngữ.
-- Chỉ mục hiện hành thay cho số bài ở các ghi chú cũ của Module 2. IP 2.1, DNS 2.2, HTTPS 2.3, cổng 2.4, TCP/UDP 2.5, HTTP 2.6, API 2.7, định tuyến 2.8, ngăn xếp 2.9. Không đổi tên tài nguyên cũ chỉ vì tên tệp có số bài.
-- Khi tách bài, lập bảng chuyển theo chủ đề. Kiểm tra catalog, nhãn, tham chiếu trong cả 8 module, đoạn dịch, liên kết có fragment, thẻ chuyển bài, bộ đổi ngôn ngữ, menu và kiểm thử offline. Không thay số hàng loạt trong IP, lệnh, dữ liệu hoặc lịch sử phiên bản. Hiện có 43 bài, 53 trang mỗi ngôn ngữ, 107 trang gồm cả gốc.
+1. Khám phá / Explorer: tình huống ngắn và câu hỏi mở bài.
+2. Khám phá ý chính / Reveal the idea: giải thích bằng ngôn ngữ quen thuộc, gọi tên khái niệm và dùng hình nếu giúp hiểu.
+3. Điều tra / Investigator: dự đoán hoặc quyết định rồi quan sát một hoạt động, ví dụ trên giấy, lab hay kết quả mẫu.
+4. Kiểm tra suy luận / Check your reasoning: trả lời đúng câu hỏi, lý giải từ dữ liệu đã cung cấp và chỉ ra giới hạn.
+5. Kỹ sư / Engineer: cơ chế kỹ thuật, trường hợp đối chứng hoặc ứng dụng thực tế. Thường chỉ cần 3–4 mục mở rộng có giá trị độc lập; thêm khi phục vụ việc học.
+6. Câu hỏi chuyển tiếp: dùng khi bài sau giải quyết vấn đề xuất hiện tự nhiên từ bài hiện tại.
 
-## 2026-12-30 • V5.0.30 • Mục lục song ngữ, phương án A
+Mỗi tiêu đề diễn đạt một ý, ưu tiên câu hỏi cho vấn đề cần tìm hiểu và động từ cho thao tác. Giữ nhãn chuẩn song ngữ; tránh ghép nhãn và câu hỏi bằng dấu giữa. Mỗi đoạn giải thích một ý, dùng câu ngắn và từ cụ thể. Đặt lời dẫn bằng chữ thường sau tiêu đề. Không lặp câu mở đầu dưới dạng heading hoặc khung ghi nhớ; chỉ nhấn từ khóa cần thiết. Tách bước theo số khi thứ tự quan trọng. Dấu giữa dùng ở số bài, thẻ điều hướng hoặc thời điểm bản ghi khi phù hợp.
 
-- Chỉ một liên kết có aria-current="page". Dùng nền mint #e1f4ec và chữ 600, bỏ vạch trái và bóng để tránh nhấn quá nhiều. Tiêu đề module giữ độ đậm 700, tên bài thường 400. Hover nhẹ trên thiết bị có chuột. Giữ viền :focus-visible riêng cho bàn phím, kể cả trên bài hiện tại.
-- Tách số bài và tiêu đề thành hai cột trong cùng một liên kết. Dòng tiếp theo của tên bài dài phải thẳng với tên bài. Giữ mục Tổng quan ở đầu hàng và vùng chạm tối thiểu 44 px trên mobile.
-- Cố định tiêu đề và nút đóng trong vùng cuộn của mục lục. Khi mở trên mobile, mở lại module của bài hiện tại và căn bài vào giữa phần nhìn thấy nếu còn đủ chỗ. Không kéo trang nội dung hoặc giành lại vị trí khi người đọc đang duyệt module khác.
-- Kiểm tra cả liên kết #map trên web và lớp .open trong bản offline. Thử hai ngôn ngữ, đầu và cuối danh sách, bài 2.4, màn hình hẹp, tên nhiều dòng, mở lại sau khi thu gọn và di chuyển bằng Tab.
+## 4. Ví dụ và hồ sơ tình huống
 
-## 2026-12-30 • V5.0.29 • Câu hỏi chuyển tiếp cuối bài
+- Trước khi viết, trả lời ai làm gì, với dữ liệu nào, người học cần dự đoán điều gì. Tái sử dụng nhân vật và nhiệm vụ trong [SCENARIOS.md](docs/SCENARIOS.md). Theo một tình huống từ mở bài đến câu hỏi, đáp án và cơ chế.
+- Khi so sánh, giữ cố định các điều kiện trừ khác biệt muốn minh họa. Phân biệt các sự kiện độc lập, thời điểm, đơn vị, phạm vi quyền, phiên, tuyến mạng và trạng thái trước/sau. Dùng ví dụ khác khi giúp vận dụng khái niệm; giải thích ngắn về lý do chuyển bối cảnh.
+- Ví von phải nêu được thành phần tương ứng và điểm giới hạn; quay về cơ chế thật. Phân biệt điều mà ứng dụng quyết định với hành vi giao thức.
+- Phân biệt trường giả định, ví dụ công khai thật, địa chỉ dành cho tài liệu và lab cục bộ. Không gán dữ liệu học sinh hoặc sự cố giả định cho Harvard. Không tự sửa kết quả thật cho khớp truyện.
+- Trước khi thay đổi dữ kiện, đối chiếu hai ngôn ngữ, bài liền kề, tổng quan, hình, alt, caption, code, kết quả mẫu và lab. Cập nhật hồ sơ tình huống trong cùng thay đổi nếu dữ kiện thay đổi; ghi lý do và phạm vi. Không gộp ngầm các lần reset lab.
 
-- Áp dụng cho hai ngôn ngữ trong 8 module. Chỉ đánh dấu câu hỏi thực sự dẫn sang nội dung sau. Giữ nguyên câu hỏi mở bài, bài tập và câu tự kiểm tra trong mục mở rộng. Không tự thêm câu hỏi khi bài đã kết thúc trọn ý.
-- Đặt một đoạn p.lesson-bridge ngoài details, ngay trước điều hướng hoặc cuối khối .migrated. Viết lời dẫn ngắn bằng chữ thường, giữ tình huống đang học. Đặt câu hỏi chính trong span.bridge-question. Nếu ngữ cảnh đã đủ, chỉ cần câu hỏi. Không lặp tiêu đề bài sau hoặc thêm liên kết trùng với thẻ điều hướng.
-- Dùng chung src/base.css. Nét vàng mảnh phân biệt câu chuyển ý với phần giải thích. Chỉ nhấn vừa câu hỏi, bỏ đường kẻ thừa phía dưới. Kiểm tra khi đóng và mở các mục, trên màn hình hẹp, bản offline và cả hai ngôn ngữ. Giữ tên TCP và UDP trên cùng một dòng trong thẻ dẫn sang bài 2.4.
+## 5. Độ chính xác kỹ thuật và nguồn
 
-## 2026-12-30 • V5.0.28 • Cổng, dịch vụ và quyền truy cập trong bài 2.3
+- Kiểm chứng các khẳng định mới, dễ sai, phụ thuộc phiên bản hoặc có hệ quả về bảo mật bằng nguồn phù hợp: RFC/IETF cho giao thức, NIST cho hướng dẫn chuẩn, OWASP cho an ninh ứng dụng, IANA và RIR cho địa chỉ, tài liệu chính thức của hệ điều hành, Kubernetes và công cụ. Ghi phiên bản hoặc điều kiện khi cần; dùng liên kết nguồn cụ thể khi giúp người đọc kiểm chứng. Không tạo nguồn, trích dẫn hoặc kết quả kiểm thử giả.
+- Phân biệt đặc tả, cấu hình thường gặp, lựa chọn của ứng dụng và giả định minh họa. Nêu rõ trường hợp đặc biệt nếu thiếu nó sẽ gây hiểu sai. Sơ đồ không nhất thiết biểu diễn mọi trường hoặc gói tin, nhưng phải đúng vai trò, thứ tự và giới hạn mô hình.
+- Phân biệt định danh, xác thực, phân quyền và kiểm tra dữ liệu. Kết nối được/kiểm tra danh tính máy chủ không tự cấp quyền vào ứng dụng hay bảo đảm trang vô hại. TLS bảo vệ kết nối, không chứng minh dữ liệu hiện tại đúng hoặc mới nhất. Chữ ký số không phải mã hóa bằng khóa riêng; phân biệt chữ ký CA và bằng chứng của máy chủ. Log hoặc IP đơn lẻ không xác định thủ phạm.
+- Với code và lab, kiểm tra bằng môi trường phù hợp khi có thể, xem lại từng lệnh, đầu vào, kết quả và giới hạn. Nếu không chạy được, mô tả rõ đó là kiểm tra tĩnh, kết quả giả lập hoặc mẫu đã ghi và nêu phần còn chưa xác minh. Không nói đã chạy trên Mac, Docker, Kubernetes hay website nếu chỉ kiểm tra source/CI.
 
-- Giữ mạch Andy xem thời khóa biểu từ bài 2.2 sang 2.4 ở cả hai ngôn ngữ. Dùng school.example để so sánh cổng 443 và 8443 trên giấy. Tách bài thực hành trên máy Mac để người học không nhầm địa chỉ giả định với dịch vụ thật.
-- Tiêu đề cần nêu rõ kết nối nào bị chặn. Trên cùng laptop của cô Mai, vẽ đường liền qua website trường ở cổng 443 và đường đứt bị chặn khi đi thẳng tới cơ sở dữ liệu ở cổng 5432. Tránh làm người đọc hiểu rằng trường chặn cả thiết bị.
-- Phân biệt chương trình chờ kết nối trên máy, đường mạng qua tường lửa, quyền của người dùng trong ứng dụng và quyền của ứng dụng trong cơ sở dữ liệu. Nêu việc Andy và cô Mai được làm trước khi gọi tên Zero Trust và quyền tối thiểu. Một dòng LISTEN không chứng minh máy khác kết nối được.
-- Khi kiểm tra, đối chiếu cổng, vai trò, chiều mũi tên, chú thích và văn bản thay thế của hai bản. Giữ nguyên lệnh và kết quả Terminal mẫu khi chỉ sửa lời giải thích. Kiểm tra bố cục trên điện thoại và liên kết sang bài liền kề.
+## 6. Thực hành an toàn và đạo đức
 
-## 2026-12-30 • V5.0.27 • Hạ tầng và vận hành trong Module 7 và 8
+- Chỉ kiểm thử tấn công, thay đổi cấu hình, quét, khai thác hoặc thử quyền trên môi trường thuộc quyền kiểm soát của người học hoặc được cho phép rõ ràng. Ưu tiên lab cục bộ, localhost, sandbox hoặc ví dụ có dữ liệu giả. Có thể tra cứu DNS, xem chứng chỉ và quan sát phản hồi HTTP thông thường của dịch vụ công khai theo phạm vi bài.
+- Không dùng mật khẩu, token, khóa, cookie phiên, điểm, hồ sơ cá nhân thật trong ví dụ. Không yêu cầu học sinh chia sẻ IP công cộng hoặc ảnh Terminal chứa thông tin riêng. Nếu cần gọi dịch vụ bên ngoài, nói trước dịch vụ nhận thông tin gì và cách học qua mẫu mà không cần gửi yêu cầu. Không tự chạy lệnh bên ngoài trong giao diện.
+- Giải thích tác động, điều kiện và thư mục/máy đích trước thao tác ghi, cài, đổi quyền, dùng bí mật hoặc triển khai dịch vụ. Chọn quyền tối thiểu. Nếu bị từ chối quyền, dừng và dùng cách quan sát đã hướng dẫn; không yêu cầu nâng quyền chỉ để chạy minh họa. Giữ hướng dẫn dừng, reset và dọn lab khi có thay đổi trạng thái. Tránh làm mất dữ liệu của người học.
+- Nếu thiếu thiết bị/phần mềm, đưa kết quả mẫu và hướng dẫn cách đọc; không mô tả kiến thức là không quan trọng. Terminal 2.1 dạy macOS; các bài có điều kiện nền tảng riêng ghi rõ và kiểm tra tính tương thích.
+- Với mỗi lỗ hổng được dạy, làm rõ điều kiện, hậu quả, cách phòng ngừa, phát hiện hoặc xử lý phù hợp với bài. Không suy ra người thực hiện từ một dấu vết; tôn trọng quyền riêng tư và phạm vi được cấp phép.
 
-- Nối 6.4 với 7.1 lúc 8:55. Máy chủ B trả Phòng 20 cho kỳ thi Toán 101 lúc 9 giờ. Phòng 16 chỉ minh họa bản sao dữ liệu chưa cập nhật. A123 là mã phiên minh họa. Tách thông báo chia sẻ khỏi đề thi riêng ở 7.3–7.4.
-- Nêu rõ cấu hình thay đổi giữa các ví dụ. Ở 7.2 mạng chặn Gallery trước cơ sở dữ liệu. Bài 8.1 giả lập yêu cầu tới cơ sở dữ liệu và bị từ chối quyền đọc. Không tự suy ra đường đi. Phân biệt danh tính đọc lịch với Role Kubernetes cùng tên exam-reader và tách namespace photos ở 7.4 khỏi school ở 7.5.
-- Điểm thi 78 → 87 trên thang 100 độc lập với điểm bài tập ở Module 5. T17 là tài khoản, T18 là dấu vết đăng nhập, R9 nối các yêu cầu trong phiên, T42 theo lần ghi lúc 01:47. Cảnh báo Gallery lúc 02:00 không xác định người sửa điểm hay thời điểm phát hiện lần ghi. Đếm 18 học sinh riêng biệt, chưa đủ căn cứ để tính 19. Khôi phục 78 đã xác minh, giữ 68 đã duyệt.
-- Kiểm tra ngưỡng nghiêm ngặt ở 8.1 (150 vượt 149, không vượt 150) và ngưỡng bao gồm giá trị bằng ở 8.5 (18, 12, 5). Đối chiếu tổng quan, hình, alt và nhãn biểu đồ SVG nội tuyến, mốc giờ, bộ lọc, thứ tự thao tác và nút đặt lại ở cả hai ngôn ngữ, trực tuyến và ngoại tuyến. Giữ nguyên khối lệnh và dữ liệu mô phỏng.
+## 7. Ngôn ngữ và thuật ngữ
 
-### Tô màu cú pháp trong cả tám module
+- Hai bản dùng cùng ID, mục tiêu, thứ tự nội dung, ý nghĩa, dữ kiện, giới hạn, lệnh và hành vi lab. Dịch theo ngữ cảnh; viết tiếng Việt tự nhiên, tiếng Anh rõ ràng. Không dịch định danh, tên tệp, lệnh, literal hay kết quả mẫu nếu việc đó làm đổi thao tác.
+- Lần đầu giới thiệu, giải thích bằng từ quen thuộc rồi nêu thuật ngữ chính xác trong ngoặc khi hữu ích. Dùng nhất quán các cách gọi đã có; kiểm tra cả tiêu đề, mô tả ảnh, chú thích và menu. Một số cặp nền tảng:
 
-- Bổ sung quy tắc định dạng V5.0.18 để tránh mã nguồn đơn sắc như script ở 3.4. Đánh dấu khối nguồn bằng `<pre><code class="language-bash syntax-dark">` trong HTML (đóng đủ hai thẻ). Dùng syntax-light trên nền sáng. Chọn bash, python, javascript, html, http, json hoặc yaml theo nội dung. Giữ thẻ và dấu đặc biệt dưới dạng văn bản đã escape, không chèn span màu thủ công. Cả hai ngôn ngữ dùng cùng lựa chọn.
-- Tô màu bằng Prism khi dựng trang để dùng được ngoại tuyến. Với heredoc của bài học, PY chứa Python, END chứa Bash. Giữ nguyên từng ký tự, dấu nhắc, khoảng trắng, xuống dòng và nội dung sao chép. Tách mã nguồn khỏi phiên Terminal có cả lệnh và kết quả. Giữ màu lệnh, đầu ra, chú thích và định dạng kỹ thuật nội dòng hiện có.
-- Khi thêm ngôn ngữ hoặc mẫu mới, cập nhật bộ tô màu và kiểm tra song ngữ. Kiểm tra script 3.4, Python nhúng, nền sáng 5.3, mã HTML hiển thị như chữ và khối dài trên điện thoại. So sánh textContent trước và sau, kiểm tra độ tương phản, cuộn ngang trong khối và kết quả trên Pages lẫn bản ngoại tuyến.
-
-## 2026-12-30 • V5.0.26 • Từ đăng nhập đến đổi phòng thi ở Module 5 và 6
-
-- Đọc liền 4.5, 5.1–5.4, 6.1–6.4 và 7.1. Andy có mã học sinh 12345. A123 là mã phiên mẫu của Andy trong 5.2 và được cấp lại khi Andy đăng nhập đầu tiên trên máy chủ mới ở 5.3. A124 là phiên của giáo viên đăng nhập thứ hai. Không dùng điểm 100 khi thang điểm là 10. Đối chiếu điểm Toán 9/10, Khoa học 8/10 và điểm Toán sau khi giáo viên sửa 10/10.
-- Tách quyền của Calendar App khỏi tài khoản học sinh. Phòng 12 ở 5.4 là tiết học. Kỳ thi Toán 101 lúc 9 giờ bắt đầu ở Phòng 8, chuyển sang 16 rồi 20. Phòng 12 chỉ có 20 chỗ nên không đủ cho kỳ thi 40 người. Kỳ thi Khoa học 102 của Mia vẫn ở Phòng 9. Đối chiếu tài khoản maths, science ở 6.2 với T17, T22 ở 6.4.
-- Phân biệt việc lưu phòng, xem trước và đăng thông báo. Mã N42 chỉ yêu cầu đăng bị từ chối. Tình huống lưu rồi hiển thị ở 6.3 là giả định riêng. Mỗi ca kiểm thử ở 6.4 khởi đầu từ phòng 16 và 9, độc lập với lịch hiện hành ở 7.1. Khi sửa kiểm tra hình, alt, mã lệnh, kết quả, liên kết và bản ngoại tuyến Việt–Anh để tránh thay đổi trạng thái ngầm.
-
-## 2026-12-30 • V5.0.25 • Thông báo thi trong Module 4
-
-- Nối bài 3.5 với 4.1 bằng bản sao notice.txt của cô Mai. Trường gửi thông báo, Andy xác nhận giờ thi EXAM: 9 AM ở 4.1 và 4.2. Phân biệt minh họa mã hóa khóa công khai và thỏa thuận khóa trong TLS.
-- Ở 4.3 và 4.4 chỉ băm hoặc ký đúng chuỗi Room 12. Room 13 là bản sao chưa xác minh. Tệp exam.txt và khóa trong thư mục tạm chỉ dùng để thực hành. Giữ nguyên dữ liệu lệnh để kết quả vẫn đối chiếu được.
-- Ở 4.5 school.example là trường giả định. Lịch chính thức vẫn ghi Phòng 12. Không coi TLS là bằng chứng lịch còn mới. Chỉ dùng Harvard cho ví dụ chứng chỉ và quan sát thật. Đối chiếu hình, alt, chú thích, Terminal và bước chuyển sang đăng nhập ở 5.1 cho cả hai ngôn ngữ.
-
-## 2026-12-30 • V5.0.24 • Ví dụ xuyên suốt Module 2 và 3
-
-- Mở rộng quy tắc bài 2.4. Andy xem thời khóa biểu để tìm phòng thi rồi lưu trên laptop dùng chung. Khi chuyển sang Harvard hoặc Harvard Dataverse, giải thích mục đích quan sát dịch vụ thật để tránh nhầm với hệ thống của trường. Giữ bài thực hành và ví dụ ngân hàng để đối chiếu.
-- Cô Mai (UID 502) sở hữu notice.txt. Andy (UID 501) chỉ đọc qua nhóm staff (GID 20). Quyền vào phòng và quyền trên máy độc lập. Trong bài thực hành 3.3 người học tự tạo tệp và đóng vai chủ sở hữu.
-- Phân biệt notice.sh ở 3.4 chỉ in lời nhắc với dịch vụ ở 3.5 dùng notice-reader để đọc notice.txt. Kiểm tra lời kể, kết quả lệnh, hình tổng quan và ba hình 3.1, 3.4, 3.5 cùng nhau để tránh gán nhầm quyền hay hành vi cho chương trình. Đối chiếu alt và chú thích Việt, Anh, kiểm tra điện thoại và bản ngoại tuyến.
-
-## 2026-12-30 • V5.0.23 • TCP và UDP trong bài 2.4
-
-- Giữ mục tiêu của Andy từ 2.1 đến 2.5 là xem thời khóa biểu. Tệp lịch và bộ đếm người xem minh họa hai nhu cầu trên cùng trang. Bộ đếm nhận UDP là giả định để so sánh, không phải mô tả cách trình duyệt nhận dữ liệu trực tiếp từ UDP.
-- Cả hai ngôn ngữ dùng thứ tự đến 1, 3, 2 với các giá trị tương ứng 24, 21, 27. Ứng dụng giữ 21 vì bản 3 mới nhất. Số thứ tự bản tin do ứng dụng đặt khác với vị trí byte của TCP. Đặt hình giải thích sau câu hỏi trong Kiểm tra suy luận.
-- Dùng s24-late.svg cho dữ liệu đến muộn và s24-loss.svg cho dữ liệu bị mất. Chỉ vẽ truyền lại trong tình huống mất. Giữ hai hình bắt tay TCP và HTTPS. Khi sửa, kiểm tra 2.3 về cổng, 2.5 về logo và 2.8 về UDP. Giữ liên kết cũ và kiểm tra cả hai ngôn ngữ trên điện thoại và bản ngoại tuyến.
-
-## 2026-12-30 • Quy tắc chọn ví dụ sau khi rà soát V5.0.22
-
-Áp dụng khi viết, dịch hoặc sửa nội dung ở cả tám module. Mục này mở rộng quy tắc Module 1 của V5.0.17. Đây là hướng dẫn biên tập, không phải thông báo đã sửa các bài.
-
-### Chọn tình huống trước khi viết
-
-- Đọc tổng quan module, cuối bài trước và đầu bài sau. Ghi một câu trả lời cho ba câu hỏi. Ai đang làm gì? Với dữ liệu nào? Người học cần dự đoán điều gì? Tái sử dụng nhân vật, nhiệm vụ và dữ liệu đã có nếu chúng giải thích được khái niệm.
-- Theo cùng tình huống từ mở bài qua Khám phá ý chính, Điều tra, Kiểm tra suy luận đến Kỹ sư. Phần Điều tra cho người học quyết định dựa trên dữ kiện đã có. Phần đáp án giải thích đúng quyết định đó. Phần Kỹ sư có thể cho thấy cơ chế bên trong hệ thống hoặc ứng dụng thực tế đã được giới thiệu.
-- Khi so sánh, cố định sự kiện đầu vào và chỉ rõ điểm khác biệt cần quan sát. Nếu phần 2 đến muộn, đừng mô tả nó như đã mất. Nếu muốn dạy cả hai, đặt hai câu hỏi riêng. Phân biệt hành vi giao thức với lựa chọn của ứng dụng.
-- Dùng phép ví von ngắn khi cần giải thích điều khó nhìn thấy. Nêu vật nào tương ứng với thành phần nào rồi quay lại câu chuyện chính. Đừng yêu cầu người học nhớ một dàn nhân vật mới để giải bài tập. Ví dụ đối chứng có mục đích như ngân hàng ở Module 1 được giữ.
-- Khi chuyển sang dữ liệu thật, bài thực hành độc lập hoặc bộ dữ liệu được đặt lại, báo trước điều gì thay đổi và vì sao. Phân biệt trường giả định, miền minh họa school.example, quan sát thực tế trên harvard.edu và dữ liệu giả lập cục bộ. Không gán tài khoản, phòng thi hay sự cố giả định cho một tổ chức thật.
-
-### Mạch ví dụ ưu tiên
-
-| Module | Điểm tựa để viết tiếp |
+| English | Tiếng Việt |
 | --- | --- |
-| 1 | Nhật ký giấy → nhật ký trực tuyến → quyền sửa trang hình mèo. Dùng ngân hàng để áp dụng lại cùng nguyên tắc ở phần Kỹ sư. |
-| 2 | Andy xem thời khóa biểu trên website trường. Dùng ví dụ công khai cho các bước quan sát DNS, TLS, HTTP và tuyến mạng khi cần. |
-| 3 | Andy dùng máy tính chung, chạy chương trình và đọc thông báo. Giữ quan hệ giữa tài khoản, tiến trình và quyền trên tệp. |
-| 4 | Bảo vệ thông báo thi, kiểm tra bản sao và xác minh nguồn. Phân biệt bản sao ghi Phòng 13 với quyết định đổi phòng chính thức. |
-| 5 | Andy đăng nhập, dùng phiên, xem điểm và chia sẻ lịch. Tách danh tính học sinh, giáo viên và ứng dụng lịch. |
-| 6 | Giáo viên đổi phòng thi Toán của Andy. Phân biệt kỳ thi Khoa học của Mia, yêu cầu bị từ chối và thay đổi đã lưu. |
-| 7 | Andy tra phòng thi. Theo dõi Exam App và Gallery qua các lớp hạ tầng. |
-| 8 | Cảnh báo Gallery và thay đổi điểm của Andy là hai dấu vết cần đối chiếu. Không suy ra thủ phạm từ tên tài khoản hoặc thời điểm gần nhau. |
+| Confidentiality, integrity, availability | Tính bí mật, toàn vẹn và sẵn sàng |
+| Threat, vulnerability, exposure, risk | Mối đe dọa, lỗ hổng, mức độ phơi lộ, rủi ro |
+| Authentication, authorization | Xác thực, phân quyền |
+| Trust boundary, least privilege | Ranh giới tin cậy, quyền tối thiểu |
+| IP address, default gateway | Địa chỉ IP, cổng mặc định |
+| Domain name, certificate, digital signature | Tên miền, chứng chỉ, chữ ký số |
+| Audit log, trace | Nhật ký kiểm toán, truy vết |
 
-### Kiểm tra trước khi bàn giao
+Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đối chiếu các bài liên quan; không thay chữ hàng loạt trong code, log, chú thích hoặc liên kết.
 
-1. Đọc liền các đoạn mở đầu, câu hỏi, đáp án và bước chuyển bài. Nếu bất chợt phải giải thích một bối cảnh mới, thử thay bằng ví dụ sẵn có. Nếu vẫn cần đổi, thêm một câu chuyển có lý do.
-2. Đối chiếu bản Việt và Anh về vai trò, thời điểm, đơn vị, tên tệp, mã phiên, số phòng, trạng thái trước và sau. Phân biệt hai sự kiện độc lập có cùng số hiệu. Nêu rõ nếu lab khởi động lại từ trạng thái ban đầu.
-3. Kiểm tra cả tổng quan, mục lục, hình, nhãn trong hình, alt, caption, lệnh, kết quả mẫu và lab tương tác. Không sửa dữ liệu quan sát thực tế chỉ để khớp truyện. Đánh dấu phần chưa kiểm chứng.
-4. Khi đổi ví dụ, liệt kê bài trước và sau cần đối chiếu, lý do giữ từng ngoại lệ và những tài sản cần cập nhật ở cả hai ngôn ngữ. Không tự đổi liên kết, phát hành hay triển khai khi chỉ được yêu cầu rà soát.
+## 8. UI/UX và định dạng kỹ thuật
 
-## 2026-12-30 • V5.0.22 • Chú thích hình và hướng dẫn thực hành
+- Giữ phong cách hiện hành và dùng component/CSS chung. Màu nền, nét, phông chữ, khoảng cách, kích thước, độ đậm cần có vai trò; giữ độ tương phản và khả năng đọc trên thiết bị nhỏ. Chỉ sửa trình bày khi không đổi phạm vi kiến thức đã duyệt.
+- Tiêu đề module 700, bài thường 400, nhãn và bài hiện tại 600 theo thiết kế menu. Một liên kết có `aria-current="page"`, nền mint #e1f4ec và không có vạch trái hay bóng; giữ focus-visible độc lập. Tách số bài và tên trong cùng liên kết; tên dài xuống dòng thẳng cột. Vùng nhấn tối thiểu 44px.
+- Giữ tiêu đề, nút đóng mục lục trong vùng cuộn mobile; khi mở, cuộn đến bài hiện tại nếu đủ chỗ. Không giành lại vị trí khi người đọc đang duyệt module khác. Kiểm tra #map, menu offline, Tab, trạng thái mở lại, tiêu đề dài.
+- Dùng `src/components/LessonFooter.astro` và thứ tự `src/catalog.ts`. Giữ một thẻ bài tiếp theo, điều hướng trước/mục lục/đầu trang. Cuối module dẫn tổng quan module sau, cuối khóa về mục lục. Không thêm liên kết hoặc câu tiếp trùng.
+- Khi có câu hỏi chuyển tiếp, đặt `p.lesson-bridge` ngoài details ngay trước điều hướng hoặc cuối .migrated, với `span.bridge-question` cho câu hỏi chính. Lời dẫn ngắn, giữ tình huống, nét vàng mảnh, không thêm đường kẻ thừa. Không thêm câu hỏi vào bài đã kết thúc trọn ý.
+- Dùng định dạng kỹ thuật tập trung trong `scripts/technical-text.mjs`, `scripts/project-paths.mjs`, `src/base.css`. Không thay chuỗi HTML diện rộng.
 
-Áp dụng cho cả 8 module tiếng Việt và tiếng Anh. Người học cần phân biệt hướng dẫn trước khi chạy lệnh với lời giải thích kết quả sau khi đọc.
+| Thành phần | Kiểu đang dùng |
+| --- | --- |
+| Tên miền, URL | Teal đậm trên mint. Giữ cổng, đường dẫn và dấu chấm nội bộ; dấu câu kết đoạn ở ngoài. |
+| IP, cổng | Xanh đậm nền xanh nhạt. IPv4 giữ cùng dòng; URL dài và IPv6 được phép xuống dòng. Tránh nhận nhầm số tiền, ngày, mã HTTP, UID/GID thành cổng. |
+| Giao thức | Kế thừa kiểu chữ xung quanh (.tech-protocol); chỉ nhấn có mục đích, không in đậm mọi lần xuất hiện. |
+| Lệnh | Khung tối cho lệnh thực hành đứng riêng; giữ lệnh ngắn trong dòng nếu đang giải thích. |
+| Phím tắt | Dùng kbd cho từng phím; giữ dấu cộng giữa phím. |
+| Link | Chỉ gạch chân liên kết thật; giữ nguyên đích. Không biến tên miền giả định thành link. |
 
-- Chỉ thêm chú thích khi giúp đọc hình, hiểu ký hiệu hoặc biết điều kiện của kết quả mẫu. Giữ alt riêng theo ngôn ngữ. Hình kể chuyện hoặc hình đã được giải thích đầy đủ có thể đứng riêng.
-- Dùng một figcaption ở cuối figure cho sơ đồ hoặc kết quả Terminal. Căn trái, chữ nghiêng 14px, độ đậm 400, chiều cao dòng 1.5, màu #536B65. Cách hình hoặc khối lệnh 8px và đặt lề dưới figure 20px. Giữ nguyên định dạng kỹ thuật bên trong.
-- Ưu tiên một đến hai câu. Bỏ nhãn lặp như “Cửa sổ Terminal mẫu” và dấu giữa dùng để ghép nhãn. Giữ nguồn, ngày ghi, điều kiện, phần bị lược bỏ và các giới hạn của ví dụ dù cần thêm câu.
-- Đặt hướng dẫn thao tác ở đầu figure bằng figcaption.lab-step, chữ đứng. Dùng span cho tên cửa sổ Terminal 1 hoặc Terminal 2. Giữ số cửa sổ và thứ tự thao tác để người học không chạy nhầm lệnh.
-- Chạy test-editorial.mjs với thư mục dist của bản trước để so sánh hình và khối lệnh. Kiểm tra cả hai ngôn ngữ ở 320, 390 và 1280px, nhất là hình có lề nội tuyến, kết quả Terminal dài và các bài dùng hai cửa sổ.
+## 9. Diagram, caption, code và Terminal
 
-## 2026-12-30 • V5.0.21 • Minh họa TLS trong bài 2.2
+- Diagram ưu tiên vẽ tay đơn giản, nền ivory, nét teal đậm, mint và vàng nhạt, Caveat, biểu tượng nhất quán và nhãn ngắn. Sơ đồ kỹ thuật cần chính xác, giải thích một quan hệ hoặc cơ chế hữu ích, đặt cạnh đoạn liên quan. Dùng màu cùng ký hiệu/nhãn, không dựa vào riêng màu. Khóa công khai mint, khóa riêng vàng, chữ ký xanh lam theo hình TLS.
+- Giữ asset chia sẻ khi phù hợp, alt theo ngôn ngữ và caption riêng. Chú thích giải thích cách đọc hoặc giới hạn, thường 1–2 câu; hình tự giải thích đủ có thể đứng riêng. Dùng figcaption ở cuối figure, căn trái, nghiêng, 14px, 400, line-height 1.5, #536B65, khoảng cách 8px và lề dưới figure 20px. Không lặp nhãn “Cửa sổ Terminal mẫu” hay dấu giữa.
+- Hướng dẫn lệnh đặt trước khối Terminal; figcaption.lab-step ở đầu figure, chữ đứng, giữ Terminal 1/2 và thứ tự. Nêu cách mở công cụ, nhập gì, bỏ dấu nhắc mẫu, đọc dòng nào, kết quả có thể khác và cách xử lý lỗi. Không mặc định giao diện en0, địa chỉ gateway, phiên bản phần mềm hay kết quả DNS.
+- Phân biệt mã nguồn với phiên Terminal chứa lệnh và đầu ra. Dùng Prism khi build để tô màu offline: `<pre><code class="language-bash syntax-dark">` và thẻ đóng đủ, syntax-light trên nền sáng. Chọn đúng ngôn ngữ bash, python, javascript, html, http, json hoặc yaml. Escape ký tự đúng, không tô span thủ công trong mã nguồn. PY trong heredoc chứa Python, END chứa Bash khi đúng với mẫu.
+- Giữ màu theo vai trò đang dùng cho Terminal (lệnh vàng, IP xanh lá, gateway xanh dương), chữ/nhãn để phân biệt. Giữ nguyên command, prompt, output, khoảng trắng và xuống dòng khi chỉ sửa lời giải thích; bảo đảm bản sao chạy đúng và lệnh xuất hiện đầy đủ qua cuộn ngang trong khối. Nếu code thay đổi có chủ đích, cập nhật output, caption, bài kiểm tra liên quan và cả hai bản.
+- Với sửa nội dung, kiểm tra sơ đồ có còn đúng dữ kiện, hướng mũi tên, cổng và vai trò. Sửa minh họa nếu cần và có trong phạm vi. Khi chỉ đổi hình hoặc style, đối chiếu nội dung nguyên bản; không sửa kết quả quan sát để khớp hình.
 
-- Chèn từng sơ đồ ngay sau phần giải thích tương ứng. Theo thứ tự, trình duyệt kiểm tra chứng chỉ, máy chủ ký, trình duyệt xác minh chữ ký, rồi so sánh hai lần bắt tay. Giữ nguyên văn bản và cấu trúc đóng mở để người học tự chọn mức độ chi tiết.
-- Dùng chung SVG với nhãn tiếng Anh ngắn và viết alt riêng cho từng ngôn ngữ. Dùng nền ngà, nét xanh đậm, chữ Caveat và khoảng cách như hình DNS/TLS. Giữ cùng biểu tượng cho cùng khái niệm để dễ theo dõi giữa các hình. Khóa công khai màu bạc hà, khóa riêng màu vàng, chữ ký màu xanh lam. Kết quả cần cả chữ và ký hiệu để đọc được khi khó phân biệt màu.
-- Phân biệt chữ ký của CA trên chứng chỉ với chữ ký của máy chủ cho lần bắt tay. Giữ khóa riêng ở phía máy chủ. Khi minh họa việc dùng lại chữ ký, giữ nguyên chứng chỉ và chữ ký A, thay bản ghi bắt tay. Không vẽ chữ ký như thao tác mã hóa.
-- Kiểm tra thứ tự hình, nhãn, alt, đường dẫn khi xuất Pages và hiển thị ngoại tuyến. Mở cả hai bản ở chiều rộng 320 và 390 px, kiểm tra chữ không bị cắt và hình không tràn ngang. Đối chiếu văn bản với bản trước khi chỉ thay đổi minh họa.
+## 10. Checklist kiểm tra chất lượng
 
-## 2026-12-30 • V5.0.20 • Giảm các dòng in đậm liền nhau
+Trước khi bàn giao, chọn kiểm tra theo phạm vi. Ghi kết quả và giới hạn đã biết.
 
-Áp dụng cho 8 module ở cả hai ngôn ngữ. Khi mở một mục trên điện thoại, người đọc cần nhận ra ngay đâu là nhãn và đâu là nội dung.
+- [ ] Mục tiêu rõ, thuật ngữ có giải thích, câu hỏi và đáp án nhất quán, chưa đưa chi tiết không cần thiết vào bài trước.
+- [ ] Dữ kiện và mức chắc chắn chính xác, nguồn phù hợp khi cần, ví dụ giả định/quan sát/lab được phân biệt, quy tắc an toàn đầy đủ.
+- [ ] Tiếng Việt và tiếng Anh tương đương về kiến thức, code, hành vi, alt, caption và liên kết; đối chiếu bài liền kề, hồ sơ tình huống và số bài trong catalog.
+- [ ] Thay đổi hình, văn bản, CSS, code và tương tác đúng phạm vi; phần ngoài phạm vi không thay đổi. Đối chiếu asset, khối code, điều hướng, heading, chi tiết mở rộng và trạng thái lab.
+- [ ] Kiểm tra mobile 320/390px và desktop 1280px khi thay UI, cả hai ngôn ngữ, bàn phím và bản offline. Kiểm tra chữ dài, ảnh không cắt, cuộn ngang trong Terminal, contrast, focus và điều hướng. Nếu không có thiết bị iPhone/Safari thật, báo rõ.
+- [ ] Kiểm tra build và CI, danh mục đường dẫn, fragment, hình, route, lab và offline. Nếu thay cấu trúc, cập nhật chỉ mục, bài tham chiếu, số trang dự kiến, thẻ chuyển tiếp và giữ tương thích liên kết trong phạm vi có thể. Mốc V5.0.35 có 43 bài, 53 trang mỗi ngôn ngữ, 107 trang gồm gốc; suy số từ catalog khi đổi cấu trúc.
+- [ ] Đối với lab, kiểm tra điều kiện, lệnh và đầu ra; đánh dấu phần chỉ kiểm tra tĩnh hay chưa chạy được thực tế.
 
-- Giữ nhãn ngắn theo V5.0.19 ở độ đậm 600. Viết câu dẫn bằng chữ thường ở độ đậm 400. Nếu câu dẫn và tiêu đề đầu tiên cùng giới thiệu một ý, gộp thành một câu hoặc đi thẳng vào nội dung. Đọc lại từng trường hợp để giữ đủ ý.
-- Ví dụ ở 2.2, sau “Kỹ sư” chỉ cần một câu dẫn trước khung xanh. Trong khung, nhấn DNS và TLS ở đầu hai ý để người học dễ so sánh. Tránh thêm một tiêu đề “Ghi nhớ” ngay trước khung.
-- Quy tắc này thay thế yêu cầu in đậm tên giao thức của V5.0.18. Lớp `.tech-protocol` kế thừa kiểu chữ xung quanh. Chỉ nhấn từ khóa có chủ đích. Giữ định dạng địa chỉ, tên miền và lệnh.
-- Giữ tiêu đề phân chia nội dung dài, số bước, điều kiện thiết bị, cảnh báo an toàn, hình và kết quả Terminal. Tránh giảm độ đậm đồng loạt bằng CSS trên toàn trang.
-- Sau khi dựng, chạy `node scripts/test-editorial.mjs` và `node scripts/test-technical-text.mjs`. Có thể truyền thư mục dist bản trước cho test đầu để đối chiếu hình và khối lệnh. Mở thử các mục trên điện thoại ở cả hai ngôn ngữ, kiểm tra nhãn, câu dẫn, khung màu và các bước thực hành.
+### Các lệnh kiểm tra
 
-## 2026-12-30 • V5.0.19 • Tiêu đề và điều hướng cuối bài
+Chạy từ thư mục v5 với Node 24, sau khi có phụ thuộc (`npm ci`).
 
-Áp dụng cho cả 8 module bằng tiếng Việt và tiếng Anh. Mục này thay thế ghi chú của V5.0.18 về trạng thái đề xuất của điều hướng cuối bài. Các quy tắc định dạng kỹ thuật vẫn có hiệu lực.
+- `npm run build`, `python3 scripts/check-pages.py dist ''`, `python3 offline.py`.
+- `node scripts/test-editorial.mjs`, `node scripts/test-technical-text.mjs` kiểm tra biên tập và định dạng. Hai lệnh này chưa được gọi trực tiếp trong workflow V5.0.35; chạy khi phạm vi liên quan và báo kết quả riêng. Có thể dùng dist bản trước để đối chiếu khi chỉ đổi UI; nếu chủ đích đổi kiến thức, heading hoặc số mục, so sánh các phần cần giữ nguyên thay cho yêu cầu toàn bộ HTML trùng.
+- `npm run build:pages`, giữ V4 và LICENSE trong artifact theo README, rồi `npm run test:pages`. Chạy `node scripts/test-syntax.mjs dist-pages` nếu cần kiểm tra riêng tô màu cú pháp.
+- Chạy các kiểm tra phù hợp với máy chủ cục bộ cổng 8085, base path đúng, ví dụ `node migration-test.mjs`, `node migration-offline-test.mjs`, `node scripts/smoke-pages.mjs`, `node test-81.mjs`, `node test-prompts.mjs`, `node ui-qa.mjs`, các test theo bài đã sửa. Xem README và workflow để đặt đúng base, viewport và file offline.
+- Không coi CI xanh là bằng chứng cho việc đã chạy mọi kiểm tra biên tập, kiểm chứng kỹ thuật, thiết bị thật hay deploy. Nếu test hỏng do quy tắc lỗi thời, xác định nguyên nhân; sửa test để phản ánh quyết định hiện hành, không bỏ qua lỗi có thật.
 
-### Biên tập tiêu đề
+## 11. Version, lịch sử và phát hành
 
-- Mỗi tiêu đề diễn đạt một ý. Dùng câu hỏi cho vấn đề cần tìm hiểu, động từ cho thao tác. Ưu tiên một hoặc hai dòng trên điện thoại. Cho phép xuống dòng tự nhiên để giữ đủ nghĩa.
-- Dùng các nhãn “Khám phá ý chính”, “Điều tra”, “Kỹ sư” và “Kiểm tra suy luận” tương ứng với “Reveal the idea”, “Investigator”, “Engineer” và “Check your reasoning”. Chuyển câu hỏi dẫn nhập có giá trị vào phần mở rộng. Giữ cấu trúc riêng của bài thực hành.
-- Nếu một bài có nhiều hoạt động cùng vai trò, dùng câu hỏi hoặc tên việc cần làm cho các mục bổ sung. Người đọc cần phân biệt được các mục khi chúng đang đóng.
-- Đặt thông tin tùy chọn, yêu cầu thiết bị và bài liên quan ở đầu phần mở rộng nếu cần. Giữ cảnh báo, điều kiện và chỉ dẫn thực hành. Ví dụ ở 2.2, giữ ghi chú về Module 4 bên trong hai phần đọc thêm.
-- Dùng “1. Mở Terminal” cho bước có thứ tự. Dấu giữa “·” phù hợp cho số bài trên thẻ điều hướng hoặc thông tin kèm theo như thời gian bản ghi. Tránh ghép nhãn và câu hỏi vào một tiêu đề bằng dấu câu. Không thay dấu hàng loạt trong lệnh, log, dữ liệu, địa chỉ hoặc chú thích hình.
-
-### Điều hướng
-
-- Dùng chung `src/components/LessonFooter.astro` và thứ tự trong `src/catalog.ts`. Mỗi trang có một thẻ chuyển tiếp màu teal trong luồng đọc. Không thêm liên kết “Tiếp” trùng ở cuối nội dung. Giữ câu hỏi chuyển ý và liên kết tham khảo có giá trị học tập.
-- Khi kết thúc module, thẻ dẫn đến tổng quan module tiếp theo. Khi hết khóa, thẻ trở về mục lục. Không tạo liên kết đến module dự kiến. Các liên kết phụ có vùng nhấn cao tối thiểu 44 px. Giữ tên truy cập đầy đủ khi rút gọn chữ trên màn hình nhỏ.
-- Kiểm tra cả hai ngôn ngữ, kể cả trang đầu, hướng dẫn, tổng quan, bài cuối module và cuối khóa. Kiểm tra bằng bàn phím, mục lục trên mobile, liên kết trong bản offline và đường dẫn GitHub Pages.
-- Sau khi dựng trang, chạy `node scripts/test-editorial.mjs`. Có thể truyền thêm đường dẫn tới thư mục dist của bản trước để đối chiếu khối Terminal, hình minh họa và số mục mở rộng. Bài có thay đổi tiêu đề có chủ đích cần kiểm tra riêng phần nội dung giữ nguyên thay vì yêu cầu toàn bộ HTML phải trùng khớp.
-
-## 2026-12-30 • V5.0.18 • Định dạng văn bản kỹ thuật
-
-Áp dụng cho bài học tiếng Việt và tiếng Anh, trên web, GitHub Pages và bản HTML ngoại tuyến. Mục đích là giúp người mới nhận ra từng loại dữ liệu khi đọc trên điện thoại.
-
-| Thành phần | Quyết định | Lý do và lỗi cần tránh |
-| --- | --- | --- |
-| Tên miền, URL | Chữ teal đậm trên nền mint. Giữ nguyên chữ hoa, dấu chấm nội bộ, đường dẫn và cổng trong URL. | Người đọc cần nhận ra cả địa chỉ. Dấu chấm kết câu phải nằm ngoài nền màu. |
-| Địa chỉ IP, cổng | Chữ xanh đậm trên nền xanh nhạt. Giữ IPv4 trên một dòng. Cho phép URL dài và IPv6 xuống dòng. | Dễ đối chiếu các địa chỉ. Tránh biến ngày tháng, số tiền, mã HTTP hoặc mã nhóm thành cổng. |
-| Tên giao thức | Dùng chữ đậm cùng họ chữ với đoạn văn, ví dụ DNS, HTTPS và TCP. | Giảm số mảng màu khi nhiều giao thức xuất hiện trong một câu. |
-| Lệnh Terminal | Dùng nền tối cho lệnh thực hành. Dành dòng riêng cho lệnh tra cứu DNS. Giữ lệnh ngắn trong dòng khi câu văn giải thích lệnh. | Tránh làm người đọc nhầm tham số, tên tệp hay kết quả trả về với lệnh cần nhập. Giữ nguyên khối Terminal gốc, kể cả khoảng trắng, ký hiệu nhắc và màu. |
-| Phím tắt | Hiển thị từng phím bằng thẻ `kbd`, giữ dấu cộng ở giữa. | Phân biệt phím Command với tên ứng dụng Command Prompt và phím Enter với động từ tiếng Anh. |
-| Liên kết | Giữ nguyên đích và trạng thái liên kết. Chỉ gạch chân địa chỉ có liên kết thật. | Địa chỉ minh họa có thể là tên miền giả định. Không tự biến ví dụ thành liên kết. |
-
-### Khi sửa hoặc mở rộng
-
-- Quy tắc nhận dạng ở `scripts/technical-text.mjs`. Bước dựng trang trong `scripts/project-paths.mjs` áp dụng quy tắc trên các nút văn bản trong bài. Kiểu hiển thị nằm trong `src/base.css`. Giữ một bộ quy tắc chung cho cả hai ngôn ngữ.
-- Nếu bổ sung hậu tố tên miền, giao thức hoặc lệnh mới, kiểm tra ngữ cảnh ở cả hai bản và thêm ví dụ đúng, ví dụ dễ nhận nhầm vào `scripts/test-technical-text.mjs`. Tránh thay thế trực tiếp trên toàn chuỗi HTML vì có thể sửa cả href, mã lệnh và dữ liệu bài thực hành.
-- Với yêu cầu chỉ đổi giao diện, giữ nguyên văn bản, thứ tự, liên kết, hình vẽ, cấu trúc bài và điều hướng. Bố cục điều hướng cuối bài là đề xuất riêng, ngoài phạm vi V5.0.18.
-
-### Kiểm tra trước khi đưa thay đổi lên GitHub
-
-1. Chạy các lệnh từ thư mục `v5`. Nếu chỉ sửa trình bày, lưu bản `dist` sạch của phiên bản trước bên ngoài thư mục dựng trang.
-2. Chạy `npm run build`, sau đó `node scripts/test-technical-text.mjs`. Truyền thêm đường dẫn thư mục dist cũ để so sánh HTML từng bài sau khi loại bỏ thẻ định dạng. Khi thay đổi số bài có chủ đích, cập nhật số trang dự kiến trong kiểm thử.
-3. Chạy `python3 offline.py`, `node migration-offline-test.mjs`, `npm run build:pages` và `npm run test:pages`. Với máy chủ cục bộ phục vụ dist trên cổng 8085, chạy `node migration-test.mjs` để kiểm tra bố cục và tương tác.
-4. Xem bài 2.1 và 2.3 ở cả hai ngôn ngữ. Kiểm tra địa chỉ cạnh dấu câu, URL có cổng, phím tắt, lệnh và khả năng đọc trên màn hình hẹp. Kiểm tra thêm bài có Terminal và bài lab tương tác.
-5. Xác nhận commit trên đúng nhánh và theo dõi Actions khi được yêu cầu push. Workflow hiện tại chạy CI khi push lên main. Chỉ xác nhận xuất bản khi bước deploy thực sự thành công và đã kiểm tra trang công khai.
-
-## 2026-12-30 • V5.0.17 • Ví dụ trong Module 1
-
-Bài 1.2–1.6 dùng nhật ký giấy, nhật ký trực tuyến và ngân hàng để người học theo dõi cùng một câu chuyện qua nhiều khái niệm. Khi chỉnh ví dụ, đối chiếu cả câu hỏi, đáp án, sơ đồ, mô tả ảnh và hai ngôn ngữ để tránh sót tình huống cũ. Giữ mạch chuyển từ nhật ký giấy sang trực tuyến ở bài 1.4.
+- Bản yêu cầu review chỉ đọc và đề xuất. Khi được duyệt thực hiện, thay đúng phạm vi. Nếu được yêu cầu preview, gửi preview và chờ duyệt trước thao tác commit/push. Dùng user request và workflow đã thống nhất để phân biệt review, cập nhật, push và deploy.
+- Lưu quyết định mới có ngày, phiên bản, phạm vi, quyết định, lý do và cách kiểm tra tại [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md). Nếu đổi quy tắc hiện hành, sửa file này và dẫn quyết định cũ được thay thế; không dồn mọi lịch sử vào AGENTS.md. Phân biệt đề xuất, thay đổi đã triển khai và chưa kiểm chứng.
+- Khi phát hành phiên bản, cập nhật version metadata, tên offline artifact và test tham chiếu có liên quan. Giữ lịch sử phiên bản và số bài ở các ghi chú cũ. Khi đẩy lên main, xác minh commit, nhánh và kết quả CI; nếu HEAD thay đổi, đối chiếu lại trước khi đẩy. Không ghi đè thay đổi ngoài phạm vi.
+- Workflow `Notebook CI and Pages` chạy CI khi push/PR. Triển khai GitHub Pages là workflow_dispatch thủ công trên main, chỉ khi được duyệt, Deploy=true, Legacy=false trừ rollback đã duyệt. Giữ V4 và LICENSE, base /security-notebook. Chỉ xác nhận deploy khi job deploy thành công cho đúng commit; kiểm tra bản tiếng Việt và Anh tại URL thật cùng nội dung/asset thay đổi. Không sửa cấu hình Pages để bỏ qua bước duyệt.

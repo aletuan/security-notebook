@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.57 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.58 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -119,6 +119,8 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 | Link | Chỉ gạch chân liên kết thật; giữ nguyên đích. Không biến tên miền giả định thành link. |
 
 ## 9. Diagram, caption, code và Terminal
+
+- V5.0.58 dùng giới hạn chung trong src/base.css cho hình mở đầu (560 px), sơ đồ kỹ thuật (540 px) và hình bổ trợ (480 px). Giữ tỉ lệ, căn giữa và thu theo vùng nội dung. Bài 2.5 giữ hai cảnh nằm ngang trên cùng một hình, thay cách xếp dọc V5.0.57.
 
 - Diagram ưu tiên vẽ tay đơn giản, nền ivory, nét teal đậm, mint và vàng nhạt, Caveat, biểu tượng nhất quán và nhãn ngắn. Sơ đồ kỹ thuật cần chính xác, giải thích một quan hệ hoặc cơ chế hữu ích, đặt cạnh đoạn liên quan. Dùng màu cùng ký hiệu/nhãn, không dựa vào riêng màu. Khóa công khai mint, khóa riêng vàng, chữ ký xanh lam theo hình TLS.
 - Mỗi bài có một hình mở đầu trước câu hỏi. Thể hiện dữ kiện quan sát được, không lộ đáp án qua hình, nhãn hoặc alt. Đưa sơ đồ giải thích vào mục mở rộng, đặt lời giải thích và liên kết bên dưới hình. Tránh gắn số bài vào ảnh để có thể sắp xếp lại bài. Cùng hình cho hai bản khi phù hợp, alt và chú thích theo ngôn ngữ. Xem lại ở 320 và 390 px. Chạy migration-test.mjs để kiểm tra thứ tự hình và câu hỏi.

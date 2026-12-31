@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.58 • Kích thước minh họa
+
+- Cả tám module VI/EN dùng chiều rộng tối đa 560 px cho hình mở đầu, 540 px cho sơ đồ và 480 px cho hình bổ trợ. Căn giữa và thu theo khung, giữ tỉ lệ gốc. Không giới hạn chiều rộng cửa sổ Terminal.
+- Thay bố cục xếp dọc V5.0.57 ở bài 2.5 bằng một hình ngang duy nhất để giảm chiều cao trên điện thoại. Giữ cả hai cảnh, alt và chú thích.
+- Kiểm tra mẫu ở mỗi module và hình bài 2.5 tại 320, 390, 1280 px trong cả hai ngôn ngữ.
+
 ## 2026-12-31 • V5.0.57 • Cùng một laptop, hai góc nhìn
 
 - Bài 2.5 VI/EN đặt hình giữa hai mục thực hành trong Điều tra. Người học vẫn thấy hình khi đóng cả hai mục. Chú mèo trên màn hình giúp nhận ra cùng một máy Mac.

@@ -360,10 +360,21 @@ article .study-map .study-branches,article .study-map .study-chain{display:grid;
 article .lab-step{font-size:1em;font-weight:600;margin:1.1rem 0 .35rem;line-height:1.45}
 @media(min-width:600px){article .study-map .study-chain{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* Lesson 2.5: the two scenes share a single 860 × 310 SVG, divided at x=405. */
-.migrated figure.port-views { text-align:center }
-.migrated figure.port-views img + img { display:none }
-@media (max-width:540px) {
- .migrated figure.port-views img { max-width:330px; width:100%; height:auto; aspect-ratio:398/310; object-fit:cover; object-position:left; border-radius:16px }
- .migrated figure.port-views img + img { display:block; aspect-ratio:448/310; object-position:right }
+/* Lesson artwork only. Keep the same sizes for embedded offline images.
+   Older lessons set inline limits on both the figure and the image. */
+article {
+  --story-width:560px;
+  --diagram-width:540px;
+  --support-width:480px;
+  --art-width:var(--story-width);
 }
+article details { --art-width:var(--diagram-width) }
+article .port-views,
+article #diary-drawer,
+article .support-art { --art-width:var(--support-width) }
+article :is(figure:has(> img, > svg), img) {
+  max-width:min(100%, var(--art-width)) !important;
+  margin-inline:auto !important;
+}
+article img { display:block; width:100%; height:auto }
+article .port-views { text-align:center }

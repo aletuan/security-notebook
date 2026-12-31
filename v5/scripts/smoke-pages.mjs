@@ -18,6 +18,26 @@ try {
  await page.waitForURL(host+base+'/vi/overview2/');
  await page.locator('article img').evaluate(i=>i.decode());
  await page.locator('#switch').click();await page.waitForURL(host+base+'/en/overview2/');
+ // Check migrated, Original and Astro lesson markup across all modules.
+ for(const lang of ['vi','en']){
+  for(const id of ['s12','s22','s28','s33','s44','s53','s63','s75','s82']){
+   await page.goto(host+base+'/'+lang+'/'+id+'/');
+   await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
+   for(const width of [320,390,1280]){
+    await page.setViewportSize({width,height:844});
+    const sizes=await page.locator('article img').evaluateAll(nodes=>nodes.map(img=>{
+     const r=img.getBoundingClientRect();
+     return [r.width,r.left,r.right,!!img.closest('details'),img.getAttribute('src')];
+    }));
+    assert(sizes.length>=2,lang+' '+id+' missing artwork');
+    for(const [w,left,right,inside,src] of sizes){
+     const max=!inside?560:/diary-drawer|s21-c56ca3d678/.test(src)?480:540;
+     assert(w>0 && w<=max+1 && left>=-1 && right<=width+1,[lang,id,width,src,w,left,right].join(' '));
+    }
+   }
+  }
+ }
+ await page.setViewportSize({width:390,height:844});
  // Lesson 3.3: check both languages and the narrow-phone layout.
  for (const lang of ['en','vi']) {
   await page.goto(host+base+'/'+lang+'/s33/');
@@ -61,15 +81,15 @@ try {
     await views.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
     for (const width of [320,390,1280]) {
      await page.setViewportSize({width,height:844});
-     const panels=await views.locator('img').evaluateAll(imgs=>imgs.map(i=>{
+     assert.equal(await views.locator('img').count(),1);
+     const panel=await views.locator('img').evaluate(i=>{
       const r=i.getBoundingClientRect();
-      return [i.naturalWidth,r.width,r.height,r.left,r.right];
-     }));
-     assert.equal(panels.length,2);
-     assert.equal(panels[0][0],860);
-     assert.equal(panels.filter(p=>p[1]>0).length,width<=540?2:1);
-     assert(panels[0][1]>0 && panels.every(p=>p[3]>=-1 && p[4]<=width+1),lang+' diagram '+width);
-     if(width<=540) assert(panels.every(p=>p[2]>p[1]*0.65),lang+' stacked views');
+      return [i.naturalWidth,r.width,r.height,r.left,r.right,i.closest('details').clientWidth];
+     });
+     const [natural,w,h,left,right,available]=panel;
+     assert.equal(natural,860);
+     assert(Math.abs(w-Math.min(480,available))<2 && left>=-1 && right<=width+1,lang+' diagram '+width);
+     assert(Math.abs(h-w*310/860)<1,lang+' both scenes visible '+width);
     }
     await page.locator('article #mac-ports, article #router-ports').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
     const local=page.locator('article #mac-ports pre');

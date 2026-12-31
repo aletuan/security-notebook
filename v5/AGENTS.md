@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.52 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.53 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -101,6 +101,7 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 
 - Dùng ma trận quyền để so sánh các đối tượng và hành động. Với Unix, giữ nguyên 10 ký tự và phân nhóm loại tệp, chủ sở hữu, nhóm, người khác; chỉ gán một bộ quyền. Với RBAC, biểu diễn cả phạm vi quyền; dấu gạch nghĩa là quyền không được cấp từ vai trò đó, không phải lỗi. Có ký hiệu và nhãn ngoài màu, bảng phải đọc được trên mobile. Không lặp cả bảng thành nhiều đoạn văn.
 - Giữ phong cách hiện hành và dùng component/CSS chung. Màu nền, nét, phông chữ, khoảng cách, kích thước, độ đậm cần có vai trò; giữ độ tương phản và khả năng đọc trên thiết bị nhỏ. Chỉ sửa trình bày khi không đổi phạm vi kiến thức đã duyệt.
+- Tiêu đề điều hướng phải giúp người mới hiểu bài nói về việc gì và dễ tìm lại thuật ngữ. Ưu tiên một dòng, cho phép hai dòng khi cần giữ nghĩa. Tránh ghép cả lời diễn giải dài và danh sách viết tắt trong ngoặc. Giữ câu hỏi của Module 1. Dùng chung tên từ catalog cho menu và thẻ chuyển bài, giữ nguyên tiêu đề tình huống và thuật ngữ đầy đủ trong bài. Kiểm tra hai ngôn ngữ ở 320, 390 và 1280 px.
 - Tiêu đề module 700, bài thường 400, nhãn và bài hiện tại 600 theo thiết kế menu. Một liên kết có `aria-current="page"`, nền mint #e1f4ec và không có vạch trái hay bóng; giữ focus-visible độc lập. Tách số bài và tên trong cùng liên kết; tên dài xuống dòng thẳng cột. Vùng nhấn tối thiểu 44px.
 - Giữ tiêu đề, nút đóng mục lục trong vùng cuộn mobile; khi mở, cuộn đến bài hiện tại nếu đủ chỗ. Không giành lại vị trí khi người đọc đang duyệt module khác. Kiểm tra #map, menu offline, Tab, trạng thái mở lại, tiêu đề dài.
 - Dùng `src/components/LessonFooter.astro` và thứ tự `src/catalog.ts`. Giữ một thẻ bài tiếp theo, điều hướng trước/mục lục/đầu trang. Cuối module dẫn tổng quan module sau, cuối khóa về mục lục. Không thêm liên kết hoặc câu tiếp trùng.

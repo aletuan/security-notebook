@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.53 • Tên bài trong mục lục
+
+- Rút gọn nhãn điều hướng của 2.4, 2.6, 3.5, 4.1, 4.3, 4.4, 5.4, 6.1, 6.2 và 6.4. Giữ các bản dịch đã đủ gọn. Bài 2.1 giữ nguyên.
+- Học sinh cần biết bài nói về việc gì trước khi biết tên giao thức. Giữ TCP và UDP cùng cụm trên thẻ chuyển bài. Tên đầy đủ của OAuth và OpenID Connect vẫn có trong bài 5.4.
+- Đối chiếu mục lục với thẻ chuyển bài trên mobile và desktop, kiểm tra liên kết và bản offline. Không đổi nội dung, URL hay thứ tự.
+
 ## 2026-12-31 • V5.0.52 • Định tuyến và quyền kết nối
 
 - Hai ngôn ngữ. Tách 2.9 khỏi 2.10 vì chọn đường và áp dụng quy tắc cần bằng chứng khác nhau. Giữ một sơ đồ mạng trường, chuyển ví dụ cơ sở dữ liệu ở 2.5 sang 2.10. Duy trì đường dẫn ngăn xếp mạng ở s29 và số mới 2.11.

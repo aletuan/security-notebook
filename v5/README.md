@@ -1,4 +1,6 @@
-# Security Notebook V5.0.41 — Modules 1–8
+# Security Notebook V5.0.42 — Modules 1–8
+
+V5.0.42 revises questions in both languages. Lesson 3.2 ends the Terminal exercise after the memory observations. Lesson 3.3 asks learners to interpret mode 640 for a group member.
 
 V5.0.41 standardizes Terminal title bars across both languages. Docker steps share one tab. Two-window labs identify the server and client in their instructions and captions. Commands, output and syntax highlighting are unchanged.
 
@@ -70,7 +72,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.41-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.42-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

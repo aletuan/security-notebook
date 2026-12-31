@@ -6,7 +6,7 @@ import Figure from '../../components/Figure.astro'
 <p>Lúc 02:05, điểm vẫn được sửa dưới T17. Một giáo viên khác vừa sửa điểm của học sinh khác từ 64 thành 68 theo phê duyệt. Mei có thể tạm dừng mọi cập nhật điểm, giới hạn T17 hoặc chờ xác định ai đang dùng tài khoản.</p>
 <div class="prompt"><strong>Làm sao ngăn thiệt hại mà vẫn để giáo viên khác làm việc? Nếu Mei khôi phục cả cơ sở dữ liệu về hôm qua, điều gì có thể mất?</strong></div>
 <details>
-<summary>Khám phá ý chính</summary><p>Làm sao ngăn các lần sửa mới rồi khôi phục hồ sơ?</p><p><strong>Khoanh vùng (containment)</strong> hạn chế thiệt hại tiếp diễn. Trường có thể tạm rút quyền sửa điểm của T17 mà vẫn cho xem thời khóa biểu. <strong>Khôi phục (recovery)</strong> đưa dữ liệu về trạng thái đáng tin cậy và dịch vụ trở lại bình thường. Chỉ dừng sửa thì điểm Andy vẫn là 87.</p>
+<summary>Khám phá ý chính</summary><p><strong>Khoanh vùng (containment)</strong> hạn chế thiệt hại tiếp diễn. Trường có thể tạm rút quyền sửa điểm của T17 mà vẫn cho xem thời khóa biểu. <strong>Khôi phục (recovery)</strong> đưa dữ liệu về trạng thái đáng tin cậy và dịch vụ trở lại bình thường. Chỉ dừng sửa thì điểm Andy vẫn là 87.</p>
 <Figure name="s84-0-pad509" alt="Hạn chế T17 để ngăn ghi tiếp, khôi phục điểm của Andy từ 87 về 78 và giữ điểm 68 đã được duyệt của học sinh khác." width="360" height="252" />
 <p><strong>Bản sao lưu (backup)</strong> lưu dữ liệu tại thời điểm trước đó. <strong>Hoàn tác (rollback)</strong> đưa hệ thống hoặc dữ liệu về trạng thái cũ. Hoàn tác toàn bộ có thể xóa lần điều chỉnh hợp lệ của giáo viên khác. Mei cần biết chính xác thay đổi nào cần đảo ngược.</p>
 </details>

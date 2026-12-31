@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.42 • Câu hỏi có mục đích
+
+- Rà soát tám module tiếng Việt và tiếng Anh. Giữ các tình huống buộc người học vận dụng kiến thức, kể cả khi hình thức giống nhau như ba tình huống ở 1.1. Bỏ câu hỏi trùng ý và chuyển lời gợi nhớ đơn thuần thành liên kết trong câu.
+- Ở 3.2, quan sát một shell không đủ để kết luận hai tiến trình có chia sẻ trang nhớ hay không. Bỏ cặp hỏi đáp cuối Terminal, giữ giải thích trong Kỹ sư. Ở 3.3, dùng quyền 640 để học sinh chọn đúng nhóm quyền của Andy. Ở 8.5, tập trung vào sự kiện nào quy tắc cảnh báo đã bỏ sót.
+- Khi kiểm tra, đối chiếu câu hỏi với dữ kiện và lời giải ở từng ngôn ngữ. Giữ câu hỏi mở bài, câu nối, hình, lệnh, kết quả mẫu và điều khiển lab.
+
 ## 2026-12-31 • V5.0.41 • Cửa sổ Terminal
 
 - Thống nhất thanh Terminal cho cả hai ngôn ngữ bằng một lớp CSS dùng chung với ba chấm màu. Chín bước Docker ở 7.3 dùng cùng một tab. Số bước chỉ xuất hiện trong tiêu đề để người học không nhầm số bước với số cửa sổ cần mở.

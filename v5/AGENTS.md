@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.41 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.42 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -25,6 +25,8 @@
 - Khi bài thực hành có nhiều mục tiêu, tách dự đoán kết quả khỏi thao tác kiểm tra quyền/cơ chế. Với bản ghi Terminal nhiều trường, hướng dẫn đọc các trường cần cho câu hỏi chính trước, gom diễn giải chuyên sâu vào mục riêng; không thay đổi lệnh, output hoặc dữ kiện quan sát để đơn giản hóa.
 - Kiểm tra quy tắc dọn lab (chỉ đúng thư mục tạm đã tạo, không động dữ liệu có sẵn) và cảnh báo trước lệnh liên lạc dịch vụ bên ngoài; dùng bản ghi để học mà không phải gửi yêu cầu.
 - Ưu tiên một câu hỏi suy luận có giá trị dẫn đến một kết luận có thể kiểm tra. Phản hồi giải thích vì sao, điều kiện nào làm kết quả thay đổi và điều gì chưa thể kết luận.
+- Trước khi thêm câu hỏi, xác định việc học sinh cần làm cụ thể, như dự đoán kết quả, áp dụng kiến thức, nhận ra ngộ nhận hoặc chọn cách xử lý từ bằng chứng. Nếu bỏ câu hỏi mà học sinh vẫn hiểu và thực hành được như cũ, hãy bỏ cả phần hỏi đáp lặp lại và giữ chi tiết riêng có trong lời giải ở nơi phù hợp.
+- Sau thực hành, chỉ hỏi điều học sinh có thể suy ra từ kết quả hoặc dữ kiện đã cho. Khi mở lời giải, trả lời ngay rồi giải thích. Tránh hỏi lại câu mở bài ngay dưới tiêu đề hoặc dùng câu hỏi gợi nhớ chỉ để dẫn liên kết. Xem quyết định V5.0.42 trong [nhật ký biên tập](docs/EDITORIAL-DECISIONS.md).
 
 ## 3. Cấu trúc bài và cách viết
 

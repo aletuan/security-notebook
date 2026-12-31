@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.55 • Trạng thái TCP và UDP trên macOS
+
+- Bài 2.6 VI/EN đặt hai kết quả netstat cạnh nhau trong Kỹ sư, sau sơ đồ bắt tay. Dùng các dòng đã ghi trên Mac để nối LISTEN ở bài 2.5 với ESTABLISHED. Giữ phần DNS và QUIC ở các bài liên quan.
+- Giải thích việc truyền lại ngay trong tình huống mất phần 2. Giữ các hình và rút gọn phần HTTPS để tránh lặp bài 2.4 và 2.11.
+- Kiểm tra hai lệnh, hai dòng mẫu mỗi lệnh, cột trạng thái và khả năng cuộn trong Terminal ở 320, 390 và 1280 px bằng scripts/smoke-pages.mjs.
+
 ## 2026-12-31 • V5.0.54 • Hai góc nhìn về cổng TCP
 
 - Bài 2.5 VI/EN đặt kết quả lsof cạnh ví dụ gateway trong Điều tra. Bỏ câu hỏi Internet và đoạn xử lý lỗi riêng để tập trung vào địa chỉ lắng nghe và khả năng kết nối từ một máy.

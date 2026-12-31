@@ -39,11 +39,21 @@ try {
  }
  // The title stays attached to the command area even when long lines scroll.
  for (const lang of ['vi','en']) {
-  for (const [id,count] of [['s21',3],['s21b',2],['s22',1],['s24',3],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
+  for (const [id,count] of [['s21',3],['s21b',2],['s22',1],['s24',3],['s25',2],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
    await page.goto(host+base+'/'+lang+'/'+id+'/');
    await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
    const bars=page.locator('article .terminal-bar');
    assert.equal(await bars.count(),count,lang+' '+id);
+   if (id==='s25') {
+    const samples=page.locator('article #mac-transport pre');
+    assert.equal(await samples.count(),2);
+    const [tcp,udp]=await samples.allInnerTexts();
+    assert.deepEqual(tcp.trim().split('\n').map(line=>line.trim().split(/\s+/).at(-1)),['ESTABLISHED','ESTABLISHED','ESTABLISHED']);
+    assert.ok(tcp.startsWith('netstat -an -p tcp | grep ESTABLISHED\n'));
+    assert.ok(udp.startsWith('netstat -an -p udp\n'));
+    assert.equal(udp.match(/^udp4.*[.]443$/gm)?.length,2);
+    assert.doesNotMatch(udp,/ESTABLISHED/);
+   }
    if (id==='s24') {
     const local=page.locator('article #mac-ports pre');
     assert.match(await local.innerText(),/^lsof -nP -iTCP -sTCP:LISTEN/);

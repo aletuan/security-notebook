@@ -1,5 +1,5 @@
 <div class="migrated">
-<small>2.5 / TÌNH HUỐNG</small>
+<small>2.6 / TÌNH HUỐNG</small>
 <h2>Khi nào cần chờ dữ liệu đến muộn?</h2>
 <p>Andy tải tệp thời khóa biểu. Bên cạnh nút tải, một bộ đếm cho biết số người đang xem lịch.</p>
 <p>Một phần của tệp chưa đến. Bộ đếm cũng bỏ lỡ một lần cập nhật, nhưng đã nhận được con số mới hơn.</p>
@@ -8,7 +8,7 @@
 <details>
 <summary>Khám phá ý chính</summary>
 <p>Andy cần đủ dữ liệu để đọc đúng thời khóa biểu. Với bộ đếm, Andy chỉ cần biết hiện có bao nhiêu người đang xem.</p>
-<p>Bài 2.4 đã giới thiệu TCP và UDP. Hãy xem hai giao thức vận chuyển này xử lý dữ liệu đến muộn hoặc bị mất ra sao.</p>
+<p>Bài 2.5 đã giới thiệu TCP và UDP. Hãy xem hai giao thức vận chuyển này xử lý dữ liệu đến muộn hoặc bị mất ra sao.</p>
 <p>TCP (Transmission Control Protocol) thiết lập kết nối và chuyển dữ liệu cho ứng dụng theo đúng thứ tự. Nếu một đoạn bị mất, phía gửi có thể gửi lại. Nếu vẫn không chuyển được dữ liệu, kết nối có thể kết thúc với lỗi.</p>
 <p>UDP (User Datagram Protocol) gửi từng thông điệp riêng, gọi là datagram. UDP không đảm bảo mọi thông điệp đều tới nơi hay tới đúng thứ tự. Nếu cần sắp xếp hoặc gửi lại, ứng dụng phải tự xử lý hoặc dùng thêm một giao thức khác.</p>
 <p>Trong ví dụ này, tệp được tải qua TCP. Để so sánh, ta giả sử ứng dụng nhận số người xem qua UDP. Mỗi bản cập nhật ghi cả số thứ tự và tổng số người đang xem tại thời điểm đó.</p>
@@ -32,7 +32,7 @@
 </details>
 <details>
 <summary>Kỹ sư</summary><p>TCP thiết lập kết nối như thế nào?</p>
-<p>Trước khi tải lịch qua một kết nối TCP mới, máy Andy và máy chủ trao đổi ba thông điệp. Đây là bắt tay TCP (TCP handshake), không phải bắt tay TLS ở bài 2.3.</p>
+<p>Trước khi tải lịch qua một kết nối TCP mới, máy Andy và máy chủ trao đổi ba thông điệp. Đây là bắt tay TCP (TCP handshake), không phải bắt tay TLS ở bài 2.4.</p>
 <p>Mỗi bên chọn một số thứ tự ban đầu để theo dõi dữ liệu mình gửi. Trong hình, SYN (synchronize) dùng để báo số bắt đầu của mình. ACK (acknowledgment) xác nhận đã nhận thông tin từ bên kia.</p>
 <img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/m12-859b78a688ef-pad509.svg"} alt={"Máy Andy gửi SYN, máy chủ trả lời SYN-ACK và máy Andy xác nhận bằng ACK."} />
 <p>Máy Andy gửi SYN. Máy chủ trả lời bằng SYN-ACK để vừa xác nhận số của Andy vừa gửi số của mình.</p>

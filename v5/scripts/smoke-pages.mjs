@@ -39,7 +39,7 @@ try {
  }
  // The title stays attached to the command area even when long lines scroll.
  for (const lang of ['vi','en']) {
-  for (const [id,count] of [['s21',5],['s22',1],['s24',1],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
+  for (const [id,count] of [['s21',3],['s21b',2],['s22',1],['s24',1],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
    await page.goto(host+base+'/'+lang+'/'+id+'/');
    await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
    const bars=page.locator('article .terminal-bar');
@@ -49,12 +49,20 @@ try {
     assert.equal(await lookup.locator('details').count(),0);
     assert.equal((await lookup.innerText()).split('nslookup harvard.edu').length,2);
    }
+   if (id==='s21b') {
+    const steps=page.locator('article pre');
+    assert.match(await steps.nth(0).innerText(),/^route -n get default/);
+    assert.match(await steps.nth(1).innerText(),/^curl -4/);
+    assert.match(await page.locator('article small').first().innerText(),/^2[.]2 /);
+    assert.equal(await page.locator('aside .map-module[open] .map-number').count(),10);
+   }
    if (id==='s21') {
+    await page.locator('article img[src$="/s21-ipv4-network.svg"]').evaluate(img=>{img.loading='eager';return img.decode()});
     const sections=page.locator('article > section > .migrated > details');
     const tasks=sections.nth(1).locator(':scope > details');
-    assert.equal(await tasks.count(),5); // Reasoning check followed by four macOS tasks
+    assert.equal(await tasks.count(),3); // Reasoning check followed by two macOS tasks
     assert.doesNotMatch(await sections.nth(1).innerText(),/iPhone/);
-    const commands=['networksetup -getinfo Wi-Fi','route -n get default','ping -c 4','curl -4'];
+    const commands=['networksetup -getinfo Wi-Fi','ping -c 4'];
     for (const [index,command] of commands.entries()) {
      const terminal=tasks.nth(index+1).locator('pre');
      assert.ok((await terminal.innerText()).startsWith(command),lang+' '+command);

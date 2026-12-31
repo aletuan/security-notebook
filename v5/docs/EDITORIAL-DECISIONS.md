@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.51 • Địa chỉ trong mạng nhà và trên Internet
+
+Tách bài mở đầu Module 2 thành hai mục tiêu để người mới có thể kiểm chứng từng phần. Bài 2.1 dùng máy in để phân biệt IP nguồn và đích. Bài 2.2 theo dõi hai thiết bị qua NAT. Chia lại các thực hành macOS của V5.0.48, giữ cách đọc Terminal ở V5.0.49 và lưu ý riêng tư ở V5.0.50. Đưa hình IPv4 lên đầu và thêm hình so sánh mạng theo mặt nạ.
+
+Giữ đường dẫn theo chủ đề, thêm s21b, đổi số hiển thị cho các bài sau. Kiểm tra 108 trang song ngữ và trang gốc, thứ tự menu, liên kết, năm Terminal, sơ đồ, bản offline và nhãn 2.10. Dùng độ dài làm dấu hiệu cần đọc lại, không làm giới hạn bắt buộc.
+
 ## 2026-12-31 • V5.0.50 • Thực hành an toàn và bằng chứng
 
 Bổ sung cho V5.0.49. Giữ hình và giao diện. Dịch mô tả ảnh ở 1.1 và 2.5–2.8, làm rõ cách đọc HTTP và dữ kiện gửi ra ngoài. Dẫn dắt 4.5, 5.3 và 7.3 theo điều cần quan sát. Dùng tab riêng để lỗi thiết lập không dẫn tới ghi nhầm tệp. Máy chủ 5.2, 5.3, 6.1 và 6.2 chỉ báo sẵn sàng sau khi mở cổng thành công, tránh nhầm phiên bản máy chủ.

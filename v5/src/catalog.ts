@@ -9,7 +9,8 @@ export const module1LearningPath = [
 export const modules = [
  {n:1,en:'Security fundamentals',vi:'Nền tảng an ninh',lessons:module1LearningPath.map(({question})=>[question.en,question.vi])},
  {n:2,en:'Networking',vi:'Mạng máy tính',lessons:[
- ['Private and public IP addresses','Địa chỉ IP riêng và công cộng'],
+ ['IP addresses on a local network','Địa chỉ IP trong mạng nội bộ'],
+ ['From a local network to the Internet','Từ mạng nội bộ ra Internet'],
  ['Domain names and DNS','Tên miền và DNS'],
  ['How websites protect messages','Website bảo vệ thông điệp thế nào'],
  ['Ports and services','Cổng và dịch vụ'],
@@ -30,11 +31,13 @@ export const modules = [
  ['Containment and recovery','Khoanh vùng và khôi phục'],
  ['Incident reviews and risk reduction','Rút kinh nghiệm và giảm rủi ro']]}
 ];
+// Keep existing bookmarks for DNS through the network stack across the 2.1 split.
+const networkRoutes = ['s21','s21b','s22','s23','s24','s25','s26','s27','s28','s29'];
 export const pages = [
  {id:'intro',en:'Introduction',vi:'Giới thiệu',module:0},
  {id:'guide',en:'How to use this notebook',vi:'Cách sử dụng notebook',module:0},
  ...modules.flatMap(m=>[
  {id:'overview'+m.n,en:'Module overview',vi:'Tổng quan',module:m.n},
- ...m.lessons.map(([en,vi],i)=>({id:'s'+m.n+(i+1),en,vi,module:m.n,number:m.n+'.'+(i+1)}))
+ ...m.lessons.map(([en,vi],i)=>({id:m.n===2 ? networkRoutes[i] : 's'+m.n+(i+1),en,vi,module:m.n,number:m.n+'.'+(i+1)}))
  ])
 ];

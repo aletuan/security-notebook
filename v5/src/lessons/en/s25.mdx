@@ -1,5 +1,5 @@
 <div class="migrated">
-<small>2.5   /   SCENARIO</small>
+<small>2.6   /   SCENARIO</small>
 <h2>When should you wait for late data?</h2>
 <p>Andy downloads the timetable file. A counter next to the download button shows how many people are viewing it.</p>
 <p>One part of the file is late. The counter also missed an update but has already received a newer count.</p>
@@ -8,7 +8,7 @@
 <details>
 <summary>Discover the main idea</summary>
 <p>Andy needs the complete file to read his timetable correctly. For the counter, he only needs the current number of viewers.</p>
-<p>Lesson 2.4 introduced TCP and UDP. Compare how these transport protocols handle late or missing data.</p>
+<p>Lesson 2.5 introduced TCP and UDP. Compare how these transport protocols handle late or missing data.</p>
 <p>TCP (Transmission Control Protocol) establishes a connection and delivers data to the application in order. If some data goes missing, the sender can retransmit it. If delivery still fails, the connection can end with an error.</p>
 <p>UDP (User Datagram Protocol) sends separate messages called datagrams. UDP does not guarantee that every message will arrive or that messages will arrive in order. If the application needs ordering or retries, it must handle them itself or use another protocol on top of UDP.</p>
 <p>In this example the file travels over TCP. For comparison, imagine the app receives viewer counts over UDP. Each update carries a sequence number and the total number of viewers at that moment.</p>
@@ -32,7 +32,7 @@
 </details>
 <details>
 <summary>Engineer</summary><p>How does TCP establish a connection?</p>
-<p>Before downloading the timetable over a new TCP connection, Andy’s computer and the server exchange three messages. This is the TCP handshake, not the TLS handshake from lesson 2.3.</p>
+<p>Before downloading the timetable over a new TCP connection, Andy’s computer and the server exchange three messages. This is the TCP handshake, not the TLS handshake from lesson 2.4.</p>
 <p>Each side chooses an initial sequence number to track the data it sends. In the diagram, SYN (synchronize) announces that starting number. ACK (acknowledgment) confirms receipt of information from the other side.</p>
 <img loading={"lazy"} decoding={"async"} style={"width:100%;max-width:540px;display:block;margin:auto"} src={"/art/m12-859b78a688ef-pad509.svg"} alt={"Andy’s computer sends SYN, the server replies with SYN-ACK and the computer confirms with ACK."} />
 <p>Andy’s computer sends SYN. The server replies with SYN-ACK to acknowledge Andy’s starting number and announce its own.</p>

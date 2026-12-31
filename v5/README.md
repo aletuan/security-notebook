@@ -1,4 +1,6 @@
-# Security Notebook V5.0.50 — Modules 1–8
+# Security Notebook V5.0.51 — Modules 1–8
+
+V5.0.51 splits local addressing (2.1) from Internet access (2.2). The new lesson uses /s21b/. Existing DNS through network stack bookmarks still work, now numbered 2.3–2.10. The catalog has 44 lessons across eight modules.
 
 V5.0.50 updates bilingual lab setup, server readiness checks, network privacy notes and image descriptions. The editorial checks cover setup guards and the order of server startup.
 
@@ -88,7 +90,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.50-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.51-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

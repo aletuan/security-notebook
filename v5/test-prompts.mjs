@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url'
 import fs from 'node:fs'
 const browser=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(a=>a!=='--single-process')})
 const lessonIds=[6,9,5,5,4,4,5,5].flatMap((n,i)=>Array.from({length:n},(_,j)=>`s${i+1}${j+1}`))
+lessonIds.splice(lessonIds.indexOf('s22'),0,'s21b')
 const routes=process.env.NOTEBOOK_BASE||''
 const base='http://127.0.0.1:8085'+routes
 const verify=async (root,lang,id,width)=>{
@@ -43,15 +44,15 @@ try{
    }
   }
   assert.deepEqual(errors,[])
-  console.log(width+'px: 86 opening question boxes, styles and no overflow OK')
+  console.log(width+'px: 88 opening question boxes, styles and no overflow OK')
   await page.close()
  }
- // Open the actual portable HTML. Validate all 46 selected lesson pages at mobile width.
+ // Open the actual portable HTML. Validate all 50 selected lesson pages at mobile width.
  const offline=await browser.newPage({viewport:{width:390,height:844}})
- const file=pathToFileURL('Security-Notebook-V5.0.50-preview.html').href
+ const file=pathToFileURL('Security-Notebook-V5.0.51-preview.html').href
  const errs=[]
  offline.on('pageerror',e=>errs.push(e.message))
- const changed=['s28','s32','s52','s53','s61','s31','s33','s34','s35','s41','s42','s43','s44','s45','s72','s73','s74','s75','s81','s82','s83','s84','s85']
+ const changed=['s21','s21b','s28','s32','s52','s53','s61','s31','s33','s34','s35','s41','s42','s43','s44','s45','s72','s73','s74','s75','s81','s82','s83','s84','s85']
  for(const lang of ['en','vi'])for(const id of changed){
   await offline.goto(file+'#/'+lang+'/'+id+'/')
   const frame=offline.frameLocator('iframe')
@@ -61,6 +62,6 @@ try{
  }
  assert.deepEqual(errs,[])
  await offline.close()
- console.log('Standalone HTML: all 46 selected lesson pages match the web build')
+ console.log('Standalone HTML: all 50 selected lesson pages match the web build')
  if(process.env.PROMPT_AUDIT_OUTPUT)fs.writeFileSync(process.env.PROMPT_AUDIT_OUTPUT,JSON.stringify(all,null,2))
 }finally{await browser.close()}

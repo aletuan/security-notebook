@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.48 • Bốn thao tác trên macOS trong bài 2.1
+
+Bỏ hướng dẫn iPhone để học sinh theo một môi trường xuyên suốt. Giữ điện thoại trong hình để so sánh hai thiết bị. Tách phần thực hành thành bốn mục tìm IP của Mac, đối chiếu router, thử ping và xem IP công cộng. Chuyển cách tìm IP theo tên giao diện sang Kỹ sư để người mới chưa cần biết en0. Tách vai trò default gateway khỏi khái niệm số cổng dịch vụ. Kiểm tra thứ tự, thao tác đóng mở, tám hình và năm Terminal ở mỗi ngôn ngữ.
+
 ## 2026-12-31 • V5.0.47 • Kiểm tra kết nối trong bài 2.1
 
 Dùng địa chỉ Router trên Wi-Fi nhà và bốn yêu cầu ping trên macOS. Đặt kết quả mẫu và hình so sánh trong Điều tra, giải thích ICMP trong Kỹ sư. Hai tình huống có cùng phản hồi từ router để học sinh phân biệt mạng nội bộ với đường ra Internet. Kiểm tra hai ngôn ngữ, số phản hồi, thời gian khứ hồi, trường hợp không có phản hồi và bố cục Terminal ở 320 và 390 px.

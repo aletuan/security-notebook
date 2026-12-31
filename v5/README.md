@@ -1,4 +1,6 @@
-# Security Notebook V5.0.47 — Modules 1–8
+# Security Notebook V5.0.48 — Modules 1–8
+
+V5.0.48 splits the macOS investigation in lesson 2.1 into four tasks in both languages. The alternative interface lookup is in Engineer. The original diagrams and Terminal examples are preserved.
 
 V5.0.47 adds a bounded home router ping exercise, a Terminal excerpt, an illustrated comparison of local and Internet connectivity and an ICMP explanation in both versions of lesson 2.1.
 
@@ -82,7 +84,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.47-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.48-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

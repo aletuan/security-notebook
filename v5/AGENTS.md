@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.47 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.48 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -36,6 +36,8 @@
 Từ V5.0.44, dùng nhãn Tình huống (Scenario) cho phần mở đầu luôn hiển thị. Không gọi phần này là Khám phá để tránh trùng với mục giải thích. Giữ bốn nhãn trên trang hướng dẫn khớp với các bài ở cả hai ngôn ngữ. Mỗi bài học có đúng ba mục mở rộng cùng cấp theo thứ tự Khám phá ý chính, Điều tra, Kỹ sư (Discover the main idea, Investigate, Engineer). Quy tắc này thay thế hướng dẫn linh hoạt về số mục cùng cấp. Trang tổng quan, giới thiệu và hướng dẫn học có cấu trúc riêng.
 
 - Đặt tình huống, minh họa mở bài và câu hỏi dẫn trước ba mục. Chỉ câu nối sang bài sau và điều hướng được đứng sau. Khi đóng cả ba mục, không còn đoạn giảng, hình giải thích, lab hoặc lời giải xen giữa hay ở cuối.
+- Mỗi mục thực hành trong Điều tra trả lời một câu hỏi. Đi từ quan sát đến giải thích, ưu tiên một Terminal cho mỗi mục. Khi cần so sánh, giữ các kết quả liên quan cạnh nhau. Dùng cùng một môi trường trong chuỗi thực hành. Đặt cách làm thay thế và chi tiết chuyên sâu trong Kỹ sư.
+- Từ V5.0.48, bài 2.1 dùng macOS cho bốn mục thực hành và giữ điện thoại trong tình huống minh họa. Hướng dẫn ping theo dòng Router của Wi-Fi nhà. Giới thiệu cổng mặc định (default gateway) như vai trò của router khi không có tuyến cụ thể hơn. Dùng “số cổng” cho port của dịch vụ ở bài 2.4, giải thích định tuyến sâu hơn ở bài 2.8. Xem [nhật ký](docs/EDITORIAL-DECISIONS.md).
 - Đặt hoạt động, Terminal và đối chiếu kết quả trong Điều tra khi phục vụ thực hành. Giữ các mục con trong phần liên quan. Đặt biểu đồ tương tác cùng điều khiển. Không thay đổi ID, dữ liệu và trạng thái khi đóng mở. Kiểm tra cả hai ngôn ngữ trên web và bản offline bằng `node migration-test.mjs` và `node test-81.mjs`. Kiểm tra liên kết đến nội dung trong mục đóng, kể cả từ bài 2.8 tới sơ đồ 2.4 trên bản offline. Xem quyết định V5.0.43 trong [nhật ký](docs/EDITORIAL-DECISIONS.md).
 
 1. Tình huống / Scenario. Từ V5.0.45, sau tên bài, kể một tình huống ngắn với một nhiệm vụ, đưa hình cho người học quan sát, rồi kết thúc bằng đúng một câu hỏi suy luận trong khung vàng. Khung này nằm ngay trước mục mở rộng đầu tiên. Thu gọn ba mục khi mở bài bình thường. Vẫn mở mục đích khi theo liên kết sâu. Thường dùng 1–3 đoạn, khoảng 40–90 từ nếu đủ để hiểu, không kéo dài cho đủ số từ. Chỉ thêm tiêu đề phụ nếu có ý mới. Chuyển định nghĩa, câu hỏi phụ và kết quả sang mục mở rộng phù hợp.

@@ -45,6 +45,16 @@ try {
    const bars=page.locator('article .terminal-bar');
    assert.equal(await bars.count(),count,lang+' '+id);
    if (id==='s21') {
+    const sections=page.locator('article > section > .migrated > details');
+    const tasks=sections.nth(1).locator(':scope > details');
+    assert.equal(await tasks.count(),5); // Reasoning check followed by four macOS tasks
+    assert.doesNotMatch(await sections.nth(1).innerText(),/iPhone/);
+    const commands=['networksetup -getinfo Wi-Fi','route -n get default','ping -c 4','curl -4'];
+    for (const [index,command] of commands.entries()) {
+     const terminal=tasks.nth(index+1).locator('pre');
+     assert.ok((await terminal.innerText()).startsWith(command),lang+' '+command);
+    }
+    assert.match(await sections.nth(2).locator('pre').innerText(),/networksetup -listallhardwareports[\s\S]*ipconfig getifaddr en0/);
     const ping=page.locator('article pre').filter({hasText:'ping -c 4'});
     assert.match(await ping.innerText(),/^ping -c 4 192[.]168[.]1[.]1\n.*time=2[.]100 ms\n4 packets transmitted, 4 packets received, 0[.]0% packet loss/);
     const diagram=page.locator('article img[src$="/s21-ping.svg"]');

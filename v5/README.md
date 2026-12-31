@@ -1,4 +1,6 @@
-# Security Notebook V5.0.55 — Modules 1–8
+# Security Notebook V5.0.56 — Modules 1–8
+
+V5.0.56 shows the original two-port gateway check alongside its results in both versions of lesson 2.5.
 
 V5.0.55 adds a bilingual macOS netstat comparison to lesson 2.6 and shortens the HTTPS recap.
 
@@ -98,7 +100,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.55-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.56-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

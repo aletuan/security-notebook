@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.56 • Lệnh và kết quả trong bài 2.5
+
+- Thay quyết định chỉ hiển thị kết quả ở V5.0.54. Cả hai ngôn ngữ hiển thị lệnh đã dùng cho hai cổng TCP 80 và 443 trên router nhà ngay trước đầu ra để người học phân biệt thao tác và kết quả.
+- Giới hạn thực hành ở router được phép kiểm tra. Học sinh chưa cài Nmap có thể đọc mẫu. Giải thích các tùy chọn sau Terminal.
+- Kiểm tra dòng lệnh và dòng báo cáo kế tiếp trong cùng cửa sổ, giữ kiểm tra hai cổng ở cả hai ngôn ngữ.
+
 ## 2026-12-31 • V5.0.55 • Trạng thái TCP và UDP trên macOS
 
 - Bài 2.6 VI/EN đặt hai kết quả netstat cạnh nhau trong Kỹ sư, sau sơ đồ bắt tay. Dùng các dòng đã ghi trên Mac để nối LISTEN ở bài 2.5 với ESTABLISHED. Giữ phần DNS và QUIC ở các bài liên quan.

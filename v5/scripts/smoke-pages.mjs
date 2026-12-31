@@ -61,6 +61,10 @@ try {
     assert.equal(await router.count(),2);
     assert.match(await router.nth(0).innerText(),/^netstat -rn -f inet .*default.*\ndefault\s+192[.]168[.]68[.]1/);
     const report=await router.nth(1).innerText();
+    assert.deepEqual(report.split('\n').slice(0,2),[
+     'nmap -sT -n -Pn -p 80,443 --reason --host-timeout 10s 192.168.68.1',
+     'Nmap scan report for 192.168.68.1'
+    ],lang+' gateway command and output');
     assert.match(report,/80[/]tcp\s+open\s+http\s+syn-ack/);
     assert.match(report,/443[/]tcp\s+open\s+https\s+syn-ack/);
    }

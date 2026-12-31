@@ -12,20 +12,14 @@ import Figure from '../../components/Figure.astro'
 <p><strong>Chỉ số (metric)</strong> đo một đại lượng theo thời gian. Mỗi chấm ở đây biểu thị số lần đọc bị từ chối trong năm phút kết thúc tại thời điểm đó. Chấm lúc 02:00 đại diện cho 150 lần trong cả năm phút.</p>
 <p><strong>Cảnh báo (alert)</strong> báo hiệu điều cần xem xét. Cứ năm phút, hệ thống kiểm tra xem số lần bị từ chối có <strong>lớn hơn 100</strong> không. Đường nét đứt đánh dấu ngưỡng này.</p><div class="study-table"><table aria-label="Phân biệt log, metric và alert"><thead><tr><th scope="col">Tín hiệu</th><th scope="col">Trả lời câu hỏi nào?</th></tr></thead><tbody><tr><th scope="row">Log</th><td>Chuyện gì xảy ra trong từng sự kiện?</td></tr><tr><th scope="row">Metric</th><td>Có bao nhiêu sự kiện trong một khoảng thời gian?</td></tr><tr><th scope="row">Alert</th><td>Điều kiện nào cần người trực xem xét?</td></tr></tbody></table></div><p>Quy tắc dùng phép so sánh <code>&gt;</code> (lớn hơn): 100 chưa kích hoạt, 101 thì có. Cảnh báo không tự chứng minh đã có sự cố bảo mật.</p>
 </details>
-<Figure name="s81-1" alt="Số lần đọc bị từ chối trong mỗi khoảng năm phút từ 01:30 đến 02:00 lần lượt là 0, 1, 0, 2, 1, 0 và 150." width="360" height="246" />
 <details>
 <summary>Điều tra</summary><p>Có yêu cầu nào thành công không?</p><p>Xem các bản ghi đằng sau đoạn biểu đồ tăng vọt. Sau đó bỏ bộ lọc “Bị từ chối”. Biểu đồ chỉ đếm lỗi sẽ không cho thấy lần đọc thành công.</p>
 <p>Trong dữ liệu giả lập, cứ hai giây Gallery lại yêu cầu cùng một dữ liệu. Có thể ứng dụng cấu hình sai nên cứ thử lại. Một cuộc tấn công tự động cũng có thể tạo ra nhịp này. Hãy so thời điểm đầu tiên với những lần triển khai gần đây.</p>
 <p>Một lần đọc thành công chỉ cho biết có người hoặc ứng dụng đã lấy dữ liệu. Muốn giải thích vì sao 78 thành 87, hãy tìm lần <strong>ghi</strong> thành công vào hồ sơ Andy và kiểm tra ai đã cho phép.</p>
-</details>
-<details>
-<summary>Kỹ sư</summary><p>Cơ sở dữ liệu kiểm tra quyền rồi ghi thời gian, tài khoản, thao tác, tài nguyên, kết quả và lý do. Mật khẩu, mã truy cập và điểm số không được đưa vào nhật ký này. Bộ thu thập chuyển các bản ghi đến kho nhật ký chung.</p>
-<p>Một quy tắc lọc các lần Gallery bị từ chối đọc điểm, nhóm theo khoảng năm phút rồi gửi tổng số lên biểu đồ. Dịch vụ cũng có thể đếm trực tiếp. Hãy giữ từng bản ghi để điều tra.</p>
-<p>Lúc 02:00, hệ thống giám sát so sánh 150 với 100. Điều kiện được thỏa mãn. Kỹ sư trực nhận thông báo kèm khoảng thời gian và liên kết đến các bản ghi liên quan.</p>
-<p>Một phép thử vô hại có thể gây <strong>báo động nhầm (false positive)</strong>. Quá nhiều thông báo không cần thiết gây <strong>mệt mỏi vì cảnh báo (alert fatigue)</strong>, khiến người trực dễ bỏ sót sự cố khẩn cấp. Hãy nhóm các cảnh báo lặp và tìm nguyên nhân trước khi tăng ngưỡng.</p>
-</details>
+
 <h3>Phát lại cảnh báo</h3>
 <p>Dùng dữ liệu giả lập của trường. Kéo ngưỡng lên 150 rồi hạ xuống 149. Quan sát đường nét đứt và quyết định lúc 02:00. Vì sao chênh một yêu cầu lại thay đổi kết quả?</p>
+<Figure name="s81-1" alt="Số lần đọc bị từ chối trong mỗi khoảng năm phút từ 01:30 đến 02:00 lần lượt là 0, 1, 0, 2, 1, 0 và 150." width="360" height="246" />
 <div id="lab81">
 <label>Ngưỡng <strong id="val81">100</strong><input id="limit81" type="range" min="0" max="160" value="100" style={'display:block;width:100%;accent-color:#11665c'} /></label>
 <p role="status" id="out81">02:00 · Có cảnh báo. 150 vượt 100.</p>
@@ -39,7 +33,15 @@ import Figure from '../../components/Figure.astro'
 <p>Gallery bị từ chối đọc 150 lần. Lúc 01:56:01, Exam App được phép đọc một lần. Cả hai kết quả đều chưa cho thấy điểm bị sửa. Quy tắc chỉ cảnh báo khi số lần bị từ chối lớn hơn ngưỡng. Vì vậy đặt ngưỡng 150 thì không có cảnh báo, còn 149 thì có. Các sự kiện vẫn như cũ.</p>
 </details>
 </div>
+</details>
+<details>
+<summary>Kỹ sư</summary><p>Cơ sở dữ liệu kiểm tra quyền rồi ghi thời gian, tài khoản, thao tác, tài nguyên, kết quả và lý do. Mật khẩu, mã truy cập và điểm số không được đưa vào nhật ký này. Bộ thu thập chuyển các bản ghi đến kho nhật ký chung.</p>
+<p>Một quy tắc lọc các lần Gallery bị từ chối đọc điểm, nhóm theo khoảng năm phút rồi gửi tổng số lên biểu đồ. Dịch vụ cũng có thể đếm trực tiếp. Hãy giữ từng bản ghi để điều tra.</p>
+<p>Lúc 02:00, hệ thống giám sát so sánh 150 với 100. Điều kiện được thỏa mãn. Kỹ sư trực nhận thông báo kèm khoảng thời gian và liên kết đến các bản ghi liên quan.</p>
+<p>Một phép thử vô hại có thể gây <strong>báo động nhầm (false positive)</strong>. Quá nhiều thông báo không cần thiết gây <strong>mệt mỏi vì cảnh báo (alert fatigue)</strong>, khiến người trực dễ bỏ sót sự cố khẩn cấp. Hãy nhóm các cảnh báo lặp và tìm nguyên nhân trước khi tăng ngưỡng.</p>
+
 <h3>Ghép các bước lại với nhau</h3>
 <p>Theo dõi một yêu cầu từ cơ sở dữ liệu đến người trực. Kỹ sư có thể quay lại bản ghi gốc để tìm những gì biểu đồ bỏ qua.</p>
 <Figure name="s81-2-pad509" alt="Cơ sở dữ liệu gửi nhật ký tới kho chung. Hệ thống đếm sự kiện và báo cho kỹ sư trực khi vượt ngưỡng. Kỹ sư tra lại bản ghi gốc." width="372" height="242" />
+</details>
 <p class="lesson-bridge">Biểu đồ chỉ đếm lượt đọc bị từ chối. Để giải thích vì sao điểm của Andy từ 78 thành 87, Mei cần tìm lần ghi thành công. <span class="bridge-question">Làm sao biết yêu cầu đó đi qua những dịch vụ nào?</span></p>

@@ -15,16 +15,10 @@ import Figure from '../../components/Figure.astro'
 <p>Thirteen minutes passed between the first known edit and the Gallery alert. Can Mei report that the team detected the score incident in thirteen minutes? The alert concerned a different event. She needs the time someone first recognized the disputed edits.</p>
 <p><strong>What helped?</strong> The audit history and marked papers allowed a selective repair. <strong>What slowed us down?</strong> The rule watched failed reads and missed successful writes.</p>
 <p>A <strong>contributing factor</strong> is something that made harm more likely or harder to detect. The missing alert helps explain the delay. It does not explain who used T17. Keep that question open until the evidence supports an answer.</p>
-</details>
-<details>
-<summary>Engineer</summary><p>How will we know the fix works?</p><p>Mei turns the review into three tasks. Each has an owner, a deadline and a test.</p>
-<p><strong>Prevent · Exam App team, within two weeks.</strong> Require a second authorized reviewer for bulk corrections. Test that the submitter cannot approve their own batch and a valid correction can still proceed.</p>
-<p><strong>Detect · Mei, by Friday.</strong> Test an alert for unusual numbers of distinct student records changed by one account within ten minutes. Replay the disputed edits and a legitimate batch. Check who receives the alert and how quickly.</p>
-<p><strong>Recover · Database team, within a week.</strong> Practise restoring a copy with synthetic marks. Verify that an incorrect mark is repaired, a later approved change survives and the repair is recorded.</p>
-<p>Attach test results to the follow-up tasks. Revisit failures, update the runbook and agree who will watch for remaining risks. Track the times of first recognition, containment and verified recovery separately.</p>
-</details>
+
 <h3>Replay the same ten minutes</h3>
-<p>Try a rule that alerts when one account changes records for <strong>at least</strong> the selected number of students in ten minutes. Count each student once. Compare three separate windows. The first models the 18 students in Lesson 8.3. The others are an approved batch of 12 and a disputed batch of 5.</p><p>Lesson 8.1 uses <code>&gt;</code> (strictly greater than). Here the rule uses <code>&gt;=</code> (greater than or equal to), so a batch equal to the threshold triggers an alert too.</p>
+<p>Try a rule that alerts when one account changes records for <strong>at least</strong> the selected number of students in ten minutes. Count each student once. Compare three separate windows. The first models the 18 students in Lesson 8.3. The others are an approved batch of 12 and a disputed batch of 5.</p>
+<p>Lesson 8.1 uses <code>&gt;</code> (strictly greater than). Here the rule uses <code>&gt;=</code> (greater than or equal to), so a batch equal to the threshold triggers an alert too.</p>
 <div id="test85">
 <label for="threshold85">Alert at <strong id="value85">10</strong> or more students</label>
 <input type="range" min="1" max="22" value="10" id="threshold85" style={'display:block;width:100%;accent-color:#126354'} />
@@ -34,5 +28,13 @@ import Figure from '../../components/Figure.astro'
 <details>
 <summary>Compare your findings</summary>
 <p>At 5, all three trigger. At 10, the smaller disputed batch slips through and the approved batch still triggers. At 19, all three stay quiet. A count alone cannot separate these cases. Check whether each edit matches an independently approved list, then test again. An approval alone can also be wrong.</p>
+</details>
+</details>
+<details>
+<summary>Engineer</summary><p>How will we know the fix works?</p><p>Mei turns the review into three tasks. Each has an owner, a deadline and a test.</p>
+<p><strong>Prevent · Exam App team, within two weeks.</strong> Require a second authorized reviewer for bulk corrections. Test that the submitter cannot approve their own batch and a valid correction can still proceed.</p>
+<p><strong>Detect · Mei, by Friday.</strong> Test an alert for unusual numbers of distinct student records changed by one account within ten minutes. Replay the disputed edits and a legitimate batch. Check who receives the alert and how quickly.</p>
+<p><strong>Recover · Database team, within a week.</strong> Practise restoring a copy with synthetic marks. Verify that an incorrect mark is repaired, a later approved change survives and the repair is recorded.</p>
+<p>Attach test results to the follow-up tasks. Revisit failures, update the runbook and agree who will watch for remaining risks. Track the times of first recognition, containment and verified recovery separately.</p>
 </details>
 <p class="lesson-bridge">Suppose an AI assistant reads the redacted timeline and says Gallery changed Andy’s score. Which records should Mei check against that claim? <span class="bridge-question">Does an assistant asked only to summarise events need permission to change marks?</span></p>

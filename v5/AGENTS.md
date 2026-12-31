@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.42 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.43 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -26,17 +26,20 @@
 - Kiểm tra quy tắc dọn lab (chỉ đúng thư mục tạm đã tạo, không động dữ liệu có sẵn) và cảnh báo trước lệnh liên lạc dịch vụ bên ngoài; dùng bản ghi để học mà không phải gửi yêu cầu.
 - Ưu tiên một câu hỏi suy luận có giá trị dẫn đến một kết luận có thể kiểm tra. Phản hồi giải thích vì sao, điều kiện nào làm kết quả thay đổi và điều gì chưa thể kết luận.
 - Trước khi thêm câu hỏi, xác định việc học sinh cần làm cụ thể, như dự đoán kết quả, áp dụng kiến thức, nhận ra ngộ nhận hoặc chọn cách xử lý từ bằng chứng. Nếu bỏ câu hỏi mà học sinh vẫn hiểu và thực hành được như cũ, hãy bỏ cả phần hỏi đáp lặp lại và giữ chi tiết riêng có trong lời giải ở nơi phù hợp.
-- Sau thực hành, chỉ hỏi điều học sinh có thể suy ra từ kết quả hoặc dữ kiện đã cho. Khi mở lời giải, trả lời ngay rồi giải thích. Tránh hỏi lại câu mở bài ngay dưới tiêu đề hoặc dùng câu hỏi gợi nhớ chỉ để dẫn liên kết. Xem quyết định V5.0.42 trong [nhật ký biên tập](docs/EDITORIAL-DECISIONS.md).
+- Sau thực hành, chỉ hỏi điều học sinh có thể suy ra từ kết quả hoặc dữ kiện đã cho. Khi mở lời giải, trả lời ngay rồi giải thích. Tránh hỏi lại câu mở bài ngay dưới tiêu đề hoặc dùng câu hỏi gợi nhớ chỉ để dẫn liên kết. Kiểm tra liên kết đến nội dung trong mục đóng, kể cả từ bài 2.8 tới sơ đồ 2.4 trên bản offline. Xem quyết định V5.0.42 trong [nhật ký biên tập](docs/EDITORIAL-DECISIONS.md).
 
 ## 3. Cấu trúc bài và cách viết
 
-Dùng bố cục đang có. Thứ tự mặc định linh hoạt theo loại bài, không tự thêm phần nếu bài hiện hành đã đủ ý.
+Từ V5.0.43, mỗi bài học có đúng ba mục mở rộng cùng cấp theo thứ tự Khám phá ý chính, Điều tra, Kỹ sư (Reveal the idea, Investigator, Engineer). Quy tắc này thay thế hướng dẫn linh hoạt về số mục cùng cấp. Trang tổng quan, giới thiệu và hướng dẫn học có cấu trúc riêng.
+
+- Đặt tình huống, minh họa mở bài và câu hỏi dẫn trước ba mục. Chỉ câu nối sang bài sau và điều hướng được đứng sau. Khi đóng cả ba mục, không còn đoạn giảng, hình giải thích, lab hoặc lời giải xen giữa hay ở cuối.
+- Đặt hoạt động, Terminal và đối chiếu kết quả trong Điều tra khi phục vụ thực hành. Giữ các mục con trong phần liên quan. Đặt biểu đồ tương tác cùng điều khiển. Không thay đổi ID, dữ liệu và trạng thái khi đóng mở. Kiểm tra cả hai ngôn ngữ trên web và bản offline bằng `node migration-test.mjs` và `node test-81.mjs`. Kiểm tra liên kết đến nội dung trong mục đóng, kể cả từ bài 2.8 tới sơ đồ 2.4 trên bản offline. Xem quyết định V5.0.43 trong [nhật ký](docs/EDITORIAL-DECISIONS.md).
 
 1. Khám phá / Explorer: tình huống ngắn và câu hỏi mở bài.
 2. Khám phá ý chính / Reveal the idea: giải thích bằng ngôn ngữ quen thuộc, gọi tên khái niệm và dùng hình nếu giúp hiểu.
 3. Điều tra / Investigator: dự đoán hoặc quyết định rồi quan sát một hoạt động, ví dụ trên giấy, lab hay kết quả mẫu.
 4. Kiểm tra suy luận / Check your reasoning: trả lời đúng câu hỏi, lý giải từ dữ liệu đã cung cấp và chỉ ra giới hạn.
-5. Kỹ sư / Engineer: cơ chế kỹ thuật, trường hợp đối chứng hoặc ứng dụng thực tế. Thường chỉ cần 3–4 mục mở rộng có giá trị độc lập; thêm khi phục vụ việc học.
+5. Kỹ sư / Engineer: cơ chế kỹ thuật, trường hợp đối chứng hoặc ứng dụng thực tế. Chỉ thêm mục con khi có giá trị học tập độc lập.
 6. Câu hỏi chuyển tiếp: dùng khi bài sau giải quyết vấn đề xuất hiện tự nhiên từ bài hiện tại.
 
 Mỗi tiêu đề diễn đạt một ý, ưu tiên câu hỏi cho vấn đề cần tìm hiểu và động từ cho thao tác. Giữ nhãn chuẩn song ngữ; tránh ghép nhãn và câu hỏi bằng dấu giữa. Mỗi đoạn giải thích một ý, dùng câu ngắn và từ cụ thể. Đặt lời dẫn bằng chữ thường sau tiêu đề. Không lặp câu mở đầu dưới dạng heading hoặc khung ghi nhớ; chỉ nhấn từ khóa cần thiết. Tách bước theo số khi thứ tự quan trọng. Dấu giữa dùng ở số bài, thẻ điều hướng hoặc thời điểm bản ghi khi phù hợp.
@@ -106,10 +109,11 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 
 - Diagram ưu tiên vẽ tay đơn giản, nền ivory, nét teal đậm, mint và vàng nhạt, Caveat, biểu tượng nhất quán và nhãn ngắn. Sơ đồ kỹ thuật cần chính xác, giải thích một quan hệ hoặc cơ chế hữu ích, đặt cạnh đoạn liên quan. Dùng màu cùng ký hiệu/nhãn, không dựa vào riêng màu. Khóa công khai mint, khóa riêng vàng, chữ ký xanh lam theo hình TLS.
 - Giữ asset chia sẻ khi phù hợp, alt theo ngôn ngữ và caption riêng. Chú thích giải thích cách đọc hoặc giới hạn, thường 1–2 câu; hình tự giải thích đủ có thể đứng riêng. Dùng figcaption ở cuối figure, căn trái, nghiêng, 14px, 400, line-height 1.5, #536B65, khoảng cách 8px và lề dưới figure 20px. Không lặp nhãn “Cửa sổ Terminal mẫu” hay dấu giữa.
+- Trong ví dụ Terminal, bắt đầu bằng chính lệnh cần nhập. Bỏ dấu nhắc `% ` đầu dòng và lời dặn bỏ qua dấu nhắc. Giữ ký tự thuộc cú pháp, định dạng, URL và kết quả, chẳng hạn `printf '%s\n'`, `date +%s` và `%20`. Không thay hàng loạt mọi dấu phần trăm.
 - Mọi cửa sổ Terminal mẫu dùng `<div class="terminal-bar">Terminal</div>` ngay trước `pre`. Ba chấm trang trí do CSS chung trong `src/base.css` tạo, không tương tác, không nằm trong nội dung sao chép. Chỉ đánh số bước trong tiêu đề. Không thêm thanh này cho khối mã nguồn độc lập.
 - Đặt hướng dẫn lệnh trước Terminal. Dùng `figcaption.lab-step` chữ đứng ở đầu figure cho thao tác. Khi cần hai cửa sổ, giới thiệu vai trò Máy chủ / Máy khách (Server / Client) trên cùng máy, ghi vai trò ngoài thanh Terminal và chỉ rõ cửa sổ cần giữ mở, gửi lệnh hoặc dừng. Giữ đúng thứ tự các bước. Nêu cách mở công cụ, nhập gì, bỏ dấu nhắc mẫu, đọc dòng nào, kết quả có thể khác và cách xử lý lỗi. Không mặc định giao diện en0, địa chỉ gateway, phiên bản phần mềm hay kết quả DNS.
 - Phân biệt mã nguồn với phiên Terminal chứa lệnh và đầu ra. Dùng Prism khi build để tô màu offline: `<pre><code class="language-bash syntax-dark">` và thẻ đóng đủ, syntax-light trên nền sáng. Chọn đúng ngôn ngữ bash, python, javascript, html, http, json hoặc yaml. Escape ký tự đúng, không tô span thủ công trong mã nguồn. PY trong heredoc chứa Python, END chứa Bash khi đúng với mẫu.
-- Giữ màu theo vai trò đang dùng cho Terminal (lệnh vàng, IP xanh lá, gateway xanh dương), chữ/nhãn để phân biệt. Giữ nguyên command, prompt, output, khoảng trắng và xuống dòng khi chỉ sửa lời giải thích; bảo đảm bản sao chạy đúng và lệnh xuất hiện đầy đủ qua cuộn ngang trong khối. Nếu code thay đổi có chủ đích, cập nhật output, caption, bài kiểm tra liên quan và cả hai bản.
+- Giữ màu theo vai trò đang dùng cho Terminal (lệnh vàng, IP xanh lá, gateway xanh dương), chữ/nhãn để phân biệt. Giữ nguyên lệnh, kết quả, khoảng trắng và xuống dòng khi chỉ sửa lời giải thích; bảo đảm bản sao chạy đúng và lệnh xuất hiện đầy đủ qua cuộn ngang trong khối. Nếu code thay đổi có chủ đích, cập nhật output, caption, bài kiểm tra liên quan và cả hai bản.
 - Với sửa nội dung, kiểm tra sơ đồ có còn đúng dữ kiện, hướng mũi tên, cổng và vai trò. Sửa minh họa nếu cần và có trong phạm vi. Khi chỉ đổi hình hoặc style, đối chiếu nội dung nguyên bản; không sửa kết quả quan sát để khớp hình.
 
 - Giới thiệu mối quan hệ và cách đọc trước cấu hình, output và dữ liệu thực hành: phạm vi lớn đến nhỏ (cluster/node/Pod/container), các trường YAML và đơn vị thời gian, danh tính/tài khoản/phiên/trace/span. Không đồng nhất mã tham chiếu với thông tin xác thực, tên Role với tài khoản cơ sở dữ liệu, hoặc quyền mạng với quyền dữ liệu. Khi hai phép so sánh khác nhau (ví dụ > và >=), chỉ rõ trường hợp bằng ngưỡng. Dùng bảng nhỏ hoặc sơ đồ HTML theo palette hiện hành nếu giúp đối chiếu; không lặp lại hình có sẵn.

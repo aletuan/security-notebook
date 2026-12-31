@@ -15,16 +15,10 @@ import Figure from '../../components/Figure.astro'
 <p>Lần sửa đầu tiên đã biết cách cảnh báo Gallery 13 phút. Mei có thể báo rằng đội mất 13 phút để phát hiện sự cố điểm thi không? Cảnh báo đó về việc khác. Cần biết lúc nào có người nhận ra những lần sửa đáng ngờ.</p>
 <p><strong>Điều gì hữu ích?</strong> Lịch sử kiểm toán và bài đã chấm giúp sửa đúng hồ sơ. <strong>Điều gì gây chậm?</strong> Quy tắc theo dõi lần đọc thất bại đã bỏ qua các lần ghi thành công.</p>
 <p><strong>Yếu tố góp phần</strong> khiến thiệt hại dễ xảy ra hơn hoặc khó phát hiện hơn. Thiếu cảnh báo giúp giải thích sự chậm trễ. Ai dùng T17 vẫn là câu hỏi mở cho tới khi có đủ bằng chứng.</p>
-</details>
-<details>
-<summary>Kỹ sư</summary><p>Làm sao biết biện pháp có hiệu quả?</p><p>Mei chuyển kết quả đánh giá thành ba việc. Mỗi việc có người phụ trách, thời hạn và phép thử.</p>
-<p><strong>Phòng ngừa · Đội Exam App, trong hai tuần.</strong> Cần người thứ hai có thẩm quyền duyệt sửa hàng loạt. Thử xem người gửi có thể tự duyệt không và yêu cầu hợp lệ có tiếp tục được không.</p>
-<p><strong>Phát hiện · Mei, trước thứ Sáu.</strong> Thử cảnh báo khi một tài khoản sửa số lượng hồ sơ học sinh khác nhau bất thường trong mười phút. Phát lại đợt sửa đáng ngờ và một đợt hợp lệ. Kiểm tra ai nhận thông báo và sau bao lâu.</p>
-<p><strong>Khôi phục · Đội cơ sở dữ liệu, trong một tuần.</strong> Tập phục hồi bản sao với điểm giả lập. Xác nhận điểm sai được sửa, thay đổi hợp lệ sau đó vẫn còn và lần sửa được ghi lại.</p>
-<p>Gắn kết quả kiểm thử vào từng việc. Xem lại thử nghiệm thất bại, cập nhật sổ tay và thống nhất người theo dõi rủi ro còn lại. Ghi riêng thời điểm nhận ra sự cố, khoanh vùng và xác minh khôi phục.</p>
-</details>
+
 <h3>Phát lại mười phút</h3>
-<p>Hãy thử quy tắc cảnh báo khi một tài khoản sửa hồ sơ của <strong>ít nhất</strong> số học sinh bạn chọn trong mười phút. Mỗi học sinh chỉ được tính một lần. So sánh ba khoảng thời gian riêng biệt. Khoảng đầu mô phỏng 18 học sinh ở bài 8.3. Hai khoảng còn lại là một đợt đã duyệt gồm 12 học sinh và một đợt cần xác minh gồm 5 học sinh.</p><p>Ở bài 8.1, quy tắc dùng <code>&gt;</code> (lớn hơn). Ở đây dùng <code>&gt;=</code> (lớn hơn hoặc bằng) nên đợt đúng bằng ngưỡng cũng kích hoạt cảnh báo.</p>
+<p>Hãy thử quy tắc cảnh báo khi một tài khoản sửa hồ sơ của <strong>ít nhất</strong> số học sinh bạn chọn trong mười phút. Mỗi học sinh chỉ được tính một lần. So sánh ba khoảng thời gian riêng biệt. Khoảng đầu mô phỏng 18 học sinh ở bài 8.3. Hai khoảng còn lại là một đợt đã duyệt gồm 12 học sinh và một đợt cần xác minh gồm 5 học sinh.</p>
+<p>Ở bài 8.1, quy tắc dùng <code>&gt;</code> (lớn hơn). Ở đây dùng <code>&gt;=</code> (lớn hơn hoặc bằng) nên đợt đúng bằng ngưỡng cũng kích hoạt cảnh báo.</p>
 <div id="test85">
 <label for="threshold85">Cảnh báo từ <strong id="value85">10</strong> học sinh trở lên</label>
 <input type="range" min="1" max="22" value="10" id="threshold85" style={'display:block;width:100%;accent-color:#126354'} />
@@ -34,5 +28,13 @@ import Figure from '../../components/Figure.astro'
 <details>
 <summary>Đối chiếu kết quả</summary>
 <p>Ở 5, cả ba đều báo. Ở 10, đợt đáng ngờ nhỏ bị bỏ sót nhưng đợt đã duyệt vẫn báo. Ở 19, cả ba đều im lặng. Chỉ đếm số lượng không thể phân biệt các trường hợp này. Hãy kiểm tra từng lần sửa với danh sách được duyệt độc lập rồi thử lại. Bản thân phê duyệt cũng có thể sai.</p>
+</details>
+</details>
+<details>
+<summary>Kỹ sư</summary><p>Làm sao biết biện pháp có hiệu quả?</p><p>Mei chuyển kết quả đánh giá thành ba việc. Mỗi việc có người phụ trách, thời hạn và phép thử.</p>
+<p><strong>Phòng ngừa · Đội Exam App, trong hai tuần.</strong> Cần người thứ hai có thẩm quyền duyệt sửa hàng loạt. Thử xem người gửi có thể tự duyệt không và yêu cầu hợp lệ có tiếp tục được không.</p>
+<p><strong>Phát hiện · Mei, trước thứ Sáu.</strong> Thử cảnh báo khi một tài khoản sửa số lượng hồ sơ học sinh khác nhau bất thường trong mười phút. Phát lại đợt sửa đáng ngờ và một đợt hợp lệ. Kiểm tra ai nhận thông báo và sau bao lâu.</p>
+<p><strong>Khôi phục · Đội cơ sở dữ liệu, trong một tuần.</strong> Tập phục hồi bản sao với điểm giả lập. Xác nhận điểm sai được sửa, thay đổi hợp lệ sau đó vẫn còn và lần sửa được ghi lại.</p>
+<p>Gắn kết quả kiểm thử vào từng việc. Xem lại thử nghiệm thất bại, cập nhật sổ tay và thống nhất người theo dõi rủi ro còn lại. Ghi riêng thời điểm nhận ra sự cố, khoanh vùng và xác minh khôi phục.</p>
 </details>
 <p class="lesson-bridge">Giả sử trợ lý AI đọc dòng thời gian đã ẩn dữ liệu nhạy cảm và viết rằng Gallery đã sửa điểm của Andy. Mei cần đối chiếu kết luận đó với bản ghi nào? <span class="bridge-question">Một trợ lý chỉ được giao tóm tắt có cần quyền sửa điểm không?</span></p>

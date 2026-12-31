@@ -18,17 +18,7 @@ import Figure from '../../components/Figure.astro'
 <p><strong>01:47 · Dấu vết T42</strong> — Cổng API chuyển yêu cầu cho Exam App. Ứng dụng gọi cơ sở dữ liệu và nhận xác nhận.</p>
 <p><strong>Đối chiếu (correlation)</strong> là ghép các bản ghi liên quan. R9 nối hai yêu cầu riêng trong cùng phiên đăng nhập. T42 chỉ theo yêu cầu cập nhật. R9 là tham chiếu điều tra, không thể dùng để đăng nhập.</p><div class="study-map" role="group" aria-label="Quan hệ giữa tài khoản, phiên và trace"><div class="study-node"><strong>T17</strong><span>Tài khoản giáo viên</span></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-node"><strong>R9</strong><span>Tham chiếu phiên, không phải mã đăng nhập</span></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-branches"><div class="study-node"><strong>T18</strong><span>01:45 · Đăng nhập</span></div><div class="study-node study-active"><strong>T42</strong><span>01:47 · Lưu điểm</span></div></div></div>
 <p>Thiết bị mới có thể là máy tính vừa được thay. Hãy hỏi giáo viên qua kênh đáng tin cậy và đối chiếu với bài đã chấm. Riêng tên tài khoản chưa giải đáp được câu hỏi.</p>
-</details>
-<details>
-<summary>Kỹ sư</summary><p>Làm sao nhận ra cùng một yêu cầu?</p><p>Một <strong>span</strong> mô tả một thao tác có thời điểm bắt đầu và kết thúc. <strong>Span ID</strong> nhận diện thao tác trong trace. Span con ghi mã span cha để biết thao tác nào đã khởi tạo nó. Hãy theo nhãn màu vàng.</p>
-<Figure name="s82-1" alt="Trong dấu vết T42, khoảng thời gian A của cổng bao trùm B của Exam App. B bao trùm C của lời gọi cơ sở dữ liệu." width="380" height="330" />
-<p>Exam App xuất hiện hai lần. B xử lý yêu cầu, C đo thời gian gọi cơ sở dữ liệu bên trong B. Một dịch vụ có thể tạo nhiều span. Ứng dụng có thể đo lời gọi dù cơ sở dữ liệu không tự ghi span.</p>
-<p><strong>Đọc thời gian.</strong> A kéo dài 90 mili giây. B và C nằm bên trong nên cộng cả ba sẽ tính trùng thời gian. Quan hệ cha con cho biết thao tác nào tạo thao tác nào. Mốc bắt đầu và kết thúc cho biết chúng chồng lên nhau lúc nào.</p><p>Ví dụ C bắt đầu ở .030 và kết thúc ở .050 trong cùng một giây: 50 − 30 = 20 mili giây (ms). 1 giây bằng 1000 ms.</p>
-<p><strong>Truyền ngữ cảnh (context propagation).</strong> Cổng API gửi thông tin truy vết qua trường HTTP <code>traceparent</code>. Trong ví dụ rút gọn, Exam App giữ T42, ghi A là cha và tạo B. Mã thật dài hơn. Việc kiểm tra quyền vẫn dựa vào danh tính đã xác thực.</p>
-<p><strong>Bảo vệ bằng chứng.</strong> Ghi thời gian, tài khoản đã xác thực, hành động, mã hồ sơ, kết quả và mã truy vết. Điểm thật nằm trong lịch sử điểm có giới hạn truy cập. Không ghi mật khẩu hay mã đăng nhập. Kho kiểm toán cho phép ứng dụng thêm bản ghi nhưng không sửa bản cũ. Giới hạn người đọc và giám sát hành vi can thiệp.</p>
-<p>Có hệ thống chỉ lưu một phần trace để lấy mẫu. Vẫn phải giữ bản ghi kiểm toán cần thiết ngay cả khi thiếu trace.</p>
-<p>Đọc thêm · <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry traces</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a></p>
-</details>
+
 <h3>Lần theo bằng chứng</h3>
 <p>Tìm thay đổi thành công của Andy trong dữ liệu giả lập. Chọn Trace ID tương ứng, đọc nhãn span để dựng lại hành trình. Sau đó chọn R9 để tìm lần đăng nhập trước đó.</p>
 <label for="pick82">Lọc bản ghi theo</label>
@@ -48,5 +38,16 @@ import Figure from '../../components/Figure.astro'
 <summary>Đối chiếu kết quả</summary>
 <p>T42 nối cổng A với Exam App B và lời gọi cơ sở dữ liệu C. C chạy từ 01:47:00.030 đến 01:47:00.050, tổng cộng 20 mili giây. Nhật ký kiểm toán xác nhận đã lưu. Lần đăng nhập có trace riêng T18. Cả hai cùng tham chiếu R9.</p>
 <p>T17 là mã tài khoản. T18 và T42 là mã truy vết của hai yêu cầu khác nhau. Lần ghi điểm xảy ra trước các lần đọc bị từ chối trong đợt tăng đột biến. Chưa có bằng chứng xác định ai đã dùng T17 hay cho thấy Gallery đã sửa điểm.</p>
+</details>
+</details>
+<details>
+<summary>Kỹ sư</summary><p>Làm sao nhận ra cùng một yêu cầu?</p><p>Một <strong>span</strong> mô tả một thao tác có thời điểm bắt đầu và kết thúc. <strong>Span ID</strong> nhận diện thao tác trong trace. Span con ghi mã span cha để biết thao tác nào đã khởi tạo nó. Hãy theo nhãn màu vàng.</p>
+<Figure name="s82-1" alt="Trong dấu vết T42, khoảng thời gian A của cổng bao trùm B của Exam App. B bao trùm C của lời gọi cơ sở dữ liệu." width="380" height="330" />
+<p>Exam App xuất hiện hai lần. B xử lý yêu cầu, C đo thời gian gọi cơ sở dữ liệu bên trong B. Một dịch vụ có thể tạo nhiều span. Ứng dụng có thể đo lời gọi dù cơ sở dữ liệu không tự ghi span.</p>
+<p><strong>Đọc thời gian.</strong> A kéo dài 90 mili giây. B và C nằm bên trong nên cộng cả ba sẽ tính trùng thời gian. Quan hệ cha con cho biết thao tác nào tạo thao tác nào. Mốc bắt đầu và kết thúc cho biết chúng chồng lên nhau lúc nào.</p><p>Ví dụ C bắt đầu ở .030 và kết thúc ở .050 trong cùng một giây: 50 − 30 = 20 mili giây (ms). 1 giây bằng 1000 ms.</p>
+<p><strong>Truyền ngữ cảnh (context propagation).</strong> Cổng API gửi thông tin truy vết qua trường HTTP <code>traceparent</code>. Trong ví dụ rút gọn, Exam App giữ T42, ghi A là cha và tạo B. Mã thật dài hơn. Việc kiểm tra quyền vẫn dựa vào danh tính đã xác thực.</p>
+<p><strong>Bảo vệ bằng chứng.</strong> Ghi thời gian, tài khoản đã xác thực, hành động, mã hồ sơ, kết quả và mã truy vết. Điểm thật nằm trong lịch sử điểm có giới hạn truy cập. Không ghi mật khẩu hay mã đăng nhập. Kho kiểm toán cho phép ứng dụng thêm bản ghi nhưng không sửa bản cũ. Giới hạn người đọc và giám sát hành vi can thiệp.</p>
+<p>Có hệ thống chỉ lưu một phần trace để lấy mẫu. Vẫn phải giữ bản ghi kiểm toán cần thiết ngay cả khi thiếu trace.</p>
+<p>Đọc thêm · <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry traces</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a></p>
 </details>
 <p class="lesson-bridge">Giáo viên nói “Tôi không sửa điểm.” Đội kỹ thuật nên xem điểm khác có bị đổi không, liên hệ lại chủ tài khoản hay giới hạn quyền ngay? <span class="bridge-question">Điều gì khiến vụ việc trở nên khẩn cấp?</span></p>

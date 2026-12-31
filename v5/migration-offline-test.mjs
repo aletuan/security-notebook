@@ -6,7 +6,7 @@ const t=await b.newPage({viewport:{width:390,height:844}}),errors=[]
 t.on('pageerror',e=>errors.push(e.message))
 t.setDefaultTimeout(5000)
 try{
-await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.42-preview.html')
+await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.43-preview.html')
 const frame=t.frameLocator('iframe')
 await frame.locator('#intro').waitFor()
 await frame.locator('header .burger').click()
@@ -18,6 +18,7 @@ await frame.locator('header .burger').click()
 await frame.locator('aside details').filter({hasText:'Networking'}).locator('summary').click()
 await frame.locator('aside a[href$="/en/s27/"]').click()
 await frame.locator('#s27').waitFor()
+await frame.locator('#api-lab > summary').click()
 assert(await frame.locator('#s27 .terminal-bar').evaluate(el=>
  el.textContent.trim()==='Terminal' && el.nextElementSibling?.tagName==='PRE' &&
  getComputedStyle(el,'::before').boxShadow!=='none'),'offline Terminal bar')
@@ -32,8 +33,13 @@ assert(await frame.locator('#map a[aria-current="page"]').evaluate(a=>{
  return rect.top>=document.querySelector('.map-top').getBoundingClientRect().bottom && rect.bottom<=innerHeight
 }))
 await frame.locator('aside .burger').click()
+await frame.locator('#s81 > details > summary').nth(1).click()
 await frame.locator('#limit81').fill('149')
 assert((await frame.locator('#out81').innerText()).includes('Alert'))
+await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.43-preview.html#/en/s28/')
+await frame.locator('#s28 .migrated > details > summary').nth(2).click()
+await frame.locator('article a[href$="#school-records"]').first().click()
+await frame.locator('#s24 details[open] #school-records').waitFor()
 assert.deepEqual(errors,[])
 console.log('offline navigation / languages / terminal / Module 8 lab OK')
 }finally{await b.close()}

@@ -15,15 +15,10 @@ import Figure from '../../components/Figure.astro'
 <p><strong>Kiểm tra truy cập.</strong> R9 nối lần đăng nhập với lần sửa của Andy. Các thay đổi sau có dùng cùng phiên? Kiểm tra phiên khác đang hoạt động, tài khoản và tác vụ theo lịch trước khi kết luận phạm vi.</p>
 <p><strong>Kiểm tra phạm vi.</strong> Liệt kê hồ sơ bị ảnh hưởng và lịch sử phiên bản. Một học sinh có thể xuất hiện nhiều lần. Tìm thay đổi sau khi giới hạn có hiệu lực.</p>
 <p><strong>Đối chiếu nguồn.</strong> Phòng khảo thí xác nhận 78 trên bài làm của Andy và không có điều chỉnh được duyệt. Một hồ sơ khác đổi từ 64 lên 68 có giấy duyệt. Khôi phục 78 cho Andy, giữ 68 và để riêng các trường hợp chưa rõ.</p>
-</details>
-<details>
-<summary>Kỹ sư</summary><p>Nếu T17 đã đăng nhập thì sao?</p><p>Phiên cho phép người dùng duy trì đăng nhập giữa các yêu cầu. Chặn đăng nhập mới có thể vẫn để phiên cũ hoạt động. Đội có thẩm quyền chặn T17 ghi điểm tại Exam App, kết thúc các phiên và thử xem phiên cũ còn lưu được không. Họ cũng kiểm tra tác vụ đang chờ.</p>
-<p>Nếu điểm vẫn đổi qua đường khác, hãy tạm dừng chức năng ghi trên phạm vi rộng hơn hoặc cô lập dịch vụ. Đánh giá ảnh hưởng đến người khác. Áp dụng <strong>quyền tối thiểu</strong> bằng cách chỉ cấp lại quyền từng giáo viên cần.</p>
-<p><strong>Trước khi mở lại</strong>, tìm hiểu vì sao có thể sửa điểm, xử lý rủi ro truy cập và xác minh chủ tài khoản. Khôi phục bản sao đáng tin trong môi trường cô lập rồi so với danh sách được duyệt. Lưu trạng thái hiện tại trước khi sửa. Dừng nếu hồ sơ lại thay đổi sau khi kiểm tra.</p>
-<p>Chỉ thực hiện sửa chữa đã duyệt. Phòng khảo thí kiểm tra từng kết quả. Thử một lần sửa được phép và một lần bị từ chối trên hồ sơ thử, xác nhận cả hai có trong nhật ký rồi mở lại từng bước. Nếu việc sửa đáng ngờ tái diễn, dừng ghi và điều tra lại.</p>
-</details>
+
 <h3>Lập kế hoạch ứng phó</h3>
-<p>Chọn năm hành động theo thứ tự bắt đầu. Hai người có thể đồng thời giữ bằng chứng và khoanh vùng. Đừng trì hoãn việc ngăn thiệt hại khẩn cấp để chờ sao chép xong.</p><div class="study-map" role="group" aria-label="Các hoạt động bắt đầu song song"><div class="study-branches"><div class="study-node"><strong>Giữ bằng chứng</strong><span>Bắt đầu ngay</span></div><div class="study-node study-active"><strong>Khoanh vùng</strong><span>Ngăn thiệt hại ngay</span></div></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-node"><strong>Xác định phạm vi</strong><span>Bảo vệ đường truy cập</span></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-node"><strong>Sửa dữ liệu</strong><span>Chỉ sửa lỗi đã xác minh</span></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-node"><strong>Xác minh và mở lại</strong><span>Giám sát xuyên suốt</span></div></div>
+<p>Chọn năm hành động theo thứ tự bắt đầu. Hai người có thể đồng thời giữ bằng chứng và khoanh vùng. Đừng trì hoãn việc ngăn thiệt hại khẩn cấp để chờ sao chép xong.</p>
+<div class="study-map" role="group" aria-label="Các hoạt động bắt đầu song song"><div class="study-branches"><div class="study-node"><strong>Giữ bằng chứng</strong><span>Bắt đầu ngay</span></div><div class="study-node study-active"><strong>Khoanh vùng</strong><span>Ngăn thiệt hại ngay</span></div></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-node"><strong>Xác định phạm vi</strong><span>Bảo vệ đường truy cập</span></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-node"><strong>Sửa dữ liệu</strong><span>Chỉ sửa lỗi đã xác minh</span></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-node"><strong>Xác minh và mở lại</strong><span>Giám sát xuyên suốt</span></div></div>
 <div id="plan84">
 <button data-step="3">Chỉ sửa lỗi đã xác minh</button>
 <button data-step="0">Bảo toàn bằng chứng</button>
@@ -36,5 +31,12 @@ import Figure from '../../components/Figure.astro'
 <details>
 <summary>Đối chiếu kế hoạch</summary>
 <p>Bắt đầu khoanh vùng và giữ bằng chứng ngay. Xác định phạm vi và bảo vệ đường truy cập trước khi sửa. Kiểm tra kết quả trước khi mở lại. Tiếp tục giám sát trong và sau quá trình khôi phục.</p>
+</details>
+</details>
+<details>
+<summary>Kỹ sư</summary><p>Nếu T17 đã đăng nhập thì sao?</p><p>Phiên cho phép người dùng duy trì đăng nhập giữa các yêu cầu. Chặn đăng nhập mới có thể vẫn để phiên cũ hoạt động. Đội có thẩm quyền chặn T17 ghi điểm tại Exam App, kết thúc các phiên và thử xem phiên cũ còn lưu được không. Họ cũng kiểm tra tác vụ đang chờ.</p>
+<p>Nếu điểm vẫn đổi qua đường khác, hãy tạm dừng chức năng ghi trên phạm vi rộng hơn hoặc cô lập dịch vụ. Đánh giá ảnh hưởng đến người khác. Áp dụng <strong>quyền tối thiểu</strong> bằng cách chỉ cấp lại quyền từng giáo viên cần.</p>
+<p><strong>Trước khi mở lại</strong>, tìm hiểu vì sao có thể sửa điểm, xử lý rủi ro truy cập và xác minh chủ tài khoản. Khôi phục bản sao đáng tin trong môi trường cô lập rồi so với danh sách được duyệt. Lưu trạng thái hiện tại trước khi sửa. Dừng nếu hồ sơ lại thay đổi sau khi kiểm tra.</p>
+<p>Chỉ thực hiện sửa chữa đã duyệt. Phòng khảo thí kiểm tra từng kết quả. Thử một lần sửa được phép và một lần bị từ chối trên hồ sơ thử, xác nhận cả hai có trong nhật ký rồi mở lại từng bước. Nếu việc sửa đáng ngờ tái diễn, dừng ghi và điều tra lại.</p>
 </details>
 <p class="lesson-bridge">Sau khi đối chiếu bài thi và khôi phục dữ liệu, Andy lại thấy 78. Điểm 68 đã được duyệt của học sinh kia vẫn được giữ. Mei đọc lại phiếu INC-083. Cảnh báo lúc 02:00 chỉ nói về các lần đọc bị từ chối. <span class="bridge-question">Nhóm phát hiện các lần ghi thành công vào lúc nào?</span></p>

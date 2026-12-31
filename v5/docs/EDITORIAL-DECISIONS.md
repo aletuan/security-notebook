@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.43 • Ba mục chính và lệnh có thể sao chép
+
+- Đồng bộ 17 bài ở hai ngôn ngữ (2.4–2.9, 4.1, 5.3, 6.1, 6.2, 6.4, 7.3 và 8.1–8.5). Gom kiến thức, hình và thực hành vào ba mục để khi thu gọn người học vẫn thấy đủ lộ trình. Giữ câu nối và điều hướng bên ngoài. Ở 8.1 giữ biểu đồ với bộ điều khiển để thấy ngay tác động của ngưỡng.
+- Bỏ dấu nhắc đầu lệnh trong 17 bài có Terminal dùng dấu phần trăm và sửa lời hướng dẫn tương ứng. Học sinh có thể sao chép nguyên dòng. Dấu phần trăm thuộc lệnh hoặc kết quả vẫn giữ nguyên. Quy tắc này thay cho việc giữ dấu nhắc khi chuẩn hóa Terminal ở V5.0.41.
+- Đối chiếu lệnh, kết quả, hình, chú thích và liên kết với V5.0.42. Kiểm tra thứ tự và nội dung khi thu gọn trên cả 86 trang bài học. Kiểm thử bộ lọc, thanh ngưỡng, thứ tự thao tác, nút đặt lại và trạng thái sau khi mở lại trên web và offline.
+
 ## 2026-12-31 • V5.0.42 • Câu hỏi có mục đích
 
 - Rà soát tám module tiếng Việt và tiếng Anh. Giữ các tình huống buộc người học vận dụng kiến thức, kể cả khi hình thức giống nhau như ba tình huống ở 1.1. Bỏ câu hỏi trùng ý và chuyển lời gợi nhớ đơn thuần thành liên kết trong câu.

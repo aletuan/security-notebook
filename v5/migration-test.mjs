@@ -12,6 +12,28 @@ for(const lang of ['vi','en'])for(const id of ids){
  await t.setViewportSize({width,height:844});await t.goto('http://127.0.0.1:8085'+(process.env.NOTEBOOK_BASE||'')+'/'+lang+'/'+id+'/')
  assert.equal(await t.getAttribute('html','lang'),lang)
  assert.equal(await t.getAttribute('#switch','href'),(process.env.NOTEBOOK_BASE||'')+'/'+(lang==='vi'?'en':'vi')+'/'+id+'/')
+ if (/^s\d\d$/.test(id)) {
+  const labels=await t.locator('article > section').evaluate(section=>{
+   const root=section.querySelector(':scope > .migrated') ?? section
+   const sections=[...root.querySelectorAll(':scope > details')]
+   for(const d of sections) d.open=false
+   const opening=root.querySelector(':scope > .prompt')
+   if(!opening || !sections.length || !(opening.compareDocumentPosition(sections[0]) & Node.DOCUMENT_POSITION_FOLLOWING))
+    throw Error('Missing opening prompt before the lesson sections')
+   for(let node=sections[0];node;node=node.nextSibling){
+    if(node.nodeType===Node.TEXT_NODE && !node.textContent.trim())continue
+    if(node.nodeType===Node.COMMENT_NODE || sections.includes(node))continue
+    if(node.matches?.('footer,.lesson-bridge') && (sections.at(-1).compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING))continue
+    throw Error('Content outside lesson sections: '+node.textContent.slice(0,80))
+   }
+   for(const bar of root.querySelectorAll('.terminal-bar')){
+    const pre=bar.nextElementSibling
+    if(pre?.tagName!=='PRE'||/^%\s/m.test(pre.textContent))throw Error('Unexpected Terminal prompt or missing transcript')
+   }
+   return sections.map(d=>d.querySelector(':scope > summary').textContent.trim())
+  })
+  assert.deepEqual(labels,lang==='vi'?['Khám phá ý chính','Điều tra','Kỹ sư']:['Reveal the idea','Investigator','Engineer'],lang+'/'+id)
+ }
  await t.evaluate(()=>document.querySelectorAll('article details').forEach(x=>x.open=true))
  let status=await t.evaluate(async()=>{for(const im of document.images){im.loading='eager';try{await im.decode()}catch{return 'image '+im.src}}return document.documentElement.scrollWidth<=innerWidth?'ok':'overflow '+document.documentElement.scrollWidth})
  if(status!=='ok')issues.push([width,lang,id,status])

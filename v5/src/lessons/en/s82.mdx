@@ -18,17 +18,7 @@ import Figure from '../../components/Figure.astro'
 <p><strong>01:47 · Trace T42</strong> — The gateway passed the request to Exam App. The app called the database and received confirmation.</p>
 <p>Matching related records is called <strong>correlation</strong>. R9 connects two separate requests made during the same signed-in session. T42 follows only the update. R9 is a reference for investigators and cannot be used to sign in.</p><div class="study-map" role="group" aria-label="Account, session and trace relationships"><div class="study-node"><strong>T17</strong><span>Teacher account</span></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-node"><strong>R9</strong><span>Session reference, not a login token</span></div><div class="study-arrow" aria-hidden="true">↓</div><div class="study-branches"><div class="study-node"><strong>T18</strong><span>01:45 · Sign-in</span></div><div class="study-node study-active"><strong>T42</strong><span>01:47 · Save score</span></div></div></div>
 <p>A new device could be a replacement laptop. Ask the teacher through a trusted channel whether they made the correction and compare the change with the marked paper. The account name alone leaves that question open.</p>
-</details>
-<details>
-<summary>Engineer</summary><p>How does one request keep its identity?</p><p>A <strong>span</strong> describes one timed operation. Its <strong>Span ID</strong> identifies that operation within the trace. A child span records its parent’s ID so we can tell which operation started it. Follow the yellow label down the page.</p>
-<Figure name="s82-1" alt="Trace T42. Gateway span A contains Exam App span B. B contains database call C." width="380" height="330" />
-<p>Notice that Exam App appears twice. B handles the request. C measures the database call made inside B. One service can create many spans. The database itself need not record a span for the app to time the call.</p>
-<p><strong>Read the times.</strong> A lasts 90 milliseconds. B and C happen inside it, so adding all three durations would count some time twice. Parent links show who started each operation. Start and end times show when operations overlapped.</p><p>For example, C starts at .030 and ends at .050 in the same second: 50 − 30 = 20 milliseconds (ms). One second is 1000 ms.</p>
-<p><strong>Pass the context.</strong> The gateway sends tracing information with its request in an HTTP header called <code>traceparent</code>. In this simplified example Exam App keeps T42, records A as the parent and creates B. This handoff is called <strong>context propagation</strong>. The IDs in real headers are longer. Permission checks still use the authenticated identity.</p>
-<p><strong>Protect the evidence.</strong> Record the time, verified account, action, record reference, outcome and trace reference. Keep actual marks in restricted grade history. Leave passwords and login tokens out of logs. Send audit events to protected storage where the app can add entries but cannot rewrite earlier ones. Limit who can read them and monitor attempts to alter them.</p>
-<p>Some systems keep only a sample of traces. Keep the required audit record even when the trace is missing.</p>
-<p>Further reading · <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry traces</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a></p>
-</details>
+
 <h3>Follow the evidence</h3>
 <p>Find the successful change to Andy’s score in these simulated records. Select its Trace ID. Read the span labels to reconstruct the route. Then switch to R9 to find the earlier sign-in.</p>
 <label for="pick82">Show records by </label>
@@ -48,5 +38,16 @@ import Figure from '../../components/Figure.astro'
 <summary>Compare your findings</summary>
 <p>Trace T42 links gateway A to Exam App B and its database call C. C ran from 01:47:00.030 to 01:47:00.050, a total of 20 milliseconds. The audit entry confirms the save. The earlier login had its own trace, T18. Both share R9.</p>
 <p>T17 identifies an account. T18 and T42 identify two different requests. The update preceded the spike in denied reads. These records do not establish who used T17 or show that Gallery changed a score.</p>
+</details>
+</details>
+<details>
+<summary>Engineer</summary><p>How does one request keep its identity?</p><p>A <strong>span</strong> describes one timed operation. Its <strong>Span ID</strong> identifies that operation within the trace. A child span records its parent’s ID so we can tell which operation started it. Follow the yellow label down the page.</p>
+<Figure name="s82-1" alt="Trace T42. Gateway span A contains Exam App span B. B contains database call C." width="380" height="330" />
+<p>Notice that Exam App appears twice. B handles the request. C measures the database call made inside B. One service can create many spans. The database itself need not record a span for the app to time the call.</p>
+<p><strong>Read the times.</strong> A lasts 90 milliseconds. B and C happen inside it, so adding all three durations would count some time twice. Parent links show who started each operation. Start and end times show when operations overlapped.</p><p>For example, C starts at .030 and ends at .050 in the same second: 50 − 30 = 20 milliseconds (ms). One second is 1000 ms.</p>
+<p><strong>Pass the context.</strong> The gateway sends tracing information with its request in an HTTP header called <code>traceparent</code>. In this simplified example Exam App keeps T42, records A as the parent and creates B. This handoff is called <strong>context propagation</strong>. The IDs in real headers are longer. Permission checks still use the authenticated identity.</p>
+<p><strong>Protect the evidence.</strong> Record the time, verified account, action, record reference, outcome and trace reference. Keep actual marks in restricted grade history. Leave passwords and login tokens out of logs. Send audit events to protected storage where the app can add entries but cannot rewrite earlier ones. Limit who can read them and monitor attempts to alter them.</p>
+<p>Some systems keep only a sample of traces. Keep the required audit record even when the trace is missing.</p>
+<p>Further reading · <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry traces</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a></p>
 </details>
 <p class="lesson-bridge">The teacher says, “I didn’t make that change.” Should the team check whether other scores changed, contact the account owner again or restrict access immediately? <span class="bridge-question">What would make this urgent?</span></p>

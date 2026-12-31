@@ -29,19 +29,7 @@ import Figure from '../../components/Figure.astro'
 <h3>Exam App có thể bị lỗi không?</h3>
 <p>Kiểm tra xem có đợt triển khai hoặc tác vụ theo lịch vừa bắt đầu trước đó không. Dùng hồ sơ được kiểm soát quyền truy cập để so yêu cầu lưu với dữ liệu đã ghi.</p>
 <p>Cảnh báo Gallery đến sau. Muốn liên hệ hai việc, hãy tìm bằng chứng như đường đi chung của yêu cầu hoặc một lần ghi thành công. Thời điểm gần nhau chưa đủ để kết luận.</p>
-</details>
-<details>
-<summary>Kỹ sư</summary><p>Ai phụ trách lúc 02:03?</p><p>Một lần lưu là <strong>sự kiện (event)</strong> mà hệ thống quan sát được. <strong>Cảnh báo (alert)</strong> thu hút chú ý đến một điều kiện như nhiều lần bị từ chối. Trường coi các lần sửa chưa rõ nguồn gốc đang tiếp diễn là <strong>sự cố (incident)</strong> vì tính chính xác của điểm bị đe dọa và cần phối hợp xử lý.</p>
-<p><strong>Mức độ nghiêm trọng (severity)</strong> mô tả thiệt hại thực tế hoặc tiềm tàng. <strong>Ưu tiên (priority)</strong> xác định việc cần làm trước. Trường tạm đánh giá mức cao vì nhiều hồ sơ chính thức có thể sai. Lần sửa mới khiến việc xử lý trở nên khẩn cấp.</p>
-<p><strong>Phiếu sự cố (incident ticket)</strong> lưu thông tin chung về vụ việc. <strong>Chuyển cấp (escalation)</strong> huy động người có chuyên môn hay thẩm quyền. <strong>Sổ tay xử lý (runbook)</strong> hướng dẫn các bước đã chuẩn bị cho tình huống này.</p>
-<Figure name="s83-0" alt="Lúc 02:03, Mei ghi các lần sửa điểm cần xác minh vào phiếu INC-083, liên hệ nhóm an ninh và phòng khảo thí, làm theo quy trình rồi cập nhật phiếu." width="380" height="369" />
-<h3>Kỹ sư ca sau cần biết gì?</h3>
-<p><strong>Phiếu INC-083 · Đang mở · Mức cao</strong><br />Phụ trách: Mei, kỹ sư trực.<br />Đã biết: T17 sửa điểm ít nhất 18 học sinh. Lần mới nhất lúc 02:03.<br />Chưa biết: ai dùng T17 và thay đổi có được phép không.<br />Bằng chứng: nhật ký kiểm toán hạn chế truy cập, R9 và T42.<br />Quyết định: chuyển cấp ngay vì điểm vẫn bị sửa. Mei sẽ kiểm tra lần ghi mới và cập nhật lúc 02:10.</p>
-<p><strong>Tin nhắn chuyển cấp</strong> · “Nhờ đội bảo mật kiểm tra phiên đang hoạt động của T17. Phòng khảo thí xác minh danh sách điều chỉnh. Hãy xác nhận người nhận từng việc trong INC-083.” Mei vẫn phụ trách đến khi có người nhận bàn giao rõ ràng.</p>
-<p><strong>Hướng dẫn xử lý</strong> · Giữ bản ghi liên quan, xác định tài khoản và học sinh bị ảnh hưởng, kiểm tra xem việc sửa còn tiếp diễn không. Nếu có, gọi ngay người có quyền hạn chế truy cập. Ghi quyết định và kiểm tra kết quả. Có thể chia người làm song song.</p>
-<p>Giữ tên và điểm trong hệ thống giới hạn truy cập. Chỉ dùng mã tham chiếu trong phiếu và tin nhắn. Khi có bằng chứng mới, cập nhật phiếu và đánh giá lại ưu tiên.</p>
-<p>Đọc thêm · <a href="https://doi.org/10.6028/NIST.SP.800-61r3">NIST incident response guidance</a></p>
-</details>
+
 <h3>Thử trực ca xử lý sự cố</h3>
 <p>Lúc 02:03, ngoài hai sự việc trên, Mei còn thấy năm lần đăng nhập thất bại của một học sinh. Hãy chọn lần lượt ba việc theo thứ tự cần kiểm tra. Bằng chứng nào khiến bạn ưu tiên việc đầu tiên?</p>
 <div id="rank83" style={'display:grid;gap:9px'}>
@@ -55,5 +43,18 @@ import Figure from '../../components/Figure.astro'
 <summary>Đối chiếu lập luận</summary>
 <p>Bắt đầu với T17 vì các thay đổi vẫn thành công. Nhờ đồng nghiệp kiểm tra Gallery trong khi bạn điều phối. Có thể xem các lần đăng nhập thất bại sau nếu không có dấu hiệu khác.</p>
 <p>Giả sử Gallery đã đọc được toàn bộ bảng điểm. Rủi ro đã thay đổi. Gọi thêm người ngay để điều tra khả năng lộ dữ liệu song song với việc sửa điểm.</p>
+</details>
+</details>
+<details>
+<summary>Kỹ sư</summary><p>Ai phụ trách lúc 02:03?</p><p>Một lần lưu là <strong>sự kiện (event)</strong> mà hệ thống quan sát được. <strong>Cảnh báo (alert)</strong> thu hút chú ý đến một điều kiện như nhiều lần bị từ chối. Trường coi các lần sửa chưa rõ nguồn gốc đang tiếp diễn là <strong>sự cố (incident)</strong> vì tính chính xác của điểm bị đe dọa và cần phối hợp xử lý.</p>
+<p><strong>Mức độ nghiêm trọng (severity)</strong> mô tả thiệt hại thực tế hoặc tiềm tàng. <strong>Ưu tiên (priority)</strong> xác định việc cần làm trước. Trường tạm đánh giá mức cao vì nhiều hồ sơ chính thức có thể sai. Lần sửa mới khiến việc xử lý trở nên khẩn cấp.</p>
+<p><strong>Phiếu sự cố (incident ticket)</strong> lưu thông tin chung về vụ việc. <strong>Chuyển cấp (escalation)</strong> huy động người có chuyên môn hay thẩm quyền. <strong>Sổ tay xử lý (runbook)</strong> hướng dẫn các bước đã chuẩn bị cho tình huống này.</p>
+<Figure name="s83-0" alt="Lúc 02:03, Mei ghi các lần sửa điểm cần xác minh vào phiếu INC-083, liên hệ nhóm an ninh và phòng khảo thí, làm theo quy trình rồi cập nhật phiếu." width="380" height="369" />
+<h3>Kỹ sư ca sau cần biết gì?</h3>
+<p><strong>Phiếu INC-083 · Đang mở · Mức cao</strong><br />Phụ trách: Mei, kỹ sư trực.<br />Đã biết: T17 sửa điểm ít nhất 18 học sinh. Lần mới nhất lúc 02:03.<br />Chưa biết: ai dùng T17 và thay đổi có được phép không.<br />Bằng chứng: nhật ký kiểm toán hạn chế truy cập, R9 và T42.<br />Quyết định: chuyển cấp ngay vì điểm vẫn bị sửa. Mei sẽ kiểm tra lần ghi mới và cập nhật lúc 02:10.</p>
+<p><strong>Tin nhắn chuyển cấp</strong> · “Nhờ đội bảo mật kiểm tra phiên đang hoạt động của T17. Phòng khảo thí xác minh danh sách điều chỉnh. Hãy xác nhận người nhận từng việc trong INC-083.” Mei vẫn phụ trách đến khi có người nhận bàn giao rõ ràng.</p>
+<p><strong>Hướng dẫn xử lý</strong> · Giữ bản ghi liên quan, xác định tài khoản và học sinh bị ảnh hưởng, kiểm tra xem việc sửa còn tiếp diễn không. Nếu có, gọi ngay người có quyền hạn chế truy cập. Ghi quyết định và kiểm tra kết quả. Có thể chia người làm song song.</p>
+<p>Giữ tên và điểm trong hệ thống giới hạn truy cập. Chỉ dùng mã tham chiếu trong phiếu và tin nhắn. Khi có bằng chứng mới, cập nhật phiếu và đánh giá lại ưu tiên.</p>
+<p>Đọc thêm · <a href="https://doi.org/10.6028/NIST.SP.800-61r3">NIST incident response guidance</a></p>
 </details>
 <p class="lesson-bridge">Trường nên kết thúc một phiên, vô hiệu hóa T17 hay tạm dừng mọi cập nhật điểm? <span class="bridge-question">Làm sao khôi phục điểm đúng mà vẫn giữ các lần sửa hợp lệ?</span></p>

@@ -54,7 +54,7 @@ try {
     assert.match(await steps.nth(0).innerText(),/^route -n get default/);
     assert.match(await steps.nth(1).innerText(),/^curl -4/);
     assert.match(await page.locator('article small').first().innerText(),/^2[.]2 /);
-    assert.equal(await page.locator('aside .map-module[open] .map-number').count(),10);
+    assert.equal(await page.locator('aside .map-module[open] .map-number').count(),11);
    }
    if (id==='s21') {
     await page.locator('article img[src$="/s21-ipv4-network.svg"]').evaluate(img=>{img.loading='eager';return img.decode()});

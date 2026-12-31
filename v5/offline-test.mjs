@@ -6,7 +6,7 @@ const t=await b.newPage({viewport:{width:390,height:844}}),errors=[]
 t.on('pageerror',e=>errors.push(e.message))
 t.setDefaultTimeout(5000)
 try{
-await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.51-preview.html')
+await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.52-preview.html')
 const frame=t.frameLocator('iframe')
 await frame.locator('#intro').waitFor()
 await frame.locator('header .burger').click()
@@ -19,7 +19,8 @@ await frame.locator('aside details').filter({hasText:'Networking'}).locator('sum
 await frame.locator('aside a[href$="/en/s27/"]').click()
 await frame.locator('#s27').waitFor()
 await frame.locator('#api-lab > summary').click()
-assert((await frame.locator('pre').innerText()).includes("curl -i 'https://dataverse.harvard.edu/api/search?q=data&per_page=1'"))
+assert.deepEqual(JSON.parse(await frame.locator('#s27 code.language-json').textContent()),{subject:'Maths',room:12,time:'09:00'})
+assert((await frame.locator('#api-lab .terminal-bar + pre').innerText()).includes("curl -i 'https://dataverse.harvard.edu/api/search?q=data&per_page=1'"))
 await frame.locator('header .burger').click()
 await frame.locator('aside details').filter({hasText:'Security operations'}).locator('summary').click()
 await frame.locator('aside a[href$="/en/s81/"]').click()

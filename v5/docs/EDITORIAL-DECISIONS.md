@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.52 • Định tuyến và quyền kết nối
+
+- Hai ngôn ngữ. Tách 2.9 khỏi 2.10 vì chọn đường và áp dụng quy tắc cần bằng chứng khác nhau. Giữ một sơ đồ mạng trường, chuyển ví dụ cơ sở dữ liệu ở 2.5 sang 2.10. Duy trì đường dẫn ngăn xếp mạng ở s29 và số mới 2.11.
+- 2.4 đưa đọc chứng chỉ vào Điều tra, giữ hình và dẫn sang Module 4. 2.8 giữ API cùng JSON để học sinh đọc ngay kết quả lịch thi trước mẫu Harvard Dataverse.
+- Kiểm tra số bài, liên kết tới mục đóng, hiển thị bảng trên điện thoại, JSON và Terminal riêng biệt, lab web và offline.
+
 ## 2026-12-31 • V5.0.51 • Địa chỉ trong mạng nhà và trên Internet
 
 Tách bài mở đầu Module 2 thành hai mục tiêu để người mới có thể kiểm chứng từng phần. Bài 2.1 dùng máy in để phân biệt IP nguồn và đích. Bài 2.2 theo dõi hai thiết bị qua NAT. Chia lại các thực hành macOS của V5.0.48, giữ cách đọc Terminal ở V5.0.49 và lưu ý riêng tư ở V5.0.50. Đưa hình IPv4 lên đầu và thêm hình so sánh mạng theo mặt nạ.

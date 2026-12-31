@@ -1,6 +1,6 @@
 # Security Notebook · Hồ sơ tình huống học tập
 
-Mốc V5.0.51. Tài liệu cho người viết và agent. Hồ sơ khởi tạo ở V5.0.35, cập nhật theo bài song ngữ và lịch sử biên tập, không phải bài đọc mới cho học sinh. `../src/catalog.ts` xác định số bài hiện hành. Kiểm tra bài tiếng Việt và tiếng Anh trước khi sửa một chi tiết, nhất là khi tên hoặc số được sử dụng lại. Khi có thay đổi có chủ đích, cập nhật hồ sơ và quyết định liên quan cùng source.
+Mốc V5.0.52. Tài liệu cho người viết và agent. Hồ sơ khởi tạo ở V5.0.35, cập nhật theo bài song ngữ và lịch sử biên tập, không phải bài đọc mới cho học sinh. `../src/catalog.ts` xác định số bài hiện hành. Kiểm tra bài tiếng Việt và tiếng Anh trước khi sửa một chi tiết, nhất là khi tên hoặc số được sử dụng lại. Khi có thay đổi có chủ đích, cập nhật hồ sơ và quyết định liên quan cùng source.
 
 ## Mô hình xuyên suốt
 
@@ -31,24 +31,27 @@ Mốc V5.0.51. Tài liệu cho người viết và agent. Hồ sơ khởi tạo 
 | 1.5–1.6 | Chia sẻ trang hình mèo rồi đổi quyền của bạn sang chỉ đọc. Yêu cầu từ tab cũ giúp phân biệt ranh giới tin cậy, xác thực, phân quyền, kiểm tra hợp lệ. |
 | Kỹ sư | Ngân hàng là ví dụ đối chứng. Dùng đúng giao dịch, hạn mức và kết quả đã có trong từng bài, không đưa dữ liệu ngân hàng sang truyện trường học. |
 
-## Module 2 · Địa chỉ và website trường (2.1–2.10)
+## Module 2 · Địa chỉ và website trường (2.1–2.11)
 
 | Bài hiện hành | Dữ kiện |
 | --- | --- |
 | 2.1 IP nội bộ | Andy in thời khóa biểu từ laptop `192.168.1.10` tới máy in `192.168.1.12`. Điện thoại `192.168.1.11`, router `192.168.1.1`. Với mặt nạ `255.255.255.0`, so sánh với `192.168.2.10`. Ở trường laptop có thể nhận `10.0.0.24`. Ping tới router chỉ kiểm tra đường nội bộ. |
 | 2.2 Ra Internet | Andy tải thời khóa biểu, mẹ đọc thông báo trên điện thoại. Router giữ thông tin từng kết nối qua NAT. Gateway `192.168.1.1`, IP công cộng nhà `203.0.113.25`, IP trường `192.0.2.10`. Hai địa chỉ sau chỉ để minh họa. So sánh tuyến mặc định và IP mà ipify thấy. |
 | 2.3 DNS | `school.example` đổi từ `192.0.2.10` thành `192.0.2.20` trong bài giấy. Quan sát `harvard.edu` bằng nslookup, kết quả mẫu có thể khác hiện tại. |
-| 2.4 HTTPS | Trình duyệt xác minh tên miền và bằng chứng mới của máy chủ. Chữ ký CA trên chứng chỉ khác chữ ký máy chủ cho lần bắt tay. Khi minh họa dùng lại chữ ký, giữ chứng chỉ/chữ ký A, thay transcript. TLS chi tiết ở Module 4. |
-| 2.5 Cổng và dịch vụ | Website công khai HTTPS cổng 443; 8443 là ví dụ dịch vụ khác của trường. Cô Mai và Andy dùng website, ứng dụng điểm được kết nối CSDL ở 5432; laptop trong trường bị chặn kết nối trực tiếp đến CSDL. Phân biệt LISTEN, mạng cho phép, xác thực và quyền. Lab cục bộ dùng localhost. |
+| 2.4 HTTPS | Trình duyệt xác minh tên miền và bằng chứng mới của máy chủ. Chữ ký CA trên chứng chỉ khác chữ ký máy chủ cho lần bắt tay. Khi minh họa dùng lại chữ ký, giữ chứng chỉ/chữ ký A, thay transcript. Đọc chứng chỉ trong Điều tra. TLS chi tiết ở Module 4. |
+| 2.5 Cổng và dịch vụ | Website công khai HTTPS cổng 443; 8443 là ví dụ dịch vụ khác của trường. Andy mở được trang đăng nhập, ứng dụng vẫn kiểm tra quyền xem điểm. Dẫn đến bài 2.10 cho tình huống cô Mai. Phân biệt LISTEN, mạng cho phép, xác thực và quyền. Lab cục bộ dùng localhost. |
 | 2.6 TCP/UDP | Andy tải thời khóa biểu, bộ đếm người xem giả định dùng UDP để minh họa. Bản tin đến 1, 3, 2 với giá trị 24, 21, 27. Giữ 21 vì bản 3 mới hơn. Phân biệt số thứ tự bản tin do ứng dụng đặt với vị trí byte TCP. Đến muộn và mất là hai trường hợp riêng; không vẽ truyền lại cho tình huống chỉ đến muộn. |
 | 2.7 HTTP | Logo bị mất trong khi thông tin môn, giờ, phòng còn đủ. Mỗi tài nguyên có yêu cầu/phản hồi riêng. |
-| 2.8 API/JSON | Calendar App cần dữ liệu thời khóa biểu thay vì tải cả giao diện. Harvard Dataverse là quan sát dịch vụ thật khi được dùng để minh họa. |
-| 2.9 Định tuyến | Andy ở nhà và máy chủ trường ở mạng khác; router chọn next hop. Tái dùng ranh giới mạng ở 2.5 khi hỏi quyền kết nối trực tiếp. Traceroute thật là kết quả mẫu, không suy ra tuyến cố định. |
-| 2.10 Ngăn xếp | Ghép các lớp trong hành trình lấy lịch; quan sát Harvard từ Hà Nội là trường hợp công khai riêng. |
+| 2.8 API/JSON | Ứng dụng lịch đọc mẫu JSON của trường với subject Maths, room 12, time 09:00. Harvard Dataverse là quan sát dịch vụ thật khi được dùng để minh họa. |
+| 2.9 Định tuyến | Andy ở nhà và máy chủ trường ở mạng khác; router chọn next hop. Router A ưu tiên B (10) và có thể chuyển qua C (20) khi tuyến qua B hỏng. Traceroute thật là kết quả mẫu, không suy ra tuyến cố định. |
+| 2.10 Tường lửa | Andy xem điểm của mình, cô Mai sửa điểm Toán của học sinh mình phụ trách. Cả hai dùng website qua HTTPS 443. Chỉ máy chủ ứng dụng điểm tới CSDL qua TCP 5432. Chặn laptop kết nối trực tiếp. Khi khôi phục chỉ mở lại đường từ ứng dụng. Ví dụ ngân hàng là tình huống vận dụng riêng. |
+| 2.11 Ngăn xếp | Ghép các lớp trong hành trình lấy lịch; quan sát Harvard từ Hà Nội là trường hợp công khai riêng. |
 
-V5.0.51 giữ URL s21 cho mạng nội bộ, thêm s21b cho 2.2. Các URL s22–s29 vẫn trỏ đến cùng chủ đề, nay mang số 2.3–2.10.
+V5.0.52 thêm s28b cho bài 2.10. Ngăn xếp mạng 2.11 giữ s29. Sơ đồ mạng trường đặt tại s28b/#school-records.
 
-Lưu ý chỉ mục lịch sử: trước V5.0.31, nội dung DNS/IP chung ở 2.1; 2.2–2.8 cũ chuyển thành 2.3–2.9. Không đổi tên file art chỉ vì số cũ còn trong tên. Giữ sơ đồ s24-late.svg/s24-loss.svg của bài TCP/UDP hiện tại 2.5. Tra cứu ID theo catalog thay vì theo tiêu đề lịch sử.
+V5.0.51 giữ URL s21 cho mạng nội bộ, thêm s21b cho 2.2. Các URL s22–s29 vẫn trỏ đến cùng chủ đề, khi đó mang số 2.3–2.10.
+
+Lưu ý chỉ mục lịch sử: trước V5.0.31, nội dung DNS/IP chung ở 2.1; 2.2–2.8 cũ chuyển thành 2.3–2.9. Không đổi tên file art chỉ vì số cũ còn trong tên. Giữ sơ đồ s24-late.svg/s24-loss.svg của bài TCP/UDP hiện tại 2.6. Tra cứu ID theo catalog thay vì theo tiêu đề lịch sử.
 
 ## Module 3 · Máy tính chung (3.1–3.5)
 
@@ -102,7 +105,7 @@ Cuối 6.4 lúc 8:55, Andy chưa nhận câu trả lời. Sang 7.1 máy chủ B 
 
 Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ tự thao tác và nút reset cả bản web và offline. Chỉ kết luận điều bằng chứng hỗ trợ; phân biệt nghi ngờ, điều đã xác minh và điều cần điều tra thêm.
 
-## Mốc thực hành V5.0.51
+## Mốc thực hành V5.0.52
 
 - Trang Cách học mỗi bài hướng dẫn mở Terminal trên macOS. 2.1 phân biệt địa chỉ máy, router và phép thử ping. 2.2 kiểm tra gateway và IP công cộng, 2.3 tra DNS, 2.4 xem chứng chỉ. Ví dụ thật dùng Harvard tách khỏi trường giả định. 2.7 thử HEAD với GitHub Pages, 2.8 dùng GET với Harvard Dataverse và hiển thị tiêu đề bằng `-i`, 2.9 quan sát tuyến tới Harvard. Giá trị mạng là mẫu.
 - 3.3, 3.4 và 4.4 chỉ tạo tệp thực hành trong thư mục mới. 4.5 đối chiếu lời chào, chứng chỉ và thời điểm bắt tay hoàn tất. Giữ tên Andy khi mô tả máy khách trong sơ đồ.

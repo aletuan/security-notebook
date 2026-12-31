@@ -17,7 +17,8 @@ export const modules = [
  ['Two ways to deliver data (TCP and UDP)','Hai cách chuyển dữ liệu (TCP và UDP)'],
  ['HTTP requests and responses','Yêu cầu và phản hồi HTTP'],
  ['APIs and JSON','API và JSON'],
- ['Routing, firewalls and network boundaries','Định tuyến, tường lửa và ranh giới mạng'],
+ ['Routing','Định tuyến'],
+ ['Firewalls and network boundaries','Tường lửa và ranh giới mạng'],
  ['The network stack','Ngăn xếp mạng']]},
  {n:3,en:"Operating system security",vi:"An ninh hệ điều hành",lessons:[["Users and groups", "Người dùng và nhóm"], ["Processes and Memory Isolation", "Tiến trình và cô lập bộ nhớ"], ["File Permissions", "Quyền truy cập tệp"], ["How Scripts Run", "Script chạy như thế nào?"], ["Least Privilege and Patching", "Đặc quyền tối thiểu và vá lỗi"]]},
  {n:4,en:"Cryptography",vi:"Mật mã học",lessons:[["Encryption and shared keys", "Mã hóa và khóa bí mật dùng chung"], ["Public and private keys", "Khóa công khai và khóa riêng"], ["Hashes and data integrity", "Hàm băm và tính toàn vẹn dữ liệu"], ["Digital signatures and certificate trust", "Chữ ký số và độ tin cậy của chứng chỉ"], ["TLS handshake and key management", "Bắt tay TLS và quản lý khóa"]]},
@@ -31,8 +32,8 @@ export const modules = [
  ['Containment and recovery','Khoanh vùng và khôi phục'],
  ['Incident reviews and risk reduction','Rút kinh nghiệm và giảm rủi ro']]}
 ];
-// Keep existing bookmarks for DNS through the network stack across the 2.1 split.
-const networkRoutes = ['s21','s21b','s22','s23','s24','s25','s26','s27','s28','s29'];
+// Keep existing bookmarks for DNS through the network stack across both lesson splits.
+const networkRoutes = ['s21','s21b','s22','s23','s24','s25','s26','s27','s28','s28b','s29'];
 export const pages = [
  {id:'intro',en:'Introduction',vi:'Giới thiệu',module:0},
  {id:'guide',en:'How to use this notebook',vi:'Cách sử dụng notebook',module:0},

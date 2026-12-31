@@ -39,11 +39,21 @@ try {
  }
  // The title stays attached to the command area even when long lines scroll.
  for (const lang of ['vi','en']) {
-  for (const [id,count] of [['s21',3],['s21b',2],['s22',1],['s24',1],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
+  for (const [id,count] of [['s21',3],['s21b',2],['s22',1],['s24',3],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
    await page.goto(host+base+'/'+lang+'/'+id+'/');
    await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
    const bars=page.locator('article .terminal-bar');
    assert.equal(await bars.count(),count,lang+' '+id);
+   if (id==='s24') {
+    const local=page.locator('article #mac-ports pre');
+    assert.match(await local.innerText(),/^lsof -nP -iTCP -sTCP:LISTEN/);
+    const router=page.locator('article #router-ports pre');
+    assert.equal(await router.count(),2);
+    assert.match(await router.nth(0).innerText(),/^netstat -rn -f inet .*default.*\ndefault\s+192[.]168[.]68[.]1/);
+    const report=await router.nth(1).innerText();
+    assert.match(report,/80[/]tcp\s+open\s+http\s+syn-ack/);
+    assert.match(report,/443[/]tcp\s+open\s+https\s+syn-ack/);
+   }
    if (id==='s22') {
     const lookup=page.locator('article #lookup');
     assert.equal(await lookup.locator('details').count(),0);

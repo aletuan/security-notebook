@@ -19,10 +19,16 @@ for(const lang of ['vi','en'])for(const id of ids){
   const labels=await t.locator('article > section').evaluate(section=>{
    const root=section.querySelector(':scope > .migrated') ?? section
    const sections=[...root.querySelectorAll(':scope > details')]
+   if(sections.some(d=>d.open))throw Error("A lesson section opened before the learner chose it")
    for(const d of sections) d.open=false
    const opening=root.querySelector(':scope > .prompt')
    if(!opening || !sections.length || !(opening.compareDocumentPosition(sections[0]) & Node.DOCUMENT_POSITION_FOLLOWING))
     throw Error('Missing opening prompt before the lesson sections')
+   const visual=opening.previousElementSibling
+   const image=visual?.matches('img')?visual:visual?.querySelector('img')
+   if(!image?.alt.trim() || opening.nextElementSibling!==sections[0] ||
+      (opening.textContent.match(/\?/g)||[]).length!==1)
+    throw Error('Expected a visual clue with alt text followed by one scenario question')
    for(let node=sections[0];node;node=node.nextSibling){
     if(node.nodeType===Node.TEXT_NODE && !node.textContent.trim())continue
     if(node.nodeType===Node.COMMENT_NODE || sections.includes(node))continue

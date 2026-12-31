@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const root=process.env.NOTEBOOK_URL||'http://127.0.0.1:8085';
-const preview=pathToFileURL('Security-Notebook-V5.0.44-preview.html').href;
+const preview=pathToFileURL('Security-Notebook-V5.0.45-preview.html').href;
 const expected={
  vi:{title:'Hệ thống cần kiểm tra những gì?',headings:['Khám phá ý chính','Điều tra','Kỹ sư'],concepts:['Xác thực (Authentication)','Phân quyền (Authorization)','Kiểm tra tính hợp lệ của dữ liệu (Data Validation)'],reject:'Từ chối.',accept:'Chấp nhận.',transition:'Làm thế nào yêu cầu tìm đến đúng máy chủ và được bảo vệ trên đường đi?',fail:'Nếu một điều kiện không đạt'},
  en:{title:'What should the system check?',headings:['Discover the main idea','Investigate','Engineer'],concepts:['Authentication','Authorization','Data validation'],reject:'Reject.',accept:'Accept.',transition:'How does the request reach the right server and stay protected along the way?',fail:'If a check fails'}
@@ -34,8 +34,12 @@ async function check(lang,w,offline){
  assert(responses.slice(0,4).every(s=>s.includes(exp.reject)));
  assert(responses[4].includes(exp.accept));
  const engineer=sections.nth(2);
- assert.equal(await engineer.locator(':scope > div').count(),7);
- assert.equal(await engineer.locator(':scope > p').filter({hasText:lang==='vi'?'MÁY CHỦ NGÂN HÀNG':'BANK SERVER'}).evaluate(e=>getComputedStyle(e).borderTopStyle),'dashed');
+ const diagram=engineer.locator(':scope > figure > img');
+ await diagram.evaluate(img=>img.decode());
+ assert.equal(await diagram.evaluate(img=>img.naturalWidth),560);
+ assert((await diagram.getAttribute('alt')).includes('200'));
+ assert.equal(await engineer.locator(':scope > figure > figcaption').count(),1);
+ assert.equal(await engineer.locator(':scope > ol > li').count(),4);
  assert((await engineer.innerText()).includes(exp.fail));
  assert((await engineer.innerText()).includes('R42'));
  assert.equal(await engineer.locator('pre code').textContent(),'10:15 · Transfer\nResult: DENIED\nReason: DAILY_LIMIT\nRequest ID: R42');

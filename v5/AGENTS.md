@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.44 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.45 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -35,7 +35,7 @@ Từ V5.0.44, dùng nhãn Tình huống (Scenario) cho phần mở đầu luôn 
 - Đặt tình huống, minh họa mở bài và câu hỏi dẫn trước ba mục. Chỉ câu nối sang bài sau và điều hướng được đứng sau. Khi đóng cả ba mục, không còn đoạn giảng, hình giải thích, lab hoặc lời giải xen giữa hay ở cuối.
 - Đặt hoạt động, Terminal và đối chiếu kết quả trong Điều tra khi phục vụ thực hành. Giữ các mục con trong phần liên quan. Đặt biểu đồ tương tác cùng điều khiển. Không thay đổi ID, dữ liệu và trạng thái khi đóng mở. Kiểm tra cả hai ngôn ngữ trên web và bản offline bằng `node migration-test.mjs` và `node test-81.mjs`. Kiểm tra liên kết đến nội dung trong mục đóng, kể cả từ bài 2.8 tới sơ đồ 2.4 trên bản offline. Xem quyết định V5.0.43 trong [nhật ký](docs/EDITORIAL-DECISIONS.md).
 
-1. Tình huống / Scenario: tình huống ngắn và câu hỏi mở bài.
+1. Tình huống / Scenario. Từ V5.0.45, sau tên bài, kể một tình huống ngắn với một nhiệm vụ, đưa hình cho người học quan sát, rồi kết thúc bằng đúng một câu hỏi suy luận trong khung vàng. Khung này nằm ngay trước mục mở rộng đầu tiên. Thu gọn ba mục khi mở bài bình thường. Vẫn mở mục đích khi theo liên kết sâu. Thường dùng 1–3 đoạn, khoảng 40–90 từ nếu đủ để hiểu, không kéo dài cho đủ số từ. Chỉ thêm tiêu đề phụ nếu có ý mới. Chuyển định nghĩa, câu hỏi phụ và kết quả sang mục mở rộng phù hợp.
 2. Khám phá ý chính / Discover the main idea: giải thích bằng ngôn ngữ quen thuộc, gọi tên khái niệm và dùng hình nếu giúp hiểu.
 3. Điều tra / Investigate: dự đoán hoặc quyết định rồi quan sát một hoạt động, ví dụ trên giấy, lab hay kết quả mẫu.
 4. Kiểm tra suy luận / Check your reasoning: trả lời đúng câu hỏi, lý giải từ dữ liệu đã cung cấp và chỉ ra giới hạn.
@@ -108,6 +108,7 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 ## 9. Diagram, caption, code và Terminal
 
 - Diagram ưu tiên vẽ tay đơn giản, nền ivory, nét teal đậm, mint và vàng nhạt, Caveat, biểu tượng nhất quán và nhãn ngắn. Sơ đồ kỹ thuật cần chính xác, giải thích một quan hệ hoặc cơ chế hữu ích, đặt cạnh đoạn liên quan. Dùng màu cùng ký hiệu/nhãn, không dựa vào riêng màu. Khóa công khai mint, khóa riêng vàng, chữ ký xanh lam theo hình TLS.
+- Mỗi bài có một hình mở đầu trước câu hỏi. Thể hiện dữ kiện quan sát được, không lộ đáp án qua hình, nhãn hoặc alt. Đưa sơ đồ giải thích vào mục mở rộng, đặt lời giải thích và liên kết bên dưới hình. Tránh gắn số bài vào ảnh để có thể sắp xếp lại bài. Cùng hình cho hai bản khi phù hợp, alt và chú thích theo ngôn ngữ. Xem lại ở 320 và 390 px. Chạy migration-test.mjs để kiểm tra thứ tự hình và câu hỏi.
 - Giữ asset chia sẻ khi phù hợp, alt theo ngôn ngữ và caption riêng. Chú thích giải thích cách đọc hoặc giới hạn, thường 1–2 câu; hình tự giải thích đủ có thể đứng riêng. Dùng figcaption ở cuối figure, căn trái, nghiêng, 14px, 400, line-height 1.5, #536B65, khoảng cách 8px và lề dưới figure 20px. Không lặp nhãn “Cửa sổ Terminal mẫu” hay dấu giữa.
 - Trong ví dụ Terminal, bắt đầu bằng chính lệnh cần nhập. Bỏ dấu nhắc `% ` đầu dòng và lời dặn bỏ qua dấu nhắc. Giữ ký tự thuộc cú pháp, định dạng, URL và kết quả, chẳng hạn `printf '%s\n'`, `date +%s` và `%20`. Không thay hàng loạt mọi dấu phần trăm.
 - Mọi cửa sổ Terminal mẫu dùng `<div class="terminal-bar">Terminal</div>` ngay trước `pre`. Ba chấm trang trí do CSS chung trong `src/base.css` tạo, không tương tác, không nằm trong nội dung sao chép. Chỉ đánh số bước trong tiêu đề. Không thêm thanh này cho khối mã nguồn độc lập.

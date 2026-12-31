@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const root=process.env.NOTEBOOK_URL||'http://127.0.0.1:8085';
-const preview=pathToFileURL('Security-Notebook-V5.0.44-preview.html').href;
+const preview=pathToFileURL('Security-Notebook-V5.0.45-preview.html').href;
 const expected={
  vi:{headings:['Khám phá ý chính','Điều tra','Kỹ sư'],concept:'Ranh giới tin cậy (Trust Boundary)',transition:'Máy chủ cần kiểm tra những gì'},
  en:{headings:['Discover the main idea','Investigate','Engineer'],concept:'trust boundary',transition:'What must the server check'}
@@ -29,10 +29,12 @@ async function check(lang,w,offline){
  assert((await sections.first().innerText()).includes(expected[lang].concept));
  assert((await main.innerText()).includes(expected[lang].transition));
  const engineer=sections.nth(2);
- assert.equal(await engineer.locator(':scope > div').count(),3);
- assert.equal(await engineer.locator(':scope > p').filter({hasText:lang==='vi'?'RANH GIỚI TIN CẬY':'TRUST BOUNDARY'}).evaluate(e=>getComputedStyle(e).borderTopStyle),'dashed');
- assert.equal(await engineer.locator(':scope > div').nth(1).evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 240, 215)');
- assert.equal(await engineer.locator(':scope > div').nth(2).evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(230, 239, 255)');
+ const diagram=engineer.locator(':scope > figure > img');
+ await diagram.evaluate(img=>img.decode());
+ assert.equal(await diagram.evaluate(img=>img.naturalWidth),560);
+ assert((await diagram.getAttribute('alt')).includes((lang==='vi'?'1.000':'1,000')));
+ assert.equal(await engineer.locator(':scope > figure > figcaption').count(),1);
+ assert.equal(await engineer.locator(':scope > p > b').count(),3);
  assert.equal(await engineer.locator('a').count(),1);
  assert(/bank|ngân hàng/i.test(await engineer.innerText())); assert(!/mascot|linh vật/i.test(await main.innerText()));
  assert(await main.evaluate(e=>e.ownerDocument.documentElement.scrollWidth<=e.ownerDocument.defaultView.innerWidth),'horizontal overflow');

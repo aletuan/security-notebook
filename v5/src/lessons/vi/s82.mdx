@@ -3,9 +3,10 @@ import Figure from '../../components/Figure.astro'
 <small>8.2   /   TÌNH HUỐNG</small>
 <h2>Nhật ký kiểm toán và truy vết</h2>
 <h3>Manh mối mới</h3>
-<p>Mei tìm thấy một lần ghi thành công lúc 01:47, trước cảnh báo Gallery 13 phút. Exam App đã lưu điểm Toán của Andy từ 78 thành 87 dưới tài khoản giáo viên T17. Bản ghi có cho biết ai đã dùng tài khoản đó không?</p>
+<p>Mei tìm thấy một lần sửa điểm lúc 01:47, trước cảnh báo Gallery 13 phút. Exam App đã lưu điểm Toán của Andy từ 78 thành 87 dưới tài khoản giáo viên T17.</p>
+<p>Mei biết tài khoản nào gửi yêu cầu. Cô chưa biết ai đã sử dụng tài khoản đó.</p>
 <Figure name="s82-0-pad509" alt="Lúc 01:47, điểm đổi từ 78 thành 87 dưới tài khoản T17. Chưa rõ ai đã dùng tài khoản." width="380" height="173" />
-<div class="prompt"><strong>Đội kỹ thuật có thể lần theo yêu cầu từ trình duyệt đến cơ sở dữ liệu thế nào? Chi tiết nào vẫn còn thiếu?</strong></div>
+<div class="prompt"><strong>Mei có thể lần theo yêu cầu sửa điểm từ trình duyệt đến cơ sở dữ liệu bằng cách nào?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary><p>Nhật ký kiểm toán và dấu vết của yêu cầu cho ta biết gì về cùng một thay đổi?</p><p><strong>Nhật ký kiểm toán (audit log)</strong> ghi lại những hành động quan trọng để kiểm tra về sau. Ở đây ta biết tài khoản nào sửa hồ sơ nào, lúc nào và thao tác có thành công không.</p>
 <p><strong>Dấu vết (trace)</strong> nối các công việc phục vụ một yêu cầu. Trình duyệt gửi yêu cầu đến <strong>cổng API (API gateway)</strong>, nơi chuyển yêu cầu vào Exam App. Ứng dụng kiểm tra quyền rồi yêu cầu cơ sở dữ liệu lưu điểm.</p>

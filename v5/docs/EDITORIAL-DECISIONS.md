@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.45 • Tình huống và sơ đồ
+
+- Đặt một hình quan sát trước câu hỏi ở 43 bài. Chuyển các hình có kết quả vào phần giải thích để học sinh có thể dự đoán. Hình có thể dùng chung, nhưng mô tả phải theo ngôn ngữ.
+- Bài 1.5 và 1.6 bắt đầu bằng nhật ký, sau đó áp dụng vào hạn mức ngân hàng trong Kỹ sư. Giữ hạn mức tách biệt với số dư. Bài 2.9 tiếp tục với Andy rồi chuyển sang ví dụ Harvard bên cạnh sơ đồ đã bỏ số bài cũ.
+- Bài 7.1 đưa khái niệm hạ tầng vào phần giải thích. Bài 8.4 dành câu hỏi khôi phục cho Điều tra để tập trung vào khoanh vùng trước.
+
 ## 2026-12-31 • V5.0.44 • Phân biệt tình huống và lời giải thích
 
 Dùng Tình huống (Scenario) cho câu chuyện và câu hỏi luôn hiển thị. Hai nhãn cũ cùng bắt đầu bằng “Khám phá”, khiến người đọc khó phân biệt lúc dự đoán với lúc mở lời giải thích. Đồng bộ ba mục Khám phá ý chính, Điều tra và Kỹ sư (Discover the main idea, Investigate, Engineer) giữa trang hướng dẫn và 43 bài ở mỗi ngôn ngữ.

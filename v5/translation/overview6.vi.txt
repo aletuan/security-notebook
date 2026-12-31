@@ -1,7 +1,7 @@
 0|MODULE 6 / TỔNG QUAN
 1|An ninh ứng dụng
 2|Trường có nên chấp nhận Phòng 999 không?
-3|Trường có 30 phòng. Một giáo viên được phép chuyển phòng thi, nhưng yêu cầu của cô ghi Phòng 999. Điều gì phải xảy ra trước khi lịch thi thay đổi?
-4|Yêu cầu — Chuyển phòng thi. Kiểm tra — Phòng có tồn tại không? Kết quả — Không thay đổi.
+3|Kỳ thi Toán lúc 9 giờ của Andy đang được xếp ở Phòng 8. Cô giáo phụ trách có quyền đổi phòng, nhưng máy chủ nhận yêu cầu chuyển sang Phòng 999. Trường chỉ có 30 phòng. Trước khi lưu lịch mới, máy chủ cần kiểm tra gì?
+4|Trường kiểm tra phòng được yêu cầu. Phòng đó không tồn tại nên lịch thi giữ nguyên.
 5|An ninh ứng dụng là xây dựng các phép kiểm tra trong phần mềm để bảo vệ con người và dữ liệu. Máy chủ phải kiểm tra từng yêu cầu, ngay cả khi giáo viên đã đăng nhập.
-6|Chúng ta sẽ kiểm tra số phòng và quyền truy cập, hiển thị thông báo an toàn, rồi dùng nhật ký và kiểm thử để xác minh các quy tắc.
+6|Bạn sẽ theo dõi cách máy chủ kiểm tra phòng thi có hợp lệ hay không và giáo viên có quyền đổi phòng cho kỳ thi đó hay không. Bạn cũng sẽ tìm hiểu cách hiển thị thông báo an toàn và đối chiếu phản hồi với dữ liệu đã lưu và nhật ký khi kiểm thử.

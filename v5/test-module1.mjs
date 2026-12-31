@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {mkdirSync} from 'node:fs';
 const browser=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const url=process.env.NOTEBOOK_URL||'http://127.0.0.1:8086';
-const offlineFile=pathToFileURL('Security-Notebook-V5.0.45-preview.html').href;
+const offlineFile=pathToFileURL('Security-Notebook-V5.0.46-preview.html').href;
 const screenshotDir=process.env.UI_QA_SCREENSHOTS;
 if(screenshotDir)mkdirSync(screenshotDir,{recursive:true});
 const questions={
@@ -33,14 +33,12 @@ async function test(offline,lang,width){
   const maxWidth=await lesson.evaluate(e=>({scroll:e.ownerDocument.documentElement.scrollWidth,view:e.ownerDocument.defaultView.innerWidth}));
   assert(maxWidth.scroll<=maxWidth.view,lang+'/'+id+' page overflow');
   if(id==='overview1'){
-   const path=lesson.locator('.module1-learning-path');
-   assert.deepEqual(await path.locator('.path-question').allTextContents(),questions[lang]);
-   assert.deepEqual(await path.locator('.path-topic').allTextContents(),topics[lang]);
-   const valid=await path.locator('a').evaluateAll(els=>els.every(e=>e.getBoundingClientRect().width>0&&e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().height>=40));
-   assert(valid,'path items wrap and meet target size');
-   if(!offline&&screenshotDir&&width!==320){await path.scrollIntoViewIfNeeded();await screen(p,lang+'-overview-'+width);}
-   await path.locator('a').nth(3).click();await wait('s14');
-   assert.equal(await root.locator('#s14 .lesson-question').innerText(),questions[lang][3]);
+   assert.equal(await lesson.locator('.module1-learning-path').count(),0);
+   assert.equal(await lesson.locator('img').count(),1);
+   assert.match(await lesson.innerText(),lang==='vi'?/nhật ký.*chuyển tiền/:/diary.*bank transfer/);
+   if(!offline&&width!==320)await screen(p,lang+'-overview-'+width);
+   await root.locator('.lesson-footer .lesson-forward').click();await wait('s11');
+   assert.equal(await root.locator('#s11 .lesson-question').innerText(),questions[lang][0]);
    await p.goto(route(id),{waitUntil:'domcontentloaded'});await wait(id);
   }else{
    const ix=Number(id.slice(-1))-1;
@@ -76,6 +74,6 @@ async function test(offline,lang,width){
  assert.equal(await root.locator('.lesson-question').innerText(),questions[other][3]);
  assert.deepEqual(errors,[]);
  await p.close();
- console.log('PASS',offline?'offline':'web',lang,width+'px','7 routes, ordered path, heading/subtitle, active menu, mobile controls, language switching');
+ console.log('PASS',offline?'offline':'web',lang,width+'px','7 routes, overview to first lesson, heading/subtitle, active menu, mobile controls, language switching');
 }
 try{for(const offline of [false,true])for(const lang of ['en','vi'])for(const width of [320,390,1280])await test(offline,lang,width);console.log('PASS',count,'page/viewport/mode combinations.')}finally{await browser.close()}

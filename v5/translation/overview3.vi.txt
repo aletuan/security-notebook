@@ -1,7 +1,7 @@
 0|MODULE 3 / TỔNG QUAN
 1|An ninh hệ điều hành
-2|Trò chơi có thể mở tệp đề thi của mình không?
-3|Andy chơi trò chơi trên máy tính xách tay dùng chung của trường. Tệp đề thi của Andy cũng nằm trên máy đó. Điều gì quyết định trò chơi có được đọc tệp ấy hay không?
-4|An ninh hệ điều hành
-5|Hệ điều hành quản lý chương trình, bộ nhớ và tệp. Nó kiểm tra những gì một chương trình được phép sử dụng. Trò chơi chạy với quyền của Andy có thể đọc được các tệp của Andy.
-6|Chúng ta sẽ bắt đầu với tài khoản người dùng và nhóm, sau đó tìm hiểu cách hệ điều hành tách biệt các chương trình và kiểm soát quyền truy cập tệp.
+2|Ai có thể sửa thông báo của trường?
+3|Andy đã lưu thời khóa biểu trên laptop dùng chung. Cô Mai cũng lưu thông báo thi vào tệp §0§. Andy được đọc thông báo nhưng chỉ cô Mai được sửa. Điều gì ngăn một chương trình của Andy sửa tệp?
+4|Hệ điều hành kiểm tra quyền khi trò chơi muốn đọc notice.txt.
+5|Hệ điều hành quản lý chương trình, bộ nhớ và tệp. Khi một chương trình, kể cả trò chơi, yêu cầu đọc thông báo, hệ điều hành kiểm tra quyền của tiến trình đang chạy.
+6|Qua tệp thông báo của cô Mai, bạn sẽ tìm hiểu cách hệ điều hành nhận biết người dùng, tách vùng nhớ của các chương trình và kiểm soát quyền truy cập tệp. Bạn cũng sẽ thử chạy một đoạn mã và tìm hiểu vì sao giới hạn quyền và vá lỗi giúp giảm thiệt hại.

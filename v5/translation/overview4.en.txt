@@ -1,7 +1,7 @@
 0|MODULE 4 / OVERVIEW
 1|Cryptography
-2|Who can read a message on the way?
-3|The school sends Andy a private result. The message crosses several networks. What would someone see if they copied it along the way?
-4|Cryptography
+2|Who can read the notice in transit?
+3|Ms Mai has saved the exam notice as §0§. The school sends Andy a copy over the network. Could someone who copies the data in transit read the exam time and room?
+4|The school encrypts the notice before sending it. Andy decrypts the copy.
 5|Cryptography uses maths to protect information. Encryption turns a message into scrambled data. The right key lets the receiver recover the message.
-6|We’ll explore keys, then see how to check whether a message changed and who signed it.
+6|You’ll follow the school and Andy as they establish a shared key to protect the notice. Then you’ll explore how to use hashes to detect changes, verify signatures and check certificates, and see how these steps fit together in a TLS connection.

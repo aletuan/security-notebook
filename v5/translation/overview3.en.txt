@@ -1,7 +1,7 @@
 0|MODULE 3 / OVERVIEW
 1|Operating system security
-2|Can a game open my exam file?
-3|Andy plays a game on a shared school laptop. His exam file is on the same laptop. What decides whether the game can read it?
-4|Operating system security
-5|The operating system manages programs, memory and files. It checks what a program may use. A game running with Andy’s permissions might be able to read his files.
-6|We’ll start with user accounts and groups, then see how the system separates programs and controls access to files.
+2|Who can edit the school notice?
+3|Andy has saved the timetable on a shared laptop. Ms Mai saves an exam notice as §0§. Andy can read it, but only Ms Mai can edit it. What stops a program running as Andy from changing the file?
+4|The system checks permissions when a game asks to read notice.txt.
+5|The operating system manages programs, memory and files. When a program, even a game, asks to read the notice, the system checks the permissions of the running process.
+6|With Ms Mai’s notice as your example, you’ll see how the operating system identifies users, keeps programs’ memory separate and controls file access. You’ll also run a script and explore how limiting permissions and patching flaws can reduce harm.

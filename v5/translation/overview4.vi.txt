@@ -1,7 +1,7 @@
 0|MODULE 4 / TỔNG QUAN
 1|Mật mã học
-2|Ai có thể đọc tin nhắn trên đường truyền?
-3|Trường gửi riêng kết quả cho Andy. Tin nhắn đi qua nhiều mạng. Nếu ai đó sao chép tin nhắn trên đường truyền, họ sẽ thấy gì?
-4|Mật mã học
+2|Ai đọc được thông báo trên đường truyền?
+3|Cô Mai đã lưu thông báo thi vào §0§. Trường gửi cho Andy một bản sao qua mạng. Nếu ai đó sao chép dữ liệu trên đường truyền, họ có đọc được giờ và phòng thi không?
+4|Trường mã hóa thông báo trước khi gửi. Andy giải mã bản nhận được.
 5|Mật mã học sử dụng toán học để bảo vệ thông tin. Mã hóa biến tin nhắn thành dữ liệu khó đọc. Người nhận có khóa phù hợp có thể khôi phục tin nhắn.
-6|Chúng ta sẽ khám phá các loại khóa, sau đó tìm hiểu cách kiểm tra tin nhắn có bị thay đổi không và ai đã ký nó.
+6|Bạn sẽ theo dõi cách trường và Andy thiết lập khóa chung để bảo vệ thông báo. Sau đó, bạn sẽ tìm hiểu cách dùng giá trị băm để phát hiện thay đổi, kiểm tra chữ ký và chứng chỉ, rồi xem các bước này phối hợp ra sao trong một kết nối TLS.

@@ -1,7 +1,7 @@
 0|MODULE 6 / OVERVIEW
 1|Application security
 2|Should the school accept Room 999?
-3|The school has 30 rooms. A teacher can move an exam, but her request says Room 999. What should happen before the timetable changes?
-4|Request — Move the exam. Check — Does it exist?. Result — No change
+3|Andy’s 9 am Maths exam is booked in Room 8. The assigned teacher may change rooms, but the server receives a request for Room 999. The school has only 30 rooms. What should the server check before saving a change?
+4|The school checks whether the requested room exists. It does not, so the booking stays unchanged.
 5|Application security means building checks into software to protect people and data. The server must check each request, even when a teacher has signed in.
-6|We’ll check room numbers and permissions, display notices safely, then use logs and tests to verify the rules.
+6|You’ll follow a room change as the server checks whether the room is valid and whether the teacher may change it for that exam. You’ll also learn how to display notices safely and compare the server’s response with saved data and logs during testing.

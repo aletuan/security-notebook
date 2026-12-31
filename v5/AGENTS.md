@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.45 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.46 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -29,6 +29,9 @@
 - Sau thực hành, chỉ hỏi điều học sinh có thể suy ra từ kết quả hoặc dữ kiện đã cho. Khi mở lời giải, trả lời ngay rồi giải thích. Tránh hỏi lại câu mở bài ngay dưới tiêu đề hoặc dùng câu hỏi gợi nhớ chỉ để dẫn liên kết. Kiểm tra liên kết đến nội dung trong mục đóng, kể cả từ bài 2.8 tới sơ đồ 2.4 trên bản offline. Xem quyết định V5.0.42 trong [nhật ký biên tập](docs/EDITORIAL-DECISIONS.md).
 
 ## 3. Cấu trúc bài và cách viết
+
+- Trang Tổng quan của cả tám module dùng cùng thứ tự ở hai ngôn ngữ. Sau tên module, mở bằng một câu hỏi và tình huống cụ thể, đặt hình minh họa, giải thích ngắn khái niệm nền tảng rồi kết bằng một đoạn định hướng gắn với tình huống. Cho người học biết họ sẽ làm gì và tìm hiểu điều gì. Giữ các điều kiện cần thiết để hiểu đúng ví dụ.
+- Dùng Mục lục để chọn bài và thẻ cuối trang để bắt đầu bài đầu tiên. Không lặp danh sách bài, số tham chiếu từng bài hay khối Lộ trình học riêng của V5.0.14. Khi sửa Tổng quan 3–7, đồng bộ các cặp tệp trong translation/ và kiểm tra bản dịch sau khi tạo lại. Xem quyết định V5.0.46 trong [nhật ký](docs/EDITORIAL-DECISIONS.md).
 
 Từ V5.0.44, dùng nhãn Tình huống (Scenario) cho phần mở đầu luôn hiển thị. Không gọi phần này là Khám phá để tránh trùng với mục giải thích. Giữ bốn nhãn trên trang hướng dẫn khớp với các bài ở cả hai ngôn ngữ. Mỗi bài học có đúng ba mục mở rộng cùng cấp theo thứ tự Khám phá ý chính, Điều tra, Kỹ sư (Discover the main idea, Investigate, Engineer). Quy tắc này thay thế hướng dẫn linh hoạt về số mục cùng cấp. Trang tổng quan, giới thiệu và hướng dẫn học có cấu trúc riêng.
 

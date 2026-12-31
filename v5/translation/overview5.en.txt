@@ -1,7 +1,7 @@
 0|MODULE 5 / OVERVIEW
 1|Identity and access
 2|Why can only the teacher edit this score?
-3|Andy and his Maths teacher both sign in and open his result. Andy can read it. His teacher can also correct it. How does the school decide?
-4|Identity — Who signed in?. Request — Can I edit it?. Decision — No editing
+3|Andy and his Maths teacher both sign in and see Andy’s score of 9/10. Each asks to correct it to 10/10. Why does the server accept only the request from Andy’s assigned teacher?
+4|Andy signs in and asks to edit his score. The school denies the change.
 5|Identity tells the app which account is in use. The app verifies who signed in, then checks what that account may do with a particular record.
-6|We’ll follow a sign-in, see how the app remembers Andy, then grant a calendar app limited access to his timetable.
+6|You’ll see how the app verifies an account, keeps a user signed in and checks who may edit each score. Then you’ll explore how Andy can let Calendar App read his timetable while keeping his password private.

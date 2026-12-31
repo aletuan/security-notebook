@@ -1,4 +1,6 @@
-# Security Notebook V5.0.45 — Modules 1–8
+# Security Notebook V5.0.46 — Modules 1–8
+
+V5.0.46 gives each bilingual module overview a short introduction to the learning journey. The course map lists lessons and the footer leads to the first lesson. This replaces the separate Module 1 learning path.
 
 V5.0.45 gives each of the 43 lessons a bilingual scenario with a visual clue and one opening question. Explanatory diagrams follow the question inside the lesson. Includes the bank diagrams in 1.5–1.6 and the corrected network stack graphic in 2.9.
 
@@ -78,7 +80,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.45-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.46-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

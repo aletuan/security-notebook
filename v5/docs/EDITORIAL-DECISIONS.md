@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.46 • Tổng quan tám module
+
+Đồng bộ 16 trang Việt và Anh. Giữ tình huống, hình và kiến thức nền, kết bằng một đoạn ngắn giúp người học hình dung việc sắp làm. Bỏ danh sách Lộ trình học riêng của Module 1 từ V5.0.14 và số bài trong đoạn dẫn của Module 5–6 vì Mục lục đã cung cấp thứ tự và liên kết. Cách này giảm cuộn trên điện thoại và tránh hai danh sách cạnh nhau trên máy tính.
+
+Khi kiểm tra, đối chiếu hình, đoạn dẫn, Mục lục và liên kết tới bài đầu tiên ở cả hai ngôn ngữ trên web và bản offline. Kiểm tra dữ liệu dịch của Tổng quan 3–7.
+
 ## 2026-12-31 • V5.0.45 • Tình huống và sơ đồ
 
 - Đặt một hình quan sát trước câu hỏi ở 43 bài. Chuyển các hình có kết quả vào phần giải thích để học sinh có thể dự đoán. Hình có thể dùng chung, nhưng mô tả phải theo ngôn ngữ.

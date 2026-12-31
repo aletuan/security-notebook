@@ -1,4 +1,6 @@
-# Security Notebook V5.0.48 — Modules 1–8
+# Security Notebook V5.0.49 — Modules 1–8
+
+V5.0.49 centralises macOS Terminal basics in the bilingual learning guide. The 22 practical lessons distinguish single commands, comparisons and ordered labs. Lessons 2.4 and 6.4 use the shared Terminal presentation.
 
 V5.0.48 splits the macOS investigation in lesson 2.1 into four tasks in both languages. The alternative interface lookup is in Engineer. The original diagrams and Terminal examples are preserved.
 
@@ -84,7 +86,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.48-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.49-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

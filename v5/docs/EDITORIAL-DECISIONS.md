@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.49 • Thực hành Terminal
+
+Chuẩn hóa 22 bài và trang hướng dẫn ở cả hai ngôn ngữ. Chuyển thao tác mở Terminal sang hướng dẫn chung để giảm lặp. Trong bài 2.2, giải thích hai dòng Address ngay dưới kết quả bằng các nhãn Server và Name. Gộp lệnh và đầu ra của bài 2.4, giữ khối lệnh Python dài của 6.4 có thể thu gọn và mẫu kết quả đọc riêng. Giữ thứ tự khi thao tác phụ thuộc nhau và giữ nhãn máy chủ, máy khách để tránh chạy nhầm cửa sổ.
+
+Đối chiếu văn bản lệnh, kết quả, hình và các điều kiện an toàn. Kiểm tra liên kết từ 2.1 tới hướng dẫn, số lần hiển thị lệnh trong 2.2, tô màu mã nguồn và thanh Terminal trên web và bản offline.
+
 ## 2026-12-31 • V5.0.48 • Bốn thao tác trên macOS trong bài 2.1
 
 Bỏ hướng dẫn iPhone để học sinh theo một môi trường xuyên suốt. Giữ điện thoại trong hình để so sánh hai thiết bị. Tách phần thực hành thành bốn mục tìm IP của Mac, đối chiếu router, thử ping và xem IP công cộng. Chuyển cách tìm IP theo tên giao diện sang Kỹ sư để người mới chưa cần biết en0. Tách vai trò default gateway khỏi khái niệm số cổng dịch vụ. Kiểm tra thứ tự, thao tác đóng mở, tám hình và năm Terminal ở mỗi ngôn ngữ.

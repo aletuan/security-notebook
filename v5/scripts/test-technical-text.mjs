@@ -23,7 +23,10 @@ for(const path of pages){
  const article=html.match(/<article>.*?<\/article>/s)[0];
  assert.doesNotMatch(article,/<pre\b(?:(?!<\/pre>)[\s\S])*?(?:class="tech-|<kbd>)/);
  if(path.includes('/s22/')){
-   for(const kind of ['domain','ip','protocol','command-line'])assert.ok(article.includes('tech-'+kind));
+   for(const kind of ['domain','ip','protocol'])assert.ok(article.includes('tech-'+kind));
+   assert.equal(article.split('nslookup harvard.edu').length,2,path);
+ }
+ if(path.includes('/guide/')){
    assert.ok(article.includes('<kbd>Command</kbd> + <kbd>Space</kbd>'));
  }
  if(process.argv[2]){

@@ -39,11 +39,16 @@ try {
  }
  // The title stays attached to the command area even when long lines scroll.
  for (const lang of ['vi','en']) {
-  for (const [id,count] of [['s21',5],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
+  for (const [id,count] of [['s21',5],['s22',1],['s24',1],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
    await page.goto(host+base+'/'+lang+'/'+id+'/');
    await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
    const bars=page.locator('article .terminal-bar');
    assert.equal(await bars.count(),count,lang+' '+id);
+   if (id==='s22') {
+    const lookup=page.locator('article #lookup');
+    assert.equal(await lookup.locator('details').count(),0);
+    assert.equal((await lookup.innerText()).split('nslookup harvard.edu').length,2);
+   }
    if (id==='s21') {
     const sections=page.locator('article > section > .migrated > details');
     const tasks=sections.nth(1).locator(':scope > details');

@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.50 • Thực hành an toàn và bằng chứng
+
+Bổ sung cho V5.0.49. Giữ hình và giao diện. Dịch mô tả ảnh ở 1.1 và 2.5–2.8, làm rõ cách đọc HTTP và dữ kiện gửi ra ngoài. Dẫn dắt 4.5, 5.3 và 7.3 theo điều cần quan sát. Dùng tab riêng để lỗi thiết lập không dẫn tới ghi nhầm tệp. Máy chủ 5.2, 5.3, 6.1 và 6.2 chỉ báo sẵn sàng sau khi mở cổng thành công, tránh nhầm phiên bản máy chủ.
+
+Kiểm tra hai ngôn ngữ bằng build, test editorial, technical text và syntax. Thử lỗi thư mục, cổng bận, đối chiếu mã HTTP và trạng thái dữ liệu từ đầu mỗi lab. Lần rà soát trên Linux dùng zsh và localhost. Docker 7.3 chỉ kiểm tra tĩnh, chưa chạy trên macOS.
+
 ## 2026-12-31 • V5.0.49 • Thực hành Terminal
 
 Chuẩn hóa 22 bài và trang hướng dẫn ở cả hai ngôn ngữ. Chuyển thao tác mở Terminal sang hướng dẫn chung để giảm lặp. Trong bài 2.2, giải thích hai dòng Address ngay dưới kết quả bằng các nhãn Server và Name. Gộp lệnh và đầu ra của bài 2.4, giữ khối lệnh Python dài của 6.4 có thể thu gọn và mẫu kết quả đọc riêng. Giữ thứ tự khi thao tác phụ thuộc nhau và giữ nhãn máy chủ, máy khách để tránh chạy nhầm cửa sổ.

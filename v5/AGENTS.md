@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.49 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.50 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -128,6 +128,17 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 
 - Giới thiệu mối quan hệ và cách đọc trước cấu hình, output và dữ liệu thực hành: phạm vi lớn đến nhỏ (cluster/node/Pod/container), các trường YAML và đơn vị thời gian, danh tính/tài khoản/phiên/trace/span. Không đồng nhất mã tham chiếu với thông tin xác thực, tên Role với tài khoản cơ sở dữ liệu, hoặc quyền mạng với quyền dữ liệu. Khi hai phép so sánh khác nhau (ví dụ > và >=), chỉ rõ trường hợp bằng ngưỡng. Dùng bảng nhỏ hoặc sơ đồ HTML theo palette hiện hành nếu giúp đối chiếu; không lặp lại hình có sẵn.
 - Với lab dài, gom thao tác theo mục tiêu học tập và giữ thứ tự phụ thuộc, điều kiện thiết bị, lệnh và output. Nếu chưa có môi trường, hướng dẫn đọc kết quả mẫu và kiểm chứng sau, không hạ thấp kiến thức. Phân biệt bước chặn khẩn cấp và lưu bằng chứng có thể diễn ra đồng thời; không buộc người học trì hoãn bảo vệ dữ liệu để hoàn thành sao chép. Tách tín hiệu, bằng chứng, giả thuyết và kết luận.
+
+### Kiểm tra bài song ngữ và lab từ V5.0.50
+
+Bổ sung cho quy tắc Terminal V5.0.49. Xem [quyết định V5.0.50](docs/EDITORIAL-DECISIONS.md) và [hồ sơ tình huống](docs/SCENARIOS.md).
+
+- Giải thích thuật ngữ khi học sinh cần dùng lần đầu. Khi chuyển từ khái niệm tới lệnh, nói rõ điều cần quan sát và giới hạn của kết luận.
+- Câu hỏi cần dẫn đến dự đoán, quan sát hoặc suy luận. Trả lời bằng bằng chứng cụ thể, tránh giả định học sinh đã trả lời theo một cách nhất định.
+- Viết alt, caption và hướng dẫn đọc theo ngôn ngữ trang, đúng chủ thể và dữ kiện trong hình. Giữ tên trường, mã trạng thái và nhãn kỹ thuật khi cần đối chiếu.
+- Mở cổng thành công trước khi báo sẵn sàng. Kiểm thử cả khi cổng bận. Chỉ dừng dịch vụ lab do người học mở.
+- Khi tạo hoặc vào thư mục lab thất bại, cả khối dán phải dừng trước khi ghi. Nếu dùng exit, báo trước tác động và yêu cầu tab mới riêng. Thử cả lỗi mktemp và cd. Không xóa theo đường dẫn chưa xác nhận.
+- Nêu trạng thái ban đầu, dữ liệu được đặt lại, điều kiện tiếp tục và cách dừng hoặc dọn dẹp. Trước lệnh liên hệ dịch vụ ngoài, giải thích dữ liệu gửi đi và cách đọc kết quả mẫu. So sánh hai bản ngôn ngữ và thử lại từ đầu.
 
 ## 10. Checklist kiểm tra chất lượng
 

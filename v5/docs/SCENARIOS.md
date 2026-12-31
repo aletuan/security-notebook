@@ -1,6 +1,6 @@
 # Security Notebook · Hồ sơ tình huống học tập
 
-Mốc V5.0.35. Tài liệu cho người viết và agent. Dữ kiện từ các bài hiện hành V5.0.34 và lịch sử biên tập; không phải bài đọc mới cho học sinh. `../src/catalog.ts` xác định số bài hiện hành. Kiểm tra bài tiếng Việt và tiếng Anh trước khi sửa một chi tiết, nhất là khi tên hoặc số được sử dụng lại. Khi có thay đổi có chủ đích, cập nhật hồ sơ và quyết định liên quan cùng source.
+Mốc V5.0.50. Tài liệu cho người viết và agent. Hồ sơ khởi tạo ở V5.0.35, cập nhật theo bài song ngữ và lịch sử biên tập, không phải bài đọc mới cho học sinh. `../src/catalog.ts` xác định số bài hiện hành. Kiểm tra bài tiếng Việt và tiếng Anh trước khi sửa một chi tiết, nhất là khi tên hoặc số được sử dụng lại. Khi có thay đổi có chủ đích, cập nhật hồ sơ và quyết định liên quan cùng source.
 
 ## Mô hình xuyên suốt
 
@@ -98,6 +98,13 @@ Cuối 6.4 lúc 8:55, Andy chưa nhận câu trả lời. Sang 7.1 máy chủ B 
 | Lab 8.5, INC-083 | Ngưỡng bao gồm giá trị bằng ở 18, 12, 5. So sánh đúng điều kiện và dữ liệu mẫu. |
 
 Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ tự thao tác và nút reset cả bản web và offline. Chỉ kết luận điều bằng chứng hỗ trợ; phân biệt nghi ngờ, điều đã xác minh và điều cần điều tra thêm.
+
+## Mốc thực hành V5.0.50
+
+- Trang Cách học mỗi bài hướng dẫn mở Terminal trên macOS. 2.1 phân biệt địa chỉ máy, router và phép thử ping. 2.2 tra DNS, 2.3 xem chứng chỉ. Ví dụ thật dùng Harvard tách khỏi trường giả định. 2.6 thử HEAD với GitHub Pages, 2.7 dùng GET với Harvard Dataverse và hiển thị tiêu đề bằng `-i`, 2.8 quan sát tuyến tới Harvard. Giá trị mạng là mẫu.
+- 3.3, 3.4 và 4.4 chỉ tạo tệp thực hành trong thư mục mới. 4.5 đối chiếu lời chào, chứng chỉ và thời điểm bắt tay hoàn tất. Giữ tên Andy khi mô tả máy khách trong sơ đồ.
+- Bốn máy chủ mẫu ở 5.2, 5.3, 6.1, 6.2 là bốn lần chạy riêng trên `127.0.0.1:8765`. Dừng máy chủ trước, mở đúng phiên bản và dùng thư mục cookie mới. Máy chủ 5.2 kiểm tra phiên, 5.3 kiểm tra quyền sửa điểm, 6.1 kiểm tra phòng, 6.2 kiểm tra giáo viên phụ trách kỳ thi. Dữ liệu mẫu và phiên trong bộ nhớ được tạo lại. Không suy ra phiên còn hạn chỉ vì thấy lại cùng mã.
+- 6.4 kiểm tra từng ca độc lập và đối chiếu bản ghi R3. 7.3 chỉ chia sẻ volume thông báo mẫu. Việc tải Alpine diễn ra trên máy chạy Docker, tách khỏi kết nối mạng của container. Giữ nguyên mốc sự cố và bằng chứng trong Module 8.
 
 ## Checklist khi cập nhật hồ sơ
 

@@ -27,6 +27,21 @@ for(const lang of ['vi','en']){
     const path=lang+'/'+id+'/index.html';
     const html=readFileSync('dist/'+path,'utf8');
     const content=article(html);
+    const blocks=find(content,'pre').map(text);
+    for(const image of find(content,'img')){
+      const alt=image.attrs.find(a=>a.name==='alt')?.value;
+      assert.ok(alt?.trim(),path+' missing image description');
+      if(lang==='vi') assert.doesNotMatch(alt,/^(A private diary|DNS returns|GET \/ returns|My laptop|HTTP\/2 200 indicates)\b/,path);
+    }
+    if(['s52','s53','s61','s62'].includes(id)){
+      const server=blocks.find(b=>b.includes('serve_forever()'));
+      assert.match(server??'',/with HTTPServer\([^\n]+ as server:\s+print\("School lab [^\n]+\s+server\.serve_forever\(\)/,path);
+    }
+    if(['s33','s34','s44','s52','s53','s61','s62'].includes(id)){
+      const setups=blocks.flatMap(b=>b.split('\n')).filter(line=>line.includes('mktemp -d'));
+      assert.ok(setups.length,path);
+      for(const setup of setups) assert.match(setup,/&& cd "[^"]+" (?:\|\| exit 1|&& \()$/,path);
+    }
     for(const tag of ['summary','h2','h3','h4','h5','h6'])
       for(const el of find(content,tag)) assert(!text(el).includes('·'),path+' '+text(el));
     const summaries=find(content,'summary').map(text);

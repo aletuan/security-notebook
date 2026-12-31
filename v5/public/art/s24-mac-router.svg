@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" width="560" height="210">
+<rect width="560" height="210" rx="20" fill="#fff9eb"/>
+<g stroke="#125451" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#c8efde">
+<path d="M39 138L40 48Q40 40 49 40L190 38Q199 38 199 48L198 138Z" fill="#fff"/>
+<path d="M19 139Q110 137 219 138L207 153Q119 156 32 153Z"/>
+<path d="M102 139l4 5h26l4-5M383 102l-7-49M513 102l8-51" fill="none"/>
+<path d="M365 112l15-19q64-3 136 0l16 20v31q0 8-9 8H373q-8 0-8-8Z" fill="#ffe098"/>
+<path d="M366 113q72-3 165 0M384 133h3m10 0h3m10 0h3m66-1h31"/>
+<path d="M421 55q26-23 54 0M430 66q17-15 36 0M443 77q6-6 11 0M221 103q59-8 123 0l-15-12m15 12-16 10" fill="none"/>
+</g>
+<g fill="#104b48" font-family="Caveat, 'Segoe Print', sans-serif" font-size="24" font-weight="bold" text-anchor="middle">
+<text x="120" y="78">lsof</text><text x="120" y="116" font-size="21">3000 · 8000</text>
+<text x="283" y="81">Nmap</text><text x="119" y="188">Mac</text><text x="449" y="188">80 · 443</text>
+</g></svg>

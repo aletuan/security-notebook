@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.54 • Hai góc nhìn về cổng TCP
+
+- Bài 2.5 VI/EN đặt kết quả lsof cạnh ví dụ gateway trong Điều tra. Bỏ câu hỏi Internet và đoạn xử lý lỗi riêng để tập trung vào địa chỉ lắng nghe và khả năng kết nối từ một máy.
+- Dùng kết quả netstat và Nmap do người học cung cấp. Nmap chỉ là mẫu đọc, không yêu cầu cài đặt. Phân biệt tên dịch vụ theo quy ước với bằng chứng kết nối. Dẫn sang 2.6 và 2.10.
+- Kiểm tra hai bản trên web và offline, vị trí hai mục thực hành, hình minh họa, cuộn ngang Terminal và liên kết tới sơ đồ ở 2.10.
+
 ## 2026-12-31 • V5.0.53 • Tên bài trong mục lục
 
 - Rút gọn nhãn điều hướng của 2.4, 2.6, 3.5, 4.1, 4.3, 4.4, 5.4, 6.1, 6.2 và 6.4. Giữ các bản dịch đã đủ gọn. Bài 2.1 giữ nguyên.

@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.47 • Kiểm tra kết nối trong bài 2.1
+
+Dùng địa chỉ Router trên Wi-Fi nhà và bốn yêu cầu ping trên macOS. Đặt kết quả mẫu và hình so sánh trong Điều tra, giải thích ICMP trong Kỹ sư. Hai tình huống có cùng phản hồi từ router để học sinh phân biệt mạng nội bộ với đường ra Internet. Kiểm tra hai ngôn ngữ, số phản hồi, thời gian khứ hồi, trường hợp không có phản hồi và bố cục Terminal ở 320 và 390 px.
+
 ## 2026-12-31 • V5.0.46 • Tổng quan tám module
 
 Đồng bộ 16 trang Việt và Anh. Giữ tình huống, hình và kiến thức nền, kết bằng một đoạn ngắn giúp người học hình dung việc sắp làm. Bỏ danh sách Lộ trình học riêng của Module 1 từ V5.0.14 và số bài trong đoạn dẫn của Module 5–6 vì Mục lục đã cung cấp thứ tự và liên kết. Cách này giảm cuộn trên điện thoại và tránh hai danh sách cạnh nhau trên máy tính.

@@ -39,11 +39,19 @@ try {
  }
  // The title stays attached to the command area even when long lines scroll.
  for (const lang of ['vi','en']) {
-  for (const [id,count] of [['s21',4],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
+  for (const [id,count] of [['s21',5],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
    await page.goto(host+base+'/'+lang+'/'+id+'/');
    await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
    const bars=page.locator('article .terminal-bar');
    assert.equal(await bars.count(),count,lang+' '+id);
+   if (id==='s21') {
+    const ping=page.locator('article pre').filter({hasText:'ping -c 4'});
+    assert.match(await ping.innerText(),/^ping -c 4 192[.]168[.]1[.]1\n.*time=2[.]100 ms\n4 packets transmitted, 4 packets received, 0[.]0% packet loss/);
+    const diagram=page.locator('article img[src$="/s21-ping.svg"]');
+    await diagram.evaluate(img=>img.decode());
+    assert.ok((await diagram.getAttribute('alt')).length>0);
+    assert.match(await page.locator('article').textContent(),/ICMP.*Echo Request.*Echo Reply/s);
+   }
    assert.doesNotMatch(await page.locator('article').textContent(),/Terminal\s*(?:·\s*)?\d+/);
    if (['s52','s53','s61','s62'].includes(id)) {
     const roles=await page.locator('figcaption.lab-step > span').allTextContents();

@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.43 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.44 (2026-12-31).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -30,14 +30,14 @@
 
 ## 3. Cấu trúc bài và cách viết
 
-Từ V5.0.43, mỗi bài học có đúng ba mục mở rộng cùng cấp theo thứ tự Khám phá ý chính, Điều tra, Kỹ sư (Reveal the idea, Investigator, Engineer). Quy tắc này thay thế hướng dẫn linh hoạt về số mục cùng cấp. Trang tổng quan, giới thiệu và hướng dẫn học có cấu trúc riêng.
+Từ V5.0.44, dùng nhãn Tình huống (Scenario) cho phần mở đầu luôn hiển thị. Không gọi phần này là Khám phá để tránh trùng với mục giải thích. Giữ bốn nhãn trên trang hướng dẫn khớp với các bài ở cả hai ngôn ngữ. Mỗi bài học có đúng ba mục mở rộng cùng cấp theo thứ tự Khám phá ý chính, Điều tra, Kỹ sư (Discover the main idea, Investigate, Engineer). Quy tắc này thay thế hướng dẫn linh hoạt về số mục cùng cấp. Trang tổng quan, giới thiệu và hướng dẫn học có cấu trúc riêng.
 
 - Đặt tình huống, minh họa mở bài và câu hỏi dẫn trước ba mục. Chỉ câu nối sang bài sau và điều hướng được đứng sau. Khi đóng cả ba mục, không còn đoạn giảng, hình giải thích, lab hoặc lời giải xen giữa hay ở cuối.
 - Đặt hoạt động, Terminal và đối chiếu kết quả trong Điều tra khi phục vụ thực hành. Giữ các mục con trong phần liên quan. Đặt biểu đồ tương tác cùng điều khiển. Không thay đổi ID, dữ liệu và trạng thái khi đóng mở. Kiểm tra cả hai ngôn ngữ trên web và bản offline bằng `node migration-test.mjs` và `node test-81.mjs`. Kiểm tra liên kết đến nội dung trong mục đóng, kể cả từ bài 2.8 tới sơ đồ 2.4 trên bản offline. Xem quyết định V5.0.43 trong [nhật ký](docs/EDITORIAL-DECISIONS.md).
 
-1. Khám phá / Explorer: tình huống ngắn và câu hỏi mở bài.
-2. Khám phá ý chính / Reveal the idea: giải thích bằng ngôn ngữ quen thuộc, gọi tên khái niệm và dùng hình nếu giúp hiểu.
-3. Điều tra / Investigator: dự đoán hoặc quyết định rồi quan sát một hoạt động, ví dụ trên giấy, lab hay kết quả mẫu.
+1. Tình huống / Scenario: tình huống ngắn và câu hỏi mở bài.
+2. Khám phá ý chính / Discover the main idea: giải thích bằng ngôn ngữ quen thuộc, gọi tên khái niệm và dùng hình nếu giúp hiểu.
+3. Điều tra / Investigate: dự đoán hoặc quyết định rồi quan sát một hoạt động, ví dụ trên giấy, lab hay kết quả mẫu.
 4. Kiểm tra suy luận / Check your reasoning: trả lời đúng câu hỏi, lý giải từ dữ liệu đã cung cấp và chỉ ra giới hạn.
 5. Kỹ sư / Engineer: cơ chế kỹ thuật, trường hợp đối chứng hoặc ứng dụng thực tế. Chỉ thêm mục con khi có giá trị học tập độc lập.
 6. Câu hỏi chuyển tiếp: dùng khi bài sau giải quyết vấn đề xuất hiện tự nhiên từ bài hiện tại.

@@ -1,4 +1,6 @@
-# Security Notebook V5.0.43 — Modules 1–8
+# Security Notebook V5.0.44 — Modules 1–8
+
+V5.0.44 aligns the opening label (Tình huống / Scenario) and the three expandable sections with the learning guide across all eight modules.
 
 V5.0.43 groups lesson content under Reveal the idea, Investigator and Engineer. Terminal commands omit the shell prompt. Run `node migration-test.mjs` for layout and command checks and `node test-81.mjs` for interactive labs 8.1–8.5 on the web and offline.
 
@@ -74,7 +76,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.43-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.44-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

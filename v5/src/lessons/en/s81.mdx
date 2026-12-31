@@ -1,19 +1,19 @@
 import Figure from '../../components/Figure.astro'
 
-<small>8.1   /   EXPLORER</small>
+<small>8.1   /   SCENARIO</small>
 <h2>Logs, metrics and alerts</h2>
 <h3>The 2 AM mystery</h3>
 <p>At 02:00, Mei, the school’s on-call engineer, gets an alert. In the last five minutes the database denied all 150 requests to read scores under Gallery’s service account.</p>
 <div class="prompt"><strong>How did the school count them? Why did the phone ring?</strong></div>
 <Figure name="s81-0-pad509" alt="Individual log records are counted into a metric. A rule checks the count and triggers an alert." width="360" height="123" />
 <details>
-<summary>Reveal the idea</summary>
+<summary>Discover the main idea</summary>
 <p>A <strong>log</strong> records an event. At 01:55:00 the database recorded a denied read under Gallery’s service account, the identity the app uses.</p><p>In Lesson 7.2 the network blocked the direct connection. In this separate simulation the requests reached the database, which denied read access. Mei would need network records to establish the actual route.</p>
 <p>A <strong>metric</strong> measures something over time. Here each dot counts denied reads during the five minutes ending at that time. The last dot represents 150 requests across five minutes, even though it sits at 02:00.</p>
 <p>An <strong>alert</strong> flags a condition worth checking. Every five minutes our rule asks whether the count is <strong>greater than 100</strong>. The dashed line marks that threshold.</p><div class="study-table"><table aria-label="Log, metric and alert"><thead><tr><th scope="col">Signal</th><th scope="col">What does it tell us?</th></tr></thead><tbody><tr><th scope="row">Log</th><td>What happened in each event?</td></tr><tr><th scope="row">Metric</th><td>How many events occurred during a time window?</td></tr><tr><th scope="row">Alert</th><td>Which condition needs the responder’s attention?</td></tr></tbody></table></div><p>The rule uses <code>&gt;</code> (strictly greater than): 100 does not trigger it, but 101 does. An alert alone does not establish that a security incident occurred.</p>
 </details>
 <details>
-<summary>Investigator</summary><p>Did any request succeed?</p><p>Start with the records behind the spike. Then remove the “denied” filter. A chart that counts only failures would hide a successful read.</p>
+<summary>Investigate</summary><p>Did any request succeed?</p><p>Start with the records behind the spike. Then remove the “denied” filter. A chart that counts only failures would hide a successful read.</p>
 <p>In the simulated records below, Gallery asks for the same data every two seconds. A misconfigured app might retry that regularly. An automated attack could do the same. Compare the first attempt with recent deployment changes.</p>
 <p>Even a successful read would only show that someone retrieved data. To explain 78 becoming 87, look for a successful <strong>write</strong> to Andy’s record and check who authorized it.</p>
 

@@ -5,10 +5,10 @@ import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const root=process.env.NOTEBOOK_URL||'http://127.0.0.1:8085';
-const preview=pathToFileURL('Security-Notebook-V5.0.43-preview.html').href;
+const preview=pathToFileURL('Security-Notebook-V5.0.44-preview.html').href;
 const expected={
  vi:{headings:['Khám phá ý chính','Điều tra','Kỹ sư'],concept:'Ranh giới tin cậy (Trust Boundary)',transition:'Máy chủ cần kiểm tra những gì'},
- en:{headings:['Reveal the idea','Investigator','Engineer'],concept:'trust boundary',transition:'What must the server check'}
+ en:{headings:['Discover the main idea','Investigate','Engineer'],concept:'trust boundary',transition:'What must the server check'}
 };
 const webText=new Map();
 async function check(lang,w,offline){

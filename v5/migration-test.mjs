@@ -12,7 +12,10 @@ for(const lang of ['vi','en'])for(const id of ids){
  await t.setViewportSize({width,height:844});await t.goto('http://127.0.0.1:8085'+(process.env.NOTEBOOK_BASE||'')+'/'+lang+'/'+id+'/')
  assert.equal(await t.getAttribute('html','lang'),lang)
  assert.equal(await t.getAttribute('#switch','href'),(process.env.NOTEBOOK_BASE||'')+'/'+(lang==='vi'?'en':'vi')+'/'+id+'/')
+ const stages=lang==='vi'?['Tình huống','Khám phá ý chính','Điều tra','Kỹ sư']:['Scenario','Discover the main idea','Investigate','Engineer']
+ if(id==='guide')assert.deepEqual(await t.locator('article .guide-step strong').allTextContents(),stages)
  if (/^s\d\d$/.test(id)) {
+  assert.equal((await t.locator('article small').first().innerText()).split('/').pop().trim(),stages[0].toUpperCase(),lang+'/'+id)
   const labels=await t.locator('article > section').evaluate(section=>{
    const root=section.querySelector(':scope > .migrated') ?? section
    const sections=[...root.querySelectorAll(':scope > details')]
@@ -32,7 +35,7 @@ for(const lang of ['vi','en'])for(const id of ids){
    }
    return sections.map(d=>d.querySelector(':scope > summary').textContent.trim())
   })
-  assert.deepEqual(labels,lang==='vi'?['Khám phá ý chính','Điều tra','Kỹ sư']:['Reveal the idea','Investigator','Engineer'],lang+'/'+id)
+  assert.deepEqual(labels,stages.slice(1),lang+'/'+id)
  }
  await t.evaluate(()=>document.querySelectorAll('article details').forEach(x=>x.open=true))
  let status=await t.evaluate(async()=>{for(const im of document.images){im.loading='eager';try{await im.decode()}catch{return 'image '+im.src}}return document.documentElement.scrollWidth<=innerWidth?'ok':'overflow '+document.documentElement.scrollWidth})

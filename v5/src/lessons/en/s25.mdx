@@ -1,11 +1,11 @@
 <div class="migrated">
-<small>2.5   /   EXPLORER</small>
+<small>2.5   /   SCENARIO</small>
 <h2>When should you wait for late data?</h2>
 <p>Andy opens the school website to download his timetable. Imagine a counter next to the download button showing how many people are looking at the timetable right now.</p>
 <p>Part of the file arrives late. So does one update to the viewer count.</p>
 <div class={"prompt"}><strong>Does Andy need to wait in both cases?</strong></div>
 <details>
-<summary>Reveal the idea</summary>
+<summary>Discover the main idea</summary>
 <p>Andy needs the complete file to read his timetable correctly. For the counter, he only needs the current number of viewers.</p>
 <p>Lesson 2.4 introduced TCP and UDP. Compare how these transport protocols handle late or missing data.</p>
 <p>TCP (Transmission Control Protocol) establishes a connection and delivers data to the application in order. If some data goes missing, the sender can retransmit it. If delivery still fails, the connection can end with an error.</p>
@@ -13,7 +13,7 @@
 <p>In this example the file travels over TCP. For comparison, imagine the app receives viewer counts over UDP. Each update carries a sequence number and the total number of viewers at that moment.</p>
 </details>
 <details>
-<summary>Investigator</summary>
+<summary>Investigate</summary>
 <p>The server sends three parts of the file in order 1, 2, 3. It also sends three counter updates in that order. Here’s how they reach Andy’s computer in each case.</p>
 <ul><li>Part 1 arrives first. Update 1 reports 24 viewers.</li><li>Part 3 arrives next. Update 3 reports 21 viewers.</li><li>Part 2 arrives last. Update 2 reports 27 viewers.</li></ul>
 <p>Can TCP deliver part 3 to the app before part 2?</p>

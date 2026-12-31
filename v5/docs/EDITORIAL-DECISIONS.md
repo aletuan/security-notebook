@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.44 • Phân biệt tình huống và lời giải thích
+
+Dùng Tình huống (Scenario) cho câu chuyện và câu hỏi luôn hiển thị. Hai nhãn cũ cùng bắt đầu bằng “Khám phá”, khiến người đọc khó phân biệt lúc dự đoán với lúc mở lời giải thích. Đồng bộ ba mục Khám phá ý chính, Điều tra và Kỹ sư (Discover the main idea, Investigate, Engineer) giữa trang hướng dẫn và 43 bài ở mỗi ngôn ngữ.
+
 ## 2026-12-31 • V5.0.43 • Ba mục chính và lệnh có thể sao chép
 
 - Đồng bộ 17 bài ở hai ngôn ngữ (2.4–2.9, 4.1, 5.3, 6.1, 6.2, 6.4, 7.3 và 8.1–8.5). Gom kiến thức, hình và thực hành vào ba mục để khi thu gọn người học vẫn thấy đủ lộ trình. Giữ câu nối và điều hướng bên ngoài. Ở 8.1 giữ biểu đồ với bộ điều khiển để thấy ngay tác động của ngưỡng.

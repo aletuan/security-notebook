@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.57 • Cùng một laptop, hai góc nhìn
+
+- Bài 2.5 VI/EN đặt hình giữa hai mục thực hành trong Điều tra. Người học vẫn thấy hình khi đóng cả hai mục. Chú mèo trên màn hình giúp nhận ra cùng một máy Mac.
+- Dùng chung SVG có chữ viết tay chuyển thành đường nét. Màn hình nhỏ tách hai cảnh để giữ số cổng dễ đọc.
+- Kiểm tra thứ tự, ảnh tải được, bố cục và chiều rộng ở 320, 390, 1280 px trên cả hai bản.
+
 ## 2026-12-31 • V5.0.56 • Lệnh và kết quả trong bài 2.5
 
 - Thay quyết định chỉ hiển thị kết quả ở V5.0.54. Cả hai ngôn ngữ hiển thị lệnh đã dùng cho hai cổng TCP 80 và 443 trên router nhà ngay trước đầu ra để người học phân biệt thao tác và kết quả.

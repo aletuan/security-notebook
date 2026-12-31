@@ -55,6 +55,23 @@ try {
     assert.doesNotMatch(udp,/ESTABLISHED/);
    }
    if (id==='s24') {
+    const views=page.locator('article #mac-ports + figure.port-views');
+    assert.equal(await page.locator('article #mac-ports + figure.port-views + #router-ports').count(),1);
+    await page.locator('article #mac-ports, article #router-ports').evaluateAll(nodes=>nodes.forEach(el=>el.open=false));
+    await views.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+    for (const width of [320,390,1280]) {
+     await page.setViewportSize({width,height:844});
+     const panels=await views.locator('img').evaluateAll(imgs=>imgs.map(i=>{
+      const r=i.getBoundingClientRect();
+      return [i.naturalWidth,r.width,r.height,r.left,r.right];
+     }));
+     assert.equal(panels.length,2);
+     assert.equal(panels[0][0],860);
+     assert.equal(panels.filter(p=>p[1]>0).length,width<=540?2:1);
+     assert(panels[0][1]>0 && panels.every(p=>p[3]>=-1 && p[4]<=width+1),lang+' diagram '+width);
+     if(width<=540) assert(panels.every(p=>p[2]>p[1]*0.65),lang+' stacked views');
+    }
+    await page.locator('article #mac-ports, article #router-ports').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
     const local=page.locator('article #mac-ports pre');
     assert.match(await local.innerText(),/^lsof -nP -iTCP -sTCP:LISTEN/);
     const router=page.locator('article #router-ports pre');

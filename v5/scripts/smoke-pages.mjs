@@ -48,7 +48,7 @@ try {
     const ping=page.locator('article pre').filter({hasText:'ping -c 4'});
     assert.match(await ping.innerText(),/^ping -c 4 192[.]168[.]1[.]1\n.*time=2[.]100 ms\n4 packets transmitted, 4 packets received, 0[.]0% packet loss/);
     const diagram=page.locator('article img[src$="/s21-ping.svg"]');
-    await diagram.evaluate(img=>img.decode());
+    await diagram.evaluate(img=>{img.loading='eager';return img.decode()});
     assert.ok((await diagram.getAttribute('alt')).length>0);
     assert.match(await page.locator('article').textContent(),/ICMP.*Echo Request.*Echo Reply/s);
    }

@@ -14,9 +14,8 @@ def get_segments(b):
   if el.name=='img':
    if el.get('alt'):out.append((el,'alt',el['alt'],[]))
    continue
-  if el.name=='div' and (el.find(tags+['div','pre','img']) or el.get_text(strip=True)=='●●●Terminal'):continue
-  # exclude terminal title with icon spans
-  if el.name=='div' and 'Terminal' in el.get_text() and '●' in el.get_text():continue
+  # Window chrome is shared. Role captions remain translatable.
+  if el.name=='div' and ('terminal-bar' in el.get('class',[]) or el.find(tags+['div','pre','img'])):continue
   if el.find(tags):raise Exception(str(el)[:300])
   if el.find_parent(tags):continue
   parts=[]

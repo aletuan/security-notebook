@@ -2,6 +2,12 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2026-12-31 • V5.0.41 • Cửa sổ Terminal
+
+- Thống nhất thanh Terminal cho cả hai ngôn ngữ bằng một lớp CSS dùng chung với ba chấm màu. Chín bước Docker ở 7.3 dùng cùng một tab. Số bước chỉ xuất hiện trong tiêu đề để người học không nhầm số bước với số cửa sổ cần mở.
+- Ở 5.2, 5.3, 6.1 và 6.2, thay quy ước Terminal 1/2 bằng vai trò Máy chủ và Máy khách (Server và Client) trong hướng dẫn và chú thích. Học sinh biết nơi khởi động, gửi yêu cầu và dừng máy chủ trên cùng một máy Mac.
+- Đối chiếu từng khối pre và hình với V5.0.40. Kiểm tra thanh tiêu đề, vị trí sát khối lệnh, nhãn vai trò, cuộn ngang và bản offline. Giữ nguyên lệnh, dấu nhắc, kết quả, màu cú pháp và khối mã nguồn độc lập.
+
 ## 2026-12-31 • V5.0.40 • Kiến thức nền và cách đọc Module 7–8
 
 - Song ngữ, 2 tổng quan và 10 bài. 7.1 phân biệt máy vật lý, VM, cloud và load balancer; 7.2 phân biệt đường mạng, xác minh danh tính và quyền; 7.3 gom chín bước Docker theo ba mục tiêu, giữ lệnh/output và lưu ý pull image không bị giới hạn bởi mạng của container; 7.4 thêm lớp chú giải hierarchy và YAML; 7.5 phân biệt tên Secret, token và mật khẩu, core API group và mã hóa khi lưu trữ.

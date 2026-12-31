@@ -37,6 +37,30 @@ try {
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+lang+' '+width);
   }
  }
+ // The title stays attached to the command area even when long lines scroll.
+ for (const lang of ['vi','en']) {
+  for (const [id,count] of [['s21',4],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
+   await page.goto(host+base+'/'+lang+'/'+id+'/');
+   await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
+   const bars=page.locator('article .terminal-bar');
+   assert.equal(await bars.count(),count,lang+' '+id);
+   assert.doesNotMatch(await page.locator('article').textContent(),/Terminal\s*(?:·\s*)?\d+/);
+   if (['s52','s53','s61','s62'].includes(id)) {
+    const roles=await page.locator('figcaption.lab-step > span').allTextContents();
+    assert.deepEqual([...new Set(roles)],lang==='vi'?['Máy chủ','Máy khách']:['Server','Client']);
+   }
+   for (const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:844});
+    assert(await bars.evaluateAll(nodes=>nodes.every(el=>{
+     const pre=el.nextElementSibling, dots=getComputedStyle(el,'::before');
+     if (el.textContent.trim()!=='Terminal' || pre?.tagName!=='PRE' || dots.boxShadow==='none') return false;
+     const bar=el.getBoundingClientRect(), body=pre.getBoundingClientRect();
+     return bar.width>0 && bar.right<=innerWidth+1 && Math.abs(bar.bottom-body.top)<1 &&
+       Math.abs(bar.width-body.width)<1 && (pre.scrollWidth<=pre.clientWidth+1 || ['auto','scroll'].includes(getComputedStyle(pre).overflowX));
+    })),lang+' '+id+' terminal at '+width);
+   }
+  }
+ }
  // Modules 7–8: layouts, key lesson data and interactive filters.
  for (const lang of ['en','vi']) {
   for (const id of ['s72','s73','s74','s81','s82','s83','s84']) {

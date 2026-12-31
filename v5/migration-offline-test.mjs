@@ -6,7 +6,7 @@ const t=await b.newPage({viewport:{width:390,height:844}}),errors=[]
 t.on('pageerror',e=>errors.push(e.message))
 t.setDefaultTimeout(5000)
 try{
-await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.40-preview.html')
+await t.goto('file://'+process.cwd()+'/Security-Notebook-V5.0.41-preview.html')
 const frame=t.frameLocator('iframe')
 await frame.locator('#intro').waitFor()
 await frame.locator('header .burger').click()
@@ -18,6 +18,9 @@ await frame.locator('header .burger').click()
 await frame.locator('aside details').filter({hasText:'Networking'}).locator('summary').click()
 await frame.locator('aside a[href$="/en/s27/"]').click()
 await frame.locator('#s27').waitFor()
+assert(await frame.locator('#s27 .terminal-bar').evaluate(el=>
+ el.textContent.trim()==='Terminal' && el.nextElementSibling?.tagName==='PRE' &&
+ getComputedStyle(el,'::before').boxShadow!=='none'),'offline Terminal bar')
 assert((await frame.locator('pre').innerText()).includes("curl -i 'https://dataverse.harvard.edu/api/search?q=data&per_page=1'"))
 await frame.locator('header .burger').click()
 await frame.locator('aside details').filter({hasText:'Security operations'}).locator('summary').click()

@@ -1,0 +1,50 @@
+import NetworkLab from '../../components/NetworkLab.astro'
+
+<small>9.4 / SCENARIO</small>
+<h2>Neural networks</h2>
+<p>Mei revisits sample D from lesson 9.3. In the minute starting at 02:00, Gallery had 100 requests to read photos denied on account A01. With its original weights, the neuron scored 2, below the threshold of 3. Its prediction was still “Usual”.</p>
+<p>Mei wants to flag a minute if Gallery requests exam marks or if more than 8 requests are denied at night. She tries giving two neurons the same record.</p>
+<figure><img src="/art/mei-d-en.svg" width="560" height="195" alt="Mei reviews 100 denials at 02:00, circles the output 0 and sketches two paths leading to one final neuron."/><figcaption>D is hypothetical. Mei wants to investigate before deciding whether an incident occurred.</figcaption></figure>
+<div class="prompt"><strong>How can two results become one prediction?</strong></div>
+<details>
+<summary>Discover the main idea</summary>
+<p>The neuron in the last lesson returned 0 or 1. Mei can use two such numbers as inputs to a third neuron. Neurons connected to process information together form an <strong>artificial neural network</strong>.</p>
+<p>Mei keeps the three questions in the same order as in lesson 9.3. Were more than 8 requests denied in the minute? Did the minute start at or after midnight but before 05:00? Did Gallery request exam marks? Each yes becomes 1 and each no becomes 0.</p>
+<ul>
+<li><strong>N1</strong> is the original neuron with weights 1, 1, 3 and bias −3. The first two signals together contribute at most 2 points. So N1 returns 1 exactly when Gallery requests exam marks.</li>
+<li><strong>N2</strong> uses weights 1, 1, 0 and bias −2. Both of the first two answers must be yes to reach 2 points. The zero weight means the resource has no effect on N2.</li>
+<li><strong>N3</strong> takes the outputs of N1 and N2. With both weights set to 1 and a bias of −1, it returns 1 if either or both inputs are 1.</li>
+</ul>
+<h3>Why call it a hidden layer?</h3>
+<p>Read the diagram from left to right. Each column represents a <strong>layer</strong>. The input layer supplies three values. In the hidden layer, N1 and N2 compute intermediate results inside the network. In the output layer, N3 makes the final prediction.</p>
+<figure><img src="/art/layers-en.svg" width="540" height="310" alt="Three inputs each connect to N1 and N2. Both hidden neurons connect to N3. Numbers on the connections show the weights."/><figcaption>Each connection has its own weight. The connection from Marks to N2 has weight 0.</figcaption></figure>
+<h3>Follow sample D</h3>
+<p>100 exceeds 8, 02:00 is at night and Gallery requested photos. The inputs are 1, 1, 0. As in lesson 9.3, a result of zero or more after adding the bias gives an output of 1.</p>
+<ul>
+<li>N1 computes 1 × 1 + 1 × 1 + 0 × 3 − 3 = −1 and returns 0.</li>
+<li>N2 computes 1 × 1 + 1 × 1 + 0 × 0 − 2 = 0 and returns 1.</li>
+<li>N3 computes 0 × 1 + 1 × 1 − 1 = 0 and returns 1.</li>
+</ul>
+<figure><img src="/art/trace-d-en.svg" width="540" height="310" alt="For D, N1 returns 0 and N2 returns 1. Only N2 contributes to the sum at N3. N3 returns 1."/><figcaption>N3 receives 0 and 1. The original count of 100 never reaches N3 directly.</figcaption></figure>
+</details>
+<details>
+<summary>Investigate</summary>
+<p>Each sample covers a separate minute for A01. A was a false alarm when photos became private. In B, engineers reproduced the bug that made Gallery request exam marks. C and D are unverified hypothetical cases.</p>
+<ol>
+<li>Select B, C and D in turn. All three are flagged. Which hidden neurons return 1 in each case?</li>
+<li>For D, change the time from 02:00 to 09:00. Predict which output will change, N1 or N2.</li>
+<li>Select D again. Keep the time and lower the weight from N2 to N3 to 0. Which result stays the same this time?</li>
+</ol>
+<NetworkLab lang="en" />
+<details><summary>Check your reasoning</summary><p>Both N1 and N2 return 1 for B. Only N1 does for C, and only N2 for D. Moving D to 09:00 makes N2 return 0 because the minute is outside the night interval.</p><p>When you select D again and set the weight to 0, N2 still returns 1 but contributes 1 × 0 = 0 to N3. Both changes remove the alert, but they act at different points in the network.</p></details>
+</details>
+<details>
+<summary>Engineer</summary>
+<p>Three inputs, two hidden neurons and one output neuron form a 3–2–1 network. Computing the results layer by layer from inputs to prediction is called <strong>forward propagation</strong>.</p>
+<h3>What does the activation function add?</h3>
+<p>If each neuron only multiplied by weights and added a bias, we could substitute the expressions for N1 and N2 into N3 and simplify the entire network to one calculation of the same form. The step function turns each intermediate result into 0 or 1. This nonlinear operation lets networks represent more complex relationships.</p>
+<h3>Are more neurons always better?</h3>
+<p>For this particular example, one neuron with weights 1, 1, 2 and bias −2 makes the same predictions as the default network. Requesting exam marks earns 2 points on its own. For photos, both other signals must be present to reach 2 points.</p>
+<p>Mei chose the parameters so we could follow each signal. Individual hidden neurons in a trained network can be harder to describe. To compare model accuracy, Mei needs to check predictions against verified records.</p>
+</details>
+<p class="lesson-bridge">Mei chose every weight and bias by hand. <span class="bridge-question">With millions of connections, how can a computer adjust weights after a wrong prediction?</span></p>

@@ -128,3 +128,4 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 2. Đối chiếu nội dung song ngữ, câu hỏi/đáp án, hình, alt, caption, Terminal, code và lab. Tách biệt quan sát thật, giả lập và lần reset.
 3. Đối chiếu tổng quan, bài trước/sau, catalog và điều hướng. Khi thay chỉ mục, cập nhật tham chiếu theo chủ đề.
 4. Cập nhật [EDITORIAL-DECISIONS.md](EDITORIAL-DECISIONS.md). Không thay rule chung nếu chỉ sửa trạng thái trong một ví dụ.
+- 9.4 giữ bốn mẫu A–D của 9.3. N1 giữ nguyên (1,1,3, bias −3), N2 xét vượt 8 và ban đêm (1,1,0, bias −2), N3 kết hợp hai kết quả (1,1, bias −1). Mặc định A/B/C/D lần lượt cho (N1,N2,N3) = 000/111/101/011. Mẫu D mở đầu và sau khi làm lại. C và D chưa xác minh.

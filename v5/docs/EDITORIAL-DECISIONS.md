@@ -379,3 +379,6 @@ Bài 1.2–1.6 dùng nhật ký giấy, nhật ký trực tuyến và ngân hàn
 - Tách tên cần tra khỏi URL. Dùng tình huống chuyển máy chủ trường để suy luận về cache và TTL. Phân biệt khả năng với nguyên nhân đã xác nhận.
 - So sánh hai truy vấn nslookup qua router và Google Public DNS, đặt hình danh bạ giữa hai mẫu. Phần Kỹ sư có sơ đồ resolver dùng lại laptop của 2.5 và ví dụ dig thu gọn. Dùng giới hạn hình và kiểu Terminal chung.
 - Kiểm tra cả hai ngôn ngữ bằng build, test:pages, test-technical-text và smoke-pages. Đối chiếu lệnh, địa chỉ, TTL, thứ tự hình và độ rộng Terminal ở 320, 390 và 1280 px. Kết quả DNS là mẫu minh họa.
+
+### 2027-01-01 · V6.0.5 · Bài 9.4 song ngữ
+Dùng lại A01 và nơ-ron mặc định của 9.3 làm N1. So sánh thay đổi giờ với ngắt đóng góp từ N2 để phân biệt đầu ra trung gian và trọng số kết nối. Nêu cấu hình một nơ-ron tương đương, tránh suy diễn mạng lớn hơn chính xác hơn. Kiểm tra bằng scripts/check-network.mjs trong hai bài kiểm thử web và offline, gồm A–D, ranh giới 05:00, bàn phím, đổi trọng số và làm lại.

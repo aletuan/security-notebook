@@ -388,9 +388,9 @@ article .port-views { text-align:center }
 #map .map-outline{list-style:none;margin:0;padding:2px 0 3px 37px}
 #map .map-outline li{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:7px;padding:6px 0;color:#455f5c;border:0;font-size:14px;line-height:1.4;font-weight:400;overflow-wrap:anywhere}
 #map .map-module>.map-status{display:block;margin:9px 0 0 37px;font-weight:600;color:#43645f}
-:is(#overview9,#s91,#s92,#s93,#s94,#s95,#s96,#s97) figure{width:100%;margin:16px auto 20px}
-:is(#overview9,#s91,#s92,#s93,#s94,#s95,#s96,#s97) figure img{margin-bottom:0}
-:is(#overview9,#s91,#s92,#s93,#s94,#s95,#s96,#s97) figcaption{margin-top:8px;text-align:left;font:italic 400 14px/1.5 system-ui;color:#536b65}
+:is(#overview9,#s91,#s92,#s93,#s94,#s95,#s96,#s97,#s98) figure{width:100%;margin:16px auto 20px}
+:is(#overview9,#s91,#s92,#s93,#s94,#s95,#s96,#s97,#s98) figure img{margin-bottom:0}
+:is(#overview9,#s91,#s92,#s93,#s94,#s95,#s96,#s97,#s98) figcaption{margin-top:8px;text-align:left;font:italic 400 14px/1.5 system-ui;color:#536b65}
 #s92 .history92{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 #s92 .history92 :is(th,td){padding:8px 4px;text-align:center;border-bottom:1px solid #cddfd7}
 #s92 .history92 th{background:#e2f2eb;color:#144c44}
@@ -406,3 +406,22 @@ article .port-views { text-align:center }
 #s95 .lab95 svg{display:block;width:100%;background:#fff9ec;border-radius:12px;margin:12px 0}
 #s95 .lab95 output{display:grid;text-align:center;gap:5px;background:#dbf2e9;border-radius:10px;padding:9px;margin:10px 0;font-size:14px}
 #s95 .lab95 p{font-size:14px;margin:0;color:#3d5e58}
+
+.lab98{margin:1em 0;padding:clamp(9px,3vw,18px);background:#f1faf6;border:1px solid #89b9ac;border-radius:14px;overflow-wrap:anywhere;color:#15494a}
+.lab98 button,.lab98 select{font:inherit;color:#15494a;background:white;border:1px solid #507e74;border-radius:9px;padding:7px 9px;margin:4px 1px;max-width:100%;min-height:42px;cursor:pointer}
+.lab98 button[aria-pressed=true],#verify98:enabled{background:#126354;color:white}
+.lab98 button:disabled{opacity:.55;cursor:default}
+.lab98 label,#claim98,#last98,#why98{display:block;font-weight:600;margin:10px 0}
+.lab98 select,.lab98 input{display:block;width:100%;box-sizing:border-box;accent-color:#126354}
+.lab98 input{height:32px;margin:0}
+#logs98>div{padding:8px;background:white;border-left:4px solid #afcec7;margin-bottom:5px}
+#logs98 .source98{background:#fff0c7;border-left-color:#92500b}
+#score98,#logs98,#chart98,.lab98 table{font-size:15px;line-height:1.45}
+#chart98>div{display:grid;grid-template-columns:4em minmax(0,1fr) 4em;gap:5px;align-items:center;margin:12px 0}
+#chart98 b{text-align:right;font-variant-numeric:tabular-nums}
+.track98{background:#d4e9e1;border-radius:6px;overflow:hidden}
+.track98 div{height:15px;background:#19766a}
+#chart98>div:first-child .track98 div{background:#b76019}
+#temp98 table{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:clamp(12px,3.4vw,15px)}
+#temp98 :is(th,td){padding:6px 1px;text-align:center;white-space:normal}
+#temp98 tr>*:first-child{width:29%;text-align:left}

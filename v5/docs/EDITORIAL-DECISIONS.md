@@ -394,3 +394,9 @@ Dùng bộ tách khớp dài nhất và bảng xác suất cục bộ để họ
 - Giữ bốn lựa chọn của 9.6 để so sánh xác suất trước và sau khi thêm nhật ký. Tách bằng chứng ghi điểm khỏi lời kể và yêu cầu đọc bị từ chối.
 - Bốn sơ đồ mỗi ngôn ngữ. Hai mô phỏng ngoại tuyến cho thấy thay đổi nguồn và giới hạn ngữ cảnh có thể ảnh hưởng đến câu trả lời. Kiểm tra bằng scripts/check-context.mjs trong cả hai bộ test điều hướng.
 - Tham khảo https://developers.openai.com/api/docs/guides/conversation-state và https://developers.openai.com/api/docs/guides/token-counting về lịch sử và ngân sách token. Chính sách bỏ tin cũ là lựa chọn của mô phỏng.
+
+### 2027-01-01 · V6.0.9 · Bài 9.8 song ngữ
+
+- Kết thúc Module 9 bằng việc phân biệt mâu thuẫn với thiếu bằng chứng trong tình huống của 9.7. Giữ hai mốc nhật ký và chuyển sang tìm tài liệu ở Module 10.
+- Bốn sơ đồ mỗi ngôn ngữ, hai mô phỏng và biểu đồ Temperature ngoại tuyến. Tính bảng và thanh từ cùng phân bố để tránh sai lệch do làm tròn. Kiểm tra bằng scripts/check-claims.mjs trong bộ test web và offline.
+- Tham khảo https://openai.com/index/why-language-models-hallucinate/ về câu trả lời thiếu căn cứ.

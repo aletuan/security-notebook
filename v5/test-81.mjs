@@ -102,7 +102,7 @@ async function checkLabs(page,lang,offline) {
 
 async function visit(page,lang,id,offline){
  const path='/'+lang+'/'+id+'/'
- const url=offline?pathToFileURL('Security-Notebook-V6.0.6-preview.html').href+'#'+path
+ const url=offline?pathToFileURL('Security-Notebook-V6.0.7-preview.html').href+'#'+path
     :'http://127.0.0.1:8085'+(process.env.NOTEBOOK_BASE||'')+path
  await page.goto(url)
  const f=offline?page.frameLocator('iframe'):page

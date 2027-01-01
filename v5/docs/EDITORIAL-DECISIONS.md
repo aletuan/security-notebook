@@ -385,3 +385,6 @@ Dùng lại A01 và nơ-ron mặc định của 9.3 làm N1. So sánh thay đổ
 
 ### 2027-01-01 · V6.0.6 · Bài 9.5 song ngữ
 Giữ hàm bước và hai nơ-ron ẩn của bài 9.4, dùng quy tắc Perceptron cho hai trọng số đầu ra. Đặt minh họa gradient descent trên đường cong riêng để tránh suy diễn rằng mạng đang lấy đạo hàm qua hàm bước. Chỉ dùng F để đánh giá. Kiểm tra scripts/check-training.mjs trên web và offline, đối chiếu loss, trọng số, mẫu F, nút làm lại và ba tốc độ trên đường cong.
+
+### 2027-01-01 · V6.0.7 · Bài 9.6 song ngữ
+Dùng bộ tách khớp dài nhất và bảng xác suất cục bộ để học offline, giữ khoảng trắng trong token và tách dấu chấm khỏi tín hiệu kết thúc. Câu mẫu tự nhiên theo từng ngôn ngữ, cùng ID cho cùng token. Kiểm tra scripts/check-tokens.mjs trên web và offline gồm mã, khoảng trắng, ký tự ngoài từ vựng, chọn thủ công, lấy mẫu, quay lại và kết thúc.

@@ -1,0 +1,145 @@
+---
+const vi=Astro.props.lang==='vi'
+const tr=(v:string,e:string)=>vi?v:e
+const vn=['Gallery yêu cầu đọc ảnh.','Gallery yêu cầu đọc điểm thi.','Gallery đã sửa điểm của Andy.']
+const en=['Gallery requested photos.','Gallery requested exam marks.','Gallery changed Andy’s mark.']
+const samples=[...(vi?vn:en),'Access denied.','Unauthorized access.',...(vi?en:vn)]
+---
+<section id="tokens96" aria-label={tr('Tách văn bản','Tokenize text')}>
+  <h4>{tr('Khám phá tokenizer','Explore the tokenizer')}</h4>
+  <label>{tr('Câu mẫu','Example')}
+    <select id="samples96">
+      {samples.map(s=><option>{s}</option>)}
+      <option value="" disabled>{tr('Tự nhập','Custom text')}</option>
+    </select>
+  </label>
+  <label>{tr('Văn bản','Text')}<textarea maxlength="140" rows="2" spellcheck="false">{samples[0]}</textarea></label>
+  <p>{tr('Bộ tách minh họa chọn đoạn dài nhất có trong từ vựng nhỏ của bài. Ký tự lạ được tách riêng. Mã chỉ dùng trong bài này.','This teaching tokenizer takes the longest match in a small vocabulary. Unknown characters get separate tokens. IDs are local to this lesson.')}</p>
+  <strong id="counts96"></strong>
+  <div id="chips96"></div>
+  <div id="ids96"></div>
+  <output id="info96" aria-live="polite"></output>
+</section>
+<h3>{tr('Viết tiếp câu của Mei','Continue Mei’s sentence')}</h3>
+<p>{tr('Chọn “␣điểm” rồi “␣thi”. Quay lại để thử một nhánh khác. Sau đó làm lại và so sánh hai cách tự động chọn token.','Pick “␣exam” and then “␣marks”. Go back to try another branch. Then reset and compare the two automatic selection methods.')}</p>
+<section id="next96" aria-label={tr('Dự đoán token tiếp theo','Next-token prediction')}>
+  <label>{tr('Cách chọn','Selection')}
+    <select id="mode96">
+      <option value="max">{tr('Xác suất cao nhất','Highest probability')}</option>
+      <option value="sample">{tr('Lấy mẫu theo xác suất','Sample by probability')}</option>
+    </select>
+  </label>
+  <output aria-live="polite"><strong id="sentence96"></strong><span id="status96"></span></output>
+  <div id="choices96"></div>
+  <button type="button" id="step96">{tr('Tạo một token','One token')}</button>
+  <button type="button" id="full96">{tr('Tạo cả câu','Complete sentence')}</button>
+  <button type="button" id="undo96">{tr('Quay lại','Go back')}</button>
+  <button type="button" id="reset96">{tr('Làm lại','Reset')}</button>
+  <p>{tr('Mô phỏng dùng bảng xác suất đặt trước, chạy ngay trên thiết bị và không đọc nhật ký. Làm lại giữ nguyên cách chọn.','This simulation uses preset probabilities on your device and reads no logs. Reset keeps the selection method.')}</p>
+</section>
+<p>{tr('Nếu màn hình hiện “Gallery yêu cầu đọc điểm thi”, Mei có thể kết luận điều gì về sự kiện lúc 01:47?','If the screen shows “Gallery requested exam marks”, what can Mei conclude about the event at 01:47?')}</p>
+<script is:inline>
+(()=>{
+ const $=s=>document.querySelector(s);
+ const vi=document.documentElement.lang==='vi', tr=(v,e)=>vi?v:e;
+ const vocab=new Map(Object.entries({
+   'Gallery':125,' yêu':482,' cầu':317,' đọc':926,' ảnh':614,' điểm':615,' thi':309,' của':405,' Andy':327,' đã':454,' sửa':122,' dữ':776,' liệu':777,' thông':846,' tin':847,
+   ' requested':205,' photos':714,' exam':715,' marks':716,' papers':717,' data':718,' information':719,' changed':720,'’s':721,' mark':722,
+   'Access':723,' denied':724,'Un':725,'authorized':726,' access':727,'.':13,' ':32,'\n':10,'\t':9
+ }));
+ const keys=[...vocab.keys()].sort((a,b)=>b.length-a.length);
+ const id=t=>vocab.get(t)??1000+t.codePointAt(0);
+ const visible=t=>t.replaceAll(' ','␣').replaceAll('\n','↵').replaceAll('\t','⇥');
+ const area=$('#tokens96 textarea'),samples=$('#samples96');
+ function tokenize(){
+   const source=area.value;
+   samples.value=Array.from(samples.options).some(o=>o.value===source)?source:'';
+   const pieces=[];
+   for(let i=0;i<source.length;){
+     const t=keys.find(k=>source.startsWith(k,i))??String.fromCodePoint(source.codePointAt(i));
+     pieces.push(t);i+=t.length;
+   }
+   const groups=(source.match(/\S+/gu)||[]).length;
+   $('#counts96').textContent=tr('Nhóm: ','Groups: ')+groups+' · Token'+tr('', 's')+': '+pieces.length;
+   const chips=$('#chips96');
+   chips.replaceChildren();
+   $('#ids96').textContent=pieces.length?'ID · '+pieces.map(id).join(' · '):'';
+   $('#info96').textContent=tr('Nhập văn bản để bắt đầu.','Enter text to begin.');
+   pieces.forEach((t,i)=>{
+     const b=document.createElement('button');
+     b.type='button';b.textContent=visible(t);
+     b.setAttribute('aria-pressed','false');
+     b.onclick=()=>{
+       chips.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+       b.setAttribute('aria-pressed','true');
+       $('#info96').textContent=tr('Vị trí ','Position ')+(i+1)+' · '+visible(t)+' · ID '+id(t)+(t.startsWith(' ')?tr(' · Có khoảng trắng đầu',' · Leading space'):'');
+     };
+     chips.append(b);
+   });
+   chips.firstElementChild?.click();
+ }
+ samples.onchange=()=>{area.value=samples.value;tokenize()};
+ area.oninput=tokenize;
+ tokenize();
+
+ const start=tr('Gallery yêu cầu đọc','Gallery requested');
+ const end=tr('Kết thúc','End');
+ const tree=vi?{
+   '':[[' ảnh',65],[' điểm',20],[' dữ',10],[' thông',5]],
+   ' điểm':[[' thi',80],[' của',12],['.',8]],
+   ' của':[[' Andy',100]],' dữ':[[' liệu',100]],' thông':[[' tin',100]]
+ }:{
+   '':[[' photos',65],[' exam',20],[' data',10],[' information',5]],
+   ' exam':[[' marks',80],[' papers',20]]
+ };
+ const history=[];
+ const last=()=>history.at(-1)??'';
+ const options=()=>last()===end?[]:last()==='.'?[[end,100]]:tree[last()]??[['.',100]];
+ function render(){
+   const done=last()===end;
+   $('#sentence96').textContent=start+history.filter(t=>t!==end).join('');
+   $('#status96').textContent=done?end:tr('Chọn token tiếp theo','Choose the next token');
+   const box=$('#choices96');
+   box.replaceChildren();
+   for(const [t,p] of options()){
+     const b=document.createElement('button');
+     b.type='button';
+     b.style.setProperty('--chance',p+'%');
+     b.textContent=visible(t)+' · '+p+'%';
+     b.onclick=()=>{history.push(t);render();(box.firstElementChild??$('#undo96')).focus({preventScroll:true})};
+     box.append(b);
+   }
+   $('#step96').disabled=$('#full96').disabled=done;
+   $('#undo96').disabled=!history.length;
+ }
+ function step(){
+   const list=options();
+   if(!list.length)return;
+   let target=$('#mode96').value==='max'?0:Math.random()*100;
+   // Choices in each row are ordered by descending probability.
+   for(const [t,p] of list){if(target<p){history.push(t);break}target-=p}
+ }
+ $('#step96').onclick=()=>{step();render()};
+ $('#full96').onclick=()=>{while(last()!==end)step();render()};
+ $('#undo96').onclick=()=>{history.pop();render()};
+ $('#reset96').onclick=()=>{history.length=0;render()};
+ render();
+})();
+</script>
+<style>
+section{margin:16px 0;padding:clamp(8px,2vw,16px);border:1px solid #c5dfd6;border-radius:15px;background:#f3faf6;color:#163e39;font-size:15px}
+h4{margin:0 0 8px}
+section p{font-size:14px;color:#3d5e58;margin:8px 0}
+label{display:block;font-weight:600}
+select,textarea,section :global(button){box-sizing:border-box;max-width:100%;min-height:44px;font:500 15px system-ui;color:#124d46;background:white;border:1px solid #427a70;border-radius:9px;padding:6px 8px;margin:3px 3px 3px 0;cursor:pointer}
+select,textarea{display:block;width:100%}
+textarea{cursor:text;resize:vertical}
+button:disabled{opacity:.55;cursor:default}
+#ids96{font-size:14px;max-height:85px;overflow:auto;overflow-wrap:anywhere}
+#chips96{max-height:225px;overflow:auto;padding:4px}
+#chips96 :global(button):nth-child(even){background:#fff0c7}
+#chips96 :global(button)[aria-pressed=true],#step96{background:#126354;color:white}
+output{display:grid;overflow-wrap:anywhere;gap:5px;background:#dbf2e9;border-radius:10px;padding:10px;margin:8px 0}
+#sentence96{font-size:18px}
+#choices96 :global(button){display:block;text-align:left;width:100%;background:linear-gradient(90deg,#b8e8d7 var(--chance),white var(--chance))}
+</style>

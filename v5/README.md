@@ -1,4 +1,6 @@
-# Security Notebook V6.0.6 — Modules 1–9
+# Security Notebook V6.0.7 — Modules 1–9
+
+V6.0.7 opens bilingual lesson 9.6 with offline tokenization and next-token sampling. 51 lessons and 62 pages per language.
 
 V6.0.6 opens bilingual lesson 9.5 with a training lab and a gradient descent experiment. 50 lessons and 61 pages per language.
 
@@ -118,7 +120,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V6.0.6-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V6.0.7-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

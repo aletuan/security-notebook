@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+export async function checkTokens(page,lang){
+  const vi=lang==='vi', $=s=>page.locator('#s96 '+s);
+  const chips=$('#chips96 button'),choices=$('#choices96 button');
+  const click=id=>$('#'+id+'96').click();
+  const text=()=>$('#sentence96').textContent();
+  const samples=$('#samples96');
+  const expected=vi?'Gallery yêu cầu đọc ảnh.':'Gallery requested photos.';
+  assert.equal(await $('#ids96').textContent(),vi?'ID · 125 · 482 · 317 · 926 · 614 · 13':'ID · 125 · 205 · 714 · 13');
+  await chips.nth(vi?4:2).press('Enter');
+  assert((await $('#info96').textContent()).includes(vi?'ID 614':'ID 714'));
+  await $('textarea').fill(expected.replace(' ','  '));
+  assert.equal(await chips.count(),vi?7:5);
+  await $('textarea').fill('');
+  assert.equal(await chips.count(),0);
+  await $('textarea').fill('📝📝');
+  assert.equal(await chips.count(),2);
+  await samples.selectOption('Unauthorized access.');
+  assert.deepEqual(await chips.allTextContents(),['Un','authorized','␣access','.']);
+  await samples.selectOption(expected);
+  assert.deepEqual((await choices.allTextContents()).map(s=>s.split(' · ')[1]),['65%','20%','10%','5%']);
+  await choices.nth(1).click();
+  assert.match(await choices.first().textContent(),/80%$/);
+  await choices.first().click();
+  assert.equal(await text(),vi?'Gallery yêu cầu đọc điểm thi':'Gallery requested exam marks');
+  await click('undo');
+  await click('undo');
+  await click('step');
+  await click('step');
+  assert.equal(await text(),expected);
+  assert(await $('#step96').isEnabled());
+  await click('step');
+  assert(await $('#step96').isDisabled());
+  await click('undo');
+  assert(await $('#step96').isEnabled());
+  await click('reset');
+  await click('full');
+  assert.equal(await text(),expected);
+  await $('#mode96').selectOption('sample');
+  for(let i=0;i<4;i++){
+    await click('reset');
+    await choices.nth(i).click();
+    await click('full');
+    assert((await text()).endsWith('.'));
+    assert(await $('#full96').isDisabled());
+  }
+  await click('reset');
+  await click('full');
+  assert((await text()).endsWith('.'));
+  await click('reset');
+  await $('#mode96').selectOption('max');
+  for(const id of ['tokens96','next96'])assert(await $('#'+id).evaluate(el=>el.scrollWidth<=el.clientWidth));
+}

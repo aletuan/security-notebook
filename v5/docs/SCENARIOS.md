@@ -110,6 +110,8 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 - Mei kiểm chứng lời trợ lý ở 8.5. Không quy kết Gallery sửa điểm. Robot là ký hiệu minh họa.
 - 9.1 dùng ba tài khoản độc lập với INC-083. Mỗi phút A01 thường 1–5, nay 100. A02 thường 100–140, nay 120. A03 thường 2–10, nay 180. A chỉ báo khi số lần từ chối lớn hơn 150. B mô phỏng đánh giá bất thường ở A01 và A03. Không suy diễn thuật toán từ các khoảng này.
 
+- 9.2 dùng một tài khoản mô phỏng riêng. Huấn luyện với 2, 4, 8 bình thường và 12, 18, 24 bất thường. Chỉ dự đoán bất thường nếu số đếm lớn hơn ngưỡng. Ngưỡng ban đầu 20. Các ngưỡng nguyên từ 8 đến 11 đều đúng 6/6, chọn 10 theo trung điểm làm tròn lên. Kiểm thử với 3 bình thường và 9, 16, 22 bất thường. Tại 10 chỉ sai thẻ 9.
+
 ## Mốc thực hành V5.0.52
 
 - Trang Cách học mỗi bài hướng dẫn mở Terminal trên macOS. 2.1 phân biệt địa chỉ máy, router và phép thử ping. 2.2 kiểm tra gateway và IP công cộng, 2.3 tra DNS, 2.4 xem chứng chỉ. Ví dụ thật dùng Harvard tách khỏi trường giả định. 2.7 thử HEAD với GitHub Pages, 2.8 dùng GET với Harvard Dataverse và hiển thị tiêu đề bằng `-i`, 2.9 quan sát tuyến tới Harvard. Giá trị mạng là mẫu.

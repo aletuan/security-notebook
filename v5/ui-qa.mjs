@@ -18,8 +18,8 @@ try{
  assert.equal(await p.locator('.map-part').count(),2);
  assert.equal(await p.locator('.map-part:not(.map-planned) .map-module').count(),8);
  const planned=p.locator('.map-planned');
- assert.deepEqual(await planned.locator('.map-outline').evaluateAll(lists=>lists.map(list=>list.children.length)),[5,5,5,8]);
- assert.equal(await planned.locator('a').count(),2);
+ assert.deepEqual(await planned.locator('.map-outline').evaluateAll(lists=>lists.map(list=>list.children.length)),[4,5,5,8]);
+ assert.equal(await planned.locator('a').count(),3);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert(await p.locator('nav .notebook-brand').evaluate(e=>e.getBoundingClientRect().right<=document.querySelector('#switch').getBoundingClientRect().left));
  if(qa&&w!==320)await p.screenshot({path:qa+'/guide-'+lang+'-'+w+'.png',fullPage:true});
@@ -32,7 +32,7 @@ try{
  console.log(lang,w,'guide/header/menu/language/CTA OK');await p.close();
  }
  const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
- const file='file://'+process.cwd()+'/Security-Notebook-V6.0.1-preview.html';
+ const file='file://'+process.cwd()+'/Security-Notebook-V6.0.2-preview.html';
  await p.goto(file+'#/vi/guide/');const f=p.frameLocator('iframe');await f.locator('.guide-steps').waitFor();
  assert.equal(await f.locator('.notebook-header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 55, 57)');
  assert.equal(await f.locator('.guide-steps').evaluate(e=>getComputedStyle(e).display),'grid');

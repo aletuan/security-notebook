@@ -1,0 +1,44 @@
+import ThresholdLab from '../../components/ThresholdLab.astro'
+
+<small>9.2 / TÌNH HUỐNG</small>
+<h2>Máy tính học như thế nào?</h2>
+<p>Mei muốn xem máy tính học từ những đánh giá của cô bằng cách nào. Cô chọn sáu phút hoạt động của cùng một tài khoản mẫu. Trên mỗi tấm thẻ, cô ghi số lần truy cập bị từ chối trong một phút rồi đánh dấu bình thường hoặc bất thường. Cô giữ riêng vài thẻ để kiểm tra sau.</p>
+<figure><img src="/art/mei-examples.svg" width="560" height="195" alt="Mei đưa cho robot những thẻ có dấu tròn hoặc tam giác. Trên tấm thẻ mới, dấu hỏi che đáp án."/><figcaption>Mei cho máy tính xem những ví dụ đã có đáp án trước khi đưa thẻ mới.</figcaption></figure>
+<div class="prompt"><strong>Từ những tấm thẻ của Mei, máy tính có thể tìm ra quy luật nào để dự đoán cho một phút chưa từng thấy?</strong></div>
+<details>
+<summary>Khám phá ý chính</summary>
+<p>Hãy xếp sáu tấm thẻ theo số lần bị từ chối, từ ít đến nhiều. Mei đánh dấu bình thường cho các thẻ 2, 4 và 8. Cô đánh dấu bất thường cho các thẻ 12, 18 và 24.</p>
+<h3>Máy tính biết gì về mỗi ví dụ?</h3>
+<p>Sáu tấm thẻ tạo thành một <strong>tập dữ liệu</strong> (dataset). Hãy nhìn kỹ tấm thẻ thứ tư.</p>
+<figure><img src="/art/record-vi.svg" width="540" height="220" alt="Thẻ thứ tư có đặc trưng là 12 lần bị từ chối và nhãn bất thường."/><figcaption>Che phần bên phải của tấm thẻ. Phần còn lại là thông tin máy tính được dùng để dự đoán.</figcaption></figure>
+<p>Con số 12 là <strong>đặc trưng</strong> (feature), tức thông tin dùng để dự đoán. Đánh giá “bất thường” là <strong>nhãn</strong> (label), tức đáp án mà Mei cung cấp để kiểm tra dự đoán.</p>
+<p>Mei dùng các ví dụ đã có nhãn để dạy máy tính. Đây là cách học có giám sát mà bạn đã gặp ở bài trước.</p>
+<h3>Máy tính thử một quy luật ra sao?</h3>
+<p>Mei chọn một mô hình đơn giản. Nếu số lần bị từ chối lớn hơn một con số gọi là ngưỡng, mô hình dự đoán bất thường. Nếu số lần đó bằng hoặc thấp hơn ngưỡng, mô hình dự đoán bình thường.</p>
+<p>Mei đã chọn cách so sánh. Việc còn lại của máy tính là tìm giá trị ngưỡng phù hợp. Một giá trị mà mô hình có thể điều chỉnh khi học được gọi là <strong>tham số</strong> (parameter).</p>
+<p>Thử ngưỡng 20. Máy tính dự đoán chỉ thẻ 24 là bất thường. Khi đối chiếu với nhãn của Mei, máy tính thấy mình bỏ sót hai thẻ 12 và 18. Hãy quan sát điều gì thay đổi khi hạ ngưỡng xuống 10.</p>
+<figure><img src="/art/boundaries.svg" width="540" height="302" alt="Ở ngưỡng 20, hai tam giác 12 và 18 nằm bên trái ranh giới và bị khoanh lại. Ở ngưỡng 10, cả ba tam giác đều ở bên phải."/><figcaption>Hình tròn chỉ nhãn bình thường, tam giác chỉ nhãn bất thường. Đường dọc là ngưỡng. Vòng nét đứt đánh dấu dự đoán sai.</figcaption></figure>
+<p>Với ngưỡng 10, cả sáu dự đoán đều khớp với nhãn. Hạ tiếp xuống 5 thì thẻ 8 bị báo nhầm. Máy tính có thể thử nhiều giá trị rồi giữ lại giá trị có ít lỗi nhất. Đó là cách mô hình này được <strong>huấn luyện</strong> (training).</p>
+</details>
+<details>
+<summary>Điều tra</summary>
+<p>Hãy kéo đường ranh giới hoặc dùng các phím mũi tên trên thanh trượt. Thử tìm hai ngưỡng khác nhau cùng cho 6 dự đoán đúng. Khi đường đi qua một điểm, hãy nhớ rằng số đếm bằng ngưỡng vẫn thuộc nhóm bình thường.</p>
+<p>Chọn <strong>Tự động huấn luyện</strong> để so sánh với máy tính. Sau đó giữ nguyên ngưỡng máy chọn và thử <strong>Kiểm tra dữ liệu mới</strong>. Tìm thẻ mà mô hình đoán sai. Các bản ghi trong bài đều là dữ liệu mô phỏng.</p>
+<ThresholdLab lang="vi" />
+<details><summary>Kiểm tra suy luận</summary><p>Cả 8, 9, 10 và 11 đều đúng trên sáu thẻ. Thẻ bình thường lớn nhất là 8 và thẻ bất thường nhỏ nhất là 12. Giữa hai số đó, Mei chưa cho máy tính xem thêm thẻ nào.</p><p>Khi nhiều ngưỡng cùng tốt nhất, mô phỏng này chọn trung điểm của khoảng 8–11 rồi làm tròn lên thành 10. Đây là quy ước để chọn một kết quả khi hòa.</p><p>Với ngưỡng 10, máy tính đoán đúng 3 trong 4 thẻ mới. Nó xếp thẻ 9 vào nhóm bình thường, trong khi Mei đã đánh dấu bất thường.</p></details>
+<p>Bốn thẻ giữ riêng tạo thành <strong>tập kiểm thử</strong> (test set). Chúng giúp Mei xem mô hình áp dụng điều đã học vào ví dụ mới tốt đến đâu. Khả năng đó gọi là khả năng khái quát hóa (generalization).</p>
+<p>Nếu dựa vào đáp án của thẻ 9 để chọn lại ngưỡng, bạn đã dùng thẻ ấy để điều chỉnh mô hình. Khi đó, Mei cần những ví dụ mới khác để đánh giá độc lập.</p>
+</details>
+<details>
+<summary>Kỹ sư</summary>
+<p>Chương trình A ở bài 9.1 và mô hình này đều so sánh số đếm với một ngưỡng. Điểm khác nhau nằm ở cách tìm ra ngưỡng. Với A, con người đặt sẵn 150. Ở đây, con người chọn cách so sánh và cách chấm điểm, còn máy tính dùng dữ liệu để chọn ngưỡng.</p>
+<h3>Máy tính đo mức độ sai như thế nào?</h3>
+<p>Mỗi dự đoán đúng nhận 0 điểm lỗi, mỗi dự đoán sai nhận 1. Cách gán điểm này gọi là hàm mất mát 0–1 (0–1 loss). Lấy tổng số điểm lỗi chia cho số ví dụ, ta được tỷ lệ sai.</p>
+<p>Với ngưỡng 20, tỷ lệ sai là 2/6 ≈ 33,3%. Với ngưỡng 10, tỷ lệ sai trên cùng sáu thẻ là 0/6 = 0%.</p>
+<figure><img src="/art/train-loop-vi.svg" width="540" height="282" alt="Mỗi vòng gồm dự đoán, so sánh với nhãn, đo lỗi và thử ngưỡng khác."/><figcaption>Trong mỗi vòng, máy tính ghi lại số lỗi để có thể chọn ngưỡng sau khi thử xong.</figcaption></figure>
+<p>Chỉ có 26 ngưỡng nguyên từ 0 đến 25 nên máy tính thử được tất cả. Với mô hình có nhiều tham số, số cách kết hợp tăng rất nhanh. Người ta thường dùng những cách đo lỗi và điều chỉnh tham số khác.</p>
+<h3>Khi nào mô hình thực sự thay đổi?</h3>
+<p>Khi huấn luyện, máy tính dùng nhãn để chọn tham số. Khi suy luận (inference), nó giữ nguyên tham số và dự đoán trước khi biết đáp án. Việc Mei chỉ ra một lỗi chưa tự làm thay đổi ngưỡng.</p>
+<p>Nếu nhãn dùng để huấn luyện bị sửa sai, máy tính có thể chọn ngưỡng khiến nó bỏ sót hoạt động đáng ngờ hoặc báo nhầm nhiều hơn. Vì thế Mei cần bảo vệ cả những đánh giá dùng để dạy mô hình.</p>
+</details>
+<p class="lesson-bridge">Mei muốn xét thêm giờ truy cập và loại thiết bị. <span class="bridge-question">Máy tính kết hợp nhiều đặc trưng để đưa ra một dự đoán bằng cách nào?</span></p>

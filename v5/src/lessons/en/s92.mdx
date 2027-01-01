@@ -1,0 +1,44 @@
+import ThresholdLab from '../../components/ThresholdLab.astro'
+
+<small>9.2 / SCENARIO</small>
+<h2>How machines learn</h2>
+<p>Mei wants to see how a computer learns from her assessments. She picks six minutes of activity from one sample account. On each card, she writes the number of denied requests in one minute and marks the activity as usual or unusual. She keeps a few more cards aside for later.</p>
+<figure><img src="/art/mei-examples.svg" width="560" height="195" alt="Mei gives the robot cards marked with circles or triangles. A question mark covers the answer on a new card."/><figcaption>Mei shows the computer examples with known answers before giving it a new card.</figcaption></figure>
+<div class="prompt"><strong>What pattern could the computer find in Mei’s cards to predict what happened in a minute it has never seen?</strong></div>
+<details>
+<summary>Discover the main idea</summary>
+<p>Arrange the six cards by the number of denied requests, from lowest to highest. Mei marked 2, 4 and 8 as usual. She marked 12, 18 and 24 as unusual.</p>
+<h3>What does the computer know about each example?</h3>
+<p>The six cards form a <strong>dataset</strong>. Take a closer look at the fourth card.</p>
+<figure><img src="/art/record-en.svg" width="540" height="220" alt="The fourth card has a feature of 12 denied requests and the label unusual."/><figcaption>Cover the right side of the card. What remains is the information the computer can use to make a prediction.</figcaption></figure>
+<p>The count of 12 is a <strong>feature</strong>, a piece of information used to make a prediction. Mei’s assessment, “unusual”, is the <strong>label</strong>, the answer she supplies to check the prediction.</p>
+<p>Mei uses labelled examples to teach the computer. This is the supervised learning you met in the previous lesson.</p>
+<h3>How does the computer try out a rule?</h3>
+<p>Mei chooses a simple model. If the count exceeds a number called a threshold, the model predicts unusual activity. If the count is equal to or below the threshold, it predicts usual activity.</p>
+<p>Mei has chosen the comparison. The computer still needs to find a suitable threshold. A value that can be adjusted as the model learns is called a <strong>parameter</strong>.</p>
+<p>Try a threshold of 20. The computer predicts that only 24 is unusual. Comparing its predictions with Mei’s labels reveals two misses, 12 and 18. See what changes when the threshold drops to 10.</p>
+<figure><img src="/art/boundaries.svg" width="540" height="302" alt="At 20, the triangles for 12 and 18 are circled on the left of the boundary. At 10, all three triangles are on the right."/><figcaption>Circles mark usual activity and triangles mark unusual activity. The vertical line is the threshold. Dashed rings highlight errors.</figcaption></figure>
+<p>At 10, all six predictions match the labels. Lower the threshold to 5 and the model flags 8 by mistake. The computer can try several values and keep one with the fewest errors. This is how <strong>training</strong> works for this model.</p>
+</details>
+<details>
+<summary>Investigate</summary>
+<p>Drag the boundary or use the arrow keys on the slider. Try to find two different thresholds that get all six predictions right. When the line crosses a point, remember that a count equal to the threshold still counts as usual.</p>
+<p>Choose <strong>Train automatically</strong> to compare your findings with the computer’s. Keep its chosen threshold and select <strong>Test on new data</strong>. Find the card the model gets wrong. All records in this exercise are simulated.</p>
+<ThresholdLab lang="en" />
+<details><summary>Check your reasoning</summary><p>Thresholds of 8, 9, 10 and 11 all work on the six cards. The highest usual count is 8 and the lowest unusual count is 12. Mei has shown the computer no cards in between.</p><p>To break the tie, this simulation takes the midpoint of the range from 8 to 11 and rounds up to 10. This is one way to pick a single result.</p><p>With a threshold of 10, the computer gets 3 of the 4 new cards right. It predicts usual activity for 9, but Mei marked it as unusual.</p></details>
+<p>The four cards Mei set aside form the <strong>test set</strong>. They help her see how well the model applies what it learned to new examples. This ability is called <strong>generalisation</strong>.</p>
+<p>If you use the answer on card 9 to pick a different threshold, that card has helped you tune the model. Mei would then need fresh examples for an independent evaluation.</p>
+</details>
+<details>
+<summary>Engineer</summary>
+<p>Program A in lesson 9.1 and this model both compare a count with a threshold. The difference is how that threshold was chosen. A person set A’s threshold to 150. Here, people choose the comparison and the scoring method, and the computer uses data to select the threshold.</p>
+<h3>How does the computer measure error?</h3>
+<p>Give each correct prediction a penalty of 0 and each incorrect one a penalty of 1. This scoring rule is called <strong>0–1 loss</strong>. Divide the total penalty by the number of examples to get the error rate.</p>
+<p>At a threshold of 20, the error rate is 2/6 ≈ 33.3%. At 10, the error rate on those same six cards is 0/6 = 0%.</p>
+<figure><img src="/art/train-loop-en.svg" width="540" height="282" alt="Each round involves predicting, comparing with labels, measuring error and trying a different threshold."/><figcaption>The computer records the error count each round so it can choose a threshold after all the trials.</figcaption></figure>
+<p>There are only 26 integer thresholds from 0 to 25, so the computer can try every one. With many parameters, the number of combinations grows rapidly. Other ways to measure error and adjust parameters are common in larger models.</p>
+<h3>When does the model actually change?</h3>
+<p>During training, the computer uses labels to choose a parameter. During inference, it keeps that value fixed and makes a prediction before seeing the answer. Mei pointing out a mistake does not automatically change the threshold.</p>
+<p>If training labels are altered incorrectly, the computer may choose a threshold that misses suspicious activity or raises more false alarms. That’s why Mei also needs to protect the assessments used to teach the model.</p>
+</details>
+<p class="lesson-bridge">Mei wants to consider the time of day and the type of device too. <span class="bridge-question">How can a computer combine several features to make one prediction?</span></p>

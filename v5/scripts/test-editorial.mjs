@@ -81,7 +81,7 @@ for(const lang of ['vi','en']){
       assert.equal(summaries.length,find(article(old),'summary').length,path);
     }
     previous='/'+lang+'/'+id+'/';
-    if(links[0]==='#map'){assert.equal(id,'s91');break}
+    if(links[0]==='#map'){assert.equal(id,'s92');break}
     assert(links[0].startsWith('/'+lang+'/'),path);
     id=links[0].split('/')[2];
     if(id.startsWith('overview'))assert.equal(id,'overview'+(++modules));

@@ -1,0 +1,126 @@
+---
+const vi=Astro.props.lang==='vi'
+const tr=(a:string,b:string)=>vi?a:b
+const training=[[2,0],[4,0],[8,0],[12,1],[18,1],[24,1]]
+const test=[[3,0],[9,1],[16,1],[22,1]]
+const labels=[tr('Bình thường','Usual'),tr('Bất thường','Unusual')]
+---
+<section id="threshold92" aria-label={tr('Thử ngưỡng phân loại','Try a classification threshold')}>
+  <label for="cut92">{tr('Ngưỡng','Threshold')} <strong>20</strong></label>
+  <span class="key92">● {labels[0]}　▲ {labels[1]}</span>
+  <svg viewBox="0 0 540 122" aria-hidden="true">
+    <path d="M20 66Q271 65 520 66" stroke="currentColor" stroke-width="3"/>
+    <g id="boundary92" transform="translate(420 0)">
+      <path d="M0 23V88" stroke="#0e6558" stroke-width="4" stroke-dasharray="5 3"/>
+      <path d="M-16 9Q0 4 16 9L0 27Z" fill="#0e6558"/>
+    </g>
+    {training.map(([n,y])=><g transform={'translate('+(20+20*n)+' 66)'}>
+      <circle class="miss92" r="19" stroke="#a64022" stroke-width="3" stroke-dasharray="5 4" fill="none" visibility="hidden"/>
+      <path d={y?'M0 -14L14 10H-14Z':'M-11 0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0'} fill={y?'#ffe298':'#b8e8d7'} stroke="#15494a" stroke-width="3"/>
+      <text text-anchor="middle" y="47" font-size="26" fill="#15494a">{n}</text>
+    </g>)}
+  </svg>
+  <input type="range" id="cut92" min="0" max="25" step="1" value="20"/>
+  <span class="scale92"><span>0</span><span>25</span></span>
+  <span class="stats92" aria-live="polite"></span>
+  <button type="button" id="fit92">{tr('Tự động huấn luyện','Train automatically')}</button>
+  <button type="button" id="reset92">{tr('Làm lại','Reset')}</button>
+  <output role="status"></output>
+  {[training,test].map((set,i)=><Fragment>
+    {i===1&&<button type="button" id="test92" aria-expanded="false" aria-controls="held92">{tr('Kiểm tra dữ liệu mới','Test on new data')}</button>}
+    <section id={i?'held92':'train92'} hidden={i===1}>
+      <h4>{i?tr('Kiểm thử','Test set'):tr('Huấn luyện','Training set')}</h4>
+      <table>
+        <thead><tr><th>{tr('Số lần','Count')}</th><th>Mei</th><th>{tr('Dự đoán','Prediction')}</th><th>{tr('Đúng?','Right?')}</th></tr></thead>
+        <tbody>{set.map(([n,y])=><tr data-count={n} data-label={y}>
+          <th scope="row">{n}</th><td>{labels[y]}</td><td></td><td></td>
+        </tr>)}</tbody>
+      </table>
+      {i===1&&<p role="status"></p>}
+    </section>
+  </Fragment>)}
+</section>
+<script is:inline>
+(() => {
+  const root=document.getElementById('threshold92');
+  const $=s=>root.querySelector(s);
+  const vi=document.documentElement.lang==='vi';
+  const tr=(a,b)=>vi?a:b;
+  const slider=$('#cut92'), chart=$('svg'), fit=$('#fit92'), test=$('#test92');
+  const training=[...root.querySelectorAll('#train92 tbody tr')];
+  const marks=root.querySelectorAll('.miss92');
+  const predict=(row,n)=>Number(Number(row.dataset.count)>n);
+  const misses=(rows,n)=>rows.filter(row=>predict(row,n)!==Number(row.dataset.label)).length;
+  const percent=x=>(100*x).toLocaleString(vi?'vi-VN':'en-GB',{maximumFractionDigits:1})+'%';
+  function updateRows(rows,n){
+    rows.forEach((row,i)=>{
+      const prediction=predict(row,n), wrong=prediction!==Number(row.dataset.label);
+      row.cells[2].textContent=prediction?tr('Bất thường','Unusual'):tr('Bình thường','Usual');
+      row.cells[3].textContent=wrong?tr('Sai','No'):tr('Đúng','Yes');
+      row.classList.toggle('wrong92',wrong);
+      if(rows===training) marks[i].setAttribute('visibility',wrong?'visible':'hidden');
+    });
+  }
+  function render(n){
+    slider.value=n;
+    $('label strong').textContent=n;
+    $('#boundary92').setAttribute('transform','translate('+(20+20*n)+' 0)');
+    updateRows(training,n);
+    const errors=misses(training,n), size=training.length;
+    $('.stats92').textContent=(size-errors)+'/'+size+tr(' đúng',' correct')+' · '+percent((size-errors)/size)+' · '+tr('Tỷ lệ sai ','Error rate ')+percent(errors/size);
+    $('#held92').hidden=true;
+    test.setAttribute('aria-expanded','false');
+    $('output').textContent='';
+  }
+  slider.oninput=()=>render(Number(slider.value));
+  function drag(e){
+    const rect=chart.getBoundingClientRect();
+    const n=Math.round(((e.clientX-rect.left)*540/rect.width-20)/20);
+    render(Math.max(0,Math.min(25,n)));
+  }
+  chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);drag(e)};
+  chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))drag(e)};
+  fit.onclick=()=>{
+    const scores=Array.from({length:26},(_,n)=>misses(training,n));
+    const min=Math.min(...scores);
+    const best=scores.flatMap((score,n)=>score===min?[n]:[]);
+    const chosen=best[Math.floor(best.length/2)];
+    render(chosen);
+    $('output').textContent=tr('Đã thử 26 ngưỡng. Các ngưỡng tốt nhất là ','Tried 26 thresholds. Best thresholds are ')+best.join(', ')+tr('. Chọn ','. Selected ')+chosen+'.';
+  };
+  test.onclick=()=>{
+    const n=Number(slider.value), rows=[...root.querySelectorAll('#held92 tbody tr')];
+    updateRows(rows,n);
+    $('#held92').hidden=false;
+    test.setAttribute('aria-expanded','true');
+    $('#held92 p').textContent=tr('Ngưỡng ','Threshold ')+n+' · '+(rows.length-misses(rows,n))+'/'+rows.length+tr(' đúng.',' correct.');
+  };
+  $('#reset92').onclick=()=>render(20);
+  render(20);
+})();
+</script>
+<style>
+#threshold92{display:block;margin:16px 0;padding:clamp(8px,2vw,16px);border:1px solid #c5dfd6;border-radius:15px;background:#f3faf6;color:#163e39;font-size:15px}
+#threshold92 section{display:block;margin:10px 0 0}
+#threshold92 [hidden]{display:none}
+label{font-weight:650;font-size:17px}
+strong{color:#126354;font-size:21px}
+.key92,.stats92,output:not(:empty){display:block;margin:7px 0}
+.key92{font-size:14px}
+svg{display:block;width:100%;background:#fff9ec;border-radius:10px;touch-action:pan-y;cursor:ew-resize}
+input{width:100%;height:44px;margin:0;accent-color:#126354;cursor:ew-resize}
+.scale92{display:flex;justify-content:space-between;margin-top:-10px;font-size:13px}
+.stats92{font-weight:600;font-variant-numeric:tabular-nums}
+button{font:600 14px system-ui;min-height:44px;border-radius:9px;padding:8px 11px;margin:5px 3px 5px 0;color:white;background:#126354;border:1px solid #126354;cursor:pointer}
+#reset92{background:white;color:#125445}
+#test92{margin-top:14px}
+h4{font-size:15px;margin:8px 0}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:white;font-size:14px}
+th,td{padding:7px 3px;text-align:center;overflow-wrap:anywhere;border-bottom:1px solid #d7e6e0}
+th{background:#e2f2eb;color:#144c44}
+th:first-child{width:15%}
+th:last-child{width:19%}
+.wrong92 td{background:#fff0d8}
+.wrong92 td:last-child{color:#913317;font-weight:700}
+@media(max-width:420px){table{font-size:13px}th,td{padding:7px 1px}}
+</style>

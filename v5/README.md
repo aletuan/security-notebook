@@ -1,4 +1,6 @@
-# Security Notebook V6.0.2 — Modules 1–9
+# Security Notebook V6.0.3 — Modules 1–9
+
+V6.0.3 follows Gallery account A01 through both AI lessons, from verified labels to a trained threshold and a new prediction.
 
 V6.0.2 adds bilingual lesson 9.2 and a threshold training lab. 47 lessons and 58 pages per language.
 
@@ -110,7 +112,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V6.0.2-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V6.0.3-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

@@ -2,6 +2,11 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-01 • V6.0.3 • Theo dấu Gallery qua 9.1 và 9.2
+
+- Thay tình huống tài khoản riêng của V6.0.2 bằng A01 chung cho hai bài VI/EN. Phân biệt bằng chứng gán nhãn với đặc trưng dự đoán, giữ sự cố Module 8 độc lập. Chuyển phần hàm mất mát chi tiết ra khỏi bài nhập môn.
+- Kiểm tra bảng lịch sử với dữ liệu huấn luyện, điều kiện bằng ngưỡng, các ngưỡng hòa, JSON, dự đoán 100 và làm lại trên web và offline. Xem SCENARIOS.md để đối chiếu.
+
 ## 2027-01-01 • V6.0.2 • Học từ các ví dụ
 
 - Bài 9.2 VI/EN cho kéo ngưỡng trên cùng một trục số, thử toàn bộ 26 ngưỡng và chấm riêng tập kiểm thử. Giữ nguyên nhãn khi di chuyển ranh giới. Chỉ dùng dữ liệu huấn luyện để chọn ngưỡng.

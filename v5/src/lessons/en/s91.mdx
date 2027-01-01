@@ -2,12 +2,12 @@ import AlertLab from '../../components/AlertLab.astro'
 
 <small>9.1 / SCENARIO</small>
 <h2>What is AI?</h2>
-<p>Mei tests two programs on the same sample record. Account A01 had 100 access requests denied in one minute. Program A raises an alert only when the count exceeds 150. Program B has learned from the accounts’ past activity.</p>
+<p>In the school simulation, the Gallery app uses account A01 to read photos. In one minute the system denies 100 requests from A01. Mei tests two programs on that same record. A raises an alert only when the count exceeds 150 in a minute. B has learned from each account’s history.</p>
 <figure><img src="/art/alert-pair.svg" width="560" height="195" alt="A and B both receive a count of 100. A’s bell stays silent and B’s bell rings."/><figcaption>Same minute, same account, yet only B raises an alert.</figcaption></figure>
 <div class="prompt"><strong>Why might B flag 100 denied requests as unusual even though the count is below A’s threshold?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>A01 usually has only 1 to 5 requests denied per minute. Even the high end of that range is just one twentieth of the count Mei has just seen.</p>
+<p>While Gallery is active, A01 usually has 1 to 5 requests denied per minute. For example, a photo just made private can still appear in an old list. The system checks permissions when Gallery requests the photo and denies access if A01 can no longer read it.</p>
 <h3>Who sets the rule?</h3>
 <p>For A, the programmer wrote the condition in advance. The computer counts denied requests in one minute and compares the total with 150. At exactly 150, the bell stays silent. The 151st denial within that minute satisfies the condition.</p>
 <p>This is an example of <strong>rule-based programming</strong>. The current count alone tells you exactly what A will do. Switching accounts while keeping the count fixed makes no difference.</p>
@@ -23,7 +23,8 @@ import AlertLab from '../../components/AlertLab.astro'
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Mei tests two more accounts. All counts below are denied requests per minute. The data and B’s results are simulated for this exercise.</p>
+<p>Mei tests two more application accounts. A02 checks permissions by sending many requests that the system is expected to deny. A03 periodically reads data for reports. Each account has a different usual range because it does a different job.</p>
+<p>Each row shows denied requests in one minute. The three accounts and B’s results are simulated independently of incident INC-083 in Module 8.</p>
 <p>Predict what A will do using its rule. Leave accounts unchecked if you expect no alert from A. After revealing the results, find the account with more denials than A01 that B did not flag.</p>
 <AlertLab lang="en" />
 <details><summary>Check your reasoning</summary><p>It’s A02. For A02, 120 falls within the usual range of 100 to 140. For A01, 100 is well above the usual 1 to 5. B can assess the same count differently depending on the account.</p><p>These ranges help you interpret the example. They don’t tell you exactly how the model computes its result. An alert alone cannot prove that an attack is underway. Mei still needs to investigate the cause.</p></details>
@@ -37,4 +38,4 @@ import AlertLab from '../../components/AlertLab.astro'
 <p>Imagine Mei keeps the model and data unchanged and adjusts only her notification preferences. B can still record the same assessment while the app simply includes it in a daily report.</p>
 <p>Similarly, an assistant can write a recommendation to lock an account. To actually lock it, the app needs the corresponding function and permission. Under the principle of least privilege, an assistant that only summarises logs needs no permission to change exam marks.</p>
 </details>
-<p class="lesson-bridge">Mei has marked some examples as usual or unusual. <span class="bridge-question">How does a computer use those assessments to improve its next prediction?</span></p>
+<p class="lesson-bridge">Mei goes back to Gallery’s earlier records. <span class="bridge-question">How can a computer learn from the minutes of A01 activity that Mei has reviewed?</span></p>

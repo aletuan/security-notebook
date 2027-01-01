@@ -391,3 +391,8 @@ article .port-views { text-align:center }
 :is(#overview9,#s91,#s92) figure{width:100%;margin:16px auto 20px}
 :is(#overview9,#s91,#s92) figure img{margin-bottom:0}
 :is(#overview9,#s91,#s92) figcaption{margin-top:8px;text-align:left;font:italic 400 14px/1.5 system-ui;color:#536b65}
+#s92 .history92{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#s92 .history92 :is(th,td){padding:8px 4px;text-align:center;border-bottom:1px solid #cddfd7}
+#s92 .history92 th{background:#e2f2eb;color:#144c44}
+#s92 .history92 td:nth-child(2){white-space:nowrap}
+@media(max-width:420px){#s92 .history92{font-size:13px}#s92 .history92 :is(th,td){padding:7px 2px}}

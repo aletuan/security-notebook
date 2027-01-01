@@ -1,19 +1,19 @@
 ---
 const vi = Astro.props.lang === 'vi';
 const rows = [
-  ['A01','1–5',100,true],
-  ['A02','100–140',120,false],
-  ['A03','2–10',180,true]
+  ['A01','1–5',100,true,'Gallery'],
+  ['A02','100–140',120,false,vi?'Kiểm tra quyền':'Permission checks'],
+  ['A03','2–10',180,true,vi?'Báo cáo':'Reports']
 ] as const;
 const alert = vi?'Cảnh báo':'Alert', quiet = vi?'Không cảnh báo':'No alert';
 ---
 <form id="alerts91">
   <fieldset>
     <legend>{vi?'Chọn các tài khoản mà A sẽ cảnh báo':'Select the accounts that A will flag'}</legend>
-    {rows.map(([id,usual,count,flag])=>
+    {rows.map(([id,usual,count,flag,service])=>
       <label>
         <input type="checkbox" value={id} data-actual={String(count>150)}/>
-        <span><b>{id}</b> · {vi?'Thường':'Usually'} {usual} · {vi?'Hiện tại':'Now'} {count}
+        <span><b>{id} · {service}</b><br/>{vi?'Thường':'Usually'} {usual} · {vi?'Hiện tại':'Now'} {count}
           <span class="comparison" hidden>
             <span>A · {count>150?alert:quiet}</span>
             <span>B · {flag?alert:quiet}</span>

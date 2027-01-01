@@ -46,6 +46,7 @@ export const pages = [
 
 // Menu only. Keep unpublished titles out of routes and previous/next navigation.
 export const plannedModules = [
+ {n:9,en:'AI foundations',vi:'Nền tảng AI',lessons:[]},
  {n:10,en:'AI applications',vi:'Ứng dụng AI',lessons:[
   ['From chatbots to AI apps', 'Từ chatbot đến ứng dụng AI'],
   ['Model providers and APIs', 'Nhà cung cấp mô hình và API'],

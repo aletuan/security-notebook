@@ -71,10 +71,10 @@ const guideLink=vi?'Cách học mỗi bài':'How to use each lesson';
         <span class="map-count" aria-label={vi?count+' bài':count+' lessons'}>{count}</span>
       </summary>
       {live.map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{p.number && <span class="map-number">{p.number}</span>}<span class="map-title">{p[l]}</span></a>)}
-      <span class="map-status">{vi?'Nội dung dự kiến':'Planned lessons'}</span>
+      {m.lessons.length>0 && <><span class="map-status">{vi?'Nội dung dự kiến':'Planned lessons'}</span>
       <ol class="map-outline" role="list">
         {m.lessons.map((pair,index)=><li><span class="map-number">{m.n}.{count-m.lessons.length+index+1}</span><span class="map-title">{pair[vi?1:0]}</span></li>)}
-      </ol>
+      </ol></>}
     </details>
   })}
 </details>

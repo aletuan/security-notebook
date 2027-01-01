@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 export async function checkClaims(page,lang){
+ const menu=page.locator('#map .map-module[open]')
+ assert.equal(await menu.locator('a .map-number').count(),8)
+ assert.equal(await menu.locator('.map-status').count(),0)
  const get=s=>page.locator('#s98 '+s)
  const buttons=get('#class98 button')
  assert.equal(await get('#why98').textContent(),'')

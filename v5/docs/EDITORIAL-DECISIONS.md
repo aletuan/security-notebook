@@ -348,3 +348,9 @@ Dùng Tình huống (Scenario) cho câu chuyện và câu hỏi luôn hiển th�
 ## 2026-12-30 • V5.0.17 • Ví dụ trong Module 1
 
 Bài 1.2–1.6 dùng nhật ký giấy, nhật ký trực tuyến và ngân hàng để người học theo dõi cùng một câu chuyện qua nhiều khái niệm. Khi chỉnh ví dụ, đối chiếu cả câu hỏi, đáp án, sơ đồ, mô tả ảnh và hai ngôn ngữ để tránh sót tình huống cũ. Giữ mạch chuyển từ nhật ký giấy sang trực tuyến ở bài 1.4.
+
+## 2027-01-01 · V5.0.59 · DNS 2.3 (VI/EN)
+
+- Tách tên cần tra khỏi URL. Dùng tình huống chuyển máy chủ trường để suy luận về cache và TTL. Phân biệt khả năng với nguyên nhân đã xác nhận.
+- So sánh hai truy vấn nslookup qua router và Google Public DNS, đặt hình danh bạ giữa hai mẫu. Phần Kỹ sư có sơ đồ resolver dùng lại laptop của 2.5 và ví dụ dig thu gọn. Dùng giới hạn hình và kiểu Terminal chung.
+- Kiểm tra cả hai ngôn ngữ bằng build, test:pages, test-technical-text và smoke-pages. Đối chiếu lệnh, địa chỉ, TTL, thứ tự hình và độ rộng Terminal ở 320, 390 và 1280 px. Kết quả DNS là mẫu minh họa.

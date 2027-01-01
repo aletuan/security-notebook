@@ -1,6 +1,6 @@
-# Security Notebook V5.0.58 — Modules 1–8
+# Security Notebook V5.0.59 — Modules 1–8
 
-V5.0.58 standardizes illustration widths across eight bilingual modules and keeps both scenes of the port comparison together on phones.
+V5.0.59 expands lesson 2.3 in both languages with DNS lookups, resolver referrals and cache timing.
 
 V5.0.57 places a shared hand-drawn diagram between the two practice sections in lesson 2.5, with stacked scenes on phones.
 
@@ -104,7 +104,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.58-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V5.0.59-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

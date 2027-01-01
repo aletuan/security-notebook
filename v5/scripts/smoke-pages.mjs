@@ -59,7 +59,7 @@ try {
  }
  // The title stays attached to the command area even when long lines scroll.
  for (const lang of ['vi','en']) {
-  for (const [id,count] of [['s21',3],['s21b',2],['s22',1],['s24',3],['s25',2],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
+  for (const [id,count] of [['s21',3],['s21b',2],['s22',3],['s24',3],['s25',2],['s64',2],['s52',9],['s53',14],['s61',11],['s62',8],['s73',9]]) {
    await page.goto(host+base+'/'+lang+'/'+id+'/');
    await page.locator('article details').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
    const bars=page.locator('article .terminal-bar');
@@ -108,7 +108,13 @@ try {
    if (id==='s22') {
     const lookup=page.locator('article #lookup');
     assert.equal(await lookup.locator('details').count(),0);
-    assert.equal((await lookup.innerText()).split('nslookup harvard.edu').length,2);
+    assert.equal(await page.locator('article #lookup + figure.support-art + #lookup-google').count(),1);
+    const samples=await page.locator('article pre').allInnerTexts();
+    assert.deepEqual(samples.map(s=>s.split('\n')[0]),['nslookup harvard.edu','nslookup harvard.edu 8.8.8.8','dig harvard.edu A +noall +answer']);
+    assert.match(samples[0],/192\.168\.68\.1#53/);
+    assert.match(samples[1],/8\.8\.8\.8#53/);
+    assert.match(samples[2],/harvard\.edu\.\s+300\s+IN\s+A\s+192\.0\.66\.20/);
+    assert.equal(await page.locator('article #dns-ttl pre').count(),1);
    }
    if (id==='s21b') {
     const steps=page.locator('article pre');

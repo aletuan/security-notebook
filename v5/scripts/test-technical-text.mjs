@@ -24,7 +24,7 @@ for(const path of pages){
  assert.doesNotMatch(article,/<pre\b(?:(?!<\/pre>)[\s\S])*?(?:class="tech-|<kbd>)/);
  if(path.includes('/s22/')){
    for(const kind of ['domain','ip','protocol'])assert.ok(article.includes('tech-'+kind));
-   assert.equal(article.split('nslookup harvard.edu').length,2,path);
+   assert.equal(article.split('nslookup harvard.edu').length,3,path);
  }
  if(path.includes('/guide/')){
    assert.ok(article.includes('<kbd>Command</kbd> + <kbd>Space</kbd>'));

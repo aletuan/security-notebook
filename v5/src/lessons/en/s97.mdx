@@ -1,0 +1,52 @@
+import ContextLab from '../../components/ContextLab.astro'
+
+<small>9.7 / SCENARIO</small>
+<h2>Prompts and context</h2>
+<p>Mei opens two new chats with the same assistant. In both she asks “How did Andy’s maths mark change?” In chat B she includes two log entries just before her question.</p>
+<p>01:47 — Exam App changed Andy’s maths mark from 78 to 87 out of 100.<br/>02:00 — Gallery’s read requests were denied.</p>
+<figure><img src="/art/chats-en.svg" width="560" height="195" alt="Mei compares chats A and B. Only B has two yellow log notes."/><figcaption>Mei keeps the last question in each message identical.</figcaption></figure>
+<div class="prompt"><strong>Why might the same question get two different answers?</strong></div>
+<details>
+<summary>Discover the main idea</summary>
+<p>In A, the assistant might ask “Do you have the old and new marks?” In B it has enough information to calculate 87 − 78 = 9. Cover the 01:47 entry. Can you still calculate the increase?</p>
+<h3>What reaches the model?</h3>
+<p>Here, a <strong>prompt</strong> is your request together with any data, examples or directions you supply. In B, both entries belong to Mei’s prompt.</p>
+<p>The <strong>context</strong> is all the information available to the model for this turn. Alongside Mei’s prompt, the app may include its own instructions, earlier messages, documents or tool results.</p>
+<figure><img src="/art/bundle-en.svg" width="540" height="310" alt="Instructions, history, logs and the question form one bundle for the model."/><figcaption>Mei can type a single question. The app chooses what goes with it.</figcaption></figure>
+<h3>What changes in the example from 9.6?</h3>
+<p>Try completing “Gallery requested …”. If a log says Gallery is opening an album, which token would you pick? These invented probabilities illustrate one prediction.</p>
+<table><thead><tr><th scope="col">Token</th><th scope="col">Original</th><th scope="col">With log</th></tr></thead><tbody><tr><th scope="row">photos</th><td>65%</td><td>92%</td></tr><tr><th scope="row">exam</th><td>20%</td><td>3%</td></tr><tr><th scope="row">data</th><td>10%</td><td>3%</td></tr><tr><th scope="row">information</th><td>5%</td><td>2%</td></tr></tbody></table>
+<p>New input can change probabilities while the weights stay fixed. With sampling as in 9.6, even identical contexts can lead to different continuations.</p>
+<h3>How does the assistant remember Mei’s words?</h3>
+<p>Mei writes “Andy scored 87 in maths”, then asks “What did he score?” If the app includes the earlier sentence, the model can connect “he” to Andy. In a fresh chat without that information, the question alone leaves his identity unclear.</p>
+<p>The <strong>context window</strong> limits the tokens in a turn, including room for the reply. Picture Mei’s desk. Each sheet takes up space. When the desk fills up, she can put sheets away or write a summary.</p>
+<figure><img src="/art/desk-en.svg" width="540" height="310" alt="Three desks show a few notes, a full desk and an older note set aside."/><figcaption>The app can keep a message in chat history even when it leaves it out of this turn.</figcaption></figure>
+</details>
+<details>
+<summary>Investigate</summary>
+<p>Both offline simulations use scripted replies. Select only 02:00, add the student’s claim, then require logs only. What changes? Add 01:47 and find evidence for each statement.</p>
+<ContextLab lang="en" />
+<details>
+<summary>Check your reasoning</summary>
+<p>The evidence does not establish that Gallery changed the mark. The 02:00 entry records denied reads. The 01:47 entry identifies the writing app. The person behind it remains unknown. The student adds a claim to check.</p>
+<p>Once 01:47 falls outside the window, the model loses both marks. A summary can preserve the numbers while losing details such as the time of the change.</p>
+</details>
+</details>
+<details>
+<summary>Engineer</summary>
+<p>An app can send a list of messages. Each has a <code>role</code> and <code>content</code>. Here <code>system</code> supplies instructions, <code>user</code> represents Mei and <code>assistant</code> carries an earlier reply.</p>
+
+```json
+[
+  {"role": "system", "content": "Use the logs."},
+  {"role": "user", "content": "01:47 Exam App changed Andy’s mark from 78 to 87."},
+  {"role": "assistant", "content": "Received one entry."},
+  {"role": "user", "content": "How much did it increase?"}
+]
+```
+
+<h3>Which weights change?</h3>
+<p>Training in 9.5 updated model parameters from examples. At inference the parameters can stay fixed while the model recomputes attention weights over token positions for the current sequence.</p>
+<figure><img src="/art/andy-focus-en.svg" width="540" height="310" alt="Lines of different widths link “he” to Andy and earlier words."/><figcaption>A thick line illustrates a possible connection when processing a pronoun. It does not measure confidence in the answer.</figcaption></figure>
+</details>
+<p class="lesson-bridge">Even with both entries, the assistant writes “Gallery changed Andy’s mark at 01:47.” <span class="bridge-question">Why can AI still get the answer wrong when given accurate facts?</span></p>

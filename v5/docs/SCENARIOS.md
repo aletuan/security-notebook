@@ -116,6 +116,7 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 - 9.4 giữ bốn mẫu A–D của 9.3. N1 giữ nguyên (1,1,3, bias −3), N2 xét vượt 8 và ban đêm (1,1,0, bias −2), N3 kết hợp hai kết quả (1,1, bias −1). Mặc định A/B/C/D lần lượt cho (N1,N2,N3) = 000/111/101/011. Mẫu D mở đầu và sau khi làm lại. C và D chưa xác minh.
 - 9.5 giữ N1, N2 và bias của 9.4. Huấn luyện hai trọng số đầu ra trên A, B, E. E (02:30, 12 ảnh vừa đổi quyền, nhãn 0) và F (03:15, 80 lần yêu cầu cùng một ảnh do lỗi, nhãn 1) là hai phút riêng của A01, cùng đầu vào 110. F chỉ để kiểm tra. Với η = 1, trọng số đổi từ (1,1) sang (1,0), đúng 3/3 mẫu học nhưng bỏ sót F.
 - 9.6 trở lại nhận định về Gallery trong tổng quan. Phân biệt lần ghi lúc 01:47 và các lần đọc bị từ chối lúc 02:00. Mã token thuộc từ vựng minh họa dùng chung hai bản. Xác suất 65/20/10/5 là bảng đặt trước, không lấy từ nhật ký hay mô hình thật.
+- 9.7 giữ hai mốc 01:47 và 02:00. Lời kể của học sinh là giả định. Bản tóm tắt lấy từ toàn bộ lịch sử còn lưu. Giới hạn 32/64/128 và 8 token dành cho đầu ra chỉ dùng trong mô phỏng.
 - Đầu vào theo thứ tự số lần > 8, từ 00:00 đến trước 05:00, điểm thi. Trọng số minh họa 1, 1, 3 và bias −3, kích hoạt khi tổng đã cộng bias ≥ 0. Điểm trước bias A–D là 1, 5, 3, 2.
 
 ## Mốc thực hành V5.0.52

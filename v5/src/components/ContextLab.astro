@@ -1,0 +1,112 @@
+---
+const tr=(v:string,e:string)=>Astro.props.lang==='vi'?v:e
+---
+<div id="context97">
+<section>
+<h4>{tr('Thay đổi ngữ cảnh','Change the context')}</h4>
+<strong>{tr('Gallery có sửa điểm của Andy không?','Did Gallery change Andy’s mark?')}</strong>
+<label><input type="checkbox"/> {tr('01:47 — Exam App ghi điểm Andy từ 78 lên 87.','01:47 — Exam App changed Andy’s mark from 78 to 87.')}</label>
+<label><input type="checkbox"/> {tr('02:00 — Gallery bị từ chối đọc.','02:00 — Gallery’s reads were denied.')}</label>
+<label><input type="checkbox"/> {tr('Một học sinh nói Gallery đã sửa điểm.','A student says Gallery changed the mark.')}</label>
+<label><input type="checkbox"/> {tr('Chỉ dựa vào nhật ký.','Use only log entries.')}</label>
+<div aria-live="polite">
+<b>{tr('Ngữ cảnh gửi đi','Context sent')}</b><div id="sent97"></div>
+<b>{tr('Trả lời minh họa','Example reply')}</b><div id="reply97"></div>
+<b>{tr('Đối chiếu bằng chứng','Evidence check')}</b><div id="proof97"></div>
+</div>
+</section>
+<section>
+<h4>{tr('Khi cửa sổ đầy','When the window fills up')}</h4>
+<p>{tr('Giữ 32 token, thêm nhật ký 02:00 rồi thêm tin nhắn đến khi mất dòng 01:47. Thử tăng giới hạn, sau đó quay về 32 và tóm tắt.','Start at 32 tokens. Add the 02:00 log, then add messages until 01:47 disappears. Increase the limit, then return to 32 and summarise.')}</p>
+<p>{tr('Bộ tách minh họa đếm mỗi cụm cách nhau bằng khoảng trắng là một token. Ứng dụng giữ câu hỏi, dành 8 token cho câu trả lời và bỏ nguyên tin cũ nhất khỏi lượt gửi cho đến khi vừa.','This toy tokenizer counts each space-separated chunk as one token. The app keeps the question, reserves 8 tokens for the reply and omits whole messages, oldest first, until the rest fit.')}</p>
+<label>{tr('Giới hạn','Window size')} <select><option>32</option><option>64</option><option>128</option></select></label>
+<button type="button" id="log97">{tr('Thêm nhật ký 02:00','Add 02:00 log')}</button>
+<button type="button" id="msg97">{tr('Thêm tin nhắn','Add message')}</button>
+<button type="button" id="undo97">{tr('Xóa tin cuối','Remove last')}</button>
+<button type="button" id="short97">{tr('Tóm tắt lịch sử','Summarise history')}</button>
+<button type="button" id="reset97">{tr('Làm lại','Reset')}</button>
+<div aria-live="polite">
+<b id="count97"></b>
+<progress aria-labelledby="count97"></progress>
+<div id="history97"></div>
+<strong id="ask97">{tr('Điểm Andy tăng bao nhiêu?','How much did Andy’s mark increase?')}</strong>
+<div id="result97"></div>
+</div>
+</section>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('#context97'), $=s=>root.querySelector(s);
+ const tr=(v,e)=>document.documentElement.lang==='vi'?v:e;
+ const boxes=[...root.querySelectorAll('input')];
+ const lines=boxes.map(b=>b.parentElement.textContent.trim());
+ function evidence(){
+   const [write,read,claim,only]=boxes.map(b=>b.checked);
+   $('#sent97').textContent=[...lines.filter((_,i)=>boxes[i].checked),$('strong').textContent].join('\n');
+   $('#reply97').textContent=[
+     claim&&!only?tr('Một học sinh nói vậy.','A student says so.'):'',
+     only&&!write&&!read?tr('Chưa có nhật ký.','No logs supplied.'):tr('Chưa đủ bằng chứng để kết luận Gallery sửa điểm.','There is insufficient evidence that Gallery changed the mark.'),
+     write?tr('Exam App ghi mức tăng 9 điểm.','Exam App recorded a 9-point increase.'):'',
+     read?tr('Gallery bị từ chối đọc.','Gallery’s reads were denied.'):''
+   ].filter(Boolean).join(' ');
+   $('#proof97').textContent=[
+     write?tr('01:47 xác định ứng dụng ghi điểm.','01:47 identifies the writing app.'):tr('Thiếu bản ghi thay đổi điểm.','The mark change entry is missing.'),
+     read?tr('02:00 chỉ cho biết kết quả đọc.','02:00 covers reads only.'):'',
+     claim?tr('Lời kể chưa được xác minh.','The claim is unverified.'):'',
+     tr('Chưa xác định người thực hiện.','The person responsible remains unknown.')
+   ].filter(Boolean).join(' ');
+ }
+ boxes.forEach(b=>b.onchange=evidence);
+ evidence();
+ const size=$('select'), history=$('#history97'), count=s=>s.trim().split(/\s+/).length;
+ const note=tr('Mei yêu cầu kiểm tra lại nguồn của từng bản ghi.','Mei asks for a careful review of each log entry.');
+ let items=[];
+ function draw(){
+   const max=Number(size.value), reserve=8;
+   let used=count($('#ask97').textContent)+reserve, first=items.length;
+   while(first && used+count(items[first-1].text)<=max)used+=count(items[--first].text);
+   $('#count97').textContent=tr('Đầu vào ','Input ')+(used-reserve)+' + 8 / '+max+' tokens';
+   $('progress').max=max;
+   $('progress').value=used;
+   history.replaceChildren(...items.map(({text},i)=>{
+     const row=document.createElement('div');
+     row.textContent=(i<first?tr('Ngoài','Out'):tr('Trong','In'))+' ('+count(text)+') — '+text;
+     row.classList.toggle('out97',i<first);
+     return row;
+   }));
+   $('#result97').textContent=items.slice(first).some(x=>x.write)?tr('Tăng 9 điểm.','Up 9 points.'):tr('Thiếu điểm trước và sau.','Missing the old and new marks.');
+   $('#log97').disabled=items.some(x=>x.read);
+   $('#undo97').disabled=!items.length;
+   $('#short97').disabled=items.length<2;
+   $('#msg97').disabled=items.length>=20;
+ }
+ function reset(){items=[{text:lines[0],write:true}];size.value='32';draw()}
+ $('#log97').onclick=()=>{items.push({text:lines[1],read:true});draw()};
+ $('#msg97').onclick=()=>{items.push({text:note,note:true});draw()};
+ $('#undo97').onclick=()=>{items.pop();draw()};
+ $('#short97').onclick=()=>{
+   const write=items.some(x=>x.write),read=items.some(x=>x.read);
+   const text=[write?'Andy 78 → 87':'',read?tr('Gallery bị từ chối đọc','Gallery reads denied'):'',items.some(x=>x.note)?tr('Kiểm tra nguồn','Check sources'):''].filter(Boolean).join('. ');
+   items=[{write,read,note:items.some(x=>x.note),text:text||tr('Kiểm tra nguồn','Check sources')}];draw();
+ };
+ $('#reset97').onclick=reset;
+ size.onchange=draw;
+ reset();
+})();
+</script>
+<style>
+section{margin:1em 0;padding:14px;background:#f1faf6;border:1px solid #89b9ac;border-radius:14px;overflow-wrap:anywhere;color:#15494a}
+label,b,progress{display:block;margin:10px 0 4px}
+input{accent-color:#126354;width:18px;height:18px;vertical-align:middle}
+button,select{font:inherit;color:#15494a;background:white;border:1px solid #507e74;border-radius:9px;padding:7px 10px;margin:3px 2px;max-width:100%}
+button:enabled{cursor:pointer}
+button:disabled{opacity:.55}
+#msg97{background:#126354;color:white}
+progress{width:100%;accent-color:#126354;height:16px}
+[aria-live]{background:white;border-radius:10px;padding:8px 12px;margin-top:12px;font-size:15px;line-height:1.55}
+#sent97{white-space:pre-line}
+#history97{max-height:220px;overflow:auto;margin:10px 0}
+#history97 :global(div){padding:6px;margin-bottom:4px;background:#d8f5e9}
+#history97 :global(.out97){background:#fff0ca}
+#result97{font-weight:bold;color:#126354}
+</style>

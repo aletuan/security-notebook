@@ -388,3 +388,9 @@ Giữ hàm bước và hai nơ-ron ẩn của bài 9.4, dùng quy tắc Perceptr
 
 ### 2027-01-01 · V6.0.7 · Bài 9.6 song ngữ
 Dùng bộ tách khớp dài nhất và bảng xác suất cục bộ để học offline, giữ khoảng trắng trong token và tách dấu chấm khỏi tín hiệu kết thúc. Câu mẫu tự nhiên theo từng ngôn ngữ, cùng ID cho cùng token. Kiểm tra scripts/check-tokens.mjs trên web và offline gồm mã, khoảng trắng, ký tự ngoài từ vựng, chọn thủ công, lấy mẫu, quay lại và kết thúc.
+
+### 2027-01-01 · V6.0.8 · Bài 9.7 song ngữ
+
+- Giữ bốn lựa chọn của 9.6 để so sánh xác suất trước và sau khi thêm nhật ký. Tách bằng chứng ghi điểm khỏi lời kể và yêu cầu đọc bị từ chối.
+- Bốn sơ đồ mỗi ngôn ngữ. Hai mô phỏng ngoại tuyến cho thấy thay đổi nguồn và giới hạn ngữ cảnh có thể ảnh hưởng đến câu trả lời. Kiểm tra bằng scripts/check-context.mjs trong cả hai bộ test điều hướng.
+- Tham khảo https://developers.openai.com/api/docs/guides/conversation-state và https://developers.openai.com/api/docs/guides/token-counting về lịch sử và ngân sách token. Chính sách bỏ tin cũ là lựa chọn của mô phỏng.

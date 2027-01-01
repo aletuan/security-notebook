@@ -1,4 +1,6 @@
-# Security Notebook V6.0.7 — Modules 1–9
+# Security Notebook V6.0.8 — Modules 1–9
+
+V6.0.8 adds bilingual lesson 9.7 with offline evidence selection and context window exercises. 52 lessons and 63 pages per language.
 
 V6.0.7 opens bilingual lesson 9.6 with offline tokenization and next-token sampling. 51 lessons and 62 pages per language.
 

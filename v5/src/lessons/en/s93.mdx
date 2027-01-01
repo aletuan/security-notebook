@@ -1,0 +1,45 @@
+import NeuronLab from '../../components/NeuronLab.astro'
+
+<small>9.3 / SCENARIO</small>
+<h2>How does a neuron work?</h2>
+<p>Mei revisits the false alarm at the end of the last lesson. At 09:00, Gallery requested nine photos that had just been made private. In a separate test at 02:10, engineers reproduced the bug that made Gallery request exam marks. Both times, account A01 had 9 requests denied in one minute.</p>
+<figure><img src="/art/nine-requests.svg" width="560" height="195" alt="Mei compares A, nine photo requests at 09:00, with B, nine requests for exam marks at 02:10."/><figcaption>The model in lesson 9.2 sees only the number 9, so it flags both records.</figcaption></figure>
+<div class="prompt"><strong>How can a computer combine the denial count, time and resource type to tell these two records apart?</strong></div>
+<details>
+<summary>Discover the main idea</summary>
+<p>Try raising the old model’s threshold from 8 to 9. Both alerts disappear because 9 is no greater than 9. Whatever threshold you choose, the model sees the same number twice.</p>
+<h3>Three questions for each minute</h3>
+<p>Mei keeps the comparison from the last lesson and adds two questions. She writes 1 for yes and 0 for no.</p>
+<ul>
+<li>Were more than 8 requests denied?</li>
+<li>Did the minute start at or after 00:00 and before 05:00?</li>
+<li>Did Gallery request exam marks?</li>
+</ul>
+<p>In this simulation, each minute covers just one resource type, either photos or exam marks. Mei calls that time window night. Gallery can still be working normally at night.</p>
+<figure><img src="/art/encode-en.svg" width="540" height="380" alt="Read the three questions from left to right. Record A gives 1, 0, 0. Record B gives 1, 1, 1."/><figcaption>Each column represents one feature. A and B match in the first column and differ in the other two.</figcaption></figure>
+<h3>How many points does each answer contribute?</h3>
+<p>Reading exam marks falls outside Gallery’s job. Mei wants that signal to have more influence on the prediction. She tries giving 1 point for each yes to the first two questions and 3 points for a yes to the last.</p>
+<p>The number multiplying each input is called a <strong>weight</strong>. Mei picked the weights 1, 1 and 3 to illustrate the calculation. We haven’t trained this model yet.</p>
+<p>An <strong>artificial neuron</strong> multiplies each input by its weight and adds the products together. In this example, if the sum reaches at least 3 points, the neuron returns 1, predicting unusual activity. Below 3 points it returns 0, predicting usual activity.</p>
+<p>For A, only the first answer is yes. The sum is 1 × 1 + 0 × 1 + 0 × 3 = 1 point. For B, all three answers are yes. Follow each line in the diagram.</p>
+<figure><img src="/art/one-neuron-en.svg" width="540" height="288" alt="B has three inputs of 1. Multiplying by 1, 1 and 3 and adding gives 5. Since 5 is at least 3, the output is 1."/><figcaption>B scores 5 points, so the neuron returns 1. The number 8 applies to the request count, while 3 is the threshold for the score.</figcaption></figure>
+</details>
+<details>
+<summary>Investigate</summary>
+<p>Select A and then B to check the calculation above. A thick solid line means an input contributes points. Watch which lines turn dashed as you switch samples.</p>
+<p>Try C and D next. These are hypothetical cases Mei hasn’t verified. D has 100 denials like the example in lesson 9.1, but it’s a separate record. Keep the original parameters and predict which case will reach 3 points.</p>
+<p>With D selected, raise the “Over 8” weight from 1 to 2. Watch the sum and the output. The bias slider changes the score threshold as explained in the Engineer section.</p>
+<NeuronLab lang="en" />
+<details><summary>Check your reasoning</summary><p>With the original weights, C scores exactly 3 because Gallery requested exam marks. D scores only 2 even though 100 photo requests were denied at night.</p><p>Both 9 and 100 give a first input of 1. This representation loses information about how far the count exceeds the threshold. Also, the first two inputs together can contribute at most 2 points. With these settings, the resource type alone determines the output.</p><p>Raising the first weight to 2 gives D a score of 3 and changes the prediction. To tell whether the change helps, Mei needs to check other records with verified outcomes.</p></details>
+</details>
+<details>
+<summary>Engineer</summary>
+<p>The calculation in the simulation subtracts 3 after adding the products. This is another way to check whether the score reaches 3. Subtracting 3 from both sides lets us check whether the result is at least zero.</p>
+<h3>What does bias change?</h3>
+<p>Call the weighted sum S. The value added to this sum is the <strong>bias</strong>, written as b. The adjusted result is z = S + b.</p>
+<p>For B, S = 5 and b = −3, so z = 2. Keep the weights fixed and change the bias to −6. Now z drops to −1. A score of at least 6 is needed to produce an output of 1.</p>
+<h3>How does a neuron produce its output?</h3>
+<p>The function that turns z into the output is called an <strong>activation function</strong>. This example uses a step function. If z ≥ 0, the output is 1. If z &lt; 0, the output is 0. The 1 is a predicted label. It tells us nothing about confidence.</p>
+<p>In lesson 9.2, the computer found a threshold from six examples. Here you manually adjusted four parameters, three weights and a bias. During training, a computer can use data to find suitable values.</p>
+</details>
+<p class="lesson-bridge">One neuron has just combined three inputs into a single number. <span class="bridge-question">What happens if we use that number as an input to other neurons?</span></p>

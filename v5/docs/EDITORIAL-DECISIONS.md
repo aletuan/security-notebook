@@ -2,6 +2,11 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-01 • V6.0.4 • Một nơ-ron
+
+- Module 9 có tám bài. Mở 9.3 về một nơ-ron, để cấu trúc mạng và huấn luyện ở 9.4–9.5, chuyển các chủ đề ngôn ngữ sang 9.6–9.8. Giữ nguyên liên kết đã xuất bản.
+- Tách ngưỡng đếm 8 khỏi ngưỡng điểm 3. Trọng số đặt trước cho minh họa. Kiểm tra bốn mẫu, giờ biên, ngưỡng bằng nhau, bias, thay trọng số và làm lại ở cả hai ngôn ngữ. Tham khảo [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers).
+
 ## 2027-01-01 • V6.0.3 • Theo dấu Gallery qua 9.1 và 9.2
 
 - Thay tình huống tài khoản riêng của V6.0.2 bằng A01 chung cho hai bài VI/EN. Phân biệt bằng chứng gán nhãn với đặc trưng dự đoán, giữ sự cố Module 8 độc lập. Chuyển phần hàm mất mát chi tiết ra khỏi bài nhập môn.

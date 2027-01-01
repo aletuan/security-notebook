@@ -1,0 +1,45 @@
+import NeuronLab from '../../components/NeuronLab.astro'
+
+<small>9.3 / TÌNH HUỐNG</small>
+<h2>Một nơ-ron hoạt động như thế nào?</h2>
+<p>Mei xem lại cảnh báo nhầm ở cuối bài trước. Lúc 09:00, Gallery yêu cầu đọc chín ảnh vừa được chuyển sang chế độ riêng tư. Trong một lần thử khác lúc 02:10, nhóm kỹ thuật tái hiện lỗi khiến Gallery yêu cầu đọc điểm thi. Cả hai lần, tài khoản A01 đều có 9 yêu cầu bị từ chối trong một phút.</p>
+<figure><img src="/art/nine-requests.svg" width="560" height="195" alt="Mei so sánh A lúc 09:00 với chín yêu cầu đọc ảnh và B lúc 02:10 với chín yêu cầu đọc điểm."/><figcaption>Mô hình ở bài 9.2 chỉ thấy số 9 nên phát cảnh báo cho cả hai bản ghi.</figcaption></figure>
+<div class="prompt"><strong>Máy tính có thể kết hợp số lần bị từ chối, thời gian và loại tài nguyên để phân biệt hai bản ghi bằng cách nào?</strong></div>
+<details>
+<summary>Khám phá ý chính</summary>
+<p>Thử nâng ngưỡng của mô hình cũ từ 8 lên 9. Cả hai cảnh báo cùng biến mất vì 9 không lớn hơn 9. Dù chọn ngưỡng nào, mô hình cũng chỉ nhận được hai con số giống nhau.</p>
+<h3>Ba câu hỏi cho mỗi phút</h3>
+<p>Mei giữ lại phép so sánh ở bài trước và thêm hai câu hỏi. Cô ghi 1 nếu câu trả lời là có, 0 nếu là không.</p>
+<ul>
+<li>Số yêu cầu bị từ chối có vượt quá 8 không?</li>
+<li>Phút đó có bắt đầu từ 00:00 đến trước 05:00 không?</li>
+<li>Gallery có yêu cầu đọc điểm thi không?</li>
+</ul>
+<p>Trong mô phỏng này, mỗi phút chỉ có một loại tài nguyên, ảnh hoặc điểm thi. Mei quy ước khoảng thời gian trên là ban đêm. Gallery vẫn có thể hoạt động bình thường vào giờ đó.</p>
+<figure><img src="/art/encode-vi.svg" width="540" height="380" alt="Đọc từ trái sang phải theo ba câu hỏi. Bản ghi A cho 1, 0, 0. Bản ghi B cho 1, 1, 1."/><figcaption>Mỗi cột là một đặc trưng. A và B giống nhau ở cột đầu nhưng khác nhau ở hai cột sau.</figcaption></figure>
+<h3>Mỗi câu trả lời đóng góp bao nhiêu điểm?</h3>
+<p>Đọc điểm thi nằm ngoài công việc của Gallery. Mei muốn dấu hiệu này ảnh hưởng nhiều hơn đến dự đoán. Cô thử cho mỗi câu trả lời “có” ở hai câu đầu 1 điểm, còn câu cuối 3 điểm.</p>
+<p>Con số nhân với từng đầu vào được gọi là <strong>trọng số</strong> (weight). Mei chọn trước các trọng số 1, 1 và 3 để minh họa phép tính. Chúng ta chưa huấn luyện mô hình này.</p>
+<p>Một <strong>nơ-ron nhân tạo</strong> (artificial neuron) nhân từng đầu vào với trọng số tương ứng rồi cộng các tích lại. Trong ví dụ này, nếu tổng đạt ít nhất 3 điểm, nơ-ron trả về 1, nghĩa là dự đoán bất thường. Dưới 3 điểm, nó trả về 0, nghĩa là dự đoán bình thường.</p>
+<p>Với A, chỉ câu đầu được trả lời “có”. Tổng là 1 × 1 + 0 × 1 + 0 × 3 = 1 điểm. Với B, cả ba câu trả lời đều là “có”. Hãy lần theo từng đường trong hình.</p>
+<figure><img src="/art/one-neuron-vi.svg" width="540" height="288" alt="Bản ghi B có ba đầu vào bằng 1. Nhân với 1, 1 và 3 rồi cộng lại được 5. Vì 5 lớn hơn hoặc bằng 3, đầu ra là 1."/><figcaption>B đạt 5 điểm nên nơ-ron trả về 1. Số 8 dùng để xét số yêu cầu, còn số 3 là ngưỡng của tổng điểm.</figcaption></figure>
+</details>
+<details>
+<summary>Điều tra</summary>
+<p>Chọn A rồi B để đối chiếu với phép tính trên. Đường liền đậm cho biết đầu vào đang đóng góp điểm. Khi đổi mẫu, hãy chú ý những đường chuyển sang nét đứt.</p>
+<p>Thử tiếp C và D. Đây là hai tình huống giả định chưa được Mei xác minh. Mẫu D có 100 lần bị từ chối như ở bài 9.1 nhưng là bản ghi riêng. Giữ nguyên các tham số ban đầu và dự đoán xem mẫu nào sẽ đạt 3 điểm.</p>
+<p>Khi chọn D, tăng trọng số “Vượt 8” từ 1 lên 2. Quan sát tổng điểm và đầu ra. Thanh bias điều chỉnh ngưỡng điểm theo cách giải thích trong mục Kỹ sư.</p>
+<NeuronLab lang="vi" />
+<details><summary>Kiểm tra suy luận</summary><p>Với trọng số ban đầu, C đạt đúng 3 điểm vì Gallery yêu cầu đọc điểm thi. D chỉ đạt 2 điểm dù có tới 100 yêu cầu đọc ảnh bị từ chối vào ban đêm.</p><p>Cả 9 và 100 đều cho giá trị 1 ở đầu vào đầu tiên. Cách biểu diễn này làm mất thông tin về mức độ vượt ngưỡng. Hơn nữa, hai đầu vào đầu chỉ góp tối đa 2 điểm. Vì vậy, với các giá trị ban đầu, chỉ loại tài nguyên quyết định đầu ra.</p><p>Khi tăng trọng số đầu lên 2, D đạt 3 điểm và dự đoán thay đổi. Muốn biết thay đổi này có giúp ích hay không, Mei cần đối chiếu với những bản ghi khác đã được xác minh.</p></details>
+</details>
+<details>
+<summary>Kỹ sư</summary>
+<p>Trong mô phỏng, dòng phép tính trừ 3 sau khi cộng các tích. Đó là cách viết khác của điều kiện “tổng đạt ít nhất 3 điểm”. Trừ 3 ở cả hai vế, ta chỉ cần kiểm tra kết quả có lớn hơn hoặc bằng 0 hay không.</p>
+<h3>Bias thay đổi điều gì?</h3>
+<p>Gọi tổng có trọng số là S. Giá trị cộng thêm vào tổng này gọi là <strong>bias</strong> (hệ số điều chỉnh), ký hiệu b. Kết quả sau điều chỉnh là z = S + b.</p>
+<p>Với B, S = 5 và b = −3 nên z = 2. Nếu giữ nguyên trọng số và đổi bias thành −6, z giảm xuống −1. Lúc này, tổng phải đạt ít nhất 6 điểm mới tạo ra đầu ra 1.</p>
+<h3>Nơ-ron tạo đầu ra như thế nào?</h3>
+<p>Phép biến đổi z thành đầu ra gọi là <strong>hàm kích hoạt</strong> (activation function). Ví dụ này dùng hàm bước. Nếu z ≥ 0, đầu ra là 1. Nếu z &lt; 0, đầu ra là 0. Con số 1 là nhãn dự đoán, không cho biết mức độ chắc chắn.</p>
+<p>Ở bài 9.2, máy tính đã tìm một ngưỡng từ sáu ví dụ. Ở đây, bạn vừa tự điều chỉnh bốn tham số gồm ba trọng số và một bias. Khi huấn luyện, máy tính có thể tìm các giá trị phù hợp từ dữ liệu.</p>
+</details>
+<p class="lesson-bridge">Một nơ-ron vừa kết hợp ba đầu vào để tạo ra một con số. <span class="bridge-question">Điều gì xảy ra nếu dùng con số ấy làm đầu vào cho những nơ-ron khác?</span></p>

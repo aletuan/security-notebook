@@ -388,9 +388,9 @@ article .port-views { text-align:center }
 #map .map-outline{list-style:none;margin:0;padding:2px 0 3px 37px}
 #map .map-outline li{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:7px;padding:6px 0;color:#455f5c;border:0;font-size:14px;line-height:1.4;font-weight:400;overflow-wrap:anywhere}
 #map .map-module>.map-status{display:block;margin:9px 0 0 37px;font-weight:600;color:#43645f}
-:is(#overview9,#s91,#s92) figure{width:100%;margin:16px auto 20px}
-:is(#overview9,#s91,#s92) figure img{margin-bottom:0}
-:is(#overview9,#s91,#s92) figcaption{margin-top:8px;text-align:left;font:italic 400 14px/1.5 system-ui;color:#536b65}
+:is(#overview9,#s91,#s92,#s93) figure{width:100%;margin:16px auto 20px}
+:is(#overview9,#s91,#s92,#s93) figure img{margin-bottom:0}
+:is(#overview9,#s91,#s92,#s93) figcaption{margin-top:8px;text-align:left;font:italic 400 14px/1.5 system-ui;color:#536b65}
 #s92 .history92{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 #s92 .history92 :is(th,td){padding:8px 4px;text-align:center;border-bottom:1px solid #cddfd7}
 #s92 .history92 th{background:#e2f2eb;color:#144c44}

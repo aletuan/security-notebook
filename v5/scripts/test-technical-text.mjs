@@ -17,7 +17,7 @@ assert.ok(rendered.includes('Command Prompt') && rendered.includes('Enter this c
 assert.ok(rendered.includes('<pre><code>harvard.edu DNS</code></pre><footer>DNS</footer>'));
 assert.ok(rendered.includes('tech-command-line'));
 const pages=globSync('dist/*/*/index.html');
-assert.equal(pages.length,116);
+assert.equal(pages.length,118);
 for(const path of pages){
  const html=readFileSync(path,'utf8');
  const article=html.match(/<article>.*?<\/article>/s)[0];

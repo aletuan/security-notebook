@@ -1,4 +1,6 @@
-# Security Notebook V6.0.3 — Modules 1–9
+# Security Notebook V6.0.4 — Modules 1–9
+
+V6.0.4 expands Module 9 to eight topics and opens bilingual lesson 9.3 with a single-neuron simulator. 48 lessons and 59 pages per language.
 
 V6.0.3 follows Gallery account A01 through both AI lessons, from verified labels to a trained threshold and a new prediction.
 
@@ -112,7 +114,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V6.0.3-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V6.0.4-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 
@@ -122,7 +124,7 @@ Node 24 + npm:
     python3 offline.py
     python3 -m http.server 8085 --bind 127.0.0.1 --directory dist
 
-Open http://127.0.0.1:8085/. The static web build serves separate pages for each lesson and language. Use this build for performance measurements, not the offline review bundle. There are 116 localized routes plus the root. If the ZIP includes dist, no npm installation is needed just to serve the prebuilt pages.
+Open http://127.0.0.1:8085/. The static web build serves separate pages for each lesson and language. Use this build for performance measurements, not the offline review bundle. There are 118 localized routes plus the root. If the ZIP includes dist, no npm installation is needed just to serve the prebuilt pages.
 
 ## Source
 

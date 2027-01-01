@@ -39,7 +39,7 @@ for route,h in pages.items():
             fragment_warnings.append((route,v))
 result={'base':base or '/', 'pages':len(pages),'local_reference_occurrences':dict(counts),'errors':errors,'unmatched_fragments':fragment_warnings}
 print(json.dumps(result,ensure_ascii=False,indent=2))
-assert len(pages)==117
+assert len(pages)==119
 assert not errors
 # Existing deep links and anchors must resolve, too.
 assert not fragment_warnings

@@ -112,6 +112,9 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 - 9.2 minh họa một cách đơn giản hóa B riêng cho A01. Trong tháng 5, ngày 10, 12, 13 có 2, 4, 5 lần bình thường. Ngày 14, 15, 17 có 12, 18, 24 lần bất thường. Ngày 12 ảnh vừa chuyển riêng tư. Ngày 15 nhóm kỹ thuật xác nhận lỗi yêu cầu đọc điểm. Mei kiểm chứng nhãn, mô hình chỉ nhận số đếm một phút.
 - Ngưỡng ban đầu 20, dự đoán bất thường khi số đếm lớn hơn ngưỡng. Thử 0–25, ngưỡng 5–11 đúng 6/6, chọn 8. Bản ghi mới 100 dẫn tới cảnh báo, chưa xác minh nguyên nhân. Trường hợp độc lập 9 ảnh vừa chuyển riêng tư là cảnh báo nhầm.
 
+- 9.3 dùng A01, mỗi bản ghi một phút. Mẫu A nối cảnh báo nhầm cuối 9.2 (9 ảnh, 09:00). B là lần tái hiện lỗi riêng (9 yêu cầu đọc điểm, 02:10). C và D là giả định chưa xác minh (2 yêu cầu đọc điểm lúc 10:00 và 100 yêu cầu đọc ảnh lúc 02:00). D độc lập với bản ghi 100 ở 9.1.
+- Đầu vào theo thứ tự số lần > 8, từ 00:00 đến trước 05:00, điểm thi. Trọng số minh họa 1, 1, 3 và bias −3, kích hoạt khi tổng đã cộng bias ≥ 0. Điểm trước bias A–D là 1, 5, 3, 2.
+
 ## Mốc thực hành V5.0.52
 
 - Trang Cách học mỗi bài hướng dẫn mở Terminal trên macOS. 2.1 phân biệt địa chỉ máy, router và phép thử ping. 2.2 kiểm tra gateway và IP công cộng, 2.3 tra DNS, 2.4 xem chứng chỉ. Ví dụ thật dùng Harvard tách khỏi trường giả định. 2.7 thử HEAD với GitHub Pages, 2.8 dùng GET với Harvard Dataverse và hiển thị tiêu đề bằng `-i`, 2.9 quan sát tuyến tới Harvard. Giá trị mạng là mẫu.

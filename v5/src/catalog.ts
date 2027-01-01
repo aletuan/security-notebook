@@ -31,7 +31,7 @@ export const modules = [
  ['Triage and investigation','Phân loại và điều tra'],
  ['Containment and recovery','Khoanh vùng và khôi phục'],
  ['Incident reviews and risk reduction','Rút kinh nghiệm và giảm rủi ro']]},
- {n:9,en:'AI foundations',vi:'Nền tảng AI',lessons:[['What is AI?', 'AI là gì?'],['How machines learn', 'Máy tính học như thế nào?']]}
+ {n:9,en:'AI foundations',vi:'Nền tảng AI',lessons:[['What is AI?', 'AI là gì?'],['How machines learn', 'Máy tính học như thế nào?'],['How does a neuron work?', 'Một nơ-ron hoạt động như thế nào?']]}
 ];
 // Keep existing bookmarks for DNS through the network stack across both lesson splits.
 const networkRoutes = ['s21','s21b','s22','s23','s24','s25','s26','s27','s28','s28b','s29'];
@@ -48,6 +48,7 @@ export const pages = [
 export const plannedModules = [
  {n:9,en:'AI foundations',vi:'Nền tảng AI',lessons:[
   ['Neural networks', 'Mạng nơ-ron'],
+  ['How do neural networks learn?', 'Mạng nơ-ron học như thế nào?'],
   ['Language models and tokens', 'Mô hình ngôn ngữ và token'],
   ['Prompts and context', 'Câu lệnh và ngữ cảnh'],
   ['Why AI gets things wrong', 'Vì sao AI trả lời sai?']

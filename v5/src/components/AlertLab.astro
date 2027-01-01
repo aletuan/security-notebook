@@ -1,0 +1,64 @@
+---
+const vi = Astro.props.lang === 'vi';
+const rows = [
+  ['A01','1–5',100,true],
+  ['A02','100–140',120,false],
+  ['A03','2–10',180,true]
+] as const;
+const alert = vi?'Cảnh báo':'Alert', quiet = vi?'Không cảnh báo':'No alert';
+---
+<form id="alerts91">
+  <fieldset>
+    <legend>{vi?'Chọn các tài khoản mà A sẽ cảnh báo':'Select the accounts that A will flag'}</legend>
+    {rows.map(([id,usual,count,flag])=>
+      <label>
+        <input type="checkbox" value={id} data-actual={String(count>150)}/>
+        <span><b>{id}</b> · {vi?'Thường':'Usually'} {usual} · {vi?'Hiện tại':'Now'} {count}
+          <span class="comparison" hidden>
+            <span>A · {count>150?alert:quiet}</span>
+            <span>B · {flag?alert:quiet}</span>
+          </span>
+        </span>
+      </label>)}
+  </fieldset>
+  <button type="button">{vi?'Hiển thị kết quả':'Show results'}</button>
+  <button type="reset">{vi?'Làm lại':'Reset'}</button>
+  <output aria-live="polite"></output>
+</form>
+<script is:inline>
+(() => {
+  const form = document.getElementById('alerts91');
+  const inputs = [...form.querySelectorAll('input')];
+  const show = form.querySelector('button');
+  const output = form.querySelector('output');
+  const vi = document.documentElement.lang === 'vi';
+  function clearResults(){
+    form.querySelectorAll('.comparison').forEach(row => row.hidden = true);
+    output.textContent = '';
+    show.disabled = false;
+  }
+  form.addEventListener('change',clearResults);
+  form.addEventListener('reset',clearResults);
+  show.addEventListener('click',()=>{
+    const correct = inputs.filter(el => el.checked === (el.dataset.actual === 'true')).length;
+    form.querySelectorAll('.comparison').forEach(row => row.hidden = false);
+    output.textContent = vi
+      ? 'Bạn dự đoán đúng '+correct+'/3 trường hợp. Chỉ A03 vượt ngưỡng 150. Hãy so sánh kết quả của B ở A01 và A02.'
+      : 'You predicted '+correct+'/3 correctly. Only A03 exceeds 150. Compare B’s results for A01 and A02.';
+    show.disabled = true;
+  });
+})();
+</script>
+<style>
+form{background:#eef7f3;padding:14px;border-radius:14px;margin:14px 0}
+fieldset{min-width:0;border:none;padding:0;margin:0}
+legend{font-weight:600;padding:0 0 8px}
+label{display:flex;gap:9px;align-items:baseline;cursor:pointer;border-top:1px solid #c1dbd0;padding:12px 0;font-size:15px}
+input{accent-color:#126354;margin:0;width:18px;height:18px;flex:none;align-self:flex-start;margin-top:2px}
+b{background:none;padding:0}
+.comparison:not([hidden]){display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:#0b5146;margin-top:6px;font-weight:600}
+button{border:1px solid #126354;border-radius:9px;background:#126354;color:white;padding:7px 11px;min-height:44px;font:600 14px system-ui;cursor:pointer;margin:4px 4px 4px 0}
+button[type=reset],button:disabled{background:white;color:#144f47}
+button:disabled{cursor:default}
+output:not(:empty){display:block;margin-top:10px}
+</style>

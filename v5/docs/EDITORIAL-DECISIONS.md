@@ -2,6 +2,11 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-01 • V6.0.1 • Bắt đầu Phần II
+
+- Mở tổng quan 9 và bài 9.1 song ngữ sau 8.5. Danh mục phân biệt các trang đã đăng và 23 bài dự kiến. Đến cuối 9.1 chỉ dẫn về mục lục, không tạo liên kết trống.
+- Bốn minh họa SVG và bài dự đoán chạy tại chỗ, dùng cùng dữ liệu web/offline. Kiểm tra số trang, trình tự đọc, hiển thị kết quả, sửa lựa chọn và làm lại trong bộ kiểm thử. Tham khảo định nghĩa hệ thống AI của [OECD](https://doi.org/10.1787/623da898-en).
+
 ## 2027-01-01 • V6.0.0 • Mục lục hai phần
 
 - VI/EN giữ 8 module trong Phần I. Phần II hiển thị 24 tên bài dự kiến (6, 5, 5, 8) trong 4 module có thể mở và thu gọn. Chưa đưa bài dự kiến vào đường dẫn hay điều hướng bài kế tiếp để tránh trang trống.

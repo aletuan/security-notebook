@@ -1,4 +1,6 @@
-# Security Notebook V6.0.0 — Modules 1–8 and AI outline
+# Security Notebook V6.0.1 — Modules 1–9
+
+V6.0.1 opens Part II with the AI overview and lesson 9.1, including a bilingual offline alert simulation. 46 lessons and 57 pages per language.
 
 V6.0.0 groups the bilingual course map into two collapsible parts. Part II lists 24 planned lessons across Modules 9–12 without adding empty routes.
 
@@ -106,7 +108,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V6.0.0-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V6.0.1-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 
@@ -116,11 +118,11 @@ Node 24 + npm:
     python3 offline.py
     python3 -m http.server 8085 --bind 127.0.0.1 --directory dist
 
-Open http://127.0.0.1:8085/. The static web build serves separate pages for each lesson and language. Use this build for performance measurements, not the offline review bundle. There are 106 localized routes plus the root. If the ZIP includes dist, no npm installation is needed just to serve the prebuilt pages.
+Open http://127.0.0.1:8085/. The static web build serves separate pages for each lesson and language. Use this build for performance measurements, not the offline review bundle. There are 114 localized routes plus the root. If the ZIP includes dist, no npm installation is needed just to serve the prebuilt pages.
 
 ## Source
 
-- src/lessons/en and src/lessons/vi: matched lesson IDs, with English and Vietnamese lessons for all eight modules.
+- src/lessons/en and src/lessons/vi: matched lesson IDs, with English and Vietnamese lessons for all nine modules.
 - src/catalog.ts: shared bilingual course map.
 - public/art: original English illustrations, shared as SVG and WebP assets.
 - src/labs and src/vi: bilingual Module 8 interactive labs.
@@ -133,7 +135,7 @@ Open http://127.0.0.1:8085/. The static web build serves separate pages for each
 
 See the [active QA checklist](AGENTS.md#10-checklist-kiểm-tra-chất-lượng). Run `node scripts/test-editorial.mjs` and `node scripts/test-technical-text.mjs` after a static build when editorial or formatting changes are in scope. These checks are separate from the current CI workflow.
 
-After building, run python3 verify.py; with the HTTP server running on port 8085, run node migration-test.mjs to check page/viewport combinations across all eight modules. Run node test-57.mjs and node migration-offline-test.mjs to verify offline navigation, language switching, image decoding, code parity, and Module 8 labs.
+After building, run python3 verify.py; with the HTTP server running on port 8085, run node migration-test.mjs to check page/viewport combinations across all nine modules. Run node test-57.mjs and node migration-offline-test.mjs to verify offline navigation, language switching, image decoding, code parity, and Module 8 labs.
 
 Run node test-s16.mjs to check the bilingual Lesson 1.6 layout, four cases, request checks, safe failure, logs and transition. Run node test-s15.mjs with the server on port 8085 and the offline preview present to verify the bilingual Lesson 1.5 structure, prompt and diagram styles, desktop/mobile layout, and language switching.
 

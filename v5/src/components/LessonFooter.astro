@@ -7,7 +7,7 @@ const vi = lang === 'vi';
 const url = (id: string) => import.meta.env.BASE_URL.replace(/\/?$/, '/') + lang + '/' + id + '/';
 const module = modules.find(m => m.n === next?.module);
 const map = vi ? 'Mục lục' : 'Course map';
-const caption = !next ? ((vi ? 'Kết thúc Module ' : 'End of Module ') + current.module)
+const caption = !next ? (vi ? 'Hết các bài đã đăng' : 'End of published lessons')
   : next.number ? (vi ? 'Bài tiếp theo' : 'Next lesson') + ' · ' + next.number
   : module ? (current.module ? (vi ? 'Module tiếp theo' : 'Next module') : (vi ? 'Bắt đầu Module' : 'Start Module')) + ' ' + module.n
   : (vi ? 'Tiếp theo' : 'Next');
@@ -31,5 +31,4 @@ const back = prev?.number ? (vi ? 'Bài ' : 'Lesson ') + prev.number
     </a>}
     <a href="#start" aria-label={vi?'Đầu trang':'Back to top'}>{vi?'Đầu trang':<span><span class="top-prefix">Back to </span>top</span>}<span aria-hidden="true">↑</span></a>
   </nav>
-  {!next && <p class="planned">{vi?'Dự kiến cho Module 9 · Kiến thức cơ bản về AI và tác tử':'Planned for Module 9 · AI and agent fundamentals'}</p>}
 </footer>

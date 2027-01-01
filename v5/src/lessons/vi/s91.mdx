@@ -1,0 +1,40 @@
+import AlertLab from '../../components/AlertLab.astro'
+
+<small>9.1 / TÌNH HUỐNG</small>
+<h2>AI là gì?</h2>
+<p>Mei thử hai chương trình trên cùng một bản ghi mẫu. Trong một phút, tài khoản A01 có 100 lần truy cập bị từ chối. Chương trình A chỉ báo động khi số lần bị từ chối vượt quá 150. Chương trình B đã học từ lịch sử hoạt động của các tài khoản.</p>
+<figure><img src="/art/alert-pair.svg" width="560" height="195" alt="Hai chương trình A và B cùng nhận con số 100. Chuông của A im lặng, chuông của B rung."/><figcaption>Cùng một phút, cùng một tài khoản, chỉ B phát cảnh báo.</figcaption></figure>
+<div class="prompt"><strong>Vì sao B có thể coi 100 lần bị từ chối là bất thường dù con số này vẫn dưới ngưỡng của A?</strong></div>
+<details>
+<summary>Khám phá ý chính</summary>
+<p>Thông thường, A01 chỉ có từ 1 đến 5 lần truy cập bị từ chối mỗi phút. Với tài khoản này, ngay cả mức cao nhất thường thấy cũng chỉ bằng một phần hai mươi con số Mei vừa quan sát.</p>
+<h3>Ai đặt ra quy tắc?</h3>
+<p>Với A, người lập trình đã viết sẵn điều kiện. Máy tính đếm số lần bị từ chối trong một phút rồi so sánh với 150. Đúng 150 lần, chuông vẫn im lặng. Đến lần thứ 151 trong cùng phút đó, điều kiện mới được đáp ứng.</p>
+<p>Đây là một ví dụ về <strong>lập trình dựa trên quy tắc</strong>. Bạn có thể dự đoán chính xác kết quả của A chỉ từ số đếm hiện tại. Đổi tài khoản mà giữ nguyên số đếm cũng không làm kết quả thay đổi.</p>
+<h3>Máy tính học được gì từ những ví dụ?</h3>
+<p>Mei có nhiều bản ghi cũ. Mỗi bản ghi cho biết tài khoản nào đã truy cập, vào lúc nào và bao nhiêu lần bị từ chối trong một phút. Nhóm của Mei đã xem xét từng ví dụ dùng để dạy B và đánh dấu hoạt động nào bình thường, hoạt động nào bất thường.</p>
+<p>Trong quá trình <strong>huấn luyện</strong>, máy tính thử dự đoán rồi dùng những đánh giá có sẵn để điều chỉnh cách tính. Cách tìm quy luật từ dữ liệu như vậy thuộc lĩnh vực học máy (machine learning).</p>
+<p>Kết quả là một <strong>mô hình</strong> gồm các phép tính và những giá trị đã được điều chỉnh. Khi gặp một bản ghi mới, mô hình có thể tính đến cả mức hoạt động thường thấy của tài khoản đó.</p>
+<figure><img src="/art/learn-vi.svg" width="540" height="310" alt="Ở A, người viết quy tắc so sánh với 150. Ở B, máy tính học từ các ví dụ đã được đánh giá để tạo mô hình. Cả hai được dùng với bản ghi mới."/><figcaption>B học từ các ví dụ có sẵn đáp án. Cách học này gọi là học có giám sát.</figcaption></figure>
+<h3>AI có phải lúc nào cũng là một chatbot?</h3>
+<p>Điện thoại có thể nhận ra khuôn mặt trong ảnh. Ứng dụng thư có thể dự đoán thư nào là thư rác. Cả hai đều có thể dùng trí tuệ nhân tạo (AI) mà bạn chẳng cần gõ một câu hỏi nào.</p>
+<p>Học máy là một cách xây dựng hệ thống AI. Một số hệ thống khác suy ra kết luận bằng cách kết hợp kiến thức và quy tắc do chuyên gia cung cấp. Chỉ nhìn thấy một chiếc chuông reo, bạn chưa thể biết chương trình bên trong dùng phương pháp nào.</p>
+<p>Trợ lý của Mei còn có thể viết một bản tóm tắt mới. Những hệ thống tạo ra nội dung như văn bản, hình ảnh hoặc âm thanh được gọi là <strong>AI tạo sinh</strong> (generative AI).</p>
+</details>
+<details>
+<summary>Điều tra</summary>
+<p>Mei thử thêm hai tài khoản. Tất cả các con số dưới đây đều là số lần truy cập bị từ chối trong một phút. Dữ liệu và kết quả của B được mô phỏng riêng cho bài này.</p>
+<p>Hãy dự đoán theo quy tắc của A. Để trống những tài khoản bạn nghĩ A sẽ không cảnh báo. Sau khi xem kết quả, hãy tìm tài khoản có số lần bị từ chối cao hơn A01 nhưng B vẫn im lặng.</p>
+<AlertLab lang="vi" />
+<details><summary>Kiểm tra suy luận</summary><p>Đó là A02. Với A02, 120 nằm trong khoảng thường thấy từ 100 đến 140. Với A01, 100 lại cao hơn hẳn mức 1 đến 5. B có thể đánh giá cùng một số đếm khác nhau tùy tài khoản.</p><p>Các khoảng trên giúp bạn đọc ví dụ. Chúng chưa cho biết chính xác mô hình tính toán thế nào. Một cảnh báo cũng chưa đủ để kết luận có người đang tấn công. Mei cần kiểm tra nguyên nhân.</p></details>
+</details>
+<details>
+<summary>Kỹ sư</summary>
+<p>Khi B xử lý bản ghi mới của A01, mô hình đã được huấn luyện. Việc dùng mô hình để tính kết quả cho dữ liệu mới gọi là <strong>suy luận</strong> (inference).</p>
+<figure><img src="/art/infer-vi.svg" width="540" height="256" alt="Bản ghi A01 có 100 lần bị từ chối đi vào mô hình. Mô hình đánh giá hoạt động bất thường. Ứng dụng quyết định phát cảnh báo."/><figcaption>Đi theo mũi tên để phân biệt kết quả của mô hình với việc ứng dụng làm tiếp theo.</figcaption></figure>
+<p>Trong ví dụ này, đầu vào (input) gồm thông tin về tài khoản và số lần bị từ chối. Đầu ra (output) là nhận định về mức độ bất thường. Ứng dụng dùng nhận định ấy để quyết định có báo cho Mei hay không.</p>
+<h3>Nếu Mei tắt chuông thì sao?</h3>
+<p>Giả sử Mei giữ nguyên mô hình và dữ liệu, chỉ đổi cách nhận thông báo. B vẫn có thể ghi lại cùng một kết quả đánh giá, còn ứng dụng chỉ đưa kết quả vào báo cáo cuối ngày.</p>
+<p>Tương tự, một trợ lý có thể viết lời đề nghị khóa tài khoản. Để thực sự khóa tài khoản, ứng dụng cần có chức năng và quyền tương ứng. Theo nguyên tắc quyền tối thiểu, trợ lý chỉ tóm tắt nhật ký không cần quyền sửa điểm thi.</p>
+</details>
+<p class="lesson-bridge">Mei đã đánh dấu một số ví dụ là bình thường hoặc bất thường. <span class="bridge-question">Máy tính dùng những đánh giá ấy để cải thiện dự đoán tiếp theo bằng cách nào?</span></p>

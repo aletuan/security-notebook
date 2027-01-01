@@ -28,7 +28,8 @@ const moduleHints = [
  ['Who are you, and what are you allowed to do?','Bạn là ai và được phép làm những gì?'],
  ['How does an app check requests before trusting them?','Ứng dụng kiểm tra yêu cầu trước khi tin cậy như thế nào?'],
  ['How do we protect the systems behind the school website?','Làm sao bảo vệ các hệ thống phía sau website trường?'],
- ['How do we spot problems and respond safely?','Làm sao phát hiện và xử lý sự cố an toàn?']
+ ['How do we spot problems and respond safely?','Làm sao phát hiện và xử lý sự cố an toàn?'],
+ ['How does a machine learn from examples?', 'Máy tính học từ các ví dụ như thế nào?']
 ];
 const hint=module?moduleHints[module.n-1][vi?1:0]:(vi?'Học cách bảo vệ thông tin, thiết bị và dịch vụ trực tuyến.':'Learn to protect information, devices and online services.');
 const guideLink=vi?'Cách học mỗi bài':'How to use each lesson';
@@ -51,27 +52,31 @@ const guideLink=vi?'Cách học mỗi bài':'How to use each lesson';
   <a href={url('intro')} aria-current={lesson==='intro'?'page':undefined}><MapIcon icon={0}/>{vi?'Giới thiệu':'Introduction'}</a>
   <a href={url('guide')} aria-current={lesson==='guide'?'page':undefined}><MapIcon icon={9}/>{guideLink}</a>
 </nav>
-<details class="map-part" open>
+<details class="map-part" open={current.module<9}>
 <summary>{vi?'Phần I · Nền tảng an ninh mạng':'Part I · Cybersecurity foundations'}</summary>
-{modules.map(m=><details open={current.module===m.n||current.module===0&&m.n===1} class="map-module"><summary><MapIcon icon={m.n}/><span class="map-module-name">{m.n}. {m[l]}</span><span class="map-count" title={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'} aria-label={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'}>{m.lessons.length}</span></summary>{catalog.filter(p=>p.module===m.n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{p.number && <span class="map-number">{p.number}</span>}<span class="map-title">{p[l]}</span></a>)}</details>)}
+{modules.filter(m=>m.n<9).map(m=><details open={current.module===m.n||current.module===0&&m.n===1} class="map-module"><summary><MapIcon icon={m.n}/><span class="map-module-name">{m.n}. {m[l]}</span><span class="map-count" title={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'} aria-label={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'}>{m.lessons.length}</span></summary>{catalog.filter(p=>p.module===m.n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{p.number && <span class="map-number">{p.number}</span>}<span class="map-title">{p[l]}</span></a>)}</details>)}
 </details>
-<details class="map-part map-planned">
+<details class="map-part map-planned" open={current.module>=9}>
   <summary>
     {vi?'Phần II · AI và an ninh AI':'Part II · AI and AI security'}
-    <span class="map-status">{vi?'Nội dung dự kiến':'Planned lessons'}</span>
+
   </summary>
-  {plannedModules.map(m=>
-    <details class="map-module">
+  {plannedModules.map(m=>{
+    const live=catalog.filter(p=>p.module===m.n);
+    const count=m.lessons.length+live.filter(p=>p.number).length;
+    return <details class="map-module" open={current.module===m.n}>
       <summary>
         <MapIcon icon={m.n+1}/>
         <span class="map-module-name">{m.n}. {m[l]}</span>
-        <span class="map-count" aria-label={vi?m.lessons.length+' bài dự kiến':m.lessons.length+' planned lessons'}>{m.lessons.length}</span>
+        <span class="map-count" aria-label={vi?count+' bài':count+' lessons'}>{count}</span>
       </summary>
+      {live.map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{p.number && <span class="map-number">{p.number}</span>}<span class="map-title">{p[l]}</span></a>)}
+      <span class="map-status">{vi?'Nội dung dự kiến':'Planned lessons'}</span>
       <ol class="map-outline" role="list">
-        {m.lessons.map((pair,index)=><li><span class="map-number">{m.n}.{index+1}</span><span class="map-title">{pair[vi?1:0]}</span></li>)}
+        {m.lessons.map((pair,index)=><li><span class="map-number">{m.n}.{count-m.lessons.length+index+1}</span><span class="map-title">{pair[vi?1:0]}</span></li>)}
       </ol>
     </details>
-  )}
+  })}
 </details>
 </aside></main>
 <script is:inline>

@@ -1,0 +1,40 @@
+import AlertLab from '../../components/AlertLab.astro'
+
+<small>9.1 / SCENARIO</small>
+<h2>What is AI?</h2>
+<p>Mei tests two programs on the same sample record. Account A01 had 100 access requests denied in one minute. Program A raises an alert only when the count exceeds 150. Program B has learned from the accounts’ past activity.</p>
+<figure><img src="/art/alert-pair.svg" width="560" height="195" alt="A and B both receive a count of 100. A’s bell stays silent and B’s bell rings."/><figcaption>Same minute, same account, yet only B raises an alert.</figcaption></figure>
+<div class="prompt"><strong>Why might B flag 100 denied requests as unusual even though the count is below A’s threshold?</strong></div>
+<details>
+<summary>Discover the main idea</summary>
+<p>A01 usually has only 1 to 5 requests denied per minute. Even the high end of that range is just one twentieth of the count Mei has just seen.</p>
+<h3>Who sets the rule?</h3>
+<p>For A, the programmer wrote the condition in advance. The computer counts denied requests in one minute and compares the total with 150. At exactly 150, the bell stays silent. The 151st denial within that minute satisfies the condition.</p>
+<p>This is an example of <strong>rule-based programming</strong>. The current count alone tells you exactly what A will do. Switching accounts while keeping the count fixed makes no difference.</p>
+<h3>What can a computer learn from examples?</h3>
+<p>Mei has many old records. Each identifies an account, a time and the number of denied requests in one minute. Her team reviewed each example used to teach B and marked the activity as usual or unusual.</p>
+<p>During <strong>training</strong>, the computer makes predictions and uses those assessments to adjust its calculations. Finding patterns in data this way is part of machine learning.</p>
+<p>The result is a <strong>model</strong>, a set of calculations with values that have been adjusted. Given a new record, the model can take the account’s usual activity into consideration.</p>
+<figure><img src="/art/learn-en.svg" width="540" height="310" alt="For A, a person writes the rule comparing the count with 150. For B, the computer learns a model from reviewed examples. Both are used on new records."/><figcaption>B learns from examples with known answers. This is called supervised learning.</figcaption></figure>
+<h3>Is AI always a chatbot?</h3>
+<p>Your phone can spot faces in photos. Your email app can predict which messages are spam. Both can use artificial intelligence (AI) without you typing a single question.</p>
+<p>Machine learning is one way to build an AI system. Other systems draw conclusions by combining knowledge and rules supplied by experts. Hearing a bell ring tells you very little about which method a program uses.</p>
+<p>Mei’s assistant can also write a fresh summary. Systems that produce content such as text, images or sound are called <strong>generative AI</strong>.</p>
+</details>
+<details>
+<summary>Investigate</summary>
+<p>Mei tests two more accounts. All counts below are denied requests per minute. The data and B’s results are simulated for this exercise.</p>
+<p>Predict what A will do using its rule. Leave accounts unchecked if you expect no alert from A. After revealing the results, find the account with more denials than A01 that B did not flag.</p>
+<AlertLab lang="en" />
+<details><summary>Check your reasoning</summary><p>It’s A02. For A02, 120 falls within the usual range of 100 to 140. For A01, 100 is well above the usual 1 to 5. B can assess the same count differently depending on the account.</p><p>These ranges help you interpret the example. They don’t tell you exactly how the model computes its result. An alert alone cannot prove that an attack is underway. Mei still needs to investigate the cause.</p></details>
+</details>
+<details>
+<summary>Engineer</summary>
+<p>By the time B processes A01’s new record, the model has already been trained. Using a trained model to produce a result for new data is called <strong>inference</strong>.</p>
+<figure><img src="/art/infer-en.svg" width="540" height="256" alt="A01’s record with 100 denied requests goes into the model. The model flags unusual activity. The app decides to sound the alarm."/><figcaption>Follow the arrows to distinguish the model’s assessment from what the app does next.</figcaption></figure>
+<p>Here the input includes account information and the denial count. The output is an assessment of how unusual the activity is. The app uses that assessment to decide whether to notify Mei.</p>
+<h3>What if Mei silences the bell?</h3>
+<p>Imagine Mei keeps the model and data unchanged and adjusts only her notification preferences. B can still record the same assessment while the app simply includes it in a daily report.</p>
+<p>Similarly, an assistant can write a recommendation to lock an account. To actually lock it, the app needs the corresponding function and permission. Under the principle of least privilege, an assistant that only summarises logs needs no permission to change exam marks.</p>
+</details>
+<p class="lesson-bridge">Mei has marked some examples as usual or unusual. <span class="bridge-question">How does a computer use those assessments to improve its next prediction?</span></p>

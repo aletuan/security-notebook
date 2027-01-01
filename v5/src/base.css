@@ -378,3 +378,12 @@ article :is(figure:has(> img, > svg), img) {
 }
 article img { display:block; width:100%; height:auto }
 article .port-views { text-align:center }
+
+#map .map-part{padding:6px 0;border:0}
+#map .map-part>summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;min-height:44px;box-sizing:border-box;padding:10px 12px;background:#e6f4ef;color:#124d46;border-radius:9px;list-style:none;font-size:14px;font-weight:700;line-height:1.4}
+#map .map-part>summary::-webkit-details-marker{display:none}
+#map .map-part>summary::after{content:"";grid-area:1/2;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#map .map-part[open]>summary::after{transform:rotate(45deg)}
+#map .map-status{grid-column:1;color:#43645f;font-size:12px;font-weight:500}
+#map .map-outline{list-style:none;margin:0;padding:2px 0 3px 37px}
+#map .map-outline li{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:7px;padding:6px 0;color:#455f5c;border:0;font-size:14px;line-height:1.4;font-weight:400;overflow-wrap:anywhere}

@@ -1,4 +1,6 @@
-# Security Notebook V5.0.59 — Modules 1–8
+# Security Notebook V6.0.0 — Modules 1–8 and AI outline
+
+V6.0.0 groups the bilingual course map into two collapsible parts. Part II lists 24 planned lessons across Modules 9–12 without adding empty routes.
 
 V5.0.59 expands lesson 2.3 in both languages with DNS lookups, resolver referrals and cache timing.
 
@@ -104,7 +106,7 @@ V5.0.7 migrates Modules 5 (Identity and access), 6 (Application security) and 7 
 
 ## Review offline
 
-Open the standalone Security-Notebook-V5.0.59-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
+Open the standalone Security-Notebook-V6.0.0-preview.html in Chrome, Edge or Safari with JavaScript enabled. The course map and language switch work offline; illustrations are stored once for both languages. This single-file review bundle is larger than an individual web page.
 
 ## Build and run
 

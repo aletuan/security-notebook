@@ -42,3 +42,39 @@ export const pages = [
  ...m.lessons.map(([en,vi],i)=>({id:m.n===2 ? networkRoutes[i] : 's'+m.n+(i+1),en,vi,module:m.n,number:m.n+'.'+(i+1)}))
  ])
 ];
+
+// Menu only. Keep unpublished titles out of routes and previous/next navigation.
+export const plannedModules = [
+ {n:9,en:'AI foundations',vi:'Nền tảng AI',lessons:[
+  ['What is AI?', 'AI là gì?'],
+  ['How machines learn', 'Máy tính học như thế nào?'],
+  ['Neural networks', 'Mạng nơ-ron'],
+  ['Language models and tokens', 'Mô hình ngôn ngữ và token'],
+  ['Prompts and context', 'Câu lệnh và ngữ cảnh'],
+  ['Why AI gets things wrong', 'Vì sao AI trả lời sai?']
+ ]},
+ {n:10,en:'AI applications',vi:'Ứng dụng AI',lessons:[
+  ['From chatbots to AI apps', 'Từ chatbot đến ứng dụng AI'],
+  ['Model providers and APIs', 'Nhà cung cấp mô hình và API'],
+  ['Embeddings and semantic search', 'Vector và tìm kiếm theo nghĩa'],
+  ['Retrieval-augmented generation (RAG)', 'Trả lời dựa trên tài liệu (RAG)'],
+  ['AI memory', 'Bộ nhớ của AI']
+ ]},
+ {n:11,en:'AI agents',vi:'Tác nhân AI',lessons:[
+  ['What is an AI agent?', 'Tác nhân AI là gì?'],
+  ['Tools and function calling', 'Công cụ và cách gọi hàm'],
+  ['Connecting tools with MCP', 'Kết nối công cụ qua MCP'],
+  ['Planning and the agent loop', 'Lập kế hoạch và vòng lặp hành động'],
+  ['Human oversight and approval', 'Giám sát và phê duyệt của con người']
+ ]},
+ {n:12,en:'AI security',vi:'An ninh AI',lessons:[
+  ['Trust boundaries in AI', 'Ranh giới tin cậy trong AI'],
+  ['Prompt injection', 'Chèn chỉ dẫn vào dữ liệu'],
+  ['Sensitive data exposure', 'Rò rỉ dữ liệu nhạy cảm'],
+  ['Data poisoning and RAG security', 'Đầu độc dữ liệu và bảo vệ RAG'],
+  ['Safe output handling', 'Xử lý đầu ra an toàn'],
+  ['Agent permissions and MCP security', 'Quyền của tác nhân và bảo mật MCP'],
+  ['Monitoring and audit logs', 'Giám sát và nhật ký kiểm toán'],
+  ['Designing a safe AI assistant', 'Thiết kế trợ lý AI an toàn']
+ ]}
+] as const;

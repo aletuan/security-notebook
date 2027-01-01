@@ -2,6 +2,11 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-01 • V6.0.0 • Mục lục hai phần
+
+- VI/EN giữ 8 module trong Phần I. Phần II hiển thị 24 tên bài dự kiến (6, 5, 5, 8) trong 4 module có thể mở và thu gọn. Chưa đưa bài dự kiến vào đường dẫn hay điều hướng bài kế tiếp để tránh trang trống.
+- Đã build web, Pages và offline, chạy test:pages và so sánh mục lục 110 trang với bản trước. Kiểm tra thêm thao tác mở, đóng và cuộn trên trình duyệt khi có thể chạy Chrome.
+
 ## 2026-12-31 • V5.0.58 • Kích thước minh họa
 
 - Cả tám module VI/EN dùng chiều rộng tối đa 560 px cho hình mở đầu, 540 px cho sơ đồ và 480 px cho hình bổ trợ. Căn giữa và thu theo khung, giữ tỉ lệ gốc. Không giới hạn chiều rộng cửa sổ Terminal.

@@ -13,7 +13,7 @@ try {
  await page.waitForURL(host+base+'/vi/intro/');
  await page.goto(host+base+'/');await page.waitForURL(host+base+'/vi/intro/');
  await page.locator('header .burger').click();
- await page.locator('aside details').filter({hasText:'Mạng máy tính'}).locator('summary').click();
+ await page.locator('aside .map-module').filter({hasText:'Mạng máy tính'}).locator('summary').click();
  await page.locator('aside a[href$="/vi/overview2/"]').click();
  await page.waitForURL(host+base+'/vi/overview2/');
  await page.locator('article img').evaluate(i=>i.decode());

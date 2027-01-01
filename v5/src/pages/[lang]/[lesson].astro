@@ -2,7 +2,7 @@
 import '../../base.css';
 import LessonFooter from '../../components/LessonFooter.astro';
 import MapIcon from '../../components/MapIcon.astro';
-import {modules, pages as catalog} from '../../catalog';
+import {modules, plannedModules, pages as catalog} from '../../catalog';
 export function getStaticPaths(){
  const pages=import.meta.glob('../../lessons/*/*.mdx',{eager:true});
  const scripts=import.meta.glob('../../{labs,vi}/*.ts',{query:'?worker&url',import:'default',eager:true});
@@ -51,7 +51,28 @@ const guideLink=vi?'Cách học mỗi bài':'How to use each lesson';
   <a href={url('intro')} aria-current={lesson==='intro'?'page':undefined}><MapIcon icon={0}/>{vi?'Giới thiệu':'Introduction'}</a>
   <a href={url('guide')} aria-current={lesson==='guide'?'page':undefined}><MapIcon icon={9}/>{guideLink}</a>
 </nav>
+<details class="map-part" open>
+<summary>{vi?'Phần I · Nền tảng an ninh mạng':'Part I · Cybersecurity foundations'}</summary>
 {modules.map(m=><details open={current.module===m.n||current.module===0&&m.n===1} class="map-module"><summary><MapIcon icon={m.n}/><span class="map-module-name">{m.n}. {m[l]}</span><span class="map-count" title={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'} aria-label={vi?m.lessons.length+' bài học':m.lessons.length+' lessons'}>{m.lessons.length}</span></summary>{catalog.filter(p=>p.module===m.n).map(p=><a href={url(p.id)} aria-current={p.id===lesson?'page':undefined}>{p.number && <span class="map-number">{p.number}</span>}<span class="map-title">{p[l]}</span></a>)}</details>)}
+</details>
+<details class="map-part map-planned">
+  <summary>
+    {vi?'Phần II · AI và an ninh AI':'Part II · AI and AI security'}
+    <span class="map-status">{vi?'Nội dung dự kiến':'Planned lessons'}</span>
+  </summary>
+  {plannedModules.map(m=>
+    <details class="map-module">
+      <summary>
+        <MapIcon icon={m.n+1}/>
+        <span class="map-module-name">{m.n}. {m[l]}</span>
+        <span class="map-count" aria-label={vi?m.lessons.length+' bài dự kiến':m.lessons.length+' planned lessons'}>{m.lessons.length}</span>
+      </summary>
+      <ol class="map-outline" role="list">
+        {m.lessons.map((pair,index)=><li><span class="map-number">{m.n}.{index+1}</span><span class="map-title">{pair[vi?1:0]}</span></li>)}
+      </ol>
+    </details>
+  )}
+</details>
 </aside></main>
 <script is:inline>
 (() => {
@@ -62,8 +83,9 @@ const guideLink=vi?'Cách học mỗi bài':'How to use each lesson';
   const close = heading.querySelector('.burger');
   function revealLesson() {
     if (!mobile.matches || !current || !map.matches(':target, .open')) return;
-    const group = current.closest('details');
-    if (group) group.open = true;
+    for (let group = current.closest('details'); group; group = group.parentElement.closest('details')) {
+      group.open = true;
+    }
     close.focus({preventScroll:true});
     const row = current.getBoundingClientRect();
     const top = heading.getBoundingClientRect().bottom;

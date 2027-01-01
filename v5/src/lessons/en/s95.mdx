@@ -40,6 +40,7 @@ import SlopeLab from '../../components/SlopeLab.astro'
 <p>The simulation uses the <strong>perceptron</strong> learning rule for the output layer. Let w be a weight, x the output of N1 or N2, y the label, ŷ the prediction and η the learning rate.</p>
 <p>New w = old w + η × (y − ŷ) × x</p>
 <p>For E, the new weight from N2 is 1 + 1 × (0 − 1) × 1 = 0. For N1, x is 0, so the weight stays the same. Reset and try η equal to 0.1. A weight of 0.9 is already low enough to change the prediction for E. Loss tells us whether we were wrong, while y − ŷ gives the direction of the correction.</p>
+<p>Reset, set η to 2 and train for one epoch. The weight from N2 drops to −1. E is now correct, but for B both hidden neurons return 1, so N3 computes 1 − 1 − 1 = −1 and misses B. Train for another epoch and watch both weights.</p>
 <h3>How do multiple layers learn?</h3>
 <p>The step function has zero slope on both sides of its threshold and no derivative at the threshold. It provides no useful slope for training the hidden layers. Networks often use activation functions such as ReLU or sigmoid.</p>
 <p>After a forward pass and a loss calculation, <strong>backpropagation</strong> works backward from the last layer to compute how sensitive loss is to each parameter. These derivatives together form the gradient. <strong>Gradient descent</strong> updates the parameters in the direction opposite the gradient to try to reduce loss.</p>

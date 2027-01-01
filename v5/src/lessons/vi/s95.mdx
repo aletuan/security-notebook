@@ -40,6 +40,7 @@ import SlopeLab from '../../components/SlopeLab.astro'
 <p>Mô phỏng dùng quy tắc học <strong>Perceptron</strong> cho lớp đầu ra. Gọi w là trọng số, x là đầu ra của N1 hoặc N2, y là nhãn, ŷ là dự đoán và η là tốc độ học.</p>
 <p>w mới = w cũ + η × (y − ŷ) × x</p>
 <p>Với E, kết nối từ N2 có trọng số mới bằng 1 + 1 × (0 − 1) × 1 = 0. Với N1, x bằng 0 nên trọng số giữ nguyên. Thử làm lại với η bằng 0,1. Trọng số 0,9 đã đủ để E đổi dự đoán. Loss cho biết đúng hay sai, còn hiệu y − ŷ cho biết hướng điều chỉnh.</p>
+<p>Thử làm lại với η bằng 2 và học một lượt. Trọng số từ N2 giảm xuống −1. E đã đúng, nhưng với B, cả N1 và N2 đều trả về 1 nên N3 tính 1 − 1 − 1 = −1 và bỏ sót B. Học thêm một lượt để xem cả hai trọng số thay đổi ra sao.</p>
 <h3>Mạng nhiều lớp học bằng cách nào?</h3>
 <p>Hàm bước có độ dốc bằng 0 ở hai bên ngưỡng và không có đạo hàm tại ngưỡng. Vì vậy, nó không cung cấp độ dốc hữu ích để huấn luyện các lớp ẩn. Các mạng thường dùng hàm kích hoạt như ReLU hoặc sigmoid.</p>
 <p>Sau khi lan truyền tiến để dự đoán và tính loss, <strong>lan truyền ngược</strong> (backpropagation) tính độ nhạy của loss với từng tham số, từ lớp cuối về trước. Tập hợp các đạo hàm này gọi là gradient. <strong>Gradient descent</strong> cập nhật tham số theo hướng ngược gradient để tìm cách giảm loss.</p>

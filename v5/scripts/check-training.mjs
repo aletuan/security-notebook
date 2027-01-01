@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 export async function checkTraining(page,lang){
   const lab=page.locator('#train95');
   const click=id=>lab.locator('#'+id+'95').click();
-  const check=async(epoch,correct,weight)=>{
+  const check=async(epoch,correct,weight,first=1)=>{
     const stats=await lab.locator('#stats95').textContent();
     assert(stats.startsWith('Epoch '+epoch+' ·'));
     assert(stats.includes(correct+'/3'));
     assert(stats.endsWith(correct===3?' 0':lang==='vi'?'0,33':'0.33'));
-    assert.deepEqual(await lab.locator('.weight').allTextContents(),['×1','×'+weight]);
+    assert.deepEqual(await lab.locator('.weight').allTextContents(),['×'+first,'×'+weight]);
     assert(await lab.evaluate(el=>el.scrollWidth<=el.clientWidth));
   };
   const event=()=>lab.locator('#event95').textContent();
@@ -31,7 +31,14 @@ export async function checkTraining(page,lang){
     await click('reset');
     await lab.locator('select').selectOption(rate);
     await click('epoch');
-    await check(1,3,weight);
+    await check(1,rate==='2'?2:3,weight);
+    if(rate==='2'){
+      const cells=await lab.locator('.records span').allTextContents();
+      assert.deepEqual([cells[3],cells[7],cells[11]],['0','0','0']);
+      await click('epoch');
+      await check(2,3,'-1',3);
+      assert.deepEqual(await lab.locator('.weight').allTextContents(),['×3','×-1']);
+    }
   }
   await click('reset');
   const curve=page.locator('#slope95');

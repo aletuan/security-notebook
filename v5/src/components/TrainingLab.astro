@@ -1,0 +1,117 @@
+---
+const vi=Astro.props.lang==='vi'
+const tr=(v:string,e:string)=>vi?v:e
+const names=[tr('Vượt 8','Over 8'),tr('Ban đêm','Night'),tr('Điểm thi','Marks')]
+const edges=[[98,36,201,72],[98,120,201,72],[98,204,201,72],[98,36,201,168],[98,120,201,168],[98,204,201,168],[201,72,321,120],[201,168,321,120]]
+---
+<section id="train95" class="lab95" aria-label={tr('Huấn luyện N3','Train N3')}>
+  <h4>Gallery (A01)</h4>
+  <div class="records">
+    <b>{tr('Mẫu','Sample')}</b><b>{tr('Từ chối','Denied')}</b><b>{tr('Nhãn','Label')}</b><b>{tr('Dự đoán','Prediction')}</b>
+  </div>
+  <label>{tr('Tốc độ học','Learning rate')}
+    <select>{[0.1,0.5,1,2].map(n=><option value={n} selected={n===1}>{n.toLocaleString(vi?'vi':'en')}</option>)}</select>
+  </label>
+  <div class="buttons">
+    <button type="button" id="one95">{tr('Học một mẫu','Train one sample')}</button>
+    <button type="button" id="epoch95">{tr('Học một lượt','Train one epoch')}</button>
+    <button type="button" id="test95">{tr('Kiểm tra F','Test F')}</button>
+    <button type="button" id="reset95">{tr('Làm lại','Reset')}</button>
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    <strong id="stats95"></strong>
+    <span id="event95"></span>
+    <span id="delta95"></span>
+  </output>
+  <svg viewBox="0 0 370 240" aria-hidden="true" stroke="#164947" fill="none" stroke-width="2" stroke-linecap="round">
+    {edges.map(([x,y,u,v])=><path class="wire" d={`M${x} ${y} Q${(x+u)/2} ${(y+v)/2-4} ${u} ${v}`}/>)}
+    {names.map((name,i)=><g transform={'translate(0 '+(36+i*84)+')'}>
+      <text x="39" y="6">{name}</text><circle cx="98" r="15" fill="white"/><text class="bit" x="98" y="6"></text>
+    </g>)}
+    {[0,1].map(i=><g transform={'translate(260 '+(i?145:95)+')'}>
+      <rect x="-25" y="-13" width="50" height="26" rx="9" fill="#ffe298"/><text class="weight" y="6"></text>
+    </g>)}
+    {[[201,72],[201,168],[321,120]].map(([x,y],i)=><g transform={'translate('+x+' '+y+')'}>
+      <circle r="29" fill={i===2?'#ffe298':'#b8e8d7'}/>
+      <text y="-4">{'N'+(i+1)}</text><text class="unit" y="17"></text>
+    </g>)}
+  </svg>
+  <p>{tr('Sơ đồ dùng trọng số hiện tại. Mỗi lượt học xử lý ba mẫu theo vòng A → B → E. F chỉ dùng để kiểm tra.','The diagram uses current weights. Each epoch processes three samples in A → B → E order, cycling back to A. F is only for testing.')}</p>
+</section>
+<script is:inline>
+(()=>{
+ const root=document.getElementById('train95');
+ const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
+ const vi=document.documentElement.lang==='vi', tr=(v,e)=>vi?v:e;
+ const fmt=n=>n.toLocaleString(vi?'vi':'en',{maximumFractionDigits:2});
+ const records=[
+   ['A','09:00',9,0,0],['B','02:10',9,1,1],['E','02:30',12,0,0],['F','03:15',80,0,1]
+ ];
+ const training=records.slice(0,3);
+ const rows=training.map(([name,time,count,marks,label])=>{
+   const row=['', '', '', ''].map(()=>$('.records').appendChild(document.createElement('span')));
+   row[0].textContent=name+' · '+time;
+   row[1].textContent=count+' '+(marks?tr('điểm thi','marks'):tr('ảnh','photos'));
+   row[2].textContent=label;
+   return row;
+ });
+ let steps,w;
+ function predict([,time,count,marks],weights=w){
+   const x=[Number(count>8),Number(Number(time.slice(0,2))<5),marks];
+   const a=Number(x[0]+x[1]+3*x[2]>=3), b=Number(x[0]+x[1]>=2);
+   return {x,a,b,y:Number(a*weights[0]+b*weights[1]>=1)};
+ }
+ function show(record,before,testing=false){
+   const [name,time,,,label]=record;
+   const {x,a,b,y}=predict(record), old=predict(record,before).y;
+   let loss=0;
+   training.forEach((r,i)=>{
+     const pred=predict(r).y;
+     loss+=(pred-r[4])**2;
+     rows[i][3].textContent=pred;
+     rows[i].forEach(el=>el.classList.toggle('active',record===r));
+   });
+   $('#stats95').textContent='Epoch '+Math.floor(steps/3)+' · '+tr('Đúng ','Correct ')+(3-loss)+'/3 · '+tr('Loss TB ','Mean loss ')+fmt(loss/3);
+   const phase=testing?tr('Ban đầu → hiện tại','Original → current'):tr('Trước → sau','Before → after');
+   $('#event95').textContent=name+' · '+time+' · '+phase+' · '+tr('Nhãn ','Label ')+label+' · '+tr('Dự đoán ','Prediction ')+old+' → '+y+' · Loss '+(old-label)**2+' → '+(y-label)**2;
+   if(!testing && !steps)$('#event95').textContent=tr('Mẫu đầu tiên là A. Chọn Học một mẫu để bắt đầu.','Sample A is first. Select Train one sample to start.');
+   $('#delta95').textContent=testing?tr('F chỉ dùng để kiểm tra. Trọng số giữ nguyên.','F is for testing only. Weights unchanged.'):
+     w.map((v,i)=>'N'+(i+1)+' → N3: '+fmt(before[i])+' → '+fmt(v)).join(' · ');
+   all('.bit').forEach((el,i)=>el.textContent=x[i]);
+   all('.unit').forEach((el,i)=>el.textContent=[a,b,y][i]);
+   all('.weight').forEach((el,i)=>el.textContent='×'+fmt(w[i]));
+   const contributions=[x[0],x[1],3*x[2],x[0],x[1],0,a*w[0],b*w[1]];
+   all('.wire').forEach((line,i)=>{
+     line.classList.toggle('on',!!contributions[i]);
+     line.classList.toggle('change',!testing&&i>=6&&before[i-6]!==w[i-6]);
+   });
+ }
+ function train(n){
+   const start=w.slice();
+   let last,changed;
+   for(let i=0;i<n;i++){
+     last=training[steps++%3];
+     const {a,b,y}=predict(last);
+     const correction=Number($('select').value)*(last[4]-y);
+     if(correction)changed=last;
+     w=w.map((v,j)=>v+correction*[a,b][j]);
+   }
+   show(changed||last,start);
+ }
+ function reset(){steps=0;w=[1,1];$('select').value='1';show(training[0],w)}
+ $('#one95').onclick=()=>train(1);
+ $('#epoch95').onclick=()=>train(3);
+ $('#test95').onclick=()=>show(records[3],[1,1],true);
+ $('#reset95').onclick=reset;
+ reset();
+})();
+</script>
+<style>
+.records{display:grid;grid-template-columns:1.25fr 1.1fr .75fr 1.1fr;text-align:center;font-size:clamp(12px,2vw,15px);margin:10px 0}
+.records>*{padding:6px 1px;border-bottom:1px solid #c4dbd5;overflow-wrap:anywhere}
+.active{background:#ffe298}
+.wire{stroke:#78928e;stroke-dasharray:4 5}
+.wire.on{stroke-dasharray:none;stroke:#126354;stroke-width:4}
+.wire.change{stroke:#bb5614;stroke-width:5}
+text{font:600 16px system-ui;text-anchor:middle;fill:#153f40;stroke:none}
+</style>

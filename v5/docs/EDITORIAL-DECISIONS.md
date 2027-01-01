@@ -382,3 +382,6 @@ Bài 1.2–1.6 dùng nhật ký giấy, nhật ký trực tuyến và ngân hàn
 
 ### 2027-01-01 · V6.0.5 · Bài 9.4 song ngữ
 Dùng lại A01 và nơ-ron mặc định của 9.3 làm N1. So sánh thay đổi giờ với ngắt đóng góp từ N2 để phân biệt đầu ra trung gian và trọng số kết nối. Nêu cấu hình một nơ-ron tương đương, tránh suy diễn mạng lớn hơn chính xác hơn. Kiểm tra bằng scripts/check-network.mjs trong hai bài kiểm thử web và offline, gồm A–D, ranh giới 05:00, bàn phím, đổi trọng số và làm lại.
+
+### 2027-01-01 · V6.0.6 · Bài 9.5 song ngữ
+Giữ hàm bước và hai nơ-ron ẩn của bài 9.4, dùng quy tắc Perceptron cho hai trọng số đầu ra. Đặt minh họa gradient descent trên đường cong riêng để tránh suy diễn rằng mạng đang lấy đạo hàm qua hàm bước. Chỉ dùng F để đánh giá. Kiểm tra scripts/check-training.mjs trên web và offline, đối chiếu loss, trọng số, mẫu F, nút làm lại và ba tốc độ trên đường cong.

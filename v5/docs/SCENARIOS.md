@@ -113,6 +113,8 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 - Ngưỡng ban đầu 20, dự đoán bất thường khi số đếm lớn hơn ngưỡng. Thử 0–25, ngưỡng 5–11 đúng 6/6, chọn 8. Bản ghi mới 100 dẫn tới cảnh báo, chưa xác minh nguyên nhân. Trường hợp độc lập 9 ảnh vừa chuyển riêng tư là cảnh báo nhầm.
 
 - 9.3 dùng A01, mỗi bản ghi một phút. Mẫu A nối cảnh báo nhầm cuối 9.2 (9 ảnh, 09:00). B là lần tái hiện lỗi riêng (9 yêu cầu đọc điểm, 02:10). C và D là giả định chưa xác minh (2 yêu cầu đọc điểm lúc 10:00 và 100 yêu cầu đọc ảnh lúc 02:00). D độc lập với bản ghi 100 ở 9.1.
+- 9.4 giữ bốn mẫu A–D của 9.3. N1 giữ nguyên (1,1,3, bias −3), N2 xét vượt 8 và ban đêm (1,1,0, bias −2), N3 kết hợp hai kết quả (1,1, bias −1). Mặc định A/B/C/D lần lượt cho (N1,N2,N3) = 000/111/101/011. Mẫu D mở đầu và sau khi làm lại. C và D chưa xác minh.
+- 9.5 giữ N1, N2 và bias của 9.4. Huấn luyện hai trọng số đầu ra trên A, B, E. E (02:30, 12 ảnh vừa đổi quyền, nhãn 0) và F (03:15, 80 lần yêu cầu cùng một ảnh do lỗi, nhãn 1) là hai phút riêng của A01, cùng đầu vào 110. F chỉ để kiểm tra. Với η = 1, trọng số đổi từ (1,1) sang (1,0), đúng 3/3 mẫu học nhưng bỏ sót F.
 - Đầu vào theo thứ tự số lần > 8, từ 00:00 đến trước 05:00, điểm thi. Trọng số minh họa 1, 1, 3 và bias −3, kích hoạt khi tổng đã cộng bias ≥ 0. Điểm trước bias A–D là 1, 5, 3, 2.
 
 ## Mốc thực hành V5.0.52
@@ -128,4 +130,3 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 2. Đối chiếu nội dung song ngữ, câu hỏi/đáp án, hình, alt, caption, Terminal, code và lab. Tách biệt quan sát thật, giả lập và lần reset.
 3. Đối chiếu tổng quan, bài trước/sau, catalog và điều hướng. Khi thay chỉ mục, cập nhật tham chiếu theo chủ đề.
 4. Cập nhật [EDITORIAL-DECISIONS.md](EDITORIAL-DECISIONS.md). Không thay rule chung nếu chỉ sửa trạng thái trong một ví dụ.
-- 9.4 giữ bốn mẫu A–D của 9.3. N1 giữ nguyên (1,1,3, bias −3), N2 xét vượt 8 và ban đêm (1,1,0, bias −2), N3 kết hợp hai kết quả (1,1, bias −1). Mặc định A/B/C/D lần lượt cho (N1,N2,N3) = 000/111/101/011. Mẫu D mở đầu và sau khi làm lại. C và D chưa xác minh.

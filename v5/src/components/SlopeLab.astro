@@ -1,0 +1,41 @@
+---
+const tr=(v:string,e:string)=>Astro.props.lang==='vi'?v:e
+---
+<section id="slope95" class="lab95" aria-label={tr('Thử độ dốc','Explore the slope')}>
+  <h4>Loss = w²</h4>
+  <svg viewBox="0 0 360 180" role="img" aria-label={tr('Điểm tròn trên đường cong có đáy tại w bằng 0','A dot on a curve with its minimum at w equal to zero')} stroke="#15494a" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M25 145H335 M180 145V15" stroke="#85a79d" stroke-dasharray="4 5"/>
+    <path d="M35 30 Q180 260 325 30"/>
+    <g text-anchor="middle" stroke="none" fill="#15494a" font-size="17" font-weight="bold">
+      <text x="35" y="167">−1</text><text x="180" y="167">0</text><text x="325" y="167">1</text>
+      <text x="348" y="150">w</text><text x="211" y="21">Loss</text>
+    </g>
+    <circle r="10" cx="325" cy="30" fill="#ffe298"/>
+  </svg>
+  <label>{tr('Tốc độ học','Learning rate')} <strong id="rate95"></strong></label>
+  <input aria-label={tr('Tốc độ học trên đường cong','Learning rate on the curve')} type="range" min="1" max="10" value="1"/>
+  <button type="button" id="step95">{tr('Tiến một bước','Take one step')}</button>
+  <button type="button" id="again95">{tr('Về điểm đầu','Start over')}</button>
+  <output aria-live="polite"></output>
+  <p>{tr('Đổi tốc độ để bắt đầu lại tại w = 1. Với η = 1, điểm đổi bên sau mỗi bước nhưng loss giữ nguyên.','Changing the rate restarts at w = 1. With η = 1 the dot switches sides every step while loss stays constant.')}</p>
+</section>
+<script is:inline>
+(()=>{
+ const $=s=>document.querySelector('#slope95 '+s);
+ const vi=document.documentElement.lang==='vi';
+ const fmt=n=>n.toLocaleString(vi?'vi':'en',{maximumSignificantDigits:4});
+ let w,steps;
+ function render(){
+   $('#rate95').textContent=fmt($('input').value/10);
+   $('input').setAttribute('aria-valuetext',$('#rate95').textContent);
+   $('circle').setAttribute('cx',180+145*w);
+   $('circle').setAttribute('cy',145-115*w*w);
+   $('output').textContent=(vi?'Bước ':'Step ')+steps+' · w = '+fmt(w)+' · Loss = '+fmt(w*w);
+ }
+ function reset(){w=1;steps=0;render()}
+ $('input').oninput=reset;
+ $('#again95').onclick=reset;
+ $('#step95').onclick=()=>{w-=$('input').value/10*2*w;steps++;render()};
+ reset();
+})();
+</script>

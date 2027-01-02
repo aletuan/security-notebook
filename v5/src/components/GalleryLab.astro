@@ -69,19 +69,29 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
   <p id="feedback"></p>
 </>}
 {lesson==='words' && <>
-  <h4>{t('Ghép câu','Build a sentence')}</h4>
-  <output id="sentence" aria-live="polite"></output>
-  <div id="choices">
-    <button data-piece="0">{t('ảnh','photos')}</button>
-    <button data-piece="1">{t('điểm','exam')}</button>
-    <button data-piece="2">{t('thi','marks')}</button>
-    <button data-piece="3">.</button>
-  </div>
-  <button id="again">{t('Viết lại','Start again')}</button>
   <h4>{t('Điểm Toán của Andy thay đổi thế nào?','How did Andy’s maths mark change?')}</h4>
-  <label><input id="withLog" type="checkbox"/> {t('Gửi kèm nhật ký','Include log entries')}</label>
-  <p id="entries" hidden>01:47 · Exam App · 78 → 87<br/>02:00 · Gallery · {t('Bị từ chối đọc','Reads denied')}</p>
-  <output id="answer" aria-live="polite"></output>
+  <label class="include"><input id="withLog" type="checkbox" checked/> {t('Gửi kèm nhật ký','Include log entries')}</label>
+  <div id="entries">
+    <div>01:47 · {t('Exam App đổi điểm Toán của Andy từ 78 lên 87.','Exam App changed Andy’s maths mark from 78 to 87.')}</div>
+    <div>02:00 · {t('Hệ thống từ chối các yêu cầu đọc của Gallery.','The system denied Gallery’s read requests.')}</div>
+  </div>
+  <output id="answer" aria-live="polite" aria-atomic="true"></output>
+  <div class="prediction">
+    <b>{t('Phần tiếp theo','Next piece')}</b>
+    <span id="progress96"></span>
+  </div>
+  <div id="options96">
+    <div><span></span><i></i></div>
+    <div><span></span><i></i></div>
+    <div><span></span><i></i></div>
+  </div>
+  <p id="compare96" role="status"></p>
+  <div class="actions">
+    <button type="button" id="next96" class="primary">{t('Tiếp theo','Next')}</button>
+    <button type="button" id="auto96">{t('Tự động chạy','Auto play')}</button>
+    <button type="button" id="again">{t('Làm lại','Reset')}</button>
+  </div>
+  <p class="note96">{t('Mô phỏng dùng câu trả lời viết sẵn. Thanh dài hơn minh họa lựa chọn dễ xuất hiện hơn. Mỗi bước có thể gồm nhiều token.','This simulation uses scripted replies. Longer bars illustrate more likely choices. A step may group several tokens.')}</p>
 </>}
 </section>
 <script is:inline>
@@ -167,26 +177,91 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
    show();
  }
  if(lab.dataset.lab==='words'){
-   const pieces=all('[data-piece]');
-   let sentence;
-   function choose(options){
-     pieces.forEach((b,i)=>b.hidden=!options.includes(i));
-     $('#sentence').textContent=sentence;
+   // Each row gives the selected piece, two alternatives and illustrative bar lengths.
+   const withLog=t([
+     ['Điểm','Theo','Lúc',68,45,22],
+     ['Toán','của','số',80,40,19],
+     ['của','đã','tăng',76,39,29],
+     ['Andy','bạn','học sinh',93,29,14],
+     ['tăng','giảm','giữ nguyên',88,20,12],
+     ['từ','lên','thêm',79,50,33],
+     ['78','87','80',91,31,16],
+     ['lên','đến','thành',83,39,20],
+     ['87.','78.','88.',95,21,10]
+   ],[
+     ['Andy’s','The','At',69,46,28],
+     ['maths','mark','score',82,46,34],
+     ['mark','score','result',77,50,27],
+     ['rose','fell','stayed',88,20,12],
+     ['from','to','by',79,50,33],
+     ['78','87','80',91,31,16],
+     ['to','up to','points',83,39,20],
+     ['87.','78.','88.',95,21,10]
+   ]);
+   const withoutLog=t([
+     ['Mình','Chưa','Cần',67,52,34],
+     ['chưa','cần','không',73,56,36],
+     ['đủ','có','thấy',74,60,29],
+     ['thông tin','dữ liệu','bằng chứng',77,53,30],
+     ['để','về','nên',84,50,24],
+     ['biết','xác định','kết luận',70,57,43],
+     ['điểm','kết quả','điều gì',78,42,25],
+     ['thay đổi','tăng','giảm',81,27,23],
+     ['thế nào.','ra sao.','bao nhiêu.',79,58,40]
+   ],[
+     ['I','The','Without',65,51,42],
+     ['need','cannot','don’t',75,60,42],
+     ['more','the','a',78,58,30],
+     ['information','details','evidence',81,62,45],
+     ['to','about','before',85,46,36],
+     ['tell','know','check',71,59,45],
+     ['how','whether','what',79,63,38],
+     ['the mark','it','his score',69,54,42],
+     ['changed.','rose.','fell.',80,29,20]
+   ]);
+   const log=$('#withLog'), next=$('#next96'), auto=$('#auto96');
+   let index=0, timer=null;
+   const steps=()=>log.checked?withLog:withoutLog;
+   function stop(){
+     clearInterval(timer);
+     timer=null;
+     auto.textContent=t('Tự động chạy','Auto play');
    }
-   pieces.forEach((b,i)=>b.onclick=()=>{
-     sentence+=(i===3?'':' ')+b.textContent;
-     choose(i===3?[]:i===1?[2]:[3]);
-   });
-   $('#again').onclick=()=>{sentence=t('Gallery yêu cầu đọc','Gallery requested');choose([0,1])};
-   $('#again').click();
-   function context(){
-     const has=$('#withLog').checked;
-     $('#entries').hidden=!has;
-     $('#answer').textContent=has?t('Lúc 01:47, Exam App đổi điểm Toán của Andy từ 78 lên 87.','At 01:47 Exam App changed Andy’s maths mark from 78 to 87.'):
-       t('Mình chưa có bản ghi để xác định điểm đã thay đổi thế nào.','I need the log to tell how the mark changed.');
+   function show(){
+     const rows=steps(), done=index===rows.length;
+     $('#entries').hidden=!log.checked;
+     const answer=$('#answer');
+     answer.textContent=index?rows.slice(0,index-1).map(row=>row[0]).join(' '):t('Trợ lý sẽ bắt đầu thế nào?','How will the assistant start?');
+     if(index){
+       const latest=document.createElement('mark');
+       latest.textContent=rows[index-1][0];
+       answer.append(index>1?' ':'',latest);
+     }
+     $('#progress96').textContent=index+' / '+rows.length;
+     $('#options96').hidden=done;
+     $('.prediction b').textContent=done?t('Đã viết xong','Answer complete'):t('Phần tiếp theo','Next piece');
+     if(!done)all('#options96 div').forEach((el,i)=>{
+       el.querySelector('span').textContent=rows[index][i];
+       el.querySelector('i').style.width=rows[index][i+3]+'%';
+     });
+     next.disabled=auto.disabled=done;
+     if(done)stop();
+     $('#compare96').textContent=!done?'':log.checked?
+       t('Hai điểm số đến từ dòng 01:47. Bỏ chọn nhật ký rồi chạy lại để so sánh.','Both marks come from the 01:47 entry. Clear the log checkbox and run again.'):
+       t('Câu hỏi vẫn vậy. Khi thiếu nhật ký, trợ lý trong mô phỏng không có căn cứ để nêu hai điểm số.','Same question, different context. Without the log, the assistant has no evidence for either mark.');
    }
-   $('#withLog').onchange=context;
-   context();
+   function reset(){stop();index=0;show()}
+   function advance(){if(index<steps().length){index++;show()}}
+   next.onclick=()=>{stop();advance()};
+   auto.onclick=()=>{
+     if(timer!==null){stop();return}
+     auto.textContent=t('Tạm dừng','Pause');
+     timer=setInterval(advance,1100);
+     advance();
+   };
+   $('#again').onclick=log.onchange=reset;
+   window.addEventListener('pagehide',stop);
+   reset();
  }
 })();
 </script>
@@ -194,9 +269,24 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
 .gallery-lab{display:block;container-type:inline-size;padding:clamp(10px,3vw,18px);background:#f2faf6;border:1px solid #a6cfc1;border-radius:16px;margin:16px 0;color:#164947;overflow-wrap:anywhere}
 h4{margin:0 0 10px}
 button+h4{border-top:1px solid #cee3db;padding-top:16px;margin-top:18px}
-.actions,#choices{display:flex;gap:8px;flex-wrap:wrap}
-.actions button,#choices button{margin:0;flex:1 1 auto}
-#again{margin:8px 0 0;width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{margin:0;flex:1 1 auto}
+.include{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.include input{width:18px;height:18px;margin:0}
+#entries,.note96{font-size:14px;line-height:1.45}
+#entries div+div{margin-top:5px}
+#answer{min-height:3em;line-height:1.5}
+#answer mark{background:#ffe298;color:#15494a;border-radius:4px;padding:0 2px}
+.prediction{display:flex;justify-content:space-between;gap:5px}
+#options96 div{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6px;font-size:15px;min-height:31px}
+#options96 i{display:block;background:#368278;height:10px;border-radius:6px}
+#options96 div:first-child i{background:#10544d}
+#compare96:empty{display:none}
+[data-lab="words"] .actions{margin-top:10px}
+.note96{margin:10px 0 0}
+@container (max-width:400px){
+  #auto96{grid-area:2/1/3/3}
+}
 #entries{border-left:3px solid #488879;padding-left:10px}
 .fields select{width:100%}
 @container (max-width:400px){

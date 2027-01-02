@@ -2,18 +2,18 @@ import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.4 / SCENARIO</small>
 <h2>How does AI generate an answer?</h2>
-<p>Mei returns to the summary about Andy’s mark. She tries a shorter sentence and covers the ending. “Gallery requested …” Would you add “photos” or “exam marks”? Both sound plausible. Now imagine reading a log entry first.</p>
-<figure><img src="/art/chats-en.svg" width="560" height="195" alt="Mei asks the same question about Andy. Only the second chat includes the log."/><figcaption>Mei will keep the question fixed and change what comes with it.</figcaption></figure>
+<p>In lesson 9.3, a neural network predicted whether to raise an alert. Now Mei asks an AI assistant, “How did Andy’s maths mark change?” She asks twice, once with the log and once without it.</p>
+<figure><img src="/art/chats-en.svg" width="560" height="195" alt="Mei asks the same question about Andy. Only the second chat includes the log."/><figcaption>Only chat B includes the two log entries.</figcaption></figure>
 <div class="prompt"><strong>What guides the assistant’s next choice?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>The computer splits text into small pieces called <strong>tokens</strong>. A token can be a word, part of a word or punctuation. During training, the computer can predict the next piece and compare it with the actual next piece in the text.</p>
-<figure><img src="/art/continue-en.svg" width="540" height="310" alt="After choosing “exam”, the model adds “marks” and then a full stop."/><figcaption>Each new piece becomes a clue for the next prediction.</figcaption></figure>
-<p>When answering, a <strong>language model</strong> predicts possible next tokens. The assistant picks one and repeats the process. Your request is a <strong>prompt</strong>. The information available to the model, including your prompt and any log entries supplied with it, forms its <strong>context</strong>.</p>
+<p>A computer splits text into small pieces called <strong>tokens</strong>. A token can be a word, part of a word or punctuation. A <strong>language model</strong> predicts which tokens could come next. The assistant picks one, adds it to the answer and repeats.</p>
+<figure><img src="/art/continue-en.svg" width="540" height="310" alt="After Andy’s maths mark, the assistant adds “rose”, “from” and “78” in turn."/><figcaption>Each new piece becomes a clue for the next prediction.</figcaption></figure>
+<p>Mei’s question is the <strong>prompt</strong>. To predict the next piece, the model uses the question, any log entries provided and the answer so far. Together they form the <strong>context</strong>.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Try two different endings. Then keep the question about Andy fixed and add the log. This simulation uses prepared choices and replies.</p>
+<p>Select “Next” to see how each new piece changes the suggestions. Then clear “Include log entries” and run again. Does the assistant still give both marks?</p>
 <GalleryLab lesson="words" lang="en" />
 </details>
 <details>

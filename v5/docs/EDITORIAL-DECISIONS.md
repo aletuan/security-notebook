@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.1.6 • Câu trả lời từng bước trong bài 9.4
+
+Giữ nguyên câu hỏi về điểm Toán của Andy và chỉ đổi nhật ký đi kèm. Dùng câu trả lời viết sẵn, tô sáng phần vừa thêm và cập nhật ba gợi ý sau mỗi bước. Thanh minh họa không phải xác suất đo từ mô hình. Một bước có thể gộp nhiều token. Kiểm tra hai ngôn ngữ trên web và bản ngoại tuyến với cả hai trạng thái nhật ký, tạm dừng và làm lại.
+
 ## 2027-01-02 • V6.1.5 • Lớp ẩn trong bài 9.3
 
 Tách ba đầu vào và cho hai nơ-ron cùng lớp ẩn kết hợp hai dấu hiệu mỗi nhánh. Hình và mô phỏng dùng chung thứ tự. Khi đổi dữ liệu, người học dự đoán lại trước khi chạy bốn bước. Chỉ thao tác học mới điều chỉnh trọng số.

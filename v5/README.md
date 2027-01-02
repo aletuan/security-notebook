@@ -1,4 +1,6 @@
-# Security Notebook V6.1.5 — Modules 1–9
+# Security Notebook V6.1.6 — Modules 1–9
+
+V6.1.6 replaces two exercises in lesson 9.4 with one step-by-step simulation of the same question with and without log entries.
 
 V6.1.5 shows how two neurons in one hidden layer combine three clues in lesson 9.3. Follow four steps and compare alerts before and after learning from a false alarm.
 

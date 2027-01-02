@@ -2,18 +2,18 @@ import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.4 / TÌNH HUỐNG</small>
 <h2>AI tạo ra câu trả lời như thế nào?</h2>
-<p>Mei quay lại bản tóm tắt về điểm của Andy. Cô thử một câu ngắn hơn và che phần cuối. “Gallery yêu cầu đọc …” Bạn sẽ điền “ảnh” hay “điểm thi”? Cả hai đều nghe xuôi tai. Bây giờ hãy thử thêm một dòng nhật ký trước câu đó.</p>
-<figure><img src="/art/chats-vi.svg" width="560" height="195" alt="Mei đặt cùng câu hỏi về Andy. Chỉ cuộc trò chuyện thứ hai có nhật ký."/><figcaption>Mei sẽ thử giữ nguyên câu hỏi và đổi thông tin đi kèm.</figcaption></figure>
+<p>Ở bài 9.3, mạng nơ-ron dự đoán có cần cảnh báo hay không. Lần này, Mei hỏi trợ lý AI “Điểm Toán của Andy thay đổi thế nào?” Cô thử hỏi hai lần, một lần có nhật ký và một lần không.</p>
+<figure><img src="/art/chats-vi.svg" width="560" height="195" alt="Mei đặt cùng câu hỏi về Andy. Chỉ cuộc trò chuyện thứ hai có nhật ký."/><figcaption>Chỉ cuộc trò chuyện B có hai dòng nhật ký.</figcaption></figure>
 <div class="prompt"><strong>Trợ lý chọn cách viết tiếp dựa vào đâu?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Máy chia văn bản thành những phần nhỏ gọi là <strong>token</strong>. Một token có thể là cả từ, một phần của từ hay dấu câu. Khi học từ văn bản, máy có thể đoán phần tiếp theo rồi đối chiếu với phần có thật trong câu gốc.</p>
-<figure><img src="/art/continue-vi.svg" width="540" height="310" alt="Sau khi chọn “điểm”, mô hình viết tiếp “thi” rồi đến dấu chấm."/><figcaption>Mỗi phần vừa viết trở thành gợi ý cho lần dự đoán tiếp theo.</figcaption></figure>
-<p>Khi trả lời, <strong>mô hình ngôn ngữ</strong> dự đoán những token có thể theo sau phần đã có. Trợ lý chọn một token rồi tiếp tục như vậy. Yêu cầu bạn gửi gọi là <strong>câu lệnh</strong> (prompt). Những gì mô hình nhận được lúc trả lời, gồm cả câu lệnh và các dòng nhật ký đi kèm, tạo thành <strong>ngữ cảnh</strong> (context).</p>
+<p>Máy chia văn bản thành những phần nhỏ gọi là <strong>token</strong>. Một token có thể là một từ, một phần của từ hoặc dấu câu. Khi viết câu trả lời, <strong>mô hình ngôn ngữ</strong> dự đoán những token có thể xuất hiện tiếp theo. Trợ lý chọn một token, thêm vào câu rồi lặp lại quá trình này.</p>
+<figure><img src="/art/continue-vi.svg" width="540" height="310" alt="Sau tên Andy, trợ lý lần lượt thêm “tăng”, “từ” rồi “78”."/><figcaption>Mỗi phần vừa viết trở thành gợi ý cho lần dự đoán tiếp theo.</figcaption></figure>
+<p>Câu hỏi của Mei là <strong>câu lệnh</strong> (prompt). Để dự đoán phần tiếp theo, mô hình dựa vào câu hỏi, nhật ký nếu có và phần trả lời đã viết. Những thông tin này tạo thành <strong>ngữ cảnh</strong> (context).</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Chọn hai cách viết tiếp rồi so sánh. Sau đó giữ nguyên câu hỏi về Andy và thêm nhật ký. Mô phỏng dùng các lựa chọn và câu trả lời viết sẵn.</p>
+<p>Nhấn “Tiếp theo” để xem phần vừa thêm làm thay đổi các gợi ý ra sao. Sau đó bỏ chọn “Gửi kèm nhật ký” và chạy lại. Trợ lý còn nêu được hai điểm số không?</p>
 <GalleryLab lesson="words" lang="vi" />
 </details>
 <details>

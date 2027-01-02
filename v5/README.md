@@ -1,4 +1,6 @@
-# Security Notebook V6.0.11 — Modules 1–9
+# Security Notebook V6.0.12 — Modules 1–9
+
+V6.0.12 shows how a threshold is learned in lesson 9.2 with a bilingual, step-by-step simulation.
 
 V6.0.11 simplifies lesson 9.1 around one comparison between Gallery and a permission test account.
 

@@ -24,12 +24,14 @@ const labels=[tr('Bình thường','Usual'),tr('Bất thường','Unusual')]
   </svg>
   <input type="range" id="cut92" min="0" max="25" step="1" value="20"/>
   <span class="scale92"><span>0</span><span>25</span></span>
-  <span class="stats92" aria-live="polite"></span>
+  <span class="stats92"></span>
   <button type="button" id="fit92">{tr('Tự động huấn luyện','Train automatically')}</button>
+  <button type="button" id="finish92" hidden>{tr('Xem ngay kết quả','Show final result')}</button>
   <button type="button" id="reset92">{tr('Làm lại','Reset')}</button>
+  <div id="progress92"></div>
   <output role="status"></output>
   <section id="train92">
-      <h4>{tr('Huấn luyện','Training set')}</h4>
+      <h4>{tr('So với nhãn của Mei','Check against Mei’s labels')}</h4>
       <table>
         <thead><tr><th>{tr('Số lần','Count')}</th><th>Mei</th><th>{tr('Dự đoán','Prediction')}</th><th>{tr('Đúng?','Right?')}</th></tr></thead>
         <tbody>{training.map(([n,y])=><tr data-count={n} data-label={y}>
@@ -38,8 +40,7 @@ const labels=[tr('Bình thường','Usual'),tr('Bất thường','Unusual')]
       </table>
   </section>
   <section id="model92" hidden>
-    <h4>{tr('Tham số đã học','Learned parameter')}</h4>
-    <code id="json92"></code>
+    <h4>{tr('Thử với dữ liệu mới','Try an unseen record')}</h4>
     <p>{tr('Trở lại bài 9.1. Gallery có 100 yêu cầu bị từ chối trong một phút.','Back to lesson 9.1. Gallery had 100 denied requests in one minute.')}</p>
     <button type="button" id="test92">{tr('Dự đoán','Predict')}</button>
     <p id="result92" role="status"></p>
@@ -53,11 +54,13 @@ const labels=[tr('Bình thường','Usual'),tr('Bất thường','Unusual')]
   const tr=(a,b)=>vi?a:b;
   const slider=$('#cut92'), chart=$('svg'), fit=$('#fit92'), test=$('#test92');
   const training=[...root.querySelectorAll('#train92 tbody tr')];
-  let model;
+  const finish=$('#finish92'), progress=$('#progress92');
+  const startText=fit.textContent;
+  let model=null, timer=null, scores=[];
+  const total=Number(slider.max)+1;
   const marks=root.querySelectorAll('.miss92');
   const predict=(row,n)=>Number(Number(row.dataset.count)>n);
   const misses=(rows,n)=>rows.filter(row=>predict(row,n)!==Number(row.dataset.label)).length;
-  const percent=x=>(100*x).toLocaleString(vi?'vi-VN':'en-GB',{maximumFractionDigits:1})+'%';
   function updateRows(rows,n){
     rows.forEach((row,i)=>{
       const prediction=predict(row,n), wrong=prediction!==Number(row.dataset.label);
@@ -68,45 +71,83 @@ const labels=[tr('Bình thường','Usual'),tr('Bất thường','Unusual')]
     });
   }
   function render(n){
-    model=null;
     slider.value=n;
     $('label strong').textContent=n;
     $('#boundary92').setAttribute('transform','translate('+(20+20*n)+' 0)');
     updateRows(training,n);
     const errors=misses(training,n), size=training.length;
-    $('.stats92').textContent=(size-errors)+'/'+size+tr(' đúng',' correct')+' · '+percent((size-errors)/size)+' · '+tr('Tỷ lệ sai ','Error rate ')+percent(errors/size);
-    $('#model92').hidden=true;
-    $('#json92').textContent='';
-    $('#result92').textContent='';
-    $('output').textContent='';
+    $('.stats92').textContent=(size-errors)+'/'+size+tr(' đúng · Sai ',' correct · Wrong ')+errors;
+    slider.setAttribute('aria-valuetext',n+' · '+$('.stats92').textContent);
   }
-  slider.oninput=()=>render(Number(slider.value));
+  function stop(){
+    clearTimeout(timer);
+    timer=null;
+  }
+  function manual(n){
+    stop();
+    scores=[];
+    model=null;
+    fit.textContent=startText;
+    finish.hidden=true;
+    $('#model92').hidden=true;
+    $('#result92').textContent='';
+    progress.textContent='';
+    $('output').textContent='';
+    render(n);
+  }
+  slider.oninput=()=>manual(Number(slider.value));
   function drag(e){
     const rect=chart.getBoundingClientRect();
     const n=Math.round(((e.clientX-rect.left)*540/rect.width-20)/20);
-    render(Math.max(0,Math.min(25,n)));
+    manual(Math.max(0,Math.min(25,n)));
   }
   chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);drag(e)};
   chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))drag(e)};
-  fit.onclick=()=>{
-    const scores=Array.from({length:26},(_,n)=>misses(training,n));
+  function complete(){
+    stop();
+    while(scores.length<total) scores.push(misses(training,scores.length));
     const min=Math.min(...scores);
     const best=scores.flatMap((score,n)=>score===min?[n]:[]);
     const chosen=best[Math.floor(best.length/2)];
     render(chosen);
+    model=chosen;
+    fit.textContent=startText;
+    finish.hidden=true;
+    progress.textContent='';
+    $('output').textContent=tr('Đã thử ','Tried ')+total+tr(' ngưỡng. Tốt nhất: ',' thresholds. Best: ')+best[0]+'–'+best.at(-1)+tr('. Chọn ngưỡng ','. Selected threshold ')+chosen+'.';
     $('#model92').hidden=false;
-    model={threshold:chosen};
-    $('#json92').textContent=JSON.stringify(model);
-    $('output').textContent=tr('Đã thử 26 ngưỡng. Các ngưỡng tốt nhất là ','Tried 26 thresholds. Best thresholds are ')+best.join(', ')+tr('. Chọn ','. Selected ')+chosen+'.';
+  }
+  function next(){
+    if(scores.length===total){complete();return}
+    const n=scores.length;
+    scores.push(misses(training,n));
+    render(n);
+    progress.textContent=tr('Đang thử ','Testing ')+scores.length+'/'+total;
+    timer=setTimeout(next,350);
+  }
+  fit.onclick=()=>{
+    if(timer!==null){
+      stop();
+      fit.textContent=tr('Tiếp tục','Resume');
+      progress.textContent=tr('Đã dừng ở ','Paused at ')+scores.length+'/'+total;
+      return;
+    }
+    if(!scores.length||model!==null)manual(0);
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return}
+    fit.textContent=tr('Tạm dừng','Pause');
+    finish.hidden=false;
+    next();
   };
+  finish.onclick=()=>{complete();fit.focus({preventScroll:true})};
   test.onclick=()=>{
     const count=100;
-    const flag=count>model.threshold;
-    $('#result92').textContent=count+(flag?' > ':' ≤ ')+model.threshold+' → '+
+    if(model===null)return;
+    const flag=count>model;
+    $('#result92').textContent=count+(flag?' > ':' ≤ ')+model+' → '+
       (flag?tr('Bất thường. Mei cần kiểm tra nguyên nhân.','Unusual. Mei needs to check the cause.'):tr('Bình thường.','Usual.'));
   };
-  $('#reset92').onclick=()=>render(20);
-  render(20);
+  $('#reset92').onclick=()=>manual(20);
+  manual(20);
 })();
 </script>
 <style>
@@ -124,7 +165,9 @@ input{width:100%;height:44px;margin:0;accent-color:#126354;cursor:ew-resize}
 button{font:600 14px system-ui;min-height:44px;border-radius:9px;padding:8px 11px;margin:5px 3px 5px 0;color:white;background:#126354;border:1px solid #126354;cursor:pointer}
 #reset92{background:white;color:#125445}
 #model92{border-top:1px solid #b8d9cf;padding-top:8px}
-#json92{display:block;color:#fff;background:#103739;border-radius:8px;padding:12px}
+#finish92{background:#fff;color:#125445}
+#progress92:not(:empty){margin-top:6px;font-variant-numeric:tabular-nums}
+output:not(:empty){background:#dbf2e9;border-radius:10px;padding:10px}
 #result92{font-weight:600}
 h4{font-size:15px;margin:8px 0}
 table{width:100%;table-layout:fixed;border-collapse:collapse;background:white;font-size:14px}

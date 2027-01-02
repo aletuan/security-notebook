@@ -116,7 +116,16 @@ for(const lang of ['vi','en'])for(const id of ids){
    }
  }
  if(id==='s93')await checkNeuron(t,lang)
- if(id==='s92')await checkThresholdLab(t)
+ if(id==='s92'){
+   await checkThresholdLab(t)
+   if(width===390){
+     await t.setViewportSize({width:320,height:844})
+     await t.emulateMedia({reducedMotion:'reduce'})
+     await checkThresholdLab(t,true)
+     await t.emulateMedia({reducedMotion:'no-preference'})
+     assert(await t.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   }
+ }
  if(id==='s91'){
    await checkAlertLab(t,lang)
    if(width===390){

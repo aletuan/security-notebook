@@ -406,3 +406,6 @@ Bổ sung quy tắc ở mục 4 AGENTS.md để người đọc xác định đ�
 
 ### 2027-01-02 · V6.0.11 · Tinh gọn bài 9.1
 Thay bài tập hai giai đoạn ở V6.0.10 bằng một số đếm chung cho A01 và A02. Hai tài khoản đủ để chỉ ra vai trò của lịch sử, nên bỏ A03. Nêu định nghĩa AI trước, chuyển huấn luyện và suy luận sang Kỹ sư. Đặt ngưỡng mô phỏng trong mục thu gọn, giữ cách tìm ngưỡng cho 9.2. Bổ sung quy tắc chọn ví dụ tối giản ở mục 4 AGENTS.md. Đối chiếu hai bản và kiểm tra mốc 8, 145, 150, bàn phím và làm lại bằng scripts/check-alert-lab.mjs trên web và offline.
+
+### 2027-01-02 · V6.0.12 · Bài 9.2 song ngữ
+Tập trung vào thử ngưỡng và đếm lỗi. Giữ mốc giờ trong hồ sơ, chỉ cho mô hình thấy số đếm. Bỏ phần giải thích lặp về quyền đọc ảnh, hiển thị kết quả bằng lời thay cho JSON. So sánh 3, 8, 15, 20 và minh họa từng ngưỡng 0–25. Kiểm tra với scripts/check-threshold-lab.mjs trên web và offline, gồm tạm dừng, làm lại, ngưỡng hòa và bản ghi 100. Cảnh báo nhầm ở 9 lần dẫn sang mẫu A bài 9.3.

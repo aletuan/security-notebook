@@ -24,6 +24,9 @@ export async function checkNeuron(page,lang){
   for(let i=0;i<3;i++)await bias.press('ArrowLeft');
   await check(5,0);
   await lab.locator('#reset93').click();
+  await check(1,0);
+  assert.equal(await bias.inputValue(),'-3');
+  assert.equal(await comparison.textContent(),'1 < 3');
   await sample('C');
   await check(3,1);
   await sample('D');

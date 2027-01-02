@@ -110,7 +110,6 @@ const sliders=[...names,'Bias']
  all('[data-sample]').forEach(button=>button.onclick=()=>load(button.dataset.sample));
  root.addEventListener('input',update);
  $('#reset93').onclick=()=>{
-   $('#sample93').textContent=description;
    params.forEach(input=>input.value=input.defaultValue);
    load('A');
  };

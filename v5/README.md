@@ -1,4 +1,6 @@
-# Security Notebook V6.2.3 — Modules 1–10
+# Security Notebook V6.2.4 — Modules 1–10
+
+V6.2.4 adds lesson 10.3 in both languages with an illustrative 2D embedding map and a comparison of exact phrase and semantic search.
 
 V6.2.3 adds an optional DeepSeek Terminal example in lesson 10.2 with fictional data and a shortened sample response.
 

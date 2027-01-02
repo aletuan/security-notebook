@@ -1,0 +1,38 @@
+<small>10.3 / TÌNH HUỐNG</small>
+<h2>Vector và tìm kiếm theo nghĩa</h2>
+<p>Mei hỏi lại câu ở bài 10.2, lần này dùng từ khác. “Ứng dụng nào đã sửa điểm Toán của Andy?”</p>
+<p>Cô thử tìm đúng cụm “sửa điểm” trong nhật ký. Không có kết quả, dù cô nhớ đã đọc bản ghi lúc 01:47.</p>
+<figure><img src="/art/phrase-search-vi.svg" width="560" height="195" alt="Mei tìm “sửa điểm” và nhận 0 kết quả. Bản ghi 01:47 dùng cụm “đổi điểm”."/><figcaption>Nhật ký ghi “đổi điểm”. Mei lại tìm “sửa điểm”.</figcaption></figure>
+<div class="prompt"><strong>Làm sao ứng dụng tìm được bản ghi khi Mei dùng từ khác?</strong></div>
+<details>
+<summary>Khám phá ý chính</summary>
+<p>Máy tính có thể biểu diễn một cụm từ bằng một dãy số có thứ tự gọi là <strong>vector</strong>. Một mô hình đã học từ nhiều văn bản có thể tạo ra các vector gần nhau cho những cụm từ gần nghĩa. Vector biểu diễn ý nghĩa theo cách này gọi là <strong>embedding</strong>.</p>
+<figure><img src="/art/phrase-vectors-vi.svg" width="540" height="261" alt="Sửa điểm [0.8, 0.3], đổi điểm [0.9, 0.4], đăng nhập [0.2, 0.9]."/><figcaption>Các cặp số do Mei đặt để minh họa cách đọc hình.</figcaption></figure>
+<p>Hãy xem mỗi cặp số như vị trí của một điểm trên bản đồ. Từ góc dưới bên trái, đi sang phải theo số thứ nhất rồi đi lên theo số thứ hai. Tìm hình thoi màu vàng. Chấm nào gần nó nhất?</p>
+<figure><img src="/art/meaning-map-vi.svg" width="540" height="488" alt="Hình thoi “Sửa điểm” gần “Đổi điểm” nhất. Hai cặp đăng nhập và xem ảnh nằm xa hình thoi."/><figcaption>Trên bản đồ hai chiều này, “sửa điểm” gần “đổi điểm” hơn “đăng nhập”.</figcaption></figure>
+<p>Khi <strong>tìm kiếm theo nghĩa</strong>, ứng dụng so sánh vector của câu hỏi với vector của từng bản ghi và xếp những bản ghi gần nghĩa hơn lên trước.</p>
+</details>
+<details>
+<summary>Điều tra</summary>
+<p>Mei thử với ba dòng nhật ký mô phỏng. Nếu cô tìm “điều chỉnh điểm thi”, em sẽ chọn dòng nào?</p>
+<ul>
+<li>01:47 — Exam App đổi điểm Toán của Andy từ 78 lên 87.</li>
+<li>02:00 — Hệ thống từ chối yêu cầu đọc điểm thi của Gallery.</li>
+<li>08:30 — Andy đăng nhập vào hệ thống.</li>
+</ul>
+<p>So sánh hai cách tìm “điều chỉnh điểm thi” trong ví dụ này.</p>
+<div class="study-table"><table><thead><tr><th scope="col">Bản ghi</th><th scope="col">Đúng cụm từ</th><th scope="col">Theo nghĩa</th></tr></thead>
+<tbody>
+<tr><th scope="row">01:47</th><td>Không khớp</td><td>Gần nhất</td></tr>
+<tr><th scope="row">02:00</th><td>Không khớp</td><td>Ít liên quan</td></tr>
+<tr><th scope="row">08:30</th><td>Không khớp</td><td>Ít liên quan</td></tr>
+</tbody></table></div>
+<p>Dòng 02:00 có chữ “điểm thi”, nhưng Gallery chỉ yêu cầu đọc điểm. Dòng 01:47 mới ghi việc đổi điểm. Một dòng về việc đổi điểm của bạn khác cũng có thể gần nghĩa, nên Mei vẫn cần kiểm tra tên học sinh và thời gian.</p>
+</details>
+<details>
+<summary>Kỹ sư</summary>
+<p>Vector thực tế thường có nhiều hơn hai số. Ứng dụng có thể tạo sẵn vector cho từng bản ghi và lưu cùng mã bản ghi trong cơ sở dữ liệu.</p>
+<p>Khi Mei hỏi, ứng dụng dùng cùng mô hình embedding để tạo vector cho câu hỏi. Ứng dụng có thể lọc theo mã học sinh và thời gian trước khi so sánh các vector.</p>
+<figure><img src="/art/search-flow-vi.svg" width="540" height="441" alt="Bản ghi và câu hỏi đi qua cùng mô hình embedding. Ứng dụng so sánh các vector và tìm được bản ghi 01:47."/><figcaption>Kết quả tìm kiếm là bản ghi gốc để Mei đọc lại.</figcaption></figure>
+</details>
+<p class="lesson-bridge"><span class="bridge-question">Ứng dụng dùng bản ghi vừa tìm được như thế nào để giúp AI trả lời câu hỏi của Mei?</span></p>

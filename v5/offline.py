@@ -35,9 +35,9 @@ for path in sorted(P('dist').glob('*/*/index.html')):
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('map').classList.remove('open');document.querySelector('header .burger').focus()}});
  </script></body>""")
  pages['/'+str(path.parent.relative_to('dist'))+'/']=s
-assert len(pages)==128
+assert len(pages)==130
 safe=lambda obj:json.dumps(obj,ensure_ascii=False).replace('</script>',r'<\/script>')
-P('Security-Notebook-V6.2.3-preview.html').write_text('''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Notebook V6.2.3</title><style>body{margin:0}iframe{border:0;width:100%;height:100dvh;display:block}</style><iframe title="Security Notebook"></iframe><script>
+P('Security-Notebook-V6.2.4-preview.html').write_text('''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Notebook V6.2.4</title><style>body{margin:0}iframe{border:0;width:100%;height:100dvh;display:block}</style><iframe title="Security Notebook"></iframe><script>
 const pages='''+safe(pages)+''';const arts='''+safe(arts)+''';
 function openPage(){let lang='vi';try{lang=localStorage.getItem('notebook.language')||lang}catch{}const [route,anchor]=location.hash.slice(1).split('#'),frame=document.querySelector('iframe');const alias=route.replace(/\\/s9[45]\\/$/,'/s93/').replace(/\\/s97\\/$/,'/s96/');let page=pages[alias]||pages['/'+lang+'/intro/']||pages['/vi/intro/'];page=page.replace(/asset-placeholder:(\\/art\\/[^"]+)/g,(_,p)=>arts[p]).replaceAll('parent-placeholder',location.href.split('#')[0]);frame.onload=()=>{if(anchor){let el=frame.contentDocument.getElementById(anchor);if(el){
   for(let parent=el.parentElement;parent;parent=parent.parentElement){

@@ -116,6 +116,7 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 - 9.4–9.5 quay về nhật ký Andy. Exam App ghi điểm Toán từ 78 lên 87 lúc 01:47. Các yêu cầu đọc của Gallery bị từ chối lúc 02:00. Không suy ra quan hệ nhân quả. Trợ lý và lựa chọn token đều là mô phỏng. Bài 9.5 chỉ giải thích ngắn gọn về Temperature trong mục Kỹ sư. Giảm Temperature không đảm bảo câu trả lời chính xác hơn.
 - 10.1 (s101) giữ sự kiện 01:47 từ 9.5. A chỉ gửi câu hỏi, B tìm bản ghi theo quyền của Mei rồi gửi kèm cho cùng mô hình. Ứng dụng B hiển thị câu trả lời và liên kết về bản ghi gốc. Đây là hai phản hồi minh họa, không bảo đảm mô hình luôn trả lời đúng khi có dữ liệu.
 - 10.2 (s102) dùng cùng câu hỏi và bản ghi 01:47. Nhà cung cấp nhận cả 78 và 87 trong yêu cầu mặc dù phản hồi chỉ nêu Exam App đã đổi điểm. Bản ghi rút gọn minh họa cách bỏ hai điểm số không cần thiết. Hai mẫu JSON trong Điều tra là giả định. Mục Kỹ sư có lệnh gọi DeepSeek thật nếu người đọc đã đặt khóa và tự chạy. Chỉ gửi câu hỏi và bản ghi giả lập rút gọn, không có 78 hoặc 87. Phản hồi minh họa nêu Exam App.
+- 10.3 (s103) dùng “sửa điểm” để tìm “đổi điểm” lúc 01:47. Hai dòng mô phỏng còn lại ghi yêu cầu đọc điểm bị từ chối của Gallery lúc 02:00 và lần đăng nhập của Andy lúc 08:30. Tọa độ và thứ hạng chỉ để minh họa.
 
 ## Mốc thực hành V5.0.52
 

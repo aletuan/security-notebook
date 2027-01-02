@@ -8,7 +8,7 @@ const t=await b.newPage(),errors=[],issues=[]
 t.setDefaultTimeout(20000)
 t.on('pageerror',e=>errors.push(e.message))
 t.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
-const ids=['intro','guide','overview1',...Array.from({length:6},(_,i)=>'s1'+(i+1)),'overview2','s21','s21b',...Array.from({length:8},(_,i)=>'s2'+(i+2)),'overview3',...Array.from({length:5},(_,i)=>'s3'+(i+1)),'overview4',...Array.from({length:5},(_,i)=>'s4'+(i+1)),'overview5',...Array.from({length:4},(_,i)=>'s5'+(i+1)),'overview6',...Array.from({length:4},(_,i)=>'s6'+(i+1)),'overview7',...Array.from({length:5},(_,i)=>'s7'+(i+1)),'overview8','s81','s82','s83','s84','s85','overview9','s91','s92','s93','s96','s98','overview10','s101','s102']
+const ids=['intro','guide','overview1',...Array.from({length:6},(_,i)=>'s1'+(i+1)),'overview2','s21','s21b',...Array.from({length:8},(_,i)=>'s2'+(i+2)),'overview3',...Array.from({length:5},(_,i)=>'s3'+(i+1)),'overview4',...Array.from({length:5},(_,i)=>'s4'+(i+1)),'overview5',...Array.from({length:4},(_,i)=>'s5'+(i+1)),'overview6',...Array.from({length:4},(_,i)=>'s6'+(i+1)),'overview7',...Array.from({length:5},(_,i)=>'s7'+(i+1)),'overview8','s81','s82','s83','s84','s85','overview9','s91','s92','s93','s96','s98','overview10','s101','s102','s103']
 ids.splice(ids.indexOf("s29"),0,"s28b")
 for(const lang of ['vi','en'])for(const id of ids){
  await t.setViewportSize({width,height:844});await t.goto('http://127.0.0.1:8085'+(process.env.NOTEBOOK_BASE||'')+'/'+lang+'/'+id+'/')
@@ -82,11 +82,12 @@ for(const lang of ['vi','en'])for(const id of ids){
  if(id==='s81'){await t.locator('#lab81').scrollIntoViewIfNeeded();await t.locator('#rows81>div').first().waitFor({state:'attached'});await t.fill('#limit81','149');for(let [i,n] of [150,1,151].entries()){await t.selectOption('#filter81',{index:i});assert.equal(await t.locator('#rows81>div').count(),n)}}
  if(id==='s82'){for(const [v,n] of [['T42',4],['R9',2]]){await t.selectOption('#pick82',v);assert.equal(await t.locator('#records82 li:visible').count(),n)}}
  if(id==='s83'||id==='s84'){let sel=id==='s83'?'#rank83':'#plan84';for(const btn of await t.locator(sel+' button').all())await btn.click();assert.equal(await t.locator(sel+' button:disabled').count(),0)}
- if(id==='overview10'||id==='s101'||id==='s102'){
+ if(id==='overview10'||id==='s101'||id==='s102'||id==='s103'){
    const group=t.locator('#map .map-module[open]')
-   assert.deepEqual(await group.locator('a .map-number').allTextContents(),['10.1','10.2'])
-   assert.deepEqual(await group.locator('li .map-number').allTextContents(),['10.3','10.4','10.5'])
-   assert.equal(await t.locator('article figure img').count(),id==='overview10'?1:3)
+   assert.deepEqual(await group.locator('a .map-number').allTextContents(),['10.1','10.2','10.3'])
+   assert.deepEqual(await group.locator('li .map-number').allTextContents(),['10.4','10.5'])
+   assert.equal(await t.locator('article figure img').count(),id==='overview10'?1:id==='s103'?4:3)
+   if(id==='s103')assert.equal(await t.locator('article tbody tr').count(),3)
    if(id==='s102'){
      assert(await t.locator('article pre > code.language-json').evaluateAll(nodes=>nodes.length===2 && nodes.every(({parentElement:n})=>n.scrollWidth<=n.clientWidth+1)))
      const terminal=t.locator('#s102 > details').nth(2).locator('details .terminal-bar + pre')

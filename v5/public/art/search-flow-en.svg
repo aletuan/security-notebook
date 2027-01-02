@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="441" viewBox="0 0 540 441" stroke="#15494a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect width="100%" height="100%" rx="20" stroke="none" fill="#fff9ec"/>
+<g transform="translate(14 19) scale(1)"><path d="M14 0 Q120.5 -2 227 0 q14 0 14 14 l-1 28 q0 14 -14 14 q-108.5 2 -212 0 q-14 0 -14 -14 L0 14 Q0 0 14 0Z" fill="#fffefa"/>
+</g>
+<g transform="translate(284 19) scale(1)"><path d="M14 0 Q120.5 -2 227 0 q14 0 14 14 l-1 28 q0 14 -14 14 q-108.5 2 -212 0 q-14 0 -14 -14 L0 14 Q0 0 14 0Z" fill="#ffe298"/>
+</g>
+<text x="135" y="55" font-family="Arial,sans-serif" font-size="23" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Log entries</text>
+<text x="405" y="55" font-family="Arial,sans-serif" font-size="23" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Question</text>
+<path d="M135 83v27l-7 -10m7 10 7 -10M135 184v26l-7 -10m7 10 7 -10" fill="none"/>
+<path d="M405 83v27l-7 -10m7 10 7 -10M405 184v26l-7 -10m7 10 7 -10" fill="none"/>
+<g transform="translate(28 119) scale(1)"><path d="M14 0 Q242 -2 470 0 q14 0 14 14 l-1 28 q0 14 -14 14 q-230 2 -455 0 q-14 0 -14 -14 L0 14 Q0 0 14 0Z" fill="#b8e8d7"/>
+</g>
+<text x="270" y="155" font-family="Arial,sans-serif" font-size="24" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Same embedding model</text>
+<g transform="translate(14 219) scale(1)"><path d="M14 0 Q120.5 -2 227 0 q14 0 14 14 l-1 26 q0 14 -14 14 q-108.5 2 -212 0 q-14 0 -14 -14 L0 14 Q0 0 14 0Z" fill="#fffefa"/>
+</g>
+<g transform="translate(284 219) scale(1)"><path d="M14 0 Q120.5 -2 227 0 q14 0 14 14 l-1 26 q0 14 -14 14 q-108.5 2 -212 0 q-14 0 -14 -14 L0 14 Q0 0 14 0Z" fill="#ffe298"/>
+</g>
+<text x="134" y="253" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Entry vectors</text>
+<text x="405" y="253" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Query vector</text>
+<path d="M135 282Q155 323 240 323l-11 -7m11 7 -11 7M405 282Q385 323 300 323l11 -7m-11 7 11 7" fill="none"/>
+<g transform="translate(267 317) scale(0.98)"><circle cx="0" cy="0" r="17" fill="#fffefa"/><path d="M13 13l19 19 4 -4 -20 -18Z" fill="#b8e8d7"/>
+</g>
+<text x="270" y="380" font-family="Arial,sans-serif" font-size="24" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Find similar entries</text>
+<text x="270" y="418" font-family="Arial,sans-serif" font-size="24" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">01:47 · Exam App</text>
+
+</svg>

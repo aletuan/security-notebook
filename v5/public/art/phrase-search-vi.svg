@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="195" viewBox="0 0 560 195" stroke="#15494a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect width="100%" height="100%" rx="20" stroke="none" fill="#fff9ec"/>
+<g transform="translate(4 5) scale(1)"><g transform="translate(69 91) rotate(0) scale(1)"><circle cx="-27" cy="-30" r="16" fill="#15494a"/><path d="M-41 61Q-38 18 0 19Q40 20 42 60Z" fill="#b8e8d7"/><path d="M-34 8Q-44 -39 1 -42Q42 -42 34 9Q29 30 -1 30Q-30 29 -34 8Z" fill="#ffdfbd"/><path d="M-34 3Q-47 -41 0 -43Q39 -45 36 0Q19 -2 10 -24Q3 -7 -34 3Z" fill="#15494a"/><circle cx="-11" cy="6" r="2" fill="#15494a"/><circle cx="16" cy="5" r="2" fill="#15494a"/><path d="M0 17q4 3 8 -1M-14 33l14 12 14 -12" fill="none"/></g></g>
+<g transform="translate(35 127) scale(1)"><path d="M14 0 Q47 -2 80 0 q14 0 14 14 l-1 26 q0 14 -14 14 q-35 2 -65 0 q-14 0 -14 -14 L0 14 Q0 0 14 0Z" fill="#fffefa"/>
+</g>
+<path d="M28 182h108" fill="none"/>
+<text x="81" y="162" font-family="Arial,sans-serif" font-size="30" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">?</text>
+<g transform="translate(132 43) scale(1)"><path d="M14 0 Q67 -2 120 0 q14 0 14 14 l-1 23 q0 14 -14 14 q-55 2 -105 0 q-14 0 -14 -14 L0 14 Q0 0 14 0Z" fill="#ffe298"/>
+</g>
+<text x="199" y="76" font-family="Arial,sans-serif" font-size="21" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Sửa điểm</text>
+<text x="193" y="140" font-family="Arial,sans-serif" font-size="21" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0 kết quả</text>
+<path d="M288 22Q285 102 289 172" fill="none"/>
+<path d="M317 26L521 22 525 166 320 168Z" fill="#fffefa"/>
+<text x="418" y="57" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">01:47</text>
+<path d="M338 68h165M337 131h99M337 148h115" fill="none"/>
+<path stroke="none" d="M329 79l185 -1 1 35 -185 1Z" fill="#ffe298"/>
+<text x="422" y="104" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Đổi điểm</text>
+<g transform="translate(494 133) scale(0.94)"><circle cx="0" cy="0" r="17" fill="#fffefa"/><path d="M13 13l19 19 4 -4 -20 -18Z" fill="#b8e8d7"/>
+</g>
+
+</svg>

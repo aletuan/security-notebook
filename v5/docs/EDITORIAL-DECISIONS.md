@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.2.4 • Tìm kiếm theo nghĩa
+
+Bài 10.3 giữ bản ghi 01:47 của 10.2. Bản đồ tĩnh hai chiều dùng các cặp số minh họa để học sinh tự đọc vị trí trên cả web và bản ngoại tuyến. Bảng đối chiếu cho thấy vì sao cần đọc lại bản ghi. Tham khảo [Semantic Search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html).
+
 ## 2027-01-02 • V6.2.3 • DeepSeek trong bài 10.2
 
 Giữ phần Điều tra đơn giản. Thêm mục con mặc định đóng trong Kỹ sư với một phiên Terminal theo bài 2.8. Dùng [mẫu gọi API của DeepSeek](https://api-docs.deepseek.com/) với deepseek-flash và bản ghi giả lập không có hai điểm số. Phản hồi rút gọn là minh họa. Kiểm tra lệnh bằng khóa giả và curl mô phỏng, đối chiếu JSON, kiểm tra cuộn ngang và mở mục ngoại tuyến. Không gọi dịch vụ thật trong kiểm thử.

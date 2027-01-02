@@ -1,0 +1,38 @@
+<small>10.3 / SCENARIO</small>
+<h2>Embeddings and semantic search</h2>
+<p>Mei rephrases her question from lesson 10.2. “Which app edited Andy’s maths mark?”</p>
+<p>She searches the log for the exact phrase “edit a mark”. She gets no matches, even though she remembers reading the entry at 01:47.</p>
+<figure><img src="/art/phrase-search-en.svg" width="560" height="195" alt="Mei gets zero matches for “Edit a mark”. The 01:47 entry describes a change to a mark."/><figcaption>Mei searches for “edit”. The log says “changed”.</figcaption></figure>
+<div class="prompt"><strong>How can the app find the entry when Mei uses different words?</strong></div>
+<details>
+<summary>Discover the main idea</summary>
+<p>A computer can represent a phrase as an ordered list of numbers called a <strong>vector</strong>. A model trained on many texts can place phrases with similar meanings close together. A vector that represents meaning this way is called an <strong>embedding</strong>.</p>
+<figure><img src="/art/phrase-vectors-en.svg" width="540" height="261" alt="Edit a mark [0.8, 0.3], change a mark [0.9, 0.4], log in [0.2, 0.9]."/><figcaption>Mei made up these pairs of numbers to show how to read the map.</figcaption></figure>
+<p>Each pair marks a point on a map. Start at the bottom left. Move right by the first number and up by the second. Find the yellow diamond. Which dot is closest?</p>
+<figure><img src="/art/meaning-map-en.svg" width="540" height="488" alt="The diamond for “Edit a mark” is closest to “Change a mark”. The phrases about logging in and viewing photos are farther away."/><figcaption>On this two-dimensional map, “Edit a mark” is closer to “Change a mark” than to “Log in”.</figcaption></figure>
+<p>In <strong>semantic search</strong>, the app compares the question vector with each log entry vector and lists closer matches in meaning first.</p>
+</details>
+<details>
+<summary>Investigate</summary>
+<p>Mei tries three simulated log entries. Which one would you pick if she searched for “adjust exam marks”?</p>
+<ul>
+<li>01:47 — Exam App changed Andy’s maths mark from 78 to 87.</li>
+<li>02:00 — The system denied Gallery’s request to read exam marks.</li>
+<li>08:30 — Andy logged in to the system.</li>
+</ul>
+<p>Compare two ways to search for “adjust exam marks” in this example.</p>
+<div class="study-table"><table><thead><tr><th scope="col">Entry</th><th scope="col">Exact phrase</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">01:47</th><td>No match</td><td>Closest</td></tr>
+<tr><th scope="row">02:00</th><td>No match</td><td>Less relevant</td></tr>
+<tr><th scope="row">08:30</th><td>No match</td><td>Less relevant</td></tr>
+</tbody></table></div>
+<p>The 02:00 entry includes “exam marks”, but Gallery only asked to read them. The 01:47 entry records a change. A change to another student’s mark could also rank highly, so Mei still needs to check the name and time.</p>
+</details>
+<details>
+<summary>Engineer</summary>
+<p>Real embeddings usually contain more than two numbers. The app can create a vector for each entry in advance and store it with the entry ID in a database.</p>
+<p>When Mei asks a question, the app uses the same embedding model to create a vector for it. The app can filter entries by student ID and time before comparing vectors.</p>
+<figure><img src="/art/search-flow-en.svg" width="540" height="441" alt="The same model embeds the entries and the question. Comparing their vectors leads to the 01:47 entry."/><figcaption>The search returns the original entry for Mei to review.</figcaption></figure>
+</details>
+<p class="lesson-bridge"><span class="bridge-question">How can the app use the entry it found to help AI answer Mei’s question?</span></p>

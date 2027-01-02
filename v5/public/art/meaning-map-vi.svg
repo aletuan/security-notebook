@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="488" viewBox="0 0 540 488" stroke="#15494a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect width="100%" height="100%" rx="20" stroke="none" fill="#fff9ec"/>
+<path d="M102 40v400M62 400h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M142 40v400M62 360h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M182 40v400M62 320h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M222 40v400M62 280h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M262 40v400M62 240h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M302 40v400M62 200h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M342 40v400M62 160h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M382 40v400M62 120h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M422 40v400M62 80h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M462 40v400M62 40h400" stroke="#d7e6da" stroke-width="1.5"/>
+<path d="M62 23Q60 260 62 440Q280 442 485 440l-12 -7m12 7 -12 7M55 35l7 -12 7 12" fill="none"/>
+<text x="62" y="470" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0</text>
+<text x="142" y="470" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0.2</text>
+<text x="34" y="367" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0.2</text>
+<text x="222" y="470" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0.4</text>
+<text x="34" y="287" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0.4</text>
+<text x="302" y="470" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0.6</text>
+<text x="34" y="207" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0.6</text>
+<text x="382" y="470" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0.8</text>
+<text x="34" y="127" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">0.8</text>
+<text x="462" y="470" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">1</text>
+<text x="34" y="47" font-family="Arial,sans-serif" font-size="19" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">1</text>
+<g transform="translate(382 320) scale(1)"><path d="M0 -15L15 0 0 15 -15 0Z" fill="#ffe298"/>
+</g>
+<text x="365" y="363" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Sửa điểm</text>
+<circle cx="422" cy="280" r="10" fill="#b8e8d7"/>
+<text x="434" y="252" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Đổi điểm</text>
+<circle cx="142" cy="80" r="10" fill="#b8e8d7"/>
+<text x="163" y="87" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="start">Đăng nhập</text>
+<circle cx="182" cy="120" r="10" fill="#b8e8d7"/>
+<text x="203" y="127" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="start">Vào tài khoản</text>
+<circle cx="142" cy="360" r="10" fill="#b8e8d7"/>
+<text x="146" y="332" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="middle">Xem ảnh</text>
+<circle cx="182" cy="400" r="10" fill="#b8e8d7"/>
+<text x="201" y="407" font-family="Arial,sans-serif" font-size="22" font-weight="bold" stroke="none" fill="#15494a" text-anchor="start">Mở ảnh</text>
+
+</svg>

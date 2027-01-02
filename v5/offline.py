@@ -35,7 +35,7 @@ for path in sorted(P('dist').glob('*/*/index.html')):
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('map').classList.remove('open');document.querySelector('header .burger').focus()}});
  </script></body>""")
  pages['/'+str(path.parent.relative_to('dist'))+'/']=s
-assert len(pages)==122
+assert len(pages)==126
 safe=lambda obj:json.dumps(obj,ensure_ascii=False).replace('</script>',r'<\/script>')
 P('Security-Notebook-V6.2.0-preview.html').write_text('''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Notebook V6.2.0</title><style>body{margin:0}iframe{border:0;width:100%;height:100dvh;display:block}</style><iframe title="Security Notebook"></iframe><script>
 const pages='''+safe(pages)+''';const arts='''+safe(arts)+''';

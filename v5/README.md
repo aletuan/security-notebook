@@ -1,4 +1,6 @@
-# Security Notebook V6.1.4 — Modules 1–9
+# Security Notebook V6.1.5 — Modules 1–9
+
+V6.1.5 shows how two neurons in one hidden layer combine three clues in lesson 9.3. Follow four steps and compare alerts before and after learning from a false alarm.
 
 V6.1.4 replaces the temperature simulation in lesson 9.5 with a brief explanation and keeps the three evidence checks.
 

@@ -43,9 +43,18 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
     <label>{t('Gallery muốn đọc','Gallery requests')}<select id="item"><option value="photo">{t('Ảnh','Photos')}</option><option value="marks">{t('Điểm thi','Exam marks')}</option></select></label>
   </div>
   <div class="flow">
-    <div class="node" id="marks"><b>N1</b> {t('Điểm thi?','Marks?')}<strong></strong></div>
-    <div class="node" id="night"><b>N2</b> {t('Nhiều lần ban đêm?','Many at night?')}<strong></strong></div>
-    <svg viewBox="0 0 300 58" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <div class="clues">
+      { [t('Ban đêm?', 'Night?'),t('Hơn 8?', 'Over 8?'),t('Điểm thi?', 'Marks?')].map(label=><div>{label}<b>…</b></div>) }
+    </div>
+    <svg class="incoming" viewBox="0 0 300 34" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M49 3 Q58 20 67 29 l-10 -3 M67 29 l-1 -10"/>
+      <path d="M143 3 Q115 21 86 29 l8 -9 M86 29 l12 1"/>
+      <path d="M157 3 Q185 21 214 29 l-8 -9 M214 29 l-12 1"/>
+      <path d="M251 3 Q242 20 233 29 l10 -3 M233 29 l1 -10"/>
+    </svg>
+    <div class="node" id="night"><b>N1</b> {t('Ban đêm và hơn 8?','Night and over 8?')}<strong></strong></div>
+    <div class="node" id="marks"><b>N2</b> {t('Điểm thi và hơn 8?','Marks and over 8?')}<strong></strong></div>
+    <svg class="outgoing" viewBox="0 0 300 58" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path d="M74 5 Q91 30 139 51 l-6 -13 M139 51 l-15 1"/>
       <path d="M226 5 Q209 30 161 51 l6 -13 M161 51 l15 1"/>
     </svg>
@@ -105,42 +114,56 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
    const count=$('#requests'),time=$('#hour'),item=$('#item');
    function show(){
      const n=Number(count.value), night=time.value==='02:00', marks=item.value==='marks';
-     const hidden=[marks,night&&n>8];
-     const inputs=[Number(hidden[0]),Number(hidden[1])*nightWeight];
+     const clues=[night,n>8,marks];
+     const hidden=[night&&n>8,marks&&n>8];
+     all('.clues div').forEach((el,i)=>{
+       el.classList.toggle('active',stage>=1&&clues[i]);
+       el.querySelector('b').textContent=stage>=1?yes(clues[i]):'…';
+     });
+     all('.incoming path').forEach((el,i)=>el.classList.toggle('active',stage>=2&&clues[[0,1,1,2][i]]));
+     const inputs=[Number(hidden[0])*nightWeight,Number(hidden[1])];
      const alert=inputs[0]+inputs[1]>=1;
      const verified=night&&n===20&&!marks;
      $('#amount').textContent=n;
-     const record=time.value+' · '+n+' · '+item.selectedOptions[0].textContent;
+     const record=t('Đầu vào','Inputs')+' · '+time.value+' · '+n+' · '+item.selectedOptions[0].textContent;
      const result=hidden.map(yes);
-     ['#marks','#night','#bell'].forEach((id,i)=>{
+     ['#night','#marks','#bell'].forEach((id,i)=>{
        const known=stage>=(i===2?4:2);
        $(id).classList.toggle('active',known&&(i===2?alert:hidden[i]));
        $(id+' strong').textContent=known?(i===2?alarm(alert):result[i]):'…';
      });
-     all('.flow path').forEach((edge,i)=>{
+     all('.outgoing path').forEach((edge,i)=>{
        edge.classList.toggle('active',stage>=3&&!!inputs[i]);
-       edge.classList.toggle('weak',i===1&&!nightWeight);
+       edge.classList.toggle('weak',i===0&&!nightWeight);
      });
      const sent=inputs.map((value,i)=>value?'N'+(i+1):'').filter(Boolean).join(t(' và ',' and '));
      const traces=[
        t('Đoán xem chuông có reo không.','Will the bell ring?'),
        record,
        'N1 · '+result[0]+' / N2 · '+result[1],
-       sent?sent+t(' gửi tín hiệu đến N3.',' → N3'):t('Không có tín hiệu nào tới N3.','No signal reaches N3.'),
+       sent?t('Tín hiệu đến N3 từ ','N3 receives a positive signal from ')+sent+'.':
+         t('Không nhánh nào kích hoạt N3.','Neither branch triggers N3.'),
        'N3 · '+alarm(alert)
      ];
      $('#trace').textContent=(stage?stage+'/4 · ':'')+traces[stage];
-     $('#step').textContent=stage===0||stage===4?t('Chạy từng bước','Run step by step'):t('Tiếp theo','Next step');
+     $('#step').textContent=[
+       t('Nhận đầu vào','Read inputs'),t('Xử lý lớp ẩn','Process hidden layer'),
+       t('Truyền kết quả','Pass results'),t('Dự đoán','Predict'),t('Chạy lại','Run again')
+     ][stage];
      $('#adjust').disabled=!(stage===4&&verified&&alert);
-     $('#feedback').textContent=!nightWeight?
-       t('Máy đã giảm ảnh hưởng của N2 về 0. N1 vẫn có thể làm chuông reo.','The network reduced N2’s influence to zero. N1 can still trigger an alert.'):
-       stage===4&&verified?t('Mei xác nhận 20 ảnh vừa đổi quyền. Đây là cảnh báo nhầm.','Mei verified the permission change on 20 photos. This is a false alarm.'):
+     $('#feedback').textContent=!nightWeight&&stage===4&&marks&&n>8?
+       t('N2 vẫn làm chuông reo dù N1 không còn ảnh hưởng đến N3.','N2 still triggers the bell even though N1 no longer influences N3.'):
+       !nightWeight?
+       t('N1 không còn ảnh hưởng đến N3. Thử 20 yêu cầu đọc điểm thi lúc 02:00. N2 có làm chuông reo không?','N1 no longer influences N3. Try 20 requests for exam marks at 02:00. Can N2 trigger the bell?'):
+       stage===4&&verified?t('Mei xác nhận giáo viên vừa chuyển 20 ảnh sang chế độ riêng tư. Đây là báo nhầm. Bấm “Học từ dự đoán sai” rồi xem N3 thay đổi thế nào.','Mei confirmed that a teacher had just made 20 photos private. Select “Learn from the false alarm” and watch N3 change.'):
+       stage===4&&night&&marks&&n===20?t('Mei đã tái hiện lỗi đọc điểm thi. Cảnh báo này đúng.','Mei reproduced the bug that requested exam marks. This alert is correct.'):
+       stage===4&&!night&&!marks&&n===20?t('Cả hai nơ-ron đều trả lời “Không”. Lần này máy tránh được báo nhầm ở bài 9.2.','Both neurons answer “No”. The network avoids the false alarm from lesson 9.2.'):
        t('Để thử học, chọn 20 yêu cầu đọc ảnh lúc 02:00 rồi chạy đủ bốn bước.','To train, run all four steps with 20 photo requests at 02:00.');
    }
    $('#step').onclick=()=>{stage=stage%4+1;show()};
    $('#adjust').onclick=()=>{nightWeight=0;show()};
    $('#reset').onclick=()=>{stage=0;nightWeight=1;count.value=20;time.selectedIndex=item.selectedIndex=0;show()};
-   lab.oninput=()=>{stage=4;show()};
+   lab.oninput=()=>{stage=0;show()};
    show();
  }
  if(lab.dataset.lab==='words'){
@@ -207,12 +230,18 @@ output{display:block;background:white;border-radius:10px;padding:12px;margin:10p
 .signal.sounding{background:#ffefc2;color:#76440c}
 .signal.sounding svg{fill:#ffda77}
 .flow,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
-.node{background:#fffefa;padding:8px;text-align:center;border:1px solid #a1bfb4;border-radius:12px}
+.clues{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.clues div{display:flex;flex-direction:column;justify-content:space-between;padding:6px 2px;line-height:1.3}
+.clues b{display:block;margin-top:4px}
+.node{padding:8px}
+.node,.clues div{background:#fffefa;text-align:center;border:1px solid #a1bfb4;border-radius:12px}
 .node strong{display:block;font-size:16px}
 .flow{background:#fff9ec;padding:12px;border-radius:12px;margin:10px 0;gap:4px}
+.flow svg{display:block;height:auto}
 .flow svg,.flow #bell{grid-column:1/-1;width:100%}
 .flow #bell{width:auto;justify-self:center;padding-inline:1em}
-.node.active{background:#b8e8d7;border-color:#126354}
+.flow #bell.active{background:#ffe298;border-color:#986221}
+.node.active,.clues .active{background:#b8e8d7;border-color:#126354}
 .flow path{stroke:#829c95;stroke-width:2;stroke-dasharray:4 6}
 .flow path.active{stroke:#126354;stroke-width:4;stroke-dasharray:none}
 .flow path.weak{stroke:#9a6537;stroke-dasharray:2 9}

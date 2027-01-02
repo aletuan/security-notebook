@@ -2,30 +2,31 @@ import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.3 / TÌNH HUỐNG</small>
 <h2>Mạng nơ-ron hoạt động như thế nào?</h2>
-<p>Trong phút bắt đầu lúc 09:00 ở bài 9.1, Gallery yêu cầu đọc 20 ảnh vừa được chuyển sang chế độ riêng tư. Đó là lần báo nhầm ở bài trước. Trong một lần thử khác lúc 02:00, lỗi phần mềm khiến Gallery yêu cầu đọc điểm thi. Cả hai lần, hệ thống đều từ chối 20 yêu cầu trong một phút.</p>
+<p>Lúc 09:00 ở bài 9.2, Gallery yêu cầu đọc 20 ảnh vừa được chuyển sang chế độ riêng tư. Mei xác nhận đây là lần báo nhầm. Trong lần thử lúc 02:00, lỗi phần mềm khiến Gallery yêu cầu đọc điểm thi. Cả hai lần, hệ thống đều từ chối 20 yêu cầu trong một phút.</p>
 <figure><img src="/art/gallery-pair.svg" width="560" height="195" alt="Mei so sánh 20 yêu cầu đọc ảnh lúc 09:00 và 20 yêu cầu đọc điểm lúc 02:00."/><figcaption>Cùng số đếm nhưng khác giờ và loại dữ liệu.</figcaption></figure>
-<div class="prompt"><strong>Máy tính có thể kết hợp nhiều dấu hiệu bằng cách nào?</strong></div>
+<div class="prompt"><strong>Cùng 20 yêu cầu bị từ chối, làm sao máy phân biệt hai trường hợp này?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Một <strong>nơ-ron nhân tạo</strong> (neuron) là một đơn vị xử lý nhỏ. Nó nhận thông tin, kết hợp các dấu hiệu rồi đưa ra một kết quả. Mức ảnh hưởng của mỗi kết nối gọi là <strong>trọng số</strong> (weight).</p>
-<figure><img src="/art/layers-vi.svg" width="540" height="310" alt="Ba dấu hiệu đi vào hai nơ-ron. Cả hai gửi kết quả tới nơ-ron cuối."/><figcaption>Theo mũi tên từ trái sang phải. Nơ-ron cuối chỉ nhận hai câu trả lời.</figcaption></figure>
-<p>Mei nối ba nơ-ron thành một <strong>mạng nơ-ron</strong>. Cô chọn trọng số để chúng làm ba việc.</p>
+<p>Một <strong>nơ-ron nhân tạo</strong> (neuron) nhận thông tin, kết hợp các dấu hiệu rồi đưa ra một kết quả. Nhiều nơ-ron nối với nhau tạo thành một <strong>mạng nơ-ron</strong>.</p>
+<p>Mei dùng lại mốc 8 ở bài 9.2. Cô tính ban đêm từ 00:00 đến trước 05:00.</p>
+<figure><img src="/art/layers-vi.svg" width="540" height="310" alt="Dấu hiệu vượt 8 đi tới cả N1 và N2. N1 nhận thêm giờ, N2 nhận thêm loại dữ liệu. Cả hai gửi kết quả cho N3."/><figcaption>Lần theo hai mũi tên xuất phát từ ô “Hơn 8?”.</figcaption></figure>
 <ul>
-<li>N1 kiểm tra Gallery có yêu cầu đọc điểm thi không.</li>
-<li>N2 kiểm tra có hơn 8 yêu cầu bị từ chối trong một phút vào ban đêm không. Mei tính ban đêm từ 00:00 đến trước 05:00.</li>
-<li>Ban đầu, N3 cảnh báo khi ít nhất một câu trả lời là “có”.</li>
+<li><strong>Lớp đầu vào</strong> nhận ba dấu hiệu. Có hơn 8 yêu cầu bị từ chối trong một phút không? Có phải ban đêm không? Gallery có yêu cầu đọc điểm thi không?</li>
+<li><strong>Lớp ẩn</strong> gồm hai nơ-ron. N1 kiểm tra xem số lần bị từ chối có vượt 8 vào ban đêm không. N2 kiểm tra xem có hơn 8 yêu cầu đọc điểm thi bị từ chối không.</li>
+<li><strong>Lớp đầu ra</strong> có một nơ-ron N3. Ban đầu, N3 cảnh báo khi N1 hoặc N2 trả lời “Có”, kể cả khi cả hai cùng trả lời “Có”.</li>
 </ul>
-<p>Nếu Mei xác nhận một cảnh báo nhầm, máy có thể giảm ảnh hưởng của kết nối đã góp phần gây ra cảnh báo ấy. Hãy thử xem thay đổi đó ảnh hưởng đến lần sau thế nào.</p>
+<p>Vì sao gọi là “ẩn”? Hai câu trả lời của N1 và N2 chỉ là kết quả trung gian bên trong mạng. Người dùng thường chỉ thấy quyết định của N3.</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Chạy từng bước với ảnh lúc 09:00. Chỉ đổi giờ sang 02:00 và chạy lại. Giả sử giáo viên cũng vừa đổi quyền của 20 ảnh này. Sau khi máy học từ lần báo nhầm, thử đổi sang điểm thi.</p>
+<p>Giữ 20 yêu cầu. Chạy từng bước với ảnh lúc 09:00, rồi thử điểm thi lúc 02:00. Trước mỗi lần chạy, hãy đoán N1 và N2 sẽ trả lời thế nào.</p>
+<p>Thử một trường hợp khác lúc 02:00. Chỉ đổi điểm thi thành ảnh. Nơ-ron nào vẫn khiến chuông reo?</p>
 <GalleryLab lesson="network" lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p>Mỗi nhóm nơ-ron xử lý cùng một giai đoạn gọi là một <strong>lớp</strong> (layer). N1 và N2 tạo ra kết quả trung gian bên trong mạng nên thuộc lớp ẩn. Thông tin đi từ đầu vào qua lớp ẩn đến dự đoán. Đó là <strong>lan truyền tiến</strong> (forward propagation).</p>
-<p>Mô phỏng chỉ sửa một kết nối đến N3. Sau khi sửa, mạng có thể bỏ sót một lỗi khác cũng gây nhiều lần đọc ảnh bị từ chối vào ban đêm.</p>
-<p>Học máy dùng mạng có nhiều lớp xử lý gọi là <strong>học sâu</strong> (deep learning). Khi huấn luyện, <strong>lan truyền ngược</strong> (backpropagation) giúp tính xem thay đổi từng trọng số sẽ ảnh hưởng đến sai lệch ra sao. Máy dùng thông tin đó để điều chỉnh nhiều kết nối.</p>
+<p>Thông tin đi từ đầu vào qua lớp ẩn đến đầu ra. Quá trình này gọi là <strong>lan truyền tiến</strong> (forward propagation).</p>
+<p>Mức ảnh hưởng của một kết nối gọi là <strong>trọng số</strong> (weight). Trong mô phỏng, Mei thiết kế sẵn hai phép kiểm tra. Khi em cho máy học từ lần báo nhầm, máy chỉ giảm trọng số từ N1 đến N3 về 0. N1 vẫn trả lời “Có” nhưng không còn làm chuông reo.</p>
+<p>Đổi lại, mạng có thể bỏ sót một lỗi thật khi Gallery đọc ảnh ban đêm. Khi huấn luyện trên nhiều ví dụ, máy có thể điều chỉnh nhiều trọng số để học cách kết hợp các dấu hiệu.</p>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Nếu mạng có thể dự đoán khi nào cần cảnh báo, nó có thể dự đoán phần tiếp theo của một câu không?</span></p>

@@ -1,20 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="540" height="310" viewBox="0 0 540 310" stroke="#15494a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<rect width="100%" height="100%" rx="20" stroke="none" fill="#fff9ec"/>
-<text x="82" y="36" font-family="Caveat,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Đầu vào</text><text x="282" y="36" font-family="Caveat,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Lớp ẩn</text><text x="463" y="36" font-family="Caveat,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Đầu ra</text>
-<path d="M18 85Q88 82 152 85L154 255Q80 258 18 254Z" fill="#fffefa"/>
-<path d="M164 146Q184 130 198 104l-12 4m12 -4 -1 12M164 192Q186 211 198 237l-11 -4m11 4 -1 -12"/>
-<path d="M361 102Q389 113 405 139l-12 -2m12 2 -2 -12M361 238Q394 217 405 200l-12 2m12 -2 -2 12"/>
-<rect x="211" y="61" width="140" height="86" rx="26" fill="#b8e8d7"/>
-<rect x="211" y="193" width="140" height="86" rx="26" fill="#b8e8d7"/>
-<ellipse cx="468" cy="170" rx="60" ry="51" fill="#ffe298"/>
-<text x="86" y="128" font-family="Caveat,Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Vượt 8</text>
-<text x="86" y="178" font-family="Caveat,Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Ban đêm</text>
-<text x="86" y="228" font-family="Caveat,Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Điểm thi</text>
-<text x="281" y="98" font-family="Caveat,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">N1</text>
-<text x="281" y="127" font-family="Caveat,Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Điểm thi?</text>
-<text x="281" y="229" font-family="Caveat,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">N2</text>
-<text x="281" y="258" font-family="Caveat,Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Đêm, &gt; 8?</text>
-<text x="468" y="164" font-family="Caveat,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">N3</text>
-<text x="468" y="194" font-family="Caveat,Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">Báo?</text>
-
+<rect width="540" height="310" rx="20" stroke="none" fill="#fff9ec"/>
+<g fill="#fffefa">
+<path id="clue" d="M30 53 Q83 51 136 53 Q151 53 150 69 L151 96 Q151 113 136 113 Q81 115 30 113 Q15 113 15 97 L16 68 Q15 53 30 53Z"/>
+<use href="#clue" y="88"/><use href="#clue" y="176"/>
+</g>
+<path d="M157 83 Q173 83 186 91 l-10 2 m10 -2 -5 -9 M157 164 Q171 157 186 130 l-10 5 m10 -5 1 10 M157 178 Q177 192 186 211 l-10 -4 m10 4 1 -10 M157 259 Q172 258 186 251 l-10 -2 m10 2 -5 9"/>
+<g fill="#b8e8d7">
+<path id="hidden" d="M218 61 Q270 59 335 61 Q357 62 357 84 L357 123 Q358 146 335 146 Q277 148 217 146 Q196 145 196 123 L195 84 Q196 61 218 61Z"/>
+<use href="#hidden" y="136"/>
+</g>
+<path d="M365 104 Q390 112 403 135 l-11 -4 m11 4 -1 -11 M365 240 Q390 227 403 207 l-11 4 m11 -4 -1 11"/>
+<ellipse cx="463" cy="171" rx="62" ry="52" fill="#ffe298"/>
+<g font-family="Caveat,Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="#15494a" stroke="none">
+<text x="83" y="36" font-size="24">Đầu vào</text>
+<text x="276" y="36" font-size="24">Lớp ẩn</text>
+<text x="462" y="36" font-size="24">Đầu ra</text>
+<text x="83" y="91" font-size="22">Ban đêm?</text>
+<text x="83" y="179" font-size="22">Hơn 8?</text>
+<text x="83" y="267" font-size="22">Điểm thi?</text>
+<text x="276" y="95" font-size="24">N1</text>
+<text x="276" y="125" font-size="19">Đêm và &gt; 8?</text>
+<text x="276" y="231" font-size="24">N2</text>
+<text x="276" y="261" font-size="19">Điểm thi và &gt; 8?</text>
+<text x="463" y="163" font-size="24">N3</text>
+<text x="463" y="193" font-size="22">Báo?</text>
+</g>
 </svg>

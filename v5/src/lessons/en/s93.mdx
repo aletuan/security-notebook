@@ -2,30 +2,31 @@ import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.3 / SCENARIO</small>
 <h2>How do neural networks work?</h2>
-<p>In the 09:00 minute from lesson 9.1, Gallery requested 20 photos that had just become private. That was the false alarm in the last lesson. In a separate test at 02:00, a bug made Gallery request exam marks. Both times the system denied 20 requests in one minute.</p>
+<p>At 09:00 in lesson 9.2, Gallery tried to read 20 photos that had just been made private. Mei confirmed the alert was a false alarm. In a separate test at 02:00, a bug made Gallery request exam marks. Both times the system denied 20 requests in one minute.</p>
 <figure><img src="/art/gallery-pair.svg" width="560" height="195" alt="Mei compares 20 photo requests at 09:00 with 20 requests for marks at 02:00."/><figcaption>The count is the same. The time and the data requested differ.</figcaption></figure>
-<div class="prompt"><strong>How can a computer combine several clues?</strong></div>
+<div class="prompt"><strong>With 20 requests denied each time, how can the computer tell these cases apart?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>An artificial <strong>neuron</strong> is a small processing unit. It takes in information, combines clues and gives a result. The strength of each connection is its <strong>weight</strong>.</p>
-<figure><img src="/art/layers-en.svg" width="540" height="310" alt="Three inputs reach two neurons. Both send their results to a final neuron."/><figcaption>Follow the arrows from left to right. The last neuron receives just two answers.</figcaption></figure>
-<p>Mei connects three neurons into a <strong>neural network</strong>. She chooses weights that give them three jobs.</p>
+<p>An <strong>artificial neuron</strong> combines clues to produce a result. Connected neurons form a <strong>neural network</strong>.</p>
+<p>Mei uses the threshold of 8 from lesson 9.2. She counts the hours from midnight until just before 05:00 as night.</p>
+<figure><img src="/art/layers-en.svg" width="540" height="310" alt="Both hidden neurons use the count above 8. N1 also checks the time and N2 checks the data type. Both feed N3."/><figcaption>Follow the two arrows from “Over 8?”.</figcaption></figure>
 <ul>
-<li>N1 checks whether Gallery requested exam marks.</li>
-<li>N2 checks whether more than 8 requests were denied in a minute at night. Night runs from midnight up to, but excluding, 05:00.</li>
-<li>Initially, N3 raises an alert if either answer is yes.</li>
+<li>The <strong>input layer</strong> receives three clues. Were more than 8 requests denied in one minute? Was it night? Did Gallery request exam marks?</li>
+<li>The <strong>hidden layer</strong> has two neurons. N1 checks for more than 8 denials at night. N2 checks for more than 8 denied requests for exam marks.</li>
+<li>The <strong>output layer</strong> has one neuron, N3. At first, it raises an alert if either or both hidden neurons answer “Yes”.</li>
 </ul>
-<p>When Mei confirms a false alarm, the computer can weaken a connection that contributed to it. Try it and see what changes next time.</p>
+<p>Why “hidden”? The answers from N1 and N2 are intermediate results inside the network. Users usually see only the decision from N3.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Step through the photos at 09:00. Change only the time to 02:00 and run again. Suppose a teacher had just made those 20 photos private too. After the network learns from that false alarm, switch to marks.</p>
+<p>Keep the count at 20. Step through photos at 09:00, then try exam marks at 02:00. Before each run, predict how N1 and N2 will answer.</p>
+<p>Try a separate case at 02:00. Change only the data type to photos. Which neuron still triggers the bell?</p>
 <GalleryLab lesson="network" lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
-<p>A group of neurons working at the same stage forms a <strong>layer</strong>. N1 and N2 form a hidden layer because they produce intermediate results inside the network. Passing information from the inputs through that layer to a prediction is <strong>forward propagation</strong>.</p>
-<p>This simulation adjusts only one connection to N3. After the change, the network might miss a real bug that also causes many denied photo requests at night.</p>
-<p>Machine learning with many processing layers is called <strong>deep learning</strong>. During training, <strong>backpropagation</strong> helps calculate how sensitive the error is to each weight. The computer can use that information to adjust many connections.</p>
+<p>Information moves from the inputs through the hidden layer to the output. This is called <strong>forward propagation</strong>.</p>
+<p>A connection’s <strong>weight</strong> controls its influence. Mei chose the two checks for this simulation. When you train on the false alarm, only the weight from N1 to N3 drops to zero. N1 can still answer “Yes” without triggering the bell.</p>
+<p>The network could now miss a real bug when Gallery reads photos at night. During training on many examples, a network can adjust many weights to learn how to combine clues.</p>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Could a network predict what comes next in a sentence?</span></p>

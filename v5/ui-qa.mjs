@@ -32,7 +32,7 @@ try{
  console.log(lang,w,'guide/header/menu/language/CTA OK');await p.close();
  }
  const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
- const file='file://'+process.cwd()+'/Security-Notebook-V6.1.4-preview.html';
+ const file='file://'+process.cwd()+'/Security-Notebook-V6.1.5-preview.html';
  await p.goto(file+'#/vi/guide/');const f=p.frameLocator('iframe');await f.locator('.guide-steps').waitFor();
  assert.equal(await f.locator('.notebook-header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 55, 57)');
  assert.equal(await f.locator('.guide-steps').evaluate(e=>getComputedStyle(e).display),'grid');

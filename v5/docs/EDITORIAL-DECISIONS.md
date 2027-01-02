@@ -400,3 +400,6 @@ Dùng bộ tách khớp dài nhất và bảng xác suất cục bộ để họ
 - Kết thúc Module 9 bằng việc phân biệt mâu thuẫn với thiếu bằng chứng trong tình huống của 9.7. Giữ hai mốc nhật ký và chuyển sang tìm tài liệu ở Module 10.
 - Bốn sơ đồ mỗi ngôn ngữ, hai mô phỏng và biểu đồ Temperature ngoại tuyến. Tính bảng và thanh từ cùng phân bố để tránh sai lệch do làm tròn. Kiểm tra bằng scripts/check-claims.mjs trong bộ test web và offline.
 - Tham khảo https://openai.com/index/why-language-models-hallucinate/ về câu trả lời thiếu căn cứ.
+
+### 2027-01-02 · V6.0.10 · Bối cảnh và số liệu trong bài 9.1
+Bổ sung quy tắc ở mục 4 AGENTS.md để người đọc xác định được vai trò của mỗi thành phần và căn cứ của mỗi con số. Tách Gallery, dịch vụ lưu ảnh, giám sát A/B và chức năng thông báo. Giữ ba bản ghi gốc, thêm phép thử cùng số đếm để kiểm chứng ảnh hưởng của tài khoản. Đối chiếu A01 với 9.2, kiểm tra ngưỡng, làm lại và bàn phím trong scripts/check-alert-lab.mjs ở cả hai ngôn ngữ, web và offline.

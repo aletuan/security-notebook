@@ -117,7 +117,14 @@ for(const lang of ['vi','en'])for(const id of ids){
  }
  if(id==='s93')await checkNeuron(t,lang)
  if(id==='s92')await checkThresholdLab(t)
- if(id==='s91')await checkAlertLab(t,lang)
+ if(id==='s91'){
+   await checkAlertLab(t,lang)
+   if(width===390){
+     await t.setViewportSize({width:320,height:844})
+     await checkAlertLab(t,lang)
+     assert(await t.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   }
+ }
  if(id==='s85'){await t.fill('#threshold85','19');assert.equal(await t.innerText('#value85'),'19')}
 }
 console.log(width+' px: 128 routes checked',issues,errors)

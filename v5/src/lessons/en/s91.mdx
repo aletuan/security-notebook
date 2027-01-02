@@ -2,40 +2,52 @@ import AlertLab from '../../components/AlertLab.astro'
 
 <small>9.1 / SCENARIO</small>
 <h2>What is AI?</h2>
-<p>In the school simulation, the Gallery app uses account A01 to read photos. In one minute the system denies 100 requests from A01. Mei tests two programs on that same record. A raises an alert only when the count exceeds 150 in a minute. B has learned from each account’s history.</p>
+<p>In the school simulation, teachers and students view photos through Gallery. Gallery uses account A01 to request each photo from the storage service. The service checks A01’s read permission, denies the request if permission is missing and logs the result.</p>
+<p>Mei wants to find unusual activity. She tests two security monitoring programs that analyze the logs.</p>
+<p><strong>Program A</strong> follows a rule set by an engineer. It raises an alert if a single account has more than 150 requests denied in one minute.</p>
+<p><strong>Program B</strong> learns from each account’s history to spot unusual changes.</p>
+<p>In one minute, the storage service denies 100 photo requests from A01. Mei gives both programs the same summary record.</p>
 <figure><img src="/art/alert-pair.svg" width="560" height="195" alt="A and B both receive a count of 100. A’s bell stays silent and B’s bell rings."/><figcaption>Same minute, same account, yet only B raises an alert.</figcaption></figure>
-<div class="prompt"><strong>Why might B flag 100 denied requests as unusual even though the count is below A’s threshold?</strong></div>
+<div class="prompt"><strong>Why does only program B raise an alert when both programs see the same record?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>While Gallery is active, A01 usually has 1 to 5 requests denied per minute. For example, a photo just made private can still appear in an old list. The system checks permissions when Gallery requests the photo and denies access if A01 can no longer read it.</p>
+<p>Mei’s team reviewed earlier minutes when Gallery was operating normally. The logs typically showed 1 to 5 denied requests per minute for A01. A usual level of activity used for comparison is called a <strong>baseline</strong>.</p>
+<p>For example, a teacher might make several photos private just after Gallery fetches the list. Gallery still requests each photo on the old list. The storage service checks the current permissions and denies access to the newly private photos. Once the list refreshes, those requests stop.</p>
+<p>100 denials in one minute is far above A01’s baseline. Mei still needs to investigate what caused these 100 denials.</p>
 <h3>Who sets the rule?</h3>
 <p>For A, the programmer wrote the condition in advance. The computer counts denied requests in one minute and compares the total with 150. At exactly 150, the bell stays silent. The 151st denial within that minute satisfies the condition.</p>
 <p>This is an example of <strong>rule-based programming</strong>. The current count alone tells you exactly what A will do. Switching accounts while keeping the count fixed makes no difference.</p>
 <h3>What can a computer learn from examples?</h3>
-<p>Mei has many old records. Each identifies an account, a time and the number of denied requests in one minute. Her team reviewed each example used to teach B and marked the activity as usual or unusual.</p>
+<p>Mei has many historical records, each summarizing one account’s denied requests in one minute. Her team checks the logs against permission changes and engineering test results to label each example as usual or unusual.</p>
 <p>During <strong>training</strong>, the computer makes predictions and uses those assessments to adjust its calculations. Finding patterns in data this way is part of machine learning.</p>
 <p>The result is a <strong>model</strong>, a set of calculations with values that have been adjusted. Given a new record, the model can take the account’s usual activity into consideration.</p>
 <figure><img src="/art/learn-en.svg" width="540" height="310" alt="For A, a person writes the rule comparing the count with 150. For B, the computer learns a model from reviewed examples. Both are used on new records."/><figcaption>B learns from examples with known answers. This is called supervised learning.</figcaption></figure>
-<h3>Is AI always a chatbot?</h3>
-<p>Your phone can spot faces in photos. Your email app can predict which messages are spam. Both can use artificial intelligence (AI) without you typing a single question.</p>
-<p>Machine learning is one way to build an AI system. Other systems draw conclusions by combining knowledge and rules supplied by experts. Hearing a bell ring tells you very little about which method a program uses.</p>
-<p>Mei’s assistant can also write a fresh summary. Systems that produce content such as text, images or sound are called <strong>generative AI</strong>.</p>
+<h3>What is artificial intelligence?</h3>
+<p><strong>Artificial intelligence</strong> (AI) is the field of studying and building systems that can recognize patterns, predict, reason or create content. Examples include recognizing faces, filtering spam and detecting unusual activity as B does.</p>
+<p>Machine learning is one way to build AI systems. Some AI systems reason from knowledge and rules supplied by experts. A simply compares a count with a fixed threshold. Hearing a bell alone cannot tell you which method a program uses.</p>
+<p>Mei’s assistant can also write a log summary. Systems that create content such as text, images or audio are called <strong>generative AI</strong>.</p>
+<figure><img src="/art/ai-paths-en.svg" width="540" height="310" alt="AI can use rule-based reasoning or machine learning. Two applications of machine learning are detecting unusual activity and generating a summary."/><figcaption>B predicts unusual activity. Mei’s assistant generates text. Both can use machine learning.</figcaption></figure>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Mei tests two more application accounts. A02 checks permissions by sending many requests that the system is expected to deny. A03 periodically reads data for reports. Each account has a different usual range because it does a different job.</p>
-<p>Each row shows denied requests in one minute. The three accounts and B’s results are simulated independently of incident INC-083 in Module 8.</p>
-<p>Predict what A will do using its rule. Leave accounts unchecked if you expect no alert from A. After revealing the results, find the account with more denials than A01 that B did not flag.</p>
+<p>Mei tests two more school applications. Each application has its own account and a different job.</p>
+<ul>
+<li><strong>A01</strong> lets Gallery request photos.</li>
+<li><strong>A02</strong> belongs to a permission testing program. Engineers deliberately request data that A02 has no permission to read. In these tests, denial is the expected result.</li>
+<li><strong>A03</strong> belongs to an application that periodically reads data to prepare school reports.</li>
+</ul>
+<p>Each row compares one minute’s denied requests with that account’s usual range per minute in earlier logs. This simulation is independent of incident INC-083 in Module 8.</p>
+<p>Select the accounts you expect A to flag, then reveal the results. Which account has more denials than A01 but no alert from B?</p>
 <AlertLab lang="en" />
-<details><summary>Check your reasoning</summary><p>It’s A02. For A02, 120 falls within the usual range of 100 to 140. For A01, 100 is well above the usual 1 to 5. B can assess the same count differently depending on the account.</p><p>These ranges help you interpret the example. They don’t tell you exactly how the model computes its result. An alert alone cannot prove that an attack is underway. Mei still needs to investigate the cause.</p></details>
+<details><summary>Check your reasoning</summary><p>It’s A02. In the initial records, 120 falls within A02’s usual range of 100–140, while 100 is well above A01’s usual 1–5.</p><p>With 120 denials for each account, A stays silent because 120 does not exceed 150. B flags A01 and A03 because 120 exceeds their individual thresholds. An alert warrants investigation. It cannot establish that an attack occurred.</p></details>
 </details>
 <details>
 <summary>Engineer</summary>
 <p>By the time B processes A01’s new record, the model has already been trained. Using a trained model to produce a result for new data is called <strong>inference</strong>.</p>
-<figure><img src="/art/infer-en.svg" width="540" height="256" alt="A01’s record with 100 denied requests goes into the model. The model flags unusual activity. The app decides to sound the alarm."/><figcaption>Follow the arrows to distinguish the model’s assessment from what the app does next.</figcaption></figure>
-<p>Here the input includes account information and the denial count. The output is an assessment of how unusual the activity is. The app uses that assessment to decide whether to notify Mei.</p>
+<p>The model in B takes an account ID and a one-minute denial count as <strong>input</strong>. Its <strong>output</strong> is a prediction of usual or unusual activity. B’s notification logic decides whether to notify Mei immediately.</p>
+<figure><img src="/art/infer-en.svg" width="540" height="310" alt="Gallery requests photos. The storage service logs the results. Program B analyzes the record and can notify Mei or include it in a report."/><figcaption>The storage service controls read access. B analyzes the logged results.</figcaption></figure>
 <h3>What if Mei silences the bell?</h3>
-<p>Imagine Mei keeps the model and data unchanged and adjusts only her notification preferences. B can still record the same assessment while the app simply includes it in a daily report.</p>
-<p>Similarly, an assistant can write a recommendation to lock an account. To actually lock it, the app needs the corresponding function and permission. Under the principle of least privilege, an assistant that only summarises logs needs no permission to change exam marks.</p>
+<p>If Mei changes only her notification preferences, the model still makes the same prediction. B can include the result in a daily report instead of notifying her immediately.</p>
+<p>Raising an alert does not automatically lock A01. To lock the account, the monitoring program needs both the capability and the permission to do so.</p>
 </details>
 <p class="lesson-bridge">Mei goes back to Gallery’s earlier records. <span class="bridge-question">How can a computer learn from the minutes of A01 activity that Mei has reviewed?</span></p>

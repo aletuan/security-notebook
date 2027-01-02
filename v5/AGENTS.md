@@ -1,6 +1,6 @@
 # Security Notebook · Hướng dẫn làm việc hiện hành
 
-Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V5.0.58 (2026-12-31).
+Áp dụng cho toàn bộ V5, tiếng Việt và tiếng Anh. Phiên bản hướng dẫn V6.0.10 (2027-01-02).
 
 Đọc file này trước khi thay đổi notebook. `src/catalog.ts` là nguồn xác định thứ tự và số bài hiện hành. [SCENARIOS.md](docs/SCENARIOS.md) ghi dữ kiện của các ví dụ. [EDITORIAL-DECISIONS.md](docs/EDITORIAL-DECISIONS.md) lưu lịch sử quyết định và lý do, gồm cả các quy tắc đã được thay thế. Khi có khác biệt, dùng yêu cầu mới nhất của người dùng, quy tắc hiện hành trong file này và danh mục bài đang chạy. Nếu dữ kiện giữa hai bản dịch hoặc giữa bài và hồ sơ không khớp, kiểm tra phạm vi tình huống rồi báo hoặc sửa có căn cứ.
 
@@ -57,6 +57,9 @@ Từ V5.0.44, dùng nhãn Tình huống (Scenario) cho phần mở đầu luôn 
 Mỗi tiêu đề diễn đạt một ý, ưu tiên câu hỏi cho vấn đề cần tìm hiểu và động từ cho thao tác. Giữ nhãn chuẩn song ngữ; tránh ghép nhãn và câu hỏi bằng dấu giữa. Mỗi đoạn giải thích một ý, dùng câu ngắn và từ cụ thể. Đặt lời dẫn bằng chữ thường sau tiêu đề. Không lặp câu mở đầu dưới dạng heading hoặc khung ghi nhớ; chỉ nhấn từ khóa cần thiết. Tách bước theo số khi thứ tự quan trọng. Dấu giữa dùng ở số bài, thẻ điều hướng hoặc thời điểm bản ghi khi phù hợp.
 
 ## 4. Ví dụ và hồ sơ tình huống
+
+- Trước khi dùng tình huống để giải thích kiến thức mới, giới thiệu từng đối tượng, vai trò, mục đích và quan hệ giữa các thành phần. Khi có nhiều chương trình, nêu rõ chương trình nào thực hiện hành động, chương trình nào quan sát và ai quyết định bước tiếp theo.
+- Với mỗi số liệu làm căn cứ suy luận, ghi rõ đơn vị, phạm vi, khoảng thời gian (nếu có) và nguồn gốc. Phân biệt số quan sát trong nhật ký, mức thường thấy, ngưỡng đặt trước, tham số học từ dữ liệu và giá trị giả định. Có thể ghi một lần cho cả nhóm số liệu chung bối cảnh.
 
 - Trước khi viết, trả lời ai làm gì, với dữ liệu nào, người học cần dự đoán điều gì. Tái sử dụng nhân vật và nhiệm vụ trong [SCENARIOS.md](docs/SCENARIOS.md). Theo một tình huống từ mở bài đến câu hỏi, đáp án và cơ chế.
 - Khi so sánh, giữ cố định các điều kiện trừ khác biệt muốn minh họa. Phân biệt các sự kiện độc lập, thời điểm, đơn vị, phạm vi quyền, phiên, tuyến mạng và trạng thái trước/sau. Dùng ví dụ khác khi giúp vận dụng khái niệm; giải thích ngắn về lý do chuyển bối cảnh.

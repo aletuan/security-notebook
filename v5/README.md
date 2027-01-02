@@ -1,4 +1,6 @@
-# Security Notebook V6.0.9 — Modules 1–9
+# Security Notebook V6.0.10 — Modules 1–9
+
+V6.0.10 clarifies the monitoring programs in lesson 9.1 and adds an equal-count experiment for three accounts.
 
 V6.0.9 completes Module 9 with bilingual evidence checks, sampling and a Temperature chart. 53 lessons and 64 pages per language.
 

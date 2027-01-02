@@ -1,4 +1,4 @@
-import GalleryLab from '../../components/GalleryLab.astro'
+import LearnThreshold from '../../components/LearnThreshold.astro'
 
 <small>9.2 / TÌNH HUỐNG</small>
 <h2>Máy tính học như thế nào?</h2>
@@ -13,11 +13,12 @@ import GalleryLab from '../../components/GalleryLab.astro'
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Thẻ 20 lần dưới đây là lần thử lỗi đọc điểm thi, khác với phút ở bài 9.1. Sau đó thử từng mốc rồi kiểm tra một phút mới.</p>
-<GalleryLab lesson="learn" lang="vi" />
+<p>Mỗi dòng trong bảng là một phút hoạt động của Gallery. Mei xác nhận ba phút đầu là bình thường vì giáo viên vừa chuyển ảnh sang chế độ riêng tư. Ba phút còn lại bất thường vì Gallery yêu cầu đọc điểm thi.</p>
+<p>Hãy xem chương trình B thử các ngưỡng cảnh báo và so sánh dự đoán của máy với kết quả Mei đã xác nhận.</p>
+<LearnThreshold lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p>Trong các mốc máy đã thử, 8 phân loại đúng cả sáu thẻ. Một số mốc khác cũng có thể làm được điều đó. Dùng mốc đã học để dự đoán cho một phút mới gọi là <strong>suy luận</strong> (inference). Máy chưa biết ảnh nào vừa đổi quyền nên vẫn có thể báo nhầm.</p>
+<p>Nhiều ngưỡng có thể phân loại đúng cả sáu ví dụ. Máy chỉ so sánh ba ngưỡng được chọn trước trong mô phỏng này. Dùng mốc đã học để dự đoán cho một phút mới gọi là <strong>suy luận</strong> (inference). Máy chưa biết ảnh nào vừa đổi quyền nên vẫn có thể báo nhầm.</p>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Nếu hai phút có cùng số lần bị từ chối, máy có thể xét thêm dấu hiệu nào?</span></p>

@@ -31,21 +31,6 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
     )}
   </div>
 </>}
-{lesson==='learn' && <>
-  <h4>{t('Sáu phút của Gallery','Six Gallery minutes')}</h4>
-  <p>{t('Mỗi thẻ ghi số lần bị từ chối và nhãn của Mei.','Each card shows the denial count and Mei’s label.')}</p>
-  <div class="cards">
-    {[[1,false],[2,false],[3,false],[15,true],[20,true],[25,true]].map(([count,flag])=>
-      <div data-denials={count} data-flag={String(flag)}><strong>{count}</strong>
-        {flag?t('Bất thường','Unusual'):t('Bình thường','Usual')}<span></span></div>)}
-  </div>
-  <output id="trial" aria-live="polite"></output>
-  <div class="actions">
-  <button class="primary" id="train"></button>
-  <button id="restart">{t('Làm lại','Reset')}</button>
-  <button id="test" disabled>{t('Kiểm tra phút mới','Test a new minute')}</button>
-  </div>
-</>}
 {lesson==='network' && <>
   <h4>{t('Theo dấu một phút của Gallery','Trace one minute of Gallery activity')}</h4>
   <div class="amount-row">
@@ -114,43 +99,6 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
    $('#volume').oninput=show;
    all('[data-count]').forEach(b=>b.onclick=()=>{$('#volume').value=b.dataset.count;show()});
    show();
- }
- if(lab.dataset.lab==='learn'){
-   const cards=all('[data-denials]');
-   const trials=[20,1,8];
-   let index,best;
-   function restart(){
-     index=0; best={correct:-1};
-     cards.forEach(c=>{c.classList.remove('wrong');c.querySelector('span').textContent=''});
-     $('#trial').textContent=t('Máy sẽ thử báo khi số lần vượt 20. Những thẻ nào sẽ bị bỏ sót?','First, flag counts above 20. Which cards will be missed?');
-     $('#train').disabled=false;
-     $('#test').disabled=true;
-     $('#train').textContent=t('Bắt đầu học','Start training');
-   }
-   $('#train').onclick=()=>{
-     const limit=trials[index++];
-     let correct=0;
-     cards.forEach(card=>{
-       const predicted=Number(card.dataset.denials)>limit;
-       const match=predicted===(card.dataset.flag==='true');
-       if(match)correct++;
-       card.classList.toggle('wrong',!match);
-       card.querySelector('span').textContent=(match?'✓ ':'✗ ')+alarm(predicted);
-     });
-     if(correct>best.correct)best={limit,correct};
-     const done=index===trials.length;
-     $('#trial').textContent=t('Báo khi vượt ','Alert above ')+limit+t('. Đúng ','. Correct ')+correct+'/'+cards.length+'. '+
-       (done?t('Máy giữ mốc ','Keep threshold ')+best.limit+'.':t('Thử tiếp mốc ','Next threshold ')+trials[index]+'.');
-     $('#train').textContent=done?t('Đã học xong','Training complete'):t('Thử lại','Try again');
-     $('#train').disabled=done;
-     $('#test').disabled=!done;
-   };
-   $('#test').onclick=()=>{
-     $('#trial').textContent=t('09:00 · 20 yêu cầu đọc ảnh bị từ chối. ','09:00 · 20 photo requests denied. ')+alarm(20>best.limit)+'. '+
-       t('Mei xác nhận giáo viên vừa chuyển 20 ảnh sang riêng tư. Máy đã báo nhầm.','Mei confirms a teacher just made 20 photos private. A false alarm.');
-   };
-   $('#restart').onclick=restart;
-   restart();
  }
  if(lab.dataset.lab==='network'){
    let stage=0,nightWeight=1;
@@ -230,7 +178,7 @@ button+h4{border-top:1px solid #cee3db;padding-top:16px;margin-top:18px}
 .fields select{width:100%}
 @container (max-width:400px){
   .actions{display:grid;grid-template-columns:1fr 1fr}
-  .actions #test,.actions #adjust{grid-column:1/-1;grid-row:2}
+  .actions #adjust{grid-column:1/-1;grid-row:2}
   .fields{grid-template-columns:1fr}
 }
 button,select{font:600 15px system-ui;border:1px solid #46796e;color:#164947;background:white;border-radius:10px;min-height:44px;padding:6px 10px;max-width:100%;margin:3px 2px}
@@ -258,10 +206,9 @@ output{display:block;background:white;border-radius:10px;padding:12px;margin:10p
 .signal:not(.sounding) .ring{display:none}
 .signal.sounding{background:#ffefc2;color:#76440c}
 .signal.sounding svg{fill:#ffda77}
-.cards,.flow,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
-.cards>div,.node{background:#fffefa;padding:8px;text-align:center;border:1px solid #a1bfb4;border-radius:12px}
-.cards strong,.node strong,.cards span{display:block;font-size:16px}
-.cards .wrong{border-color:#b46127;background:#fff0cb}
+.flow,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
+.node{background:#fffefa;padding:8px;text-align:center;border:1px solid #a1bfb4;border-radius:12px}
+.node strong{display:block;font-size:16px}
 .flow{background:#fff9ec;padding:12px;border-radius:12px;margin:10px 0;gap:4px}
 .flow svg,.flow #bell{grid-column:1/-1;width:100%}
 .flow #bell{width:auto;justify-self:center;padding-inline:1em}
@@ -270,5 +217,4 @@ output{display:block;background:white;border-radius:10px;padding:12px;margin:10p
 .flow path.active{stroke:#126354;stroke-width:4;stroke-dasharray:none}
 .flow path.weak{stroke:#9a6537;stroke-dasharray:2 9}
 #feedback{font-size:14px;margin:8px 0}
-@container (min-width:440px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>

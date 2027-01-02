@@ -32,16 +32,35 @@ export async function checkGallery(page,lang,id){
    await get('#volume').press('Home')
    assert.equal(await read('#denials'),'1')
  }else if(id==='s92'){
-   assert(await get('#test').isDisabled())
-   for(const correct of [4,4,6]){
-     await click('#train')
-     assert((await read('#trial')).includes(correct+'/6'))
-     assert.equal(await get('.wrong').count(),6-correct)
+   const exercise=async guess=>{
+     assert(await get('#test').isHidden())
+     assert.deepEqual(await get('.prediction').allTextContents(),Array(6).fill('—'))
+     for(const [limit,errors] of [[20,['15','20']],[1,['2','3']],[8,[]]]){
+       await click('#train')
+       assert((await read('#rule92')).endsWith(' '+limit))
+       assert((await read('#score92')).endsWith((6-errors.length)+'/6'))
+       assert.deepEqual(await get('.wrong th').allTextContents(),errors)
+       assert.deepEqual(await get('.prediction').allTextContents(),[1,2,3,15,20,25].map(n=>n>limit?(vi?'Bất thường':'Unusual'):(vi?'Bình thường':'Usual')))
+     }
+     assert.deepEqual(await get('.bar strong').allTextContents(),['4/6','4/6','6/6'])
+     assert.equal(await get('.bar .hit').count(),14)
+     await click('#test')
+     assert.match(await read('#new92'),/09:00.*09:01.*20/)
+     assert(await get('#reveal92').isHidden())
+     assert.equal(await read('#model92'),'')
+     await click('[data-guess="'+guess+'"]')
+     assert.match(await read('#model92'),/Bất thường|Unusual/)
+     assert.match(await read('#model92'),guess?/đoán đúng|predicted the model/:/khác bạn|differently/)
+     assert(await get('#mei92').isHidden())
+     await click('#reveal92')
+     assert.match(await get('#mei92').innerText(),/báo nhầm|false alarm/)
+     assert(await get('table').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+     await click('#restart')
+     assert(await get('#new92').isHidden())
+     assert(await get('#history92').isHidden())
    }
-   await click('#test')
-   assert.match(await read('#trial'),/09:00.*20.*(báo nhầm|false alarm)/)
-   await click('#restart')
-   assert(await get('#test').isDisabled())
+   await exercise(false)
+   await exercise(true)
  }else if(id==='s93'){
    const results=async expected=>assert.deepEqual(await get('.node strong').allTextContents(),expected)
    const run=async(night)=>{

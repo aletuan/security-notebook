@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.1.2 • Điều tra bài 9.2
+
+- Đặt dự đoán cạnh nhãn Mei xác nhận, hiển thị lỗi sau từng lần thử và so sánh kết quả bằng thanh chia sáu phần. Tách lựa chọn của học sinh, dự đoán của máy và bước kiểm chứng bản ghi 09:00 để làm rõ hai nguyên nhân khác nhau cùng có 20 lần bị từ chối.
+
 ## 2027-01-02 • V6.1.1 • Bố cục thực hành Module 9
 
 - Tách sáu khung thực hành khỏi lưới ba cột và nền mặc định. Nhóm bốn nút 9.1 thành một hàng, so sánh hai chương trình theo chiều rộng khung, giữ nhận định 9.5 ở một vị trí. Kiểm thử cả chiều rộng tiêu đề và vị trí nút vì không tràn ngang vẫn có thể bị chia cột sai.

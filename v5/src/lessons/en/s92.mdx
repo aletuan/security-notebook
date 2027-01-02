@@ -1,4 +1,4 @@
-import GalleryLab from '../../components/GalleryLab.astro'
+import LearnThreshold from '../../components/LearnThreshold.astro'
 
 <small>9.2 / SCENARIO</small>
 <h2>How do computers learn?</h2>
@@ -13,11 +13,12 @@ import GalleryLab from '../../components/GalleryLab.astro'
 </details>
 <details>
 <summary>Investigate</summary>
-<p>The card with 20 denials is the marks bug test, a different minute from lesson 9.1. Then try each threshold and test a new minute.</p>
-<GalleryLab lesson="learn" lang="en" />
+<p>Each row shows a separate minute of Gallery activity. Mei marked the first three as usual because a teacher had just made photos private. In the other three, Gallery tried to read exam marks. Mei marked those as unusual.</p>
+<p>Watch program B try different alert thresholds. Compare its predictions with Mei’s findings.</p>
+<LearnThreshold lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
-<p>Of the thresholds tried, 8 gets all six cards right. Other thresholds could also separate them. Using the learned threshold on a new minute is <strong>inference</strong>. The model cannot see which photos just became private, so it can still raise a false alarm.</p>
+<p>Several thresholds could classify all six examples correctly. This simulation compares just three preset thresholds. Using the learned threshold on a new minute is <strong>inference</strong>. The model cannot see which photos just became private, so it can still raise a false alarm.</p>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">If two minutes have the same count, what else could the computer check?</span></p>

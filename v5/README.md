@@ -1,4 +1,6 @@
-# Security Notebook V6.1.1 — Modules 1–9
+# Security Notebook V6.1.2 — Modules 1–9
+
+V6.1.2 lets learners compare three alert thresholds, predict the model’s answer and check it against Mei’s findings in lesson 9.2.
 
 V6.1.1 fixes responsive layouts across the five bilingual Module 9 exercises, including the alert comparison and temperature chart.
 

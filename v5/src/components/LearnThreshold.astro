@@ -1,0 +1,185 @@
+---
+const t=(vi:string,en:string)=>Astro.props.lang==='vi'?vi:en
+const thresholds=[20,1,8]
+const samples=[1,2,3,15,20,25]
+---
+<section class="gallery-lab" id="learn92">
+  <h4>{t('Huấn luyện máy phát hiện hoạt động bất thường','Train the computer to spot unusual activity')}</h4>
+  <p>{t('Mô phỏng có ba ngưỡng đặt trước. Máy chỉ cảnh báo khi số yêu cầu bị từ chối trong một phút lớn hơn ngưỡng đang thử.','The simulation has three preset thresholds. The computer flags a minute only if its denied request count is above the current threshold.')}</p>
+  <div class="rule" id="rule92"></div>
+  <table>
+    <caption>{t('Số yêu cầu bị từ chối trong từng phút','Denied requests in each minute')}</caption>
+    <thead><tr>
+      <th scope="col">{t('Số lần','Count')}</th>
+      <th scope="col">Mei<span>{t(' xác nhận',' verified')}</span></th>
+      <th scope="col">{t('Máy','Model')}<span>{t(' dự đoán',' prediction')}</span></th>
+      <th scope="col">{t('Đúng?','Right?')}</th>
+    </tr></thead>
+    <tbody>{samples.map((count,i)=>
+      <tr data-count={count} data-unusual={String(i>=3)}>
+        <th scope="row">{count}</th>
+        <td>{i>=3?t('Bất thường','Unusual'):t('Bình thường','Usual')}</td>
+        <td class="prediction">—</td>
+        <td class="mark">—</td>
+      </tr>
+    )}</tbody>
+  </table>
+  <div class="report" aria-live="polite" aria-atomic="true">
+    <strong id="score92"></strong>
+    <div id="trial"></div>
+  </div>
+  <div id="history92" hidden>
+    <h4>{t('So sánh ba lần thử','Compare the three trials')}</h4>
+    {thresholds.map(limit=>
+      <div class="bar" data-limit={limit}>
+        <span>{t('Ngưỡng','Cutoff')} {limit}</span>
+        <svg viewBox="0 0 120 12" aria-hidden="true" preserveAspectRatio="none">
+          {samples.map((_,i)=><rect x={i*20} y="0" width="18" height="12" rx="3"/>)}
+        </svg>
+        <strong></strong>
+      </div>
+    )}
+  </div>
+  <div class="actions">
+    <button id="train" class="primary"></button>
+    <button id="test" class="primary" hidden>{t('Thử với dữ liệu mới','Try new data')}</button>
+    <button id="restart">{t('Làm lại','Reset')}</button>
+  </div>
+  <div id="new92" hidden>
+    <h4 tabindex="-1">{t('Máy đã học đúng chưa?','Will the model get this one right?')}</h4>
+    <p>{t('Mei lấy bản ghi ở bài 9.1. Từ 09:00 đến 09:01, Gallery có 20 yêu cầu đọc ảnh bị từ chối. Máy chưa dùng phút này để học.','Mei takes the record from lesson 9.1. From 09:00 to 09:01, the system denied 20 Gallery photo requests. The computer never trained on this minute.')}</p>
+    <p id="question92"></p>
+    <div class="actions" role="group" aria-labelledby="question92">
+      <button data-guess="false" aria-pressed="false">{t('Bình thường','Usual')}</button>
+      <button data-guess="true" aria-pressed="false">{t('Bất thường','Unusual')}</button>
+    </div>
+    <p id="model92" role="status"></p>
+    <button class="primary" id="reveal92" hidden>{t('Xem kết quả Mei xác minh','See what Mei verified')}</button>
+    <div class="report" id="mei92" hidden tabindex="-1">
+      <strong>{t('Mei xác nhận hoạt động bình thường. Máy đã báo nhầm.','Mei verified usual activity. The model raised a false alarm.')}</strong>
+      <p>{t('Giáo viên vừa chuyển 20 ảnh sang chế độ riêng tư. Gallery vẫn yêu cầu đọc những ảnh đó như thường lệ.','A teacher had just made 20 photos private. Gallery still requested those photos as usual.')}</p>
+      <p>{t('Trong bảng, 20 lần bị từ chối là do lỗi yêu cầu đọc điểm thi. Lần này là 20 yêu cầu đọc ảnh. Máy chỉ thấy cùng một số đếm nên đưa ra cùng một dự đoán.','The training row with 20 denials involved a bug that requested exam marks. This time Gallery requested photos. The model sees the same count and makes the same prediction.')}</p>
+    </div>
+  </div>
+</section>
+<script is:inline>
+(()=>{
+ const lab=document.getElementById('learn92');
+ const $=s=>lab.querySelector(s);
+ const all=s=>[...lab.querySelectorAll(s)];
+ const t=(vi,en)=>document.documentElement.lang==='vi'?vi:en;
+ const label=flag=>flag?t('Bất thường','Unusual'):t('Bình thường','Usual');
+ const rows=all('tbody tr'), bars=all('.bar'), choices=all('[data-guess]');
+ const train=$('#train'),test=$('#test'),reveal=$('#reveal92');
+ const limitAt=i=>Number(bars[i].dataset.limit);
+ let index,best;
+ function reset(){
+   index=0;
+   best={correct:-1};
+   rows.forEach(row=>{
+     row.classList.remove('wrong');
+     row.querySelector('.prediction').textContent='—';
+     const mark=row.querySelector('.mark');
+     mark.textContent='—';
+     mark.removeAttribute('aria-label');
+   });
+   $('#rule92').textContent=t('Lần đầu, máy sẽ thử ngưỡng ','The first threshold will be ')+limitAt(0)+'.';
+   $('#score92').textContent='';
+   $('#trial').textContent=t('Nếu chỉ cảnh báo khi vượt 20, máy sẽ bỏ sót những trường hợp bất thường nào?','If only counts above 20 trigger an alert, which unusual minutes will the model miss?');
+   $('#history92').hidden=test.hidden=$('#new92').hidden=reveal.hidden=$('#mei92').hidden=true;
+   $('#model92').textContent='';
+   choices.forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});
+   train.hidden=false;
+   train.textContent=t('Bắt đầu huấn luyện','Start training');
+ }
+ train.onclick=()=>{
+   const limit=limitAt(index);
+   let correct=0;
+   rows.forEach(row=>{
+     const flag=Number(row.dataset.count)>limit;
+     const match=flag===(row.dataset.unusual==='true');
+     if(match)correct++;
+     row.classList.toggle('wrong',!match);
+     row.querySelector('.prediction').textContent=label(flag);
+     const mark=row.querySelector('.mark');
+     mark.textContent=match?'✓':'✗';
+     mark.setAttribute('aria-label',match?t('Đúng','Correct'):t('Sai','Incorrect'));
+   });
+   if(correct>best.correct)best={limit,correct};
+   const bar=bars[index];
+   bar.querySelector('strong').textContent=correct+'/'+rows.length;
+   bar.querySelectorAll('rect').forEach((r,i)=>r.classList.toggle('hit',i<correct));
+   $('#rule92').textContent=t('Lần thử ','Trial ')+(index+1)+t(' · Báo khi vượt ',' · Alert above ')+limit;
+   $('#score92').textContent=t('Dự đoán đúng ','Correct predictions ')+correct+'/'+rows.length;
+   $('#trial').textContent=[
+     t('Máy chỉ cảnh báo ở 25 lần. Ngưỡng quá cao khiến máy bỏ sót hai phút có 15 và 20 lần bị từ chối.','The model flagged only 25. The threshold was too high, so it missed the minutes with 15 and 20 denials.'),
+     t('Ngưỡng quá thấp. Máy báo nhầm ở 2 và 3 lần, dù Mei đã xác nhận cả hai phút đều bình thường.','Too low. The model flagged 2 and 3 denials, even though Mei verified both minutes as usual.'),
+     t('Trong ba ngưỡng đã thử, máy giữ ngưỡng ','Of the three thresholds, the model keeps ')+best.limit+t(' vì ngưỡng này ít sai nhất.',' because it made the fewest mistakes.')
+   ][index];
+   index++;
+   if(index===bars.length){
+     train.hidden=true;
+     $('#history92').hidden=test.hidden=false;
+     test.focus();
+   }else{
+     train.textContent=t('Thử ngưỡng tiếp theo','Try next threshold')+' ('+limitAt(index)+')';
+   }
+ };
+ test.onclick=()=>{
+   test.hidden=true;
+   $('#new92').hidden=false;
+   $('#question92').textContent=t('Với ngưỡng ','With a threshold of ')+best.limit+t(', bạn đoán máy sẽ chọn kết quả nào?',', what will the model predict?');
+   $('#new92 h4').focus();
+ };
+ choices.forEach(b=>b.onclick=()=>{
+   const flag=20>best.limit;
+   choices.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+   const feedback=b.dataset.guess===String(flag)?t('Bạn đoán đúng lựa chọn của máy. ','You predicted the model’s choice. '):t('Máy chọn khác bạn. ','The model chose differently. ');
+   $('#model92').textContent=feedback+t('Máy dự đoán “','The model predicts “')+label(flag)+t('” vì 20 vượt ','” because 20 exceeds ')+best.limit+'.';
+   reveal.hidden=false;
+ });
+ reveal.onclick=()=>{
+   $('#mei92').hidden=false;
+   choices.forEach(b=>b.disabled=true);
+   reveal.hidden=true;
+   $('#mei92').focus();
+ };
+ $('#restart').onclick=()=>{reset();train.focus()};
+ reset();
+})();
+</script>
+<style>
+#learn92{display:block;container-type:inline-size;background:#f2faf6;border:1px solid #a6cfc1;border-radius:16px;padding:clamp(9px,2vw,18px);margin:16px 0;color:#164947;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+h4{margin:0 0 8px}
+p{margin:8px 0 12px}
+.rule{font-weight:650;color:#126354}
+table{width:100%;display:table;min-width:0;table-layout:fixed;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.35;margin:8px 0}
+caption{font-size:14px;text-align:left;padding:0 0 6px}
+th,td{padding:8px 3px;text-align:center;border-bottom:1px solid #d7e7e0;vertical-align:middle}
+thead th{background:#d9eee6}
+thead th:first-child,thead th:last-child{width:16%}
+.mark{font-weight:700;color:#126354}
+.wrong>*{background:#fff0cf;color:#784209}
+.report{margin:12px 0;background:white;padding:12px;border-radius:10px}
+.report strong{display:block}
+.report p:last-child{margin-bottom:0}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar span{min-width:6em}
+.bar svg{width:100%;height:12px;fill:#c9dbd4}
+.bar .hit{fill:#126354}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1.4 system-ui;cursor:pointer;background:white;color:#164947;border:1px solid #46796e;min-height:44px;border-radius:10px;padding:7px 10px;flex:1 1 auto}
+.primary,button[aria-pressed=true]{background:#126354;color:white}
+button:disabled{cursor:default}
+#new92{border-top:1px solid #a6cfc1;margin-top:16px;padding-top:16px}
+#question92{font-weight:600}
+@container(max-width:430px){
+ table{font-size:14px}
+ th,td{padding:6px 1px}
+ td.prediction,tbody td:nth-child(2){padding-inline:5px}
+ tbody td.prediction{border-left:1px solid #d7e7e0}
+ thead th span{display:none}
+ thead th:first-child,thead th:last-child{width:18%}
+}
+</style>

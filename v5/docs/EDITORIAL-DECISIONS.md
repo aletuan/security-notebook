@@ -403,3 +403,6 @@ Dùng bộ tách khớp dài nhất và bảng xác suất cục bộ để họ
 
 ### 2027-01-02 · V6.0.10 · Bối cảnh và số liệu trong bài 9.1
 Bổ sung quy tắc ở mục 4 AGENTS.md để người đọc xác định được vai trò của mỗi thành phần và căn cứ của mỗi con số. Tách Gallery, dịch vụ lưu ảnh, giám sát A/B và chức năng thông báo. Giữ ba bản ghi gốc, thêm phép thử cùng số đếm để kiểm chứng ảnh hưởng của tài khoản. Đối chiếu A01 với 9.2, kiểm tra ngưỡng, làm lại và bàn phím trong scripts/check-alert-lab.mjs ở cả hai ngôn ngữ, web và offline.
+
+### 2027-01-02 · V6.0.11 · Tinh gọn bài 9.1
+Thay bài tập hai giai đoạn ở V6.0.10 bằng một số đếm chung cho A01 và A02. Hai tài khoản đủ để chỉ ra vai trò của lịch sử, nên bỏ A03. Nêu định nghĩa AI trước, chuyển huấn luyện và suy luận sang Kỹ sư. Đặt ngưỡng mô phỏng trong mục thu gọn, giữ cách tìm ngưỡng cho 9.2. Bổ sung quy tắc chọn ví dụ tối giản ở mục 4 AGENTS.md. Đối chiếu hai bản và kiểm tra mốc 8, 145, 150, bàn phím và làm lại bằng scripts/check-alert-lab.mjs trên web và offline.

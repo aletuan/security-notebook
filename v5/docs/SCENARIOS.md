@@ -108,8 +108,7 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 ## Module 9 · Nền tảng AI
 
 - Mei kiểm chứng lời trợ lý ở 8.5. Không quy kết Gallery sửa điểm. Robot là ký hiệu minh họa.
-- 9.1–9.2 mô phỏng độc lập với INC-083. A01 Gallery thường 1–5 yêu cầu bị từ chối/phút, nay 100. A02 kiểm tra quyền, thường 100–140, nay 120. A03 báo cáo, thường 2–10, nay 180. A cảnh báo khi vượt 150. B cảnh báo A01 và A03.
-- 9.1 thử riêng cùng số yêu cầu bị từ chối cho từng tài khoản trong một phút (0–200, ban đầu 120). B chỉ xét mức tăng, vượt 8 với A01 theo mô hình 9.2, vượt 145 với A02 và 15 với A03 theo giả định của bài tập. Các ngưỡng này khác khoảng thường thấy. Chưa xác minh nguyên nhân 100 lần từ chối của A01.
+- 9.1–9.2 mô phỏng độc lập với INC-083. A01 của Gallery thường có 1–5 yêu cầu bị từ chối mỗi phút, nay 100, nguyên nhân chưa xác minh. A02 kiểm thử quyền, thường 100–140. Bài tập dùng chung một số đếm cho từng tài khoản trong một phút (0–200, mặc định 100). A chỉ cảnh báo khi vượt 150. Mô phỏng B chỉ xét mức tăng, vượt 8 với A01 theo 9.2 và vượt 145 với A02 theo giả định. Các ngưỡng này khác khoảng thường thấy.
 - 9.2 minh họa một cách đơn giản hóa B riêng cho A01. Trong tháng 5, ngày 10, 12, 13 có 2, 4, 5 lần bình thường. Ngày 14, 15, 17 có 12, 18, 24 lần bất thường. Ngày 12 ảnh vừa chuyển riêng tư. Ngày 15 nhóm kỹ thuật xác nhận lỗi yêu cầu đọc điểm. Mei kiểm chứng nhãn, mô hình chỉ nhận số đếm một phút.
 - Ngưỡng ban đầu 20, dự đoán bất thường khi số đếm lớn hơn ngưỡng. Thử 0–25, ngưỡng 5–11 đúng 6/6, chọn 8. Bản ghi mới 100 dẫn tới cảnh báo, chưa xác minh nguyên nhân. Trường hợp độc lập 9 ảnh vừa chuyển riêng tư là cảnh báo nhầm.
 

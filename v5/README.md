@@ -1,4 +1,6 @@
-# Security Notebook V6.0.10 — Modules 1–9
+# Security Notebook V6.0.11 — Modules 1–9
+
+V6.0.11 simplifies lesson 9.1 around one comparison between Gallery and a permission test account.
 
 V6.0.10 clarifies the monitoring programs in lesson 9.1 and adds an equal-count experiment for three accounts.
 

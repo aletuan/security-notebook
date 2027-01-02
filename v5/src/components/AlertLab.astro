@@ -1,105 +1,72 @@
 ---
 const vi = Astro.props.lang === 'vi';
+const tr = (v:string,e:string)=>vi?v:e;
 const rows = [
-  ['A01','1–5',100,8,'Gallery'],
-  ['A02','100–140',120,145,vi?'Kiểm thử quyền':'Permission tests'],
-  ['A03','2–10',180,15,vi?'Báo cáo':'Reports']
+  ['A01','1–5',8],
+  ['A02','100–140',145]
 ] as const;
-const alert = vi?'Cảnh báo':'Alert', quiet = vi?'Không cảnh báo':'No alert';
+const alert = tr('Cảnh báo','Alert'), quiet = tr('Không cảnh báo','No alert');
 ---
-<form id="alerts91">
-  <fieldset>
-    <legend>{vi?'Chọn các tài khoản mà A sẽ cảnh báo':'Select the accounts that A will flag'}</legend>
-    {rows.map(([id,usual,count,threshold,service])=>
-      <label>
-        <input type="checkbox" value={id} data-actual={String(count>150)}/>
-        <span><b>{id} · {service}</b><br/>{vi?'Thường':'Usually'} {usual} · {vi?'Hiện tại':'Now'} {count}
-          <span class="comparison" hidden>
-            <span>A · {count>150?alert:quiet}</span>
-            <span>B · {count>threshold?alert:quiet}</span>
-          </span>
-        </span>
-      </label>)}
-  </fieldset>
-  <button type="button">{vi?'Hiển thị kết quả':'Show results'}</button>
-  <button type="reset">{vi?'Làm lại':'Reset'}</button>
-  <output aria-live="polite"></output>
-  <div id="equal91" hidden>
-    <h4>{vi?'Cùng số lần bị từ chối':'Same number of denials'}</h4>
-    <p>{vi?'Thử một phút giả định với cùng số đếm cho cả ba tài khoản. Tại 120, vì sao B chỉ cảnh báo hai tài khoản?':'Try a hypothetical minute with the same count for all three accounts. At 120, why does B flag only two accounts?'}</p>
-    <p>{vi?'Trong phép thử này, B chỉ tìm những phút có nhiều yêu cầu bị từ chối. B cảnh báo khi số đếm vượt ngưỡng riêng. Ngưỡng 8 của A01 được học từ dữ liệu ở bài 9.2. Với A02 và A03, ta giả định ngưỡng lần lượt là 145 và 15. Khoảng thường thấy chỉ dùng để tham khảo.':'Here B only looks for high counts. It flags counts above each account’s threshold. Lesson 9.2 shows how A01’s threshold of 8 is learned. We assume 145 for A02 and 15 for A03. The usual ranges are for comparison.'}</p>
-    <label for="shared91">{vi?'Số lần mỗi tài khoản bị từ chối trong một phút':'Denials per account in one minute'} <strong id="value91">120</strong></label>
-    <input type="range" min="0" max="200" value="120" id="shared91"/>
-    <div class="outcomes" aria-live="polite" aria-atomic="true">
-      {rows.map(([id,,,limit])=><div data-limit={limit}>
-        <b>{id}</b><span></span><span></span>
-      </div>)}
-    </div>
+<form id="alerts91" data-alert={alert} data-quiet={quiet}>
+  <label for="shared91">{tr('Số lần bị từ chối trong một phút cho mỗi tài khoản','Denied requests per account in one minute')}</label>
+  <div class="control">
+    <input type="range" min="0" max="200" step="1" value="100" id="shared91"/>
+    <strong id="value91">100</strong>
   </div>
+  <table>
+    <caption>{tr('Khoảng thường thấy lấy từ nhật ký cũ, tính theo phút.','Usual ranges come from earlier logs, per minute.')}</caption>
+    <thead><tr><th scope="col">{tr('Tài khoản','Account')}</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+    <tbody>
+      {rows.map(([id,usual,limit])=><tr data-limit={limit}>
+        <th scope="row">{id}<small>{tr('Thường','Usual')} {usual}</small></th>
+        {[150,limit].map(n=><td class:list={{flag:100>n}}>{100>n?alert:quiet}</td>)}
+      </tr>)}
+    </tbody>
+  </table>
+  <output aria-live="polite" aria-atomic="true"></output>
+  <button type="reset">{tr('Làm lại','Reset')}</button>
 </form>
+<details>
+  <summary>{tr('Cách mô phỏng hoạt động','How the simulation works')}</summary>
+  <p>{tr('A cảnh báo khi số lần bị từ chối vượt 150. Trong mô phỏng này, B chỉ kiểm tra số lần tăng cao. B cảnh báo khi số đếm vượt 8 với A01 hoặc vượt 145 với A02. Bài 9.2 cho thấy cách máy tính tìm được ngưỡng 8 từ dữ liệu. Ngưỡng 145 là giả định cho bài tập.','A flags counts above 150. Here B checks only for high counts. It flags counts above 8 for A01 or above 145 for A02. Lesson 9.2 shows how the computer finds 8 from data. The threshold of 145 is an assumption for this exercise.')}</p>
+  <p>{tr('Khoảng thường thấy mô tả nhật ký cũ. Ngưỡng quyết định lúc nào có cảnh báo. Ví dụ, ở 6 lần, A01 đã vượt mức thường thấy 1–5 nhưng B vẫn im lặng.','The usual range describes earlier logs. The threshold determines when to alert. For example, 6 denials for A01 exceed its usual 1–5, but B stays silent.')}</p>
+</details>
 <script is:inline>
-(() => {
-  const form = document.getElementById('alerts91');
-  const inputs = [...form.querySelectorAll('input[type=checkbox]')];
-  const show = form.querySelector('button');
-  const output = form.querySelector('output');
-  const vi = document.documentElement.lang === 'vi';
-  const equal=form.querySelector('#equal91');
+(()=>{
+  const form=document.querySelector('#alerts91');
   const slider=form.querySelector('#shared91');
-  function compare(){
-    const n=Number(slider.value);
+  const rows=[...form.querySelectorAll('tbody tr')];
+  function update(n){
     form.querySelector('#value91').textContent=n;
-    const status=flag=>flag?(vi?'Cảnh báo':'Alert'):(vi?'Không cảnh báo':'No alert');
-    equal.querySelectorAll('[data-limit]').forEach(row=>{
+    const report=[];
+    rows.forEach(row=>{
       const flags=[n>150,n>Number(row.dataset.limit)];
-      row.querySelectorAll('span').forEach((cell,i)=>{
-        cell.textContent=(i?'B':'A')+' · '+status(flags[i]);
+      const decisions=[...row.cells].slice(1).map((cell,i)=>{
         cell.classList.toggle('flag',flags[i]);
+        cell.textContent=flags[i]?form.dataset.alert:form.dataset.quiet;
+        return (i?'B ':'A ')+cell.textContent;
       });
+      report.push(row.cells[0].firstChild.textContent+' '+decisions.join(', '));
     });
+    form.querySelector('output').textContent=report.join('. ');
   }
-  slider.addEventListener('input',compare);
-  function clearResults(){
-    equal.hidden=true;
-    slider.value=slider.defaultValue;
-    compare();
-    form.querySelectorAll('.comparison').forEach(row => row.hidden = true);
-    output.textContent = '';
-    show.disabled = false;
-  }
-  inputs.forEach(el=>el.addEventListener('change',clearResults));
-  form.addEventListener('reset',clearResults);
-  show.addEventListener('click',()=>{
-    const correct = inputs.filter(el => el.checked === (el.dataset.actual === 'true')).length;
-    form.querySelectorAll('.comparison').forEach(row => row.hidden = false);
-    output.textContent = vi
-      ? 'Bạn dự đoán đúng '+correct+'/3 trường hợp. Chỉ A03 vượt ngưỡng 150. Hãy so sánh kết quả của B ở A01 và A02.'
-      : 'You predicted '+correct+'/3 correctly. Only A03 exceeds 150. Compare B’s results for A01 and A02.';
-    show.disabled = true;
-    equal.hidden=false;
-    compare();
-  });
+  slider.addEventListener('input',()=>update(Number(slider.value)));
+  form.addEventListener('reset',()=>update(Number(slider.defaultValue)));
+  update(Number(slider.value));
 })();
 </script>
 <style>
-form{background:#eef7f3;padding:14px;border-radius:14px;margin:14px 0}
-fieldset{min-width:0;border:none;padding:0;margin:0}
-legend{font-weight:600;padding:0 0 8px}
-label{display:flex;gap:9px;align-items:baseline;cursor:pointer;border-top:1px solid #c1dbd0;padding:12px 0;font-size:15px}
-input{accent-color:#126354;margin:0;width:18px;height:18px;flex:none;align-self:flex-start;margin-top:2px}
-b{background:none;padding:0}
-.comparison:not([hidden]){display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:#0b5146;margin-top:6px;font-weight:600}
-button{border:1px solid #126354;border-radius:9px;background:#126354;color:white;padding:7px 11px;min-height:44px;font:600 14px system-ui;cursor:pointer;margin:4px 4px 4px 0}
-button[type=reset],button:disabled{background:white;color:#144f47}
-button:disabled{cursor:default}
-output:not(:empty){display:block;margin-top:10px}
-#equal91[hidden]{display:none}
-#equal91{margin-top:16px;border-top:1px solid #98b9b1}
-#equal91 h4{margin:14px 0 8px}
-#equal91 p{font-size:15px;margin:8px 0}
-#equal91 label{font-weight:600;justify-content:space-between;padding-bottom:0}
-#shared91{display:block;width:100%;height:44px;margin:0;cursor:pointer}
-.outcomes>div{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;border-top:1px solid #c1dbd0;padding:10px 0;font-size:14px}
-.outcomes span{padding:2px 5px}
-.outcomes .flag{background:#ffe5a7;color:#59380a;border-radius:5px;font-weight:650}
+form{background:#eef7f3;padding:12px;border-radius:14px;margin:14px 0;color:#163e39}
+label{font-weight:600;font-size:15px}
+.control{display:flex;align-items:center;gap:10px}
+input{accent-color:#126354;margin:0;width:100%;min-width:0;height:44px;cursor:pointer}
+strong{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+#alerts91 table{display:table;table-layout:fixed;border-collapse:collapse;width:100%;min-width:0;font-size:clamp(13px,3.6vw,15px)}
+#alerts91 :is(th,td){padding:9px 3px;text-align:center;vertical-align:middle;border:1px solid #bdd8cf;background:white;white-space:normal;overflow-wrap:anywhere}
+#alerts91 thead th{background:#d6efe5}
+#alerts91 .flag{background:#ffe5a7;color:#59380a;font-weight:650}
+#alerts91 small{display:block;color:#355851;font:400 13px/1.45 system-ui;text-transform:none;letter-spacing:normal}
+caption{font-size:14px;line-height:1.45;text-align:left;padding-bottom:8px}
+button{border:none;border-radius:9px;background:#126354;color:white;padding:7px 14px;min-height:44px;font:600 14px system-ui;cursor:pointer;margin-top:12px}
+output{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>

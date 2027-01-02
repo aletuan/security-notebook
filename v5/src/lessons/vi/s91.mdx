@@ -2,52 +2,46 @@ import AlertLab from '../../components/AlertLab.astro'
 
 <small>9.1 / TÌNH HUỐNG</small>
 <h2>AI là gì?</h2>
-<p>Trong mô phỏng của trường, giáo viên và học sinh xem ảnh qua ứng dụng Gallery. Gallery dùng tài khoản A01 để gửi yêu cầu đọc từng ảnh tới dịch vụ lưu ảnh. Dịch vụ kiểm tra quyền đọc của A01, từ chối yêu cầu nếu tài khoản thiếu quyền và ghi kết quả vào nhật ký.</p>
-<p>Mei muốn phát hiện hoạt động bất thường. Cô thử hai chương trình giám sát an ninh cùng phân tích nhật ký.</p>
-<p><strong>Chương trình A</strong> dùng quy tắc do kỹ sư đặt sẵn. A cảnh báo nếu một tài khoản có hơn 150 yêu cầu bị từ chối trong một phút.</p>
-<p><strong>Chương trình B</strong> học từ lịch sử của từng tài khoản để nhận ra những thay đổi bất thường.</p>
-<p>Trong một phút, dịch vụ lưu ảnh từ chối 100 yêu cầu đọc ảnh của A01. Mei đưa cùng bản ghi tổng hợp này cho A và B.</p>
-<figure><img src="/art/alert-pair.svg" width="560" height="195" alt="Hai chương trình A và B cùng nhận con số 100. Chuông của A im lặng, chuông của B rung."/><figcaption>Cùng một phút, cùng một tài khoản, chỉ B phát cảnh báo.</figcaption></figure>
-<div class="prompt"><strong>Vì sao cùng xem một bản ghi mà chỉ chương trình B phát cảnh báo?</strong></div>
+<p>Ở trường, ứng dụng Gallery dùng tài khoản A01 để đọc ảnh. Mei thấy một dòng đáng chú ý trong nhật ký truy cập.</p>
+<div class="study-table"><table><thead><tr><th>Tài khoản</th><th>Thời gian</th><th>Yêu cầu bị từ chối</th></tr></thead><tbody><tr><td>A01</td><td>1 phút</td><td>100</td></tr></tbody></table></div>
+<p>Mei đưa dòng này cho hai chương trình giám sát an ninh. <strong>A</strong> làm theo quy tắc do kỹ sư đặt sẵn. <strong>B</strong> dùng trí tuệ nhân tạo để phát hiện hoạt động bất thường.</p>
+<figure><img src="/art/alert-pair.svg" width="560" height="195" alt="Hai chương trình A và B cùng nhận con số 100. Chuông của A im lặng, chuông của B rung."/><figcaption>Cùng một tài khoản, cùng một phút, chỉ B phát cảnh báo.</figcaption></figure>
+<div class="prompt"><strong>Vì sao 100 lần bị từ chối khiến B cảnh báo còn A thì không?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Trong các phút trước đây mà nhóm của Mei đã kiểm tra và xác nhận Gallery hoạt động bình thường, nhật ký thường ghi nhận từ 1 đến 5 yêu cầu của A01 bị từ chối mỗi phút. Mức hoạt động thường thấy dùng để so sánh gọi là <strong>đường cơ sở</strong> (baseline).</p>
-<p>Chẳng hạn, sau khi Gallery lấy danh sách ảnh, giáo viên chuyển vài ảnh sang chế độ riêng tư. Gallery vẫn yêu cầu đọc từng ảnh trong danh sách cũ. Dịch vụ kiểm tra quyền hiện tại và từ chối những ảnh đã bị khóa. Khi danh sách được cập nhật, các yêu cầu này chấm dứt.</p>
-<p>100 lần trong một phút cao hơn hẳn mức thường thấy của A01. Mei vẫn cần điều tra nguyên nhân của 100 lần từ chối này.</p>
-<h3>Ai đặt ra quy tắc?</h3>
-<p>Với A, người lập trình đã viết sẵn điều kiện. Máy tính đếm số lần bị từ chối trong một phút rồi so sánh với 150. Đúng 150 lần, chuông vẫn im lặng. Đến lần thứ 151 trong cùng phút đó, điều kiện mới được đáp ứng.</p>
-<p>Đây là một ví dụ về <strong>lập trình dựa trên quy tắc</strong>. Bạn có thể dự đoán chính xác kết quả của A chỉ từ số đếm hiện tại. Đổi tài khoản mà giữ nguyên số đếm cũng không làm kết quả thay đổi.</p>
-<h3>Máy tính học được gì từ những ví dụ?</h3>
-<p>Mei có nhiều bản ghi cũ, mỗi bản ghi tổng hợp số yêu cầu bị từ chối của một tài khoản trong một phút. Nhóm của Mei đối chiếu nhật ký với lịch sử thay đổi quyền và kết quả kiểm tra kỹ thuật để đánh dấu từng ví dụ là bình thường hay bất thường.</p>
-<p>Trong quá trình <strong>huấn luyện</strong>, máy tính thử dự đoán rồi dùng những đánh giá có sẵn để điều chỉnh cách tính. Cách tìm quy luật từ dữ liệu như vậy thuộc lĩnh vực học máy (machine learning).</p>
-<p>Kết quả là một <strong>mô hình</strong> gồm các phép tính và những giá trị đã được điều chỉnh. Khi gặp một bản ghi mới, mô hình có thể tính đến cả mức hoạt động thường thấy của tài khoản đó.</p>
-<figure><img src="/art/learn-vi.svg" width="540" height="310" alt="Ở A, người viết quy tắc so sánh với 150. Ở B, máy tính học từ các ví dụ đã được đánh giá để tạo mô hình. Cả hai được dùng với bản ghi mới."/><figcaption>B học từ các ví dụ có sẵn đáp án. Cách học này gọi là học có giám sát.</figcaption></figure>
-<h3>Trí tuệ nhân tạo là gì?</h3>
-<p><strong>Trí tuệ nhân tạo</strong> (artificial intelligence, AI) là lĩnh vực nghiên cứu và xây dựng các hệ thống có thể nhận biết, dự đoán, suy luận hoặc tạo nội dung. Nhận diện khuôn mặt, lọc thư rác và phát hiện hoạt động bất thường như B là những ứng dụng của AI.</p>
-<p>Học máy là một cách xây dựng hệ thống AI. Một số hệ thống AI suy luận từ kiến thức và quy tắc do chuyên gia cung cấp. Riêng A chỉ so sánh một số đếm với ngưỡng cố định. Nghe chuông reo, ta chưa biết chương trình dùng cách nào.</p>
-<p>Trợ lý của Mei còn viết được bản tóm tắt nhật ký. Những hệ thống tạo nội dung như văn bản, hình ảnh hoặc âm thanh được gọi là <strong>AI tạo sinh</strong> (generative AI).</p>
-<figure><img src="/art/ai-paths-vi.svg" width="540" height="310" alt="AI có thể dùng suy luận theo quy tắc hoặc học máy. Hai ví dụ dùng học máy là phát hiện bất thường và tạo bản tóm tắt."/><figcaption>B dự đoán hoạt động bất thường. Trợ lý của Mei tạo văn bản. Cả hai đều có thể dùng học máy.</figcaption></figure>
+<p><strong>Trí tuệ nhân tạo</strong> (artificial intelligence, AI) là lĩnh vực nghiên cứu và xây dựng các hệ thống có thể nhận biết, dự đoán, suy luận hoặc tạo nội dung. Điện thoại nhận diện khuôn mặt, ứng dụng email lọc thư rác và trợ lý viết tóm tắt đều có thể dùng AI.</p>
+<h3>A làm theo quy tắc nào?</h3>
+<p>Kỹ sư yêu cầu A phát cảnh báo nếu một tài khoản có hơn 150 yêu cầu bị từ chối trong một phút. A01 có 100, chưa vượt 150, nên A im lặng. Quy tắc này áp dụng cho mọi tài khoản.</p>
+<h3>B học được gì từ nhật ký?</h3>
+<p>Mei xem lại những phút mà nhóm của cô đã xác nhận Gallery hoạt động bình thường. A01 thường có từ 1 đến 5 yêu cầu đọc ảnh bị từ chối mỗi phút.</p>
+<p>Chẳng hạn, giáo viên vừa chuyển vài ảnh sang chế độ riêng tư. Gallery vẫn dùng danh sách cũ nên yêu cầu đọc những ảnh đó và bị từ chối. Khi danh sách được cập nhật, các yêu cầu này chấm dứt.</p>
+<p>Mức thường thấy dùng để so sánh gọi là <strong>đường cơ sở</strong> (baseline). Với A01, 100 lần trong một phút cao hơn hẳn mức 1–5. B đã học từ những bản ghi nhóm của Mei kiểm tra trước đây nên đánh dấu phút này để Mei xem xét.</p>
+<figure><img src="/art/learn-vi.svg" width="540" height="310" alt="Ở A, người viết quy tắc so sánh với 150. Ở B, máy tính học từ các ví dụ đã được đánh giá để tạo mô hình. Cả hai được dùng với bản ghi mới."/><figcaption>Với A, kỹ sư chọn ngưỡng. Với B, máy tính tìm quy luật từ các ví dụ đã được đánh giá.</figcaption></figure>
+<h3>AI và học máy có giống nhau không?</h3>
+<p>Cách B tìm quy luật từ dữ liệu gọi là <strong>học máy</strong> (machine learning). Đây là một cách xây dựng AI. Một số hệ thống AI khác suy luận từ kiến thức và quy tắc do chuyên gia cung cấp.</p>
+<p>Hệ thống có thể tạo nội dung mới như văn bản, hình ảnh hoặc âm thanh được gọi là <strong>AI tạo sinh</strong> (generative AI).</p>
+<figure><img src="/art/ai-paths-vi.svg" width="540" height="310" alt="AI có thể dùng suy luận theo quy tắc hoặc học máy. Hai ví dụ dùng học máy là phát hiện bất thường và tạo bản tóm tắt."/><figcaption>B dự đoán hoạt động bất thường. Trợ lý của Mei viết bản tóm tắt. Cả hai đều có thể dùng học máy.</figcaption></figure>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Mei thử thêm hai ứng dụng của trường. Mỗi ứng dụng có tài khoản riêng và công việc khác nhau.</p>
+<p>Mei thử cùng một số yêu cầu bị từ chối trong một phút cho hai tài khoản có nhiệm vụ khác nhau.</p>
 <ul>
-<li><strong>A01</strong> dùng cho Gallery để đọc ảnh.</li>
-<li><strong>A02</strong> dùng cho chương trình kiểm thử quyền. Nhóm kỹ thuật chủ động yêu cầu đọc dữ liệu mà A02 không có quyền xem. Trong các phép thử đó, dịch vụ từ chối là kết quả mong đợi.</li>
-<li><strong>A03</strong> dùng cho ứng dụng định kỳ đọc dữ liệu để lập báo cáo cho trường.</li>
+<li><strong>A01</strong> là tài khoản Gallery dùng để đọc ảnh.</li>
+<li><strong>A02</strong> là tài khoản của chương trình kiểm thử quyền. Chương trình chủ động yêu cầu đọc dữ liệu mà A02 không được phép xem. Nhóm kỹ thuật muốn kiểm tra xem hệ thống có từ chối đúng những yêu cầu này không.</li>
 </ul>
-<p>Mỗi dòng so sánh số yêu cầu bị từ chối trong một phút với khoảng thường thấy mỗi phút của chính tài khoản đó trong nhật ký cũ. Dữ liệu mô phỏng này độc lập với sự cố INC-083 ở Module 8.</p>
-<p>Chọn các tài khoản mà bạn dự đoán A sẽ cảnh báo, rồi hiển thị kết quả. Tài khoản nào có nhiều lần bị từ chối hơn A01 mà B vẫn im lặng?</p>
+<p>So sánh kết quả ở 100, rồi kéo thanh đến 150 và 151. Khi nào A cảnh báo cả hai tài khoản?</p>
 <AlertLab lang="vi" />
-<details><summary>Kiểm tra suy luận</summary><p>Đó là A02. Trong ba bản ghi ban đầu, 120 nằm trong khoảng thường thấy 100–140 của A02, còn 100 cao hơn hẳn mức 1–5 của A01.</p><p>Khi cả ba cùng có 120 lần bị từ chối, A im lặng vì 120 chưa vượt 150. B cảnh báo A01 và A03 vì 120 vượt ngưỡng riêng của hai tài khoản này. Cảnh báo là lý do để kiểm tra thêm, chưa đủ để kết luận có tấn công.</p></details>
+<details>
+<summary>Kiểm tra suy luận</summary>
+<p>Ở 100, B chỉ cảnh báo A01. Với A02, 100 nằm trong khoảng thường thấy 100–140 vì từ chối là kết quả mong đợi của nhiều phép thử. A im lặng ở 150 và cảnh báo cả hai tài khoản ở 151.</p>
+<p>Mei vẫn cần tìm nguyên nhân của 100 lần bị từ chối ở A01. Một cảnh báo chưa đủ để kết luận có người tấn công.</p>
+</details>
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p>Khi B xử lý bản ghi mới của A01, mô hình đã được huấn luyện. Việc dùng mô hình để tính kết quả cho dữ liệu mới gọi là <strong>suy luận</strong> (inference).</p>
-<p>Mô hình trong B nhận <strong>đầu vào</strong> (input) là mã tài khoản và số yêu cầu bị từ chối trong một phút. <strong>Đầu ra</strong> (output) là dự đoán bình thường hay bất thường. Phần xử lý thông báo của B quyết định có báo ngay cho Mei hay không.</p>
-<figure><img src="/art/infer-vi.svg" width="540" height="310" alt="Gallery yêu cầu đọc ảnh. Dịch vụ lưu ảnh ghi nhật ký. Chương trình B phân tích bản ghi và có thể báo ngay cho Mei hoặc ghi vào báo cáo."/><figcaption>Dịch vụ lưu ảnh quyết định quyền đọc. B phân tích kết quả đã ghi trong nhật ký.</figcaption></figure>
-<h3>Nếu Mei tắt chuông thì sao?</h3>
-<p>Nếu Mei chỉ đổi cách nhận thông báo, mô hình vẫn cho cùng dự đoán. B có thể đưa kết quả vào báo cáo cuối ngày thay vì báo ngay.</p>
-<p>Phát cảnh báo không tự khóa A01. Muốn khóa tài khoản, chương trình giám sát cần có cả chức năng và quyền thực hiện hành động đó.</p>
+<p>B dùng một <strong>mô hình</strong>, tức là cách tính mà máy tính đã học từ các ví dụ. Quá trình tạo mô hình từ dữ liệu được gọi là <strong>huấn luyện</strong> (training).</p>
+<p>Khi gặp bản ghi mới, B dùng mô hình đó để dự đoán hoạt động bình thường hay bất thường. Bước này gọi là <strong>suy luận</strong> (inference).</p>
+<figure><img src="/art/infer-vi.svg" width="540" height="310" alt="Huấn luyện dùng nhật ký cũ để tạo mô hình. Khi suy luận, mô hình nhận bản ghi A01 có 100 lần bị từ chối và dự đoán bất thường."/><figcaption>B dùng mô hình đã học để đánh giá một phút mới của A01.</figcaption></figure>
+<p>Chương trình giám sát dùng dự đoán này để quyết định có gửi cảnh báo cho Mei hay không.</p>
 </details>
-<p class="lesson-bridge">Mei quay lại những bản ghi cũ của Gallery. <span class="bridge-question">Làm thế nào máy tính học từ những phút hoạt động của A01 mà Mei đã kiểm tra?</span></p>
+<p class="lesson-bridge">Kỹ sư đã chọn ngưỡng 150 cho A. <span class="bridge-question">Làm thế nào máy tính tự tìm được ngưỡng cảnh báo cho A01 từ những bản ghi Mei đã kiểm tra?</span></p>

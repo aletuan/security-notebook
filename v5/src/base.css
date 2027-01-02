@@ -425,3 +425,7 @@ article .port-views { text-align:center }
 #temp98 table{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:clamp(12px,3.4vw,15px)}
 #temp98 :is(th,td){padding:6px 1px;text-align:center;white-space:normal}
 #temp98 tr>*:first-child{width:29%;text-align:left}
+
+#s91 .study-table :is(th,td){text-align:center;padding:8px 3px}
+#s91 .study-table th:first-child{width:30%}
+#s91 .study-table th:nth-child(2){width:30%}

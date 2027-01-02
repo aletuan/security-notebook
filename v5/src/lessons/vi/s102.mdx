@@ -29,5 +29,17 @@
 <p>Nhiều nhà cung cấp yêu cầu một <strong>khóa API</strong> (API key). Đây là mã bí mật giúp nhà cung cấp nhận biết dự án hoặc tài khoản gọi dịch vụ. Ứng dụng của trường giữ khóa trên máy chủ để người dùng không thấy khóa trong trình duyệt.</p>
 <p>Trước khi gửi yêu cầu, ứng dụng cần kiểm tra dữ liệu nào được phép chia sẻ và chỉ gửi phần cần thiết. HTTPS bảo vệ dữ liệu trên đường truyền. Nhà cung cấp vẫn đọc được nội dung gửi đến.</p>
 <p>Khi chọn mô hình, nhóm của Mei cân nhắc chất lượng câu trả lời, thời gian chờ và chi phí sử dụng.</p>
+<details>
+<summary>Thử gọi DeepSeek API</summary>
+<p>Mei dùng <code>curl</code> trên macOS như ở bài 2.8. Lần này, cô gửi cho DeepSeek câu hỏi và bản ghi giả lập đã bỏ hai điểm số. Hãy tìm tên ứng dụng trong phản hồi.</p>
+<p>Muốn chạy lệnh, bạn cần có khóa API DeepSeek trong biến môi trường <code>DEEPSEEK_API_KEY</code>. Lượt gọi có thể tính phí. Chỉ dùng dữ liệu giả lập và giữ kín khóa. Nếu chưa có khóa, bạn vẫn có thể đọc kết quả mẫu.</p>
+<p>Chỉ sao chép phần màu vàng, từ <code>curl</code> đến dấu nháy đơn cuối cùng. Nếu biến chưa có giá trị, Terminal sẽ dừng trước khi gửi yêu cầu.</p>
+<figure style="margin:16px 0"><div class="terminal-bar">Terminal</div><pre style="margin:0;background:#101d29;color:white;border-radius:0 0 12px 12px;padding:16px 10px;overflow:auto;line-height:1.65;font-size:clamp(12px,2.9vw,16px)" tabindex="0"><code><span style="color:#ffda81">{"curl -sS https://api.deepseek.com/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer ${DEEPSEEK_API_KEY:?DEEPSEEK_API_KEY is required}\" \\\n  -d '{\n  \"model\": \"deepseek-flash\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Nhật ký giả lập lúc 01:47 ghi Exam App đổi điểm Toán của Andy. Ứng dụng nào đã đổi điểm?\"\n    }\n  ],\n  \"stream\": false\n}'"}</span>{"\n\n{\n  \"choices\": [\n    {\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"Exam App đã đổi điểm Toán của Andy.\"\n      }\n    }\n  ]\n}"}</code></pre><figcaption>Lệnh màu vàng gửi yêu cầu. Phần bên dưới là phản hồi minh họa đã rút gọn. Câu trả lời thực tế có thể khác.</figcaption></figure>
+<p>Địa chỉ sau <code>curl</code> cho biết nơi nhận yêu cầu. <code>Authorization</code> mang khóa API. Sau <code>-d</code> là dữ liệu JSON gửi đi.</p>
+<p><code>model</code> chọn mô hình. Trong danh sách <code>messages</code>, <code>role</code> cho biết ai đang nói và <code>content</code> chứa lời nhắn. Ở đây, <code>user</code> là người hỏi, còn <code>assistant</code> là trợ lý.</p>
+<p>Ứng dụng lấy câu trả lời đầu tiên ở <code>choices[0].message.content</code>. Trong mẫu này, trợ lý nêu đúng tên Exam App dù không nhận hai điểm số.</p>
+<p>Vì sao có chatbot hiện câu trả lời từng phần? Với <code>stream</code> đặt là <code>false</code>, ứng dụng nhận trọn phản hồi một lần. Nếu đặt là <code>true</code>, ứng dụng nhận dần từng phần và có thể hiển thị chúng khi mô hình còn đang viết.</p>
+<p><a href="https://api-docs.deepseek.com/">Hướng dẫn gọi API của DeepSeek</a></p>
+</details>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Giữa hàng nghìn dòng nhật ký, làm sao ứng dụng tìm được bản ghi liên quan khi Mei dùng từ khác với từ trong nhật ký?</span></p>

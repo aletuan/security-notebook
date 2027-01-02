@@ -87,7 +87,22 @@ for(const lang of ['vi','en'])for(const id of ids){
    assert.deepEqual(await group.locator('a .map-number').allTextContents(),['10.1','10.2'])
    assert.deepEqual(await group.locator('li .map-number').allTextContents(),['10.3','10.4','10.5'])
    assert.equal(await t.locator('article figure img').count(),id==='overview10'?1:3)
-   if(id==='s102')assert(await t.locator('article pre').evaluateAll(nodes=>nodes.length===2 && nodes.every(n=>n.scrollWidth<=n.clientWidth+1)))
+   if(id==='s102'){
+     assert(await t.locator('article pre > code.language-json').evaluateAll(nodes=>nodes.length===2 && nodes.every(({parentElement:n})=>n.scrollWidth<=n.clientWidth+1)))
+     const terminal=t.locator('#s102 > details').nth(2).locator('details .terminal-bar + pre')
+     assert(await terminal.evaluate(n=>getComputedStyle(n).overflowX==='auto' && n.clientWidth<=n.closest('details').clientWidth))
+     const command=await terminal.locator('code > span').textContent()
+     assert(command.startsWith('curl -sS https://api.deepseek.com/chat/completions'))
+     assert(command.includes('${DEEPSEEK_API_KEY:?'))
+     const body=JSON.parse(command.split("-d '")[1].slice(0,-1))
+     assert.equal(body.model,'deepseek-flash')
+     assert.equal(body.stream,false)
+     assert.equal(body.messages[0].role,'user')
+     assert.match(body.messages[0].content,/01:47.*Exam App/)
+     assert.doesNotMatch(body.messages[0].content,/78|87/)
+     const reply=JSON.parse((await terminal.textContent()).slice(command.length))
+     assert.match(reply.choices[0].message.content,/Exam App/)
+   }
  }
  if(id.startsWith('s9')){
    await checkGallery(t,lang,id)

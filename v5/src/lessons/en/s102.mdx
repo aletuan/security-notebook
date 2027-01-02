@@ -29,5 +29,17 @@
 <p>Many providers require an <strong>API key</strong>. This secret code helps the provider identify the project or account using the service. The school app keeps the key on its server so users cannot see it in their browsers.</p>
 <p>Before sending a request, the app needs to check what it may share and send only what is needed. HTTPS protects the data in transit. The provider can still read the contents it receives.</p>
 <p>When choosing a model, Mei’s team considers answer quality, response time and cost.</p>
+<details>
+<summary>Try the DeepSeek API</summary>
+<p>Mei uses <code>curl</code> on macOS as in lesson 2.8. This time she sends DeepSeek the question and a simulated log entry with both marks removed. Look for the app’s name in the response.</p>
+<p>To run the command, you need a DeepSeek API key in the <code>DEEPSEEK_API_KEY</code> environment variable. The call may incur charges. Use only fictional data and keep your key private. You can read the sample response without a key.</p>
+<p>Copy only the yellow command, from <code>curl</code> through the final single quote. If the variable is empty or unset, the shell stops before sending the request.</p>
+<figure style="margin:16px 0"><div class="terminal-bar">Terminal</div><pre style="margin:0;background:#101d29;color:white;border-radius:0 0 12px 12px;padding:16px 10px;overflow:auto;line-height:1.65;font-size:clamp(12px,2.9vw,16px)" tabindex="0"><code><span style="color:#ffda81">{"curl -sS https://api.deepseek.com/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer ${DEEPSEEK_API_KEY:?DEEPSEEK_API_KEY is required}\" \\\n  -d '{\n  \"model\": \"deepseek-flash\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"The simulated 01:47 log says Exam App changed Andy’s maths mark. Which app changed the mark?\"\n    }\n  ],\n  \"stream\": false\n}'"}</span>{"\n\n{\n  \"choices\": [\n    {\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"Exam App changed Andy’s maths mark.\"\n      }\n    }\n  ]\n}"}</code></pre><figcaption>The yellow command sends the request. The shortened response below it is illustrative. The actual wording may vary.</figcaption></figure>
+<p>The address after <code>curl</code> tells you where the request goes. <code>Authorization</code> carries the API key. The JSON after <code>-d</code> is the request body.</p>
+<p><code>model</code> selects the model. In the <code>messages</code> list, <code>role</code> identifies the speaker and <code>content</code> holds the message. Here, <code>user</code> asks the question and <code>assistant</code> replies.</p>
+<p>The app reads the first answer from <code>choices[0].message.content</code>. In this example, the assistant names Exam App even without the two marks.</p>
+<p>Why do some chatbots show an answer piece by piece? With <code>stream</code> set to <code>false</code>, the app receives the complete response at once. With <code>true</code>, it receives chunks and can display them while the model is still writing.</p>
+<p><a href="https://api-docs.deepseek.com/">DeepSeek’s guide to making an API call</a></p>
+</details>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">How can the app find a relevant entry among thousands when Mei uses different words from those in the log?</span></p>

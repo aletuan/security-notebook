@@ -1,4 +1,6 @@
-# Security Notebook V6.2.2 — Modules 1–10
+# Security Notebook V6.2.3 — Modules 1–10
+
+V6.2.3 adds an optional DeepSeek Terminal example in lesson 10.2 with fictional data and a shortened sample response.
 
 V6.2.2 adds lesson 10.2 on model providers and APIs. Follow a request from the school app and check which data the provider receives.
 

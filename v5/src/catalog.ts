@@ -31,16 +31,23 @@ export const modules = [
  ['Triage and investigation','Phân loại và điều tra'],
  ['Containment and recovery','Khoanh vùng và khôi phục'],
  ['Incident reviews and risk reduction','Rút kinh nghiệm và giảm rủi ro']]},
- {n:9,en:'AI foundations',vi:'Nền tảng AI',lessons:[['What is AI?', 'AI là gì?'],['How machines learn', 'Máy tính học như thế nào?'],['How does a neuron work?', 'Một nơ-ron hoạt động như thế nào?'],['Neural networks', 'Mạng nơ-ron'],['How do neural networks learn?', 'Mạng nơ-ron học như thế nào?'],['Language models and tokens', 'Mô hình ngôn ngữ và token'],['Prompts and context', 'Câu lệnh và ngữ cảnh'],['Why AI gets things wrong', 'Vì sao AI trả lời sai?']]}
+ {n:9,en:'AI foundations',vi:'Nền tảng AI',lessons:[
+  ['What is AI?', 'AI là gì?'],
+  ['How do computers learn?', 'Máy tính học như thế nào?'],
+  ['How do neural networks work?', 'Mạng nơ-ron hoạt động như thế nào?'],
+  ['How does AI generate an answer?', 'AI tạo ra câu trả lời như thế nào?'],
+  ['Why does AI get things wrong?', 'Vì sao AI trả lời sai?']]}
 ];
 // Keep existing bookmarks for DNS through the network stack across both lesson splits.
 const networkRoutes = ['s21','s21b','s22','s23','s24','s25','s26','s27','s28','s28b','s29'];
+// Retain the original bookmarks for language models and evidence checks.
+const aiRoutes = ["s91","s92","s93","s96","s98"];
 export const pages = [
  {id:'intro',en:'Introduction',vi:'Giới thiệu',module:0},
  {id:'guide',en:'How to use this notebook',vi:'Cách sử dụng notebook',module:0},
  ...modules.flatMap(m=>[
  {id:'overview'+m.n,en:'Module overview',vi:'Tổng quan',module:m.n},
- ...m.lessons.map(([en,vi],i)=>({id:m.n===2 ? networkRoutes[i] : 's'+m.n+(i+1),en,vi,module:m.n,number:m.n+'.'+(i+1)}))
+ ...m.lessons.map(([en,vi],i)=>({id:m.n===2 ? networkRoutes[i] : m.n===9 ? aiRoutes[i] : 's'+m.n+(i+1),en,vi,module:m.n,number:m.n+'.'+(i+1)}))
  ])
 ];
 

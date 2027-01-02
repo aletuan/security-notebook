@@ -1,47 +1,24 @@
-import AlertLab from '../../components/AlertLab.astro'
+import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.1 / TÌNH HUỐNG</small>
 <h2>AI là gì?</h2>
-<p>Ở trường, ứng dụng Gallery dùng tài khoản A01 để đọc ảnh. Mei thấy một dòng đáng chú ý trong nhật ký truy cập.</p>
-<div class="study-table"><table><thead><tr><th>Tài khoản</th><th>Thời gian</th><th>Yêu cầu bị từ chối</th></tr></thead><tbody><tr><td>A01</td><td>1 phút</td><td>100</td></tr></tbody></table></div>
-<p>Mei đưa dòng này cho hai chương trình giám sát an ninh. <strong>A</strong> làm theo quy tắc do kỹ sư đặt sẵn. <strong>B</strong> dùng trí tuệ nhân tạo để phát hiện hoạt động bất thường.</p>
-<figure><img src="/art/alert-pair.svg" width="560" height="195" alt="Hai chương trình A và B cùng nhận con số 100. Chuông của A im lặng, chuông của B rung."/><figcaption>Cùng một tài khoản, cùng một phút, chỉ B phát cảnh báo.</figcaption></figure>
-<div class="prompt"><strong>Vì sao 100 lần bị từ chối khiến B cảnh báo còn A thì không?</strong></div>
+<p>Trong mô phỏng của trường, Gallery thường chỉ có một hoặc hai yêu cầu đọc ảnh bị từ chối mỗi phút. Hôm nay có tới 20 yêu cầu bị từ chối trong một phút. Mei thử hai chương trình theo dõi trên cùng bản ghi. Chương trình A im lặng. Chương trình B lại rung chuông.</p>
+<figure><img src="/art/alert-pair.svg" width="560" height="195" alt="Hai robot cùng nhận số 20. Chỉ chuông của B reo."/><figcaption>Mỗi robot đại diện cho một chương trình theo dõi Gallery.</figcaption></figure>
+<div class="prompt"><strong>Vì sao hai chương trình đưa ra kết quả khác nhau?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p><strong>Trí tuệ nhân tạo</strong> (artificial intelligence, AI) là lĩnh vực nghiên cứu và xây dựng các hệ thống có thể nhận biết, dự đoán, suy luận hoặc tạo nội dung. Điện thoại nhận diện khuôn mặt, ứng dụng email lọc thư rác và trợ lý viết tóm tắt đều có thể dùng AI.</p>
-<h3>A làm theo quy tắc nào?</h3>
-<p>Kỹ sư yêu cầu A phát cảnh báo nếu một tài khoản có hơn 150 yêu cầu bị từ chối trong một phút. A01 có 100, chưa vượt 150, nên A im lặng. Quy tắc này áp dụng cho mọi tài khoản.</p>
-<h3>B học được gì từ nhật ký?</h3>
-<p>Mei xem lại những phút mà nhóm của cô đã xác nhận Gallery hoạt động bình thường. A01 thường có từ 1 đến 5 yêu cầu đọc ảnh bị từ chối mỗi phút.</p>
-<p>Chẳng hạn, giáo viên vừa chuyển vài ảnh sang chế độ riêng tư. Gallery vẫn dùng danh sách cũ nên yêu cầu đọc những ảnh đó và bị từ chối. Khi danh sách được cập nhật, các yêu cầu này chấm dứt.</p>
-<p>Mức thường thấy dùng để so sánh gọi là <strong>đường cơ sở</strong> (baseline). Với A01, 100 lần trong một phút cao hơn hẳn mức 1–5. B đã học từ những bản ghi nhóm của Mei kiểm tra trước đây nên đánh dấu phút này để Mei xem xét.</p>
-<figure><img src="/art/learn-vi.svg" width="540" height="310" alt="Ở A, người viết quy tắc so sánh với 150. Ở B, máy tính học từ các ví dụ đã được đánh giá để tạo mô hình. Cả hai được dùng với bản ghi mới."/><figcaption>Với A, kỹ sư chọn ngưỡng. Với B, máy tính tìm quy luật từ các ví dụ đã được đánh giá.</figcaption></figure>
-<h3>AI và học máy có giống nhau không?</h3>
-<p>Cách B tìm quy luật từ dữ liệu gọi là <strong>học máy</strong> (machine learning). Đây là một cách xây dựng AI. Một số hệ thống AI khác suy luận từ kiến thức và quy tắc do chuyên gia cung cấp.</p>
-<p>Hệ thống có thể tạo nội dung mới như văn bản, hình ảnh hoặc âm thanh được gọi là <strong>AI tạo sinh</strong> (generative AI).</p>
-<figure><img src="/art/ai-paths-vi.svg" width="540" height="310" alt="AI có thể dùng suy luận theo quy tắc hoặc học máy. Hai ví dụ dùng học máy là phát hiện bất thường và tạo bản tóm tắt."/><figcaption>B dự đoán hoạt động bất thường. Trợ lý của Mei viết bản tóm tắt. Cả hai đều có thể dùng học máy.</figcaption></figure>
+<p>Kỹ sư đặt sẵn một quy tắc cho A. Chỉ cảnh báo khi Gallery có hơn 50 yêu cầu bị từ chối trong một phút. Với 20 yêu cầu, A làm đúng như được dặn.</p>
+<p>Để tạo B, kỹ sư cho máy xem những phút hoạt động mà Mei đã kiểm tra. Máy tìm ra cách phân biệt hai nhóm từ các ví dụ ấy. Theo cách đã học, 20 lần trong một phút là dấu hiệu cần xem lại.</p>
+<figure><img src="/art/learn-vi.svg" width="540" height="310" alt="A dùng quy tắc hơn 50. B học từ những ví dụ đã kiểm tra."/><figcaption>Hãy nhìn xem ai chọn mốc cảnh báo của mỗi chương trình.</figcaption></figure>
+<p>Cách để máy học quy luật từ ví dụ gọi là <strong>học máy</strong> (machine learning). Cách dự đoán mà máy học được gọi là <strong>mô hình</strong>.</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Mei thử cùng một số yêu cầu bị từ chối trong một phút cho hai tài khoản có nhiệm vụ khác nhau.</p>
-<ul>
-<li><strong>A01</strong> là tài khoản Gallery dùng để đọc ảnh.</li>
-<li><strong>A02</strong> là tài khoản của chương trình kiểm thử quyền. Chương trình chủ động yêu cầu đọc dữ liệu mà A02 không được phép xem. Nhóm kỹ thuật muốn kiểm tra xem hệ thống có từ chối đúng những yêu cầu này không.</li>
-</ul>
-<p>So sánh kết quả ở 100, rồi kéo thanh đến 150 và 151. Khi nào A cảnh báo cả hai tài khoản?</p>
-<AlertLab lang="vi" />
-<details>
-<summary>Kiểm tra suy luận</summary>
-<p>Ở 100, B chỉ cảnh báo A01. Với A02, 100 nằm trong khoảng thường thấy 100–140 vì từ chối là kết quả mong đợi của nhiều phép thử. A im lặng ở 150 và cảnh báo cả hai tài khoản ở 151.</p>
-<p>Mei vẫn cần tìm nguyên nhân của 100 lần bị từ chối ở A01. Một cảnh báo chưa đủ để kết luận có người tấn công.</p>
-</details>
+<p>Thử 2, 20 rồi 51 lần. Trước mỗi lần đổi, hãy đoán chuông nào sẽ reo. Nếu thử đúng 50 lần thì sao?</p>
+<GalleryLab lesson="alerts" lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p>B dùng một <strong>mô hình</strong>, tức là cách tính mà máy tính đã học từ các ví dụ. Quá trình tạo mô hình từ dữ liệu được gọi là <strong>huấn luyện</strong> (training).</p>
-<p>Khi gặp bản ghi mới, B dùng mô hình đó để dự đoán hoạt động bình thường hay bất thường. Bước này gọi là <strong>suy luận</strong> (inference).</p>
-<figure><img src="/art/infer-vi.svg" width="540" height="310" alt="Huấn luyện dùng nhật ký cũ để tạo mô hình. Khi suy luận, mô hình nhận bản ghi A01 có 100 lần bị từ chối và dự đoán bất thường."/><figcaption>B dùng mô hình đã học để đánh giá một phút mới của A01.</figcaption></figure>
-<p>Chương trình giám sát dùng dự đoán này để quyết định có gửi cảnh báo cho Mei hay không.</p>
+<p>Trí tuệ nhân tạo (AI) là lĩnh vực tìm cách giúp máy thực hiện những việc như nhận ra dấu hiệu lạ hay viết bản tóm tắt. Học máy là một cách xây dựng hệ thống AI. Con người vẫn chọn dữ liệu và nhiệm vụ cho máy. Ở đây, hai chương trình chỉ nhìn số yêu cầu bị từ chối trong một phút của Gallery. Chuông reo nhắc Mei kiểm tra nguyên nhân. Chỉ từ số đếm, cô chưa thể kết luận có người tấn công.</p>
 </details>
-<p class="lesson-bridge">Kỹ sư đã chọn ngưỡng 150 cho A. <span class="bridge-question">Làm thế nào máy tính tự tìm được ngưỡng cảnh báo cho A01 từ những bản ghi Mei đã kiểm tra?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">Máy tính tìm mốc cảnh báo cho B bằng cách nào?</span></p>

@@ -1,46 +1,31 @@
-import NeuronLab from '../../components/NeuronLab.astro'
+import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.3 / SCENARIO</small>
-<h2>How does a neuron work?</h2>
-<p>Mei compares two separate minutes of Gallery activity on account A01. She calls the two records sample A and sample B.</p>
-<ul>
-<li><strong>Sample A, 09:00.</strong> A teacher had just made nine photos private. Gallery requested the photos as usual. This was the false alarm in lesson 9.2.</li>
-<li><strong>Sample B, 02:10.</strong> In a separate test, engineers reproduced a bug that made Gallery request exam marks. A photo viewer has no reason to read marks.</li>
-</ul>
-<figure><img src="/art/nine-requests.svg" width="560" height="195" alt="Mei compares A, nine photo requests at 09:00, with B, nine requests for exam marks at 02:10."/><figcaption>Each minute had 9 denied requests. Since 9 exceeds 8, the model from lesson 9.2 flagged both minutes.</figcaption></figure>
-<div class="prompt"><strong>With 9 denials in each minute, how could the computer flag only sample B?</strong></div>
+<h2>How do neural networks work?</h2>
+<p>In the 09:00 minute from lesson 9.1, Gallery requested 20 photos that had just become private. That was the false alarm in the last lesson. In a separate test at 02:00, a bug made Gallery request exam marks. Both times the system denied 20 requests in one minute.</p>
+<figure><img src="/art/gallery-pair.svg" width="560" height="195" alt="Mei compares 20 photo requests at 09:00 with 20 requests for marks at 02:00."/><figcaption>The count is the same. The time and the data requested differ.</figcaption></figure>
+<div class="prompt"><strong>How can a computer combine several clues?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>Changing the count threshold still treats both samples alike. Mei tries an <strong>artificial neuron</strong> that scores several clues and adds up the points.</p>
-<h3>Turn each clue into a number</h3>
-<p>Mei asks three questions about each minute. Each answer becomes one input to the neuron. She records 1 for yes and 0 for no.</p>
+<p>An artificial <strong>neuron</strong> is a small processing unit. It takes in information, combines clues and gives a result. The strength of each connection is its <strong>weight</strong>.</p>
+<figure><img src="/art/layers-en.svg" width="540" height="310" alt="Three inputs reach two neurons. Both send their results to a final neuron."/><figcaption>Follow the arrows from left to right. The last neuron receives just two answers.</figcaption></figure>
+<p>Mei connects three neurons into a <strong>neural network</strong>. She chooses weights that give them three jobs.</p>
 <ul>
-<li>Were more than 8 requests denied?</li>
-<li>Was it night? Mei defines night as midnight up to, but excluding, 05:00.</li>
-<li>Did Gallery request exam marks?</li>
+<li>N1 checks whether Gallery requested exam marks.</li>
+<li>N2 checks whether more than 8 requests were denied in a minute at night. Night runs from midnight up to, but excluding, 05:00.</li>
+<li>Initially, N3 raises an alert if either answer is yes.</li>
 </ul>
-<figure><img src="/art/encode-en.svg" width="540" height="380" alt="Read the three questions from left to right. Record A gives 1, 0, 0. Record B gives 1, 1, 1."/><figcaption>Only the first answer is yes for A. All three answers are yes for B.</figcaption></figure>
-<h3>From three inputs to one prediction</h3>
-<p>Gallery can legitimately display photos at night. Asking for marks is more unusual. For this demonstration, Mei assigns 1 point to each of the first two clues and 3 points to the last.</p>
-<p>The number of points assigned to each clue is its <strong>weight</strong>. The neuron multiplies each input by its weight and adds the results. Mei sets a threshold of 3 points. A score of 3 or more gives an output of 1 (unusual). A lower score gives 0 (usual).</p>
-<p>Sample A scores 1 × 1 + 0 × 1 + 0 × 3 = 1 point. The neuron predicts usual activity. Try calculating the score for B.</p>
-<figure><img src="/art/one-neuron-en.svg" width="540" height="288" alt="B has three inputs of 1. Multiplying by 1, 1 and 3 and adding gives 5. Since 5 is at least 3, the output is 1."/><figcaption>B scores 5, so the output is 1. The threshold of 8 applies to denied requests. The threshold of 3 applies to points.</figcaption></figure>
+<p>When Mei confirms a false alarm, the computer can weaken a connection that contributed to it. Try it and see what changes next time.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Select B. Keep the 9 denials at 02:10 and change only “Exam marks” to “Photos”. Which line turns dashed when that clue stops contributing points?</p>
-<p>Next, select D. Predict what will happen if you raise the “Over 8” weight from 1 to 2, then move the slider to check.</p>
-<NeuronLab lang="en" />
-<details><summary>Check your reasoning</summary>
-<p>Switching to photos takes 3 points away from B. The score drops from 5 to 2 and the alert disappears. With the original weights, the first two clues together can contribute at most 2 points. So the resource alone determines whether the neuron raises an alert.</p>
-<p>D has 100 denied photo requests at 02:00. Both 9 and 100 give the same input of 1 for “Over 8”. Raising its weight to 2 brings the score from 2 to 3, just enough for an alert. Mei still needs to verify that minute to judge the prediction.</p></details>
+<p>Step through the photos at 09:00. Change only the time to 02:00 and run again. Suppose a teacher had just made those 20 photos private too. After the network learns from that false alarm, switch to marks.</p>
+<GalleryLab lesson="network" lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
-<p>Select Reset, then B. Keep the score at 5 and move Bias from −3 to −6. Why does the output change?</p>
-<h3>Bias and the score threshold</h3>
-<p>Call the score S. Checking S ≥ 3 is equivalent to checking S − 3 ≥ 0. The number added to S, here −3, is the <strong>bias</strong>. With a bias of −6, the score must reach 6. B has only 5 points, so the output changes to 0.</p>
-<p>The rule that converts the adjusted score to an output is the <strong>activation function</strong>. Here we use a step function. Zero or above gives 1 and a negative result gives 0. The output is a prediction. It tells us nothing about confidence.</p>
-<p>In lesson 9.2, the computer learned a threshold from six examples. Here Mei chose three weights and a bias by hand. During training, a computer can learn these values from data.</p>
+<p>A group of neurons working at the same stage forms a <strong>layer</strong>. N1 and N2 form a hidden layer because they produce intermediate results inside the network. Passing information from the inputs through that layer to a prediction is <strong>forward propagation</strong>.</p>
+<p>This simulation adjusts only one connection to N3. After the change, the network might miss a real bug that also causes many denied photo requests at night.</p>
+<p>Machine learning with many processing layers is called <strong>deep learning</strong>. During training, <strong>backpropagation</strong> helps calculate how sensitive the error is to each weight. The computer can use that information to adjust many connections.</p>
 </details>
-<p class="lesson-bridge">One neuron has just combined three inputs into a single number. <span class="bridge-question">What happens if we use that number as an input to other neurons?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">Could a network predict what comes next in a sentence?</span></p>

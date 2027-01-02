@@ -1,0 +1,218 @@
+---
+const {lang, lesson}=Astro.props
+const t=(v:string,e:string)=>lang==='vi'?v:e
+---
+<section class="gallery-lab" data-lab={lesson}>
+{lesson==='alerts' && <>
+  <h4>{t('Hai chương trình, cùng một phút','Two programs, one minute')}</h4>
+  <label>{t('Số yêu cầu bị từ chối','Denied requests')} <strong id="denials"></strong>
+    <input type="range" id="volume" min="1" max="60" value="20"/>
+  </label>
+  {[2,20,50,51].map(n=><button data-count={n}>{n}</button>)}
+  <div role="status"><p id="fixed"></p><p id="learned"></p></div>
+</>}
+{lesson==='learn' && <>
+  <h4>{t('Sáu phút của Gallery','Six Gallery minutes')}</h4>
+  <p>{t('Mỗi thẻ ghi số lần bị từ chối và nhãn của Mei.','Each card shows the denial count and Mei’s label.')}</p>
+  <div class="cards">
+    {[[1,false],[2,false],[3,false],[15,true],[20,true],[25,true]].map(([count,flag])=>
+      <div data-denials={count} data-flag={String(flag)}><strong>{count}</strong>
+        {flag?t('Bất thường','Unusual'):t('Bình thường','Usual')}<span></span></div>)}
+  </div>
+  <output id="trial" aria-live="polite"></output>
+  <button class="primary" id="train"></button>
+  <button id="test" disabled>{t('Kiểm tra phút mới','Test a new minute')}</button>
+  <button id="restart">{t('Làm lại','Reset')}</button>
+</>}
+{lesson==='network' && <>
+  <h4>{t('Theo dấu một phút của Gallery','Trace one minute of Gallery activity')}</h4>
+  <label>{t('Số yêu cầu bị từ chối','Denied requests')} <strong id="amount"></strong>
+    <input type="range" min="1" max="60" value="20" id="requests"/>
+  </label>
+  <div class="fields">
+    <label>{t('Giờ bắt đầu','Start time')}<select id="hour"><option>09:00</option><option>02:00</option></select></label>
+    <label>{t('Gallery muốn đọc','Gallery requests')}<select id="item"><option value="photo">{t('Ảnh','Photos')}</option><option value="marks">{t('Điểm thi','Exam marks')}</option></select></label>
+  </div>
+  <div class="flow">
+    <div class="node" id="marks"><b>N1</b> {t('Điểm thi?','Marks?')}<strong></strong></div>
+    <div class="node" id="night"><b>N2</b> {t('Nhiều lần ban đêm?','Many at night?')}<strong></strong></div>
+    <svg viewBox="0 0 300 58" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M74 5 Q91 30 139 51 l-6 -13 M139 51 l-15 1"/>
+      <path d="M226 5 Q209 30 161 51 l6 -13 M161 51 l15 1"/>
+    </svg>
+    <div class="node" id="bell"><b>N3</b> {t('Cảnh báo?','Alert?')}<strong></strong></div>
+  </div>
+  <output id="trace" aria-live="polite"></output>
+  <button class="primary" id="step"></button>
+  <button id="reset">{t('Làm lại','Reset')}</button>
+  <button id="adjust" disabled>{t('Học từ dự đoán sai','Learn from the false alarm')}</button>
+  <p id="feedback"></p>
+</>}
+{lesson==='words' && <>
+  <h4>{t('Ghép câu','Build a sentence')}</h4>
+  <output id="sentence" aria-live="polite"></output>
+  <div id="choices">
+    <button data-piece="0">{t('ảnh','photos')}</button>
+    <button data-piece="1">{t('điểm','exam')}</button>
+    <button data-piece="2">{t('thi','marks')}</button>
+    <button data-piece="3">.</button>
+  </div>
+  <button id="again">{t('Viết lại','Start again')}</button>
+  <h4>{t('Điểm Toán của Andy thay đổi thế nào?','How did Andy’s maths mark change?')}</h4>
+  <label><input id="withLog" type="checkbox"/> {t('Gửi kèm nhật ký','Include log entries')}</label>
+  <p id="entries" hidden>01:47 · Exam App · 78 → 87<br/>02:00 · Gallery · {t('Bị từ chối đọc','Reads denied')}</p>
+  <output id="answer" aria-live="polite"></output>
+</>}
+</section>
+<script is:inline>
+(()=>{
+ const lab=document.querySelector('.gallery-lab');
+ const $=s=>lab.querySelector(s);
+ const all=s=>[...lab.querySelectorAll(s)];
+ const t=(v,e)=>document.documentElement.lang==='vi'?v:e;
+ const yes=b=>b?t('Có','Yes'):t('Không','No');
+ const alarm=b=>b?t('Cảnh báo','Alert'):t('Im lặng','Quiet');
+ if(lab.dataset.lab==='alerts'){
+   function show(){
+     const n=Number($('#volume').value);
+     $('#denials').textContent=n;
+     $('#fixed').textContent='A · '+alarm(n>50)+t(' — quy tắc của kỹ sư',' — engineer’s rule');
+     $('#learned').textContent='B · '+alarm(n>8)+t(' — mốc học từ ví dụ',' — learned threshold');
+     all('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===n)));
+   }
+   $('#volume').oninput=show;
+   all('[data-count]').forEach(b=>b.onclick=()=>{$('#volume').value=b.dataset.count;show()});
+   show();
+ }
+ if(lab.dataset.lab==='learn'){
+   const cards=all('[data-denials]');
+   const trials=[20,1,8];
+   let index,best;
+   function restart(){
+     index=0; best={correct:-1};
+     cards.forEach(c=>{c.classList.remove('wrong');c.querySelector('span').textContent=''});
+     $('#trial').textContent=t('Máy sẽ thử báo khi số lần vượt 20. Những thẻ nào sẽ bị bỏ sót?','First, flag counts above 20. Which cards will be missed?');
+     $('#train').disabled=false;
+     $('#test').disabled=true;
+     $('#train').textContent=t('Bắt đầu học','Start training');
+   }
+   $('#train').onclick=()=>{
+     const limit=trials[index++];
+     let correct=0;
+     cards.forEach(card=>{
+       const predicted=Number(card.dataset.denials)>limit;
+       const match=predicted===(card.dataset.flag==='true');
+       if(match)correct++;
+       card.classList.toggle('wrong',!match);
+       card.querySelector('span').textContent=(match?'✓ ':'✗ ')+alarm(predicted);
+     });
+     if(correct>best.correct)best={limit,correct};
+     const done=index===trials.length;
+     $('#trial').textContent=t('Báo khi vượt ','Alert above ')+limit+t('. Đúng ','. Correct ')+correct+'/'+cards.length+'. '+
+       (done?t('Máy giữ mốc ','Keep threshold ')+best.limit+'.':t('Thử tiếp mốc ','Next threshold ')+trials[index]+'.');
+     $('#train').textContent=done?t('Đã học xong','Training complete'):t('Thử lại','Try again');
+     $('#train').disabled=done;
+     $('#test').disabled=!done;
+   };
+   $('#test').onclick=()=>{
+     $('#trial').textContent=t('09:00 · 20 yêu cầu đọc ảnh bị từ chối. ','09:00 · 20 photo requests denied. ')+alarm(20>best.limit)+'. '+
+       t('Mei xác nhận giáo viên vừa chuyển 20 ảnh sang riêng tư. Máy đã báo nhầm.','Mei confirms a teacher just made 20 photos private. A false alarm.');
+   };
+   $('#restart').onclick=restart;
+   restart();
+ }
+ if(lab.dataset.lab==='network'){
+   let stage=0,nightWeight=1;
+   const count=$('#requests'),time=$('#hour'),item=$('#item');
+   function show(){
+     const n=Number(count.value), night=time.value==='02:00', marks=item.value==='marks';
+     const hidden=[marks,night&&n>8];
+     const inputs=[Number(hidden[0]),Number(hidden[1])*nightWeight];
+     const alert=inputs[0]+inputs[1]>=1;
+     const verified=night&&n===20&&!marks;
+     $('#amount').textContent=n;
+     const record=time.value+' · '+n+' · '+item.selectedOptions[0].textContent;
+     const result=hidden.map(yes);
+     ['#marks','#night','#bell'].forEach((id,i)=>{
+       const known=stage>=(i===2?4:2);
+       $(id).classList.toggle('active',known&&(i===2?alert:hidden[i]));
+       $(id+' strong').textContent=known?(i===2?alarm(alert):result[i]):'…';
+     });
+     all('.flow path').forEach((edge,i)=>{
+       edge.classList.toggle('active',stage>=3&&!!inputs[i]);
+       edge.classList.toggle('weak',i===1&&!nightWeight);
+     });
+     const sent=inputs.map((value,i)=>value?'N'+(i+1):'').filter(Boolean).join(t(' và ',' and '));
+     const traces=[
+       t('Đoán xem chuông có reo không.','Will the bell ring?'),
+       record,
+       'N1 · '+result[0]+' / N2 · '+result[1],
+       sent?sent+t(' gửi tín hiệu đến N3.',' → N3'):t('Không có tín hiệu nào tới N3.','No signal reaches N3.'),
+       'N3 · '+alarm(alert)
+     ];
+     $('#trace').textContent=(stage?stage+'/4 · ':'')+traces[stage];
+     $('#step').textContent=stage===0||stage===4?t('Chạy từng bước','Run step by step'):t('Tiếp theo','Next step');
+     $('#adjust').disabled=!(stage===4&&verified&&alert);
+     $('#feedback').textContent=!nightWeight?
+       t('Máy đã giảm ảnh hưởng của N2 về 0. N1 vẫn có thể làm chuông reo.','The network reduced N2’s influence to zero. N1 can still trigger an alert.'):
+       stage===4&&verified?t('Mei xác nhận 20 ảnh vừa đổi quyền. Đây là cảnh báo nhầm.','Mei verified the permission change on 20 photos. This is a false alarm.'):
+       t('Để thử học, chọn 20 yêu cầu đọc ảnh lúc 02:00 rồi chạy đủ bốn bước.','To train, run all four steps with 20 photo requests at 02:00.');
+   }
+   $('#step').onclick=()=>{stage=stage%4+1;show()};
+   $('#adjust').onclick=()=>{nightWeight=0;show()};
+   $('#reset').onclick=()=>{stage=0;nightWeight=1;count.value=20;time.selectedIndex=item.selectedIndex=0;show()};
+   lab.oninput=()=>{stage=4;show()};
+   show();
+ }
+ if(lab.dataset.lab==='words'){
+   const pieces=all('[data-piece]');
+   let sentence;
+   function choose(options){
+     pieces.forEach((b,i)=>b.hidden=!options.includes(i));
+     $('#sentence').textContent=sentence;
+   }
+   pieces.forEach((b,i)=>b.onclick=()=>{
+     sentence+=(i===3?'':' ')+b.textContent;
+     choose(i===3?[]:i===1?[2]:[3]);
+   });
+   $('#again').onclick=()=>{sentence=t('Gallery yêu cầu đọc','Gallery requested');choose([0,1])};
+   $('#again').click();
+   function context(){
+     const has=$('#withLog').checked;
+     $('#entries').hidden=!has;
+     $('#answer').textContent=has?t('Lúc 01:47, Exam App đổi điểm Toán của Andy từ 78 lên 87.','At 01:47 Exam App changed Andy’s maths mark from 78 to 87.'):
+       t('Mình chưa có bản ghi để xác định điểm đã thay đổi thế nào.','I need the log to tell how the mark changed.');
+   }
+   $('#withLog').onchange=context;
+   context();
+ }
+})();
+</script>
+<style>
+.gallery-lab{padding:clamp(10px,3vw,18px);background:#f2faf6;border:1px solid #a6cfc1;border-radius:16px;margin:16px 0;color:#164947;overflow-wrap:anywhere}
+h4{margin:0 0 10px}
+button+h4{margin-top:22px}
+button,select{font:600 15px system-ui;border:1px solid #46796e;color:#164947;background:white;border-radius:10px;min-height:44px;padding:6px 10px;max-width:100%;margin:3px 2px}
+button{cursor:pointer}
+button.primary,button[aria-pressed=true]{background:#126354;color:white}
+button:disabled{opacity:.6;cursor:default}
+label{display:block;font-weight:600}
+input{accent-color:#126354}
+input[type=range]{width:100%;height:38px;margin:0}
+select{display:block;margin:4px 0}
+output,[role=status]{display:block;background:white;border-radius:10px;padding:12px;margin:10px 0;font-weight:600;white-space:pre-line}
+[role=status] p{margin:4px 0}
+.cards,.flow,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
+.cards>div,.node{background:#fffefa;padding:8px;text-align:center;border:1px solid #a1bfb4;border-radius:12px}
+.cards strong,.node strong,.cards span{display:block;font-size:16px}
+.cards .wrong{border-color:#b46127;background:#fff0cb}
+.flow{background:#fff9ec;padding:12px;border-radius:12px;margin:10px 0;gap:4px}
+.flow svg,.flow #bell{grid-column:1/-1;width:100%}
+.flow #bell{width:auto;justify-self:center;padding-inline:1em}
+.node.active{background:#b8e8d7;border-color:#126354}
+.flow path{stroke:#829c95;stroke-width:2;stroke-dasharray:4 6}
+.flow path.active{stroke:#126354;stroke-width:4;stroke-dasharray:none}
+.flow path.weak{stroke:#9a6537;stroke-dasharray:2 9}
+#feedback{font-size:14px;margin:8px 0}
+@media(min-width:560px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>

@@ -1,47 +1,24 @@
-import AlertLab from '../../components/AlertLab.astro'
+import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.1 / SCENARIO</small>
 <h2>What is AI?</h2>
-<p>At school, the Gallery app uses account A01 to read photos. One entry in the access log catches Mei’s eye.</p>
-<div class="study-table"><table><thead><tr><th>Account</th><th>Duration</th><th>Denied requests</th></tr></thead><tbody><tr><td>A01</td><td>1 minute</td><td>100</td></tr></tbody></table></div>
-<p>Mei gives the entry to two security monitoring programs. <strong>A</strong> follows a rule set by an engineer. <strong>B</strong> uses artificial intelligence to detect unusual activity.</p>
-<figure><img src="/art/alert-pair.svg" width="560" height="195" alt="A and B both receive a count of 100. A’s bell stays silent and B’s bell rings."/><figcaption>Same account, same minute, yet only B raises an alert.</figcaption></figure>
-<div class="prompt"><strong>Why do 100 denied requests trigger an alert from B but not A?</strong></div>
+<p>In the school simulation, the system usually denies just one or two of Gallery’s photo requests per minute. Today it denies 20 in one minute. Mei gives the same log entry to two monitoring programs. Program A stays quiet. Program B rings the bell.</p>
+<figure><img src="/art/alert-pair.svg" width="560" height="195" alt="Two robots both see 20. Only B rings the bell."/><figcaption>Each robot represents a program monitoring Gallery.</figcaption></figure>
+<div class="prompt"><strong>Why do the two programs disagree?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p><strong>Artificial intelligence</strong> (AI) is the field of studying and building systems that can recognize patterns, predict, reason or create content. Phones that recognize faces, email apps that filter spam and assistants that write summaries can all use AI.</p>
-<h3>What rule does A follow?</h3>
-<p>An engineer tells A to flag an account if more than 150 requests are denied in one minute. A01 has 100, below 150, so A stays silent. The same rule applies to every account.</p>
-<h3>What did B learn from the logs?</h3>
-<p>Mei reviews earlier minutes when her team confirmed that Gallery was working as expected. A01 typically had 1 to 5 photo requests denied per minute.</p>
-<p>For example, a teacher might have just made a few photos private. Gallery still uses an old list, so it requests those photos and is denied access. The requests stop when the list refreshes.</p>
-<p>The usual level used for comparison is called a <strong>baseline</strong>. For A01, 100 denials in one minute is far above the usual 1–5. Having learned from records Mei’s team reviewed, B flags this minute for investigation.</p>
-<figure><img src="/art/learn-en.svg" width="540" height="310" alt="For A, a person writes the rule comparing the count with 150. For B, the computer learns a model from reviewed examples. Both are used on new records."/><figcaption>For A, an engineer sets the threshold. For B, a computer finds patterns in reviewed examples.</figcaption></figure>
-<h3>Are AI and machine learning the same thing?</h3>
-<p>The way B finds patterns in data is called <strong>machine learning</strong>. It is one way to build AI. Some other AI systems reason from knowledge and rules supplied by experts.</p>
-<p>Systems that create new content such as text, images or audio are called <strong>generative AI</strong>.</p>
-<figure><img src="/art/ai-paths-en.svg" width="540" height="310" alt="AI can use rule-based reasoning or machine learning. Two applications of machine learning are detecting unusual activity and generating a summary."/><figcaption>B predicts unusual activity. Mei’s assistant writes a summary. Both can use machine learning.</figcaption></figure>
+<p>An engineer gives A a rule. Raise an alert only when more than 50 Gallery requests are denied in a minute. With 20 denials, A does exactly what the engineer asked.</p>
+<p>For B, the engineer gives the computer examples of minutes Mei has checked. It learns a way to separate the two groups. By that test, 20 denials in a minute deserve a closer look.</p>
+<figure><img src="/art/learn-en.svg" width="540" height="310" alt="A follows a rule of more than 50. B learns from checked examples."/><figcaption>Look at how each program gets its alert threshold.</figcaption></figure>
+<p>Learning patterns from examples is called <strong>machine learning</strong>. The result that a computer uses to make predictions is a <strong>model</strong>.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Mei tries the same number of denied requests in one minute for two accounts with different jobs.</p>
-<ul>
-<li><strong>A01</strong> is the account Gallery uses to read photos.</li>
-<li><strong>A02</strong> belongs to a permission testing program that deliberately requests restricted data. The engineering team wants to check whether the system correctly denies those requests.</li>
-</ul>
-<p>Compare the results at 100, then move the slider to 150 and 151. When does A flag both accounts?</p>
-<AlertLab lang="en" />
-<details>
-<summary>Check your reasoning</summary>
-<p>At 100, B flags only A01. For A02, 100 falls within the usual 100–140 because many tests are meant to result in a denial. A stays silent at 150 and flags both accounts at 151.</p>
-<p>Mei still needs to find out what caused A01’s 100 denials. An alert alone cannot establish that an attack occurred.</p>
-</details>
+<p>Try 2, 20 and 51 denials. Predict which bell will ring before each change. What happens at exactly 50?</p>
+<GalleryLab lesson="alerts" lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
-<p>B uses a <strong>model</strong>, a way of calculating a result that the computer learned from examples. Building the model from data is called <strong>training</strong>.</p>
-<p>When a new record arrives, B uses the model to predict whether the activity is usual or unusual. This step is called <strong>inference</strong>.</p>
-<figure><img src="/art/infer-en.svg" width="540" height="310" alt="Training uses historical logs to build a model. During inference, the model takes a new record with 100 denials for A01 and predicts unusual activity."/><figcaption>B uses the trained model to assess a new minute of activity for A01.</figcaption></figure>
-<p>The monitoring program uses the prediction to decide whether to notify Mei.</p>
+<p>Artificial intelligence (AI) is the field of building systems that can do things like spot unusual patterns or write summaries. Machine learning is one way to build these systems. People still choose the examples and the task. Here both programs see only the number of denied Gallery requests in one minute. A bell tells Mei to investigate. The count alone cannot establish that someone attacked the school.</p>
 </details>
-<p class="lesson-bridge">An engineer chose 150 as the threshold for A. <span class="bridge-question">How can a computer find a threshold for A01 from the records Mei reviewed?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">How does the computer find an alert threshold for B?</span></p>

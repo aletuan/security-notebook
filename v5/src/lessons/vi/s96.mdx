@@ -1,42 +1,25 @@
-import TokenLab from '../../components/TokenLab.astro'
+import GalleryLab from '../../components/GalleryLab.astro'
 
-<small>9.6 / TÌNH HUỐNG</small>
-<h2>Mô hình ngôn ngữ và token</h2>
-<p>Mei mở lại bản tóm tắt ở đầu Module 9. Trợ lý AI viết “Gallery đã sửa điểm của Andy.” Cô gạch dưới chữ “sửa”. Nhật ký mà cô đang xem chỉ ghi nhận các yêu cầu đọc bị từ chối lúc 02:00. Lần ghi điểm lúc 01:47 là một sự kiện riêng cần kiểm tra.</p>
-<p>Ở bài 9.5, mạng của Mei nhận ba con số và trả về 0 hoặc 1. Trên màn hình trước mặt cô, trợ lý lại viết được cả câu.</p>
-<figure><img src="/art/mei-words-vi.svg" width="560" height="195" alt="Mei so sánh đầu ra 0 hoặc 1 của mạng nhỏ với dòng chữ Gallery đã sửa điểm trên màn hình trợ lý."/><figcaption>Mei muốn hiểu cách trợ lý tạo ra câu này trước khi kiểm tra lời khẳng định của nó.</figcaption></figure>
-<div class="prompt"><strong>Làm thế nào một mạng tính toán bằng số có thể viết tiếp một câu?</strong></div>
+<small>9.4 / TÌNH HUỐNG</small>
+<h2>AI tạo ra câu trả lời như thế nào?</h2>
+<p>Mei quay lại bản tóm tắt về điểm của Andy. Cô thử một câu ngắn hơn và che phần cuối. “Gallery yêu cầu đọc …” Bạn sẽ điền “ảnh” hay “điểm thi”? Cả hai đều nghe xuôi tai. Bây giờ hãy thử thêm một dòng nhật ký trước câu đó.</p>
+<figure><img src="/art/chats-vi.svg" width="560" height="195" alt="Mei đặt cùng câu hỏi về Andy. Chỉ cuộc trò chuyện thứ hai có nhật ký."/><figcaption>Mei sẽ thử giữ nguyên câu hỏi và đổi thông tin đi kèm.</figcaption></figure>
+<div class="prompt"><strong>Trợ lý chọn cách viết tiếp dựa vào đâu?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Mei bắt đầu với một câu ngắn hơn, “Gallery yêu cầu đọc ảnh.” Hãy thử che chữ “ảnh”. Ta có thể nghĩ ra vài cách viết tiếp. Máy tính cần biểu diễn cả phần đã biết và từng lựa chọn bằng số.</p>
-<h3>Từ văn bản đến những con số</h3>
-<p>Chương trình tách văn bản gọi là <strong>tokenizer</strong>. Mỗi đơn vị nó tạo ra gọi là một <strong>token</strong>. Token có thể chứa cả một từ, một phần của từ, khoảng trắng hoặc dấu câu. Mỗi token trong bộ từ vựng có một mã số riêng, gọi là <strong>token ID</strong>.</p>
-<figure><img src="/art/pieces-vi.svg" width="540" height="310" alt="Gallery, yêu, cầu, đọc, ảnh và dấu chấm lần lượt có mã 125, 482, 317, 926, 614 và 13. Bốn token ở giữa bắt đầu bằng khoảng trắng."/><figcaption>Trong bộ tách minh họa, dấu ␣ biểu thị một khoảng trắng. Dấu chấm cũng có mã riêng.</figcaption></figure>
-<p>Mã 614 của “␣ảnh” gần mã 615 của “␣điểm” chỉ vì cách đánh số. Mô hình dùng mã như số dòng trong một bảng để tra một dãy số đã học, gọi là <strong>embedding</strong>. Chẳng hạn, dòng 614 có thể chứa [0,82 · 0,15 · 0,31]. Đây là ba giá trị minh họa. Mạng xử lý các dãy số này cùng thông tin về vị trí để phân biệt thứ tự các token.</p>
-<h3>Dự đoán phần tiếp theo</h3>
-<p>Một <strong>mô hình ngôn ngữ</strong> học những quy luật trong chuỗi token. Loại tạo văn bản mà Mei đang tìm hiểu tính xác suất cho từng token có thể đứng tiếp theo dựa trên phần đã có.</p>
-<figure><img src="/art/choices-vi.svg" width="540" height="310" alt="Sau Gallery yêu cầu đọc, mô phỏng gán 65% cho ảnh, 20% cho điểm, 10% cho dữ và 5% cho thông."/><figcaption>65% là xác suất chọn “␣ảnh” khi lấy mẫu theo bảng này. Con số ấy không đo khả năng Gallery đã đọc được ảnh.</figcaption></figure>
-<p>Nếu chọn “␣điểm”, chuỗi trở thành “Gallery yêu cầu đọc điểm”. Lần tính tiếp theo đã có thêm chữ “điểm”, nên “␣thi” có thể là một lựa chọn phù hợp. Nếu chọn “␣ảnh”, mô hình có thể kết thúc câu bằng dấu chấm.</p>
-<figure><img src="/art/continue-vi.svg" width="540" height="310" alt="Mỗi lần chọn một token, hệ thống ghép nó vào chuỗi và dùng chuỗi mới để dự đoán tiếp. Token kết thúc dừng vòng lặp."/><figcaption>Chọn “␣điểm” rồi “␣thi” cần hai lần dự đoán. Mỗi lần chỉ thêm một token.</figcaption></figure>
-<p>Cách dùng chính phần vừa tạo để dự đoán tiếp gọi là <strong>tự hồi quy</strong> (autoregressive generation). Quá trình có thể dừng khi chọn token kết thúc hoặc đạt giới hạn độ dài. Dấu chấm vẫn là một phần văn bản, khác với tín hiệu kết thúc.</p>
+<p>Máy chia văn bản thành những phần nhỏ gọi là <strong>token</strong>. Một token có thể là cả từ, một phần của từ hay dấu câu. Khi học từ văn bản, máy có thể đoán phần tiếp theo rồi đối chiếu với phần có thật trong câu gốc.</p>
+<figure><img src="/art/continue-vi.svg" width="540" height="310" alt="Sau khi chọn “điểm”, mô hình viết tiếp “thi” rồi đến dấu chấm."/><figcaption>Mỗi phần vừa viết trở thành gợi ý cho lần dự đoán tiếp theo.</figcaption></figure>
+<p>Khi trả lời, <strong>mô hình ngôn ngữ</strong> dự đoán những token có thể theo sau phần đã có. Trợ lý chọn một token rồi tiếp tục như vậy. Yêu cầu bạn gửi gọi là <strong>câu lệnh</strong> (prompt). Những gì mô hình nhận được lúc trả lời, gồm cả câu lệnh và các dòng nhật ký đi kèm, tạo thành <strong>ngữ cảnh</strong> (context).</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Chọn thẻ “␣ảnh” để xem vị trí và mã. Thêm một khoảng trắng trước chữ “ảnh”, rồi thử “Unauthorized access.” So sánh số nhóm ký tự cách nhau bằng khoảng trắng với số token.</p>
-<TokenLab lang="vi" />
-<details>
-<summary>Kiểm tra suy luận</summary>
-<p>Trong câu đầu có 5 nhóm và 6 token vì dấu chấm được tách riêng. Khoảng trắng thêm vào cũng có mã riêng. Trong ví dụ tiếng Anh, “Unauthorized” tách thành “Un” và “authorized”. Các tokenizer khác có thể chia cùng câu theo cách khác.</p>
-<p>Bảng xác suất có thể tạo cả “Gallery yêu cầu đọc ảnh” lẫn “Gallery yêu cầu đọc điểm thi” mà chưa hề đọc nhật ký. Ngay cả một yêu cầu đọc điểm đã được xác minh cũng chưa chứng minh Gallery có quyền ghi hay đã sửa điểm của Andy.</p>
-</details>
+<p>Chọn hai cách viết tiếp rồi so sánh. Sau đó giữ nguyên câu hỏi về Andy và thêm nhật ký. Mô phỏng dùng các lựa chọn và câu trả lời viết sẵn.</p>
+<GalleryLab lesson="words" lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p>Ở bài 9.5, Mei cung cấp nhãn cho từng phút. Với văn bản, ta có thể lấy token tiếp theo trong chính câu gốc làm đáp án. Ví dụ, sau “Gallery yêu cầu” là “␣đọc”, sau “Gallery yêu cầu đọc” là “␣ảnh”, rồi đến dấu chấm. Đây là một hình thức <strong>học tự giám sát</strong> (self-supervised learning).</p>
-<h3>Mạng học từ một lần đoán như thế nào?</h3>
-<p>Hàm mất mát <strong>cross-entropy</strong> cho giá trị lớn hơn khi mô hình gán xác suất thấp hơn cho token thực tế. Nếu đáp án là “␣ảnh”, gán 10% cho nó gây mất mát lớn hơn gán 65%. Khi huấn luyện, lan truyền ngược và thuật toán tối ưu giúp điều chỉnh trọng số. Khi tạo câu, mô hình có thể giữ nguyên trọng số dù chuỗi đầu vào thay đổi liên tục.</p>
-<h3>Những token ở xa nhau liên hệ ra sao?</h3>
-<p>Một <strong>mô hình ngôn ngữ lớn</strong> (large language model, LLM) có nhiều tham số và được huấn luyện trên lượng dữ liệu lớn. Nhiều LLM dùng kiến trúc mạng gọi là <strong>Transformer</strong>. Một cơ chế trong đó, <strong>attention</strong>, cho phép mô hình kết hợp thông tin từ các vị trí khác nhau với trọng số khác nhau.</p>
-<figure><img src="/art/links-vi.svg" width="540" height="310" alt="Từ đó trong yêu cầu đó được nối ngược tới các phần của câu Gallery gửi yêu cầu đọc ảnh. Dịch vụ từ chối yêu cầu đó."/><figcaption>Nét đậm nhạt minh họa cách tổng hợp thông tin khi xử lý “đó”. Đây là sơ đồ giả định, không phải số đo từ trợ lý của Mei.</figcaption></figure>
+<p>Bộ tách văn bản (<strong>tokenizer</strong>) chia câu thành token. Mỗi token được tra trong một bảng để lấy dãy số đã học, gọi là <strong>embedding</strong>. Nhờ vậy, mạng nơ-ron có thể xử lý văn bản.</p>
+<p>Nhiều mô hình ngôn ngữ lớn (<strong>LLM</strong>) dùng cơ chế <strong>attention</strong> để kết hợp thông tin giữa các token. Khi viết về Andy, mô hình có thể chú ý đến tên Andy ở dòng ghi điểm.</p>
+<p>Lượng văn bản mô hình có thể xét trong một lần là <strong>cửa sổ ngữ cảnh</strong> (context window). Dòng cũ nằm ngoài cửa sổ có thể bị bỏ sót. Thêm nhật ký vào câu hỏi làm thay đổi ngữ cảnh mà vẫn giữ nguyên trọng số.</p>
 </details>
-<p class="lesson-bridge">Mei thử đưa thêm hai dòng nhật ký lúc 01:47 và 02:00 vào câu hỏi. <span class="bridge-question">Cách đặt câu hỏi và ngữ cảnh được cung cấp sẽ ảnh hưởng đến câu trả lời như thế nào?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">Khi đã có cả hai dòng nhật ký, vì sao trợ lý vẫn có thể kể sai chuyện?</span></p>

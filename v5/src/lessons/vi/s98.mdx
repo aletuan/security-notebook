@@ -1,50 +1,30 @@
 import ClaimLab from '../../components/ClaimLab.astro'
-
 import TemperatureLab from '../../components/TemperatureLab.astro'
 
-<small>9.8 / TÌNH HUỐNG</small>
+<small>9.5 / TÌNH HUỐNG</small>
 <h2>Vì sao AI trả lời sai?</h2>
-<p>Mei đọc lại hai dòng nhật ký đã gửi cho trợ lý ở bài 9.7.</p>
-<p>01:47 — Exam App ghi điểm Toán của Andy từ 78 lên 87 trên thang 100.<br/>02:00 — Các yêu cầu đọc của Gallery bị từ chối.</p>
-<p>Trợ lý viết “Lúc 01:47, Gallery đã sửa điểm của Andy từ 78 lên 87. Đến 02:00, hệ thống phát hiện việc sửa điểm và chặn Gallery.”</p>
-<p>Mei tìm thấy cả hai mốc thời gian, hai điểm số và tên Gallery trong nhật ký. Cô thử gạch dưới từng động từ trong câu trả lời.</p>
-<figure><img src="/art/mei-puzzle-vi.svg" width="560" height="195" alt="Mei cầm hai bản ghi. Robot ghép thẻ Gallery với thẻ 01:47 và hai điểm số."/><figcaption>Mei kiểm tra cả cách trợ lý ghép các dữ kiện.</figcaption></figure>
-<div class="prompt"><strong>Vì sao AI có thể ghép những chi tiết có thật thành một câu chuyện sai?</strong></div>
+<p>Mei đối chiếu bản tóm tắt ở đầu module với hai dòng nhật ký.</p>
+<p>01:47 — Exam App đổi điểm Toán của Andy từ 78 lên 87.<br/>02:00 — Hệ thống từ chối các yêu cầu đọc của Gallery.</p>
+<p>Trợ lý viết “Gallery đã sửa điểm của Andy từ 78 lên 87. Sau đó hệ thống phát hiện việc sửa điểm và chặn Gallery.”</p>
+<figure><img src="/art/mei-puzzle-vi.svg" width="560" height="195" alt="Mei kiểm tra cách trợ lý ghép tên Gallery với hai điểm số."/><figcaption>Gạch dưới tên ứng dụng và hành động trong từng dòng.</figcaption></figure>
+<div class="prompt"><strong>Các chi tiết đều có thật, vậy trợ lý đã ghép sai ở đâu?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Hãy đọc riêng dòng 01:47. Ai ghi điểm? Bản ghi nêu tên ứng dụng Exam App. Gallery xuất hiện ở dòng khác, với hành động đọc. Khi trợ lý chuyển tên Gallery sang câu đầu, nó đã gán hành động ghi cho nhầm ứng dụng.</p>
-<h3>Một lựa chọn kéo theo điều gì?</h3>
-<p>Ở bài 9.6, mỗi token được chọn trở thành một phần của ngữ cảnh cho lần dự đoán sau. Giả sử sau “Lúc 01:47,” mô hình gán 55% cho “Gallery”, 35% cho “Exam”, 7% cho “Andy” và 3% cho một token khác. Đây là số minh họa.</p>
-<p>Nếu chọn “Gallery”, mô hình viết tiếp từ “Lúc 01:47, Gallery”. Cụm “đã sửa điểm” vẫn khớp ngữ pháp. Nếu chọn “Exam”, token tiếp theo có thể là “App”.</p>
-<figure><img src="/art/two-writes-vi.svg" width="540" height="310" alt="Hai nhánh từ 01:47 cùng kết thúc bằng 78 lên 87. Chỉ nhánh Exam App khớp bản ghi."/><figcaption>Hai cách viết tiếp cùng giữ đúng số điểm nhưng khác ứng dụng ghi điểm.</figcaption></figure>
-<h3>Ảo giác AI là gì?</h3>
-<p>Khi mô hình tạo ra một thông tin sai hoặc thiếu căn cứ và trình bày như sự thật, ta thường gọi đó là <strong>ảo giác AI (hallucination)</strong>. Chẳng hạn, trợ lý còn nói hệ thống chặn Gallery vì phát hiện việc sửa điểm. Dòng 02:00 chỉ ghi kết quả của các yêu cầu đọc. Thứ tự thời gian chưa chứng minh được nguyên nhân.</p>
-<h3>95% là xác suất của điều gì?</h3>
-<p>Nếu xác suất chọn “Gallery” tăng lên 95%, khi lấy mẫu nhiều lần ở vị trí đó ta sẽ thường gặp “Gallery”. Muốn biết ứng dụng nào thực sự ghi điểm, Mei vẫn phải xem bản ghi.</p>
-<figure><img src="/art/two-dials-vi.svg" width="540" height="310" alt="Một đồng hồ chỉ xác suất token 95%. Đồng hồ hỏi về sự kiện có dấu hỏi."/><figcaption>Từ xác suất của một token, ta chưa thể suy ra xác suất một sự kiện đã xảy ra.</figcaption></figure>
-<h3>Sai từ đâu?</h3>
-<p>Nếu ví dụ huấn luyện bị gắn nhãn sai, máy có thể học nhầm quy luật (9.2). Nếu 12 và 80 lần bị từ chối đều được mã hóa thành cùng ba giá trị, mạng mất dấu hiệu để phân biệt hai trường hợp (9.3–9.5).</p>
-<p>Ở bài 9.7, dòng 01:47 có thể chưa được gửi hoặc đã ra khỏi cửa sổ ngữ cảnh. Lần này Mei đã gửi đủ cả hai dòng. Cô xác định được chỗ sai trong câu trả lời, nhưng chỉ nhìn câu chữ thì chưa biết chính xác mô hình đã tính ra nó thế nào.</p>
+<p>Hãy đọc riêng dòng 01:47. Exam App ghi điểm. Tên Gallery chỉ xuất hiện trong lần đọc bị từ chối. Trợ lý đã gán thao tác ghi cho nhầm ứng dụng.</p>
+<figure><img src="/art/two-writes-vi.svg" width="540" height="310" alt="Hai câu có cùng giờ và điểm số nhưng khác tên ứng dụng."/><figcaption>Đổi tên ứng dụng là đủ làm thay đổi ý nghĩa của cả câu.</figcaption></figure>
+<p>Trợ lý còn tự thêm lý do hệ thống chặn Gallery. Dòng 02:00 chỉ cho biết yêu cầu đọc bị từ chối. Hai việc xảy ra nối tiếp chưa chứng minh việc trước gây ra việc sau.</p>
+<p>Khi AI trình bày thông tin sai hoặc thiếu căn cứ như thể đó là sự thật, ta thường gọi hiện tượng này là <strong>ảo giác AI</strong> (hallucination).</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Hãy tách câu trả lời thành từng nhận định. Chọn một nhận định để tìm dòng liên quan, rồi phân loại dựa trên hai bản ghi. Cả hai thí nghiệm đều chạy ngoại tuyến.</p>
+<p>Chọn từng nhận định rồi đối chiếu với dòng được tô sáng. Nếu nhật ký không cho biết nguyên nhân, hãy chọn “Chưa đủ bằng chứng”.</p>
 <ClaimLab lang="vi" />
-<details>
-<summary>Kiểm tra suy luận</summary>
-<p>Bản ghi 01:47 nêu Exam App nên nhận định rằng dòng này ghi Gallery là sai. Cả hai dòng đều không nêu người thao tác. Ta chưa thể khẳng định hay bác bỏ việc Andy tự sửa điểm.</p>
-<p>Ở mức 100%, mọi lần thử đều chọn Gallery. Lặp lại cùng một phép lấy mẫu chỉ cho biết mô phỏng thường viết gì. Để kiểm chứng, Mei cần một nguồn độc lập với câu trả lời.</p>
-</details>
+<p>Thử viết tiếp “Lúc 01:47, …”. Trong ví dụ giả định này, mô hình ưu tiên nhầm Gallery. Kéo thanh <strong>Temperature</strong> để thay đổi mức độ ưu tiên khi chọn token. Hạ xuống thấp rồi thử nhiều lần. Tên nào xuất hiện nhiều nhất?</p>
+<TemperatureLab lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p><strong>Temperature</strong> là tham số điều chỉnh phân bố xác suất trước khi lấy mẫu. Quay lại bốn lựa chọn ở đầu bài. Hạ T từ 1 xuống 0,5 rồi tăng lên 2. Lựa chọn nào vẫn đứng đầu?</p>
-<TemperatureLab lang="vi" />
-<h3>Cách tính</h3>
-<p>Với T dương, nâng mỗi xác suất p lên lũy thừa 1/T rồi chia từng kết quả cho tổng các kết quả. Ở T = 0,5, ta bình phương từng số. Gallery có 0,55² = 0,3025. Tổng bốn bình phương là 0,4308 nên Gallery nhận khoảng 70,2%.</p>
-<p>T thấp làm lựa chọn dẫn đầu nổi bật hơn. T cao làm các xác suất gần nhau hơn. Thứ tự vẫn giữ nguyên. Nếu luôn chọn token đứng đầu, cả ba mức T đều dẫn tới Gallery.</p>
-<h3>Mei kiểm chứng thế nào?</h3>
-<p>Mei yêu cầu “Với mỗi kết luận, hãy trích dòng nhật ký hỗ trợ. Tách suy đoán ra riêng và ghi rõ khi thiếu dữ liệu.” Cô so từng trích dẫn với bản gốc rồi tìm thêm lịch sử truy cập trước khi đề nghị khóa tài khoản.</p>
-<figure><img src="/art/mei-check-vi.svg" width="540" height="310" alt="Mei dùng kính lúp kiểm tra ba nhận định có dấu tích, dấu chéo và dấu hỏi."/><figcaption>Khớp, mâu thuẫn và chưa đủ bằng chứng là ba kết quả khác nhau.</figcaption></figure>
+<p>Temperature thấp khiến những token vốn có khả năng được chọn cao càng nổi trội. Khi tăng Temperature, các lựa chọn có cơ hội gần nhau hơn. Thanh dài cho biết token dễ được chọn. Nó không đo độ đúng của câu trả lời.</p>
+<p>Mei yêu cầu trợ lý trích một dòng cho mỗi kết luận. Cô kiểm tra lại nguồn, tên ứng dụng, hành động và thời điểm. Nếu thiếu bằng chứng về nguyên nhân, cô ghi “chưa rõ” và tìm thêm nhật ký trước khi quyết định.</p>
 </details>
-<p class="lesson-bridge">Mei vừa phải tự tìm hai dòng giữa hàng triệu bản ghi. <span class="bridge-question">Làm sao xây dựng một ứng dụng có thể tìm dữ liệu liên quan và đưa cho mô hình khi Mei đặt câu hỏi?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">Làm sao giúp trợ lý tự tìm các dòng nhật ký liên quan trước khi trả lời Mei?</span></p>

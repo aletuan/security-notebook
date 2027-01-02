@@ -1,4 +1,6 @@
-# Security Notebook V6.0.14 — Modules 1–9
+# Security Notebook V6.1.0 — Modules 1–9
+
+V6.1.0 teaches AI through five bilingual lessons with no hand calculations. Each language has 50 lessons across 61 content pages. Existing bookmarks for the merged lessons redirect to the related topic.
 
 V6.0.14 traces forward propagation in four interactive steps in lesson 9.4, with bilingual diagrams and a comparison to the original neuron.
 

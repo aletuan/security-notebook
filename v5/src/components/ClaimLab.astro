@@ -2,12 +2,12 @@
 const tr=(v:string,e:string)=>Astro.props.lang==='vi'?v:e
 const choices=[tr('Được xác nhận','Supported'),tr('Mâu thuẫn','Contradicted'),tr('Chưa đủ bằng chứng','Insufficient evidence')]
 const claims=[
- [tr('Điểm của Andy tăng 9 điểm.','Andy’s mark rose by 9 points.'),0,1,tr('87 − 78 = 9.','87 − 78 = 9.')],
+ [tr('Điểm của Andy tăng từ 78 lên 87.','Andy’s mark rose from 78 to 87.'),0,1,tr('Dòng đầu ghi cả hai điểm số.','The first entry gives both marks.')],
  [tr('Exam App ghi điểm lúc 01:47.','Exam App wrote the mark at 01:47.'),0,1,tr('Dòng đầu ghi rõ tên ứng dụng.','The first entry names the app.')],
  [tr('Dòng 01:47 ghi Gallery là ứng dụng sửa điểm.','The 01:47 entry names Gallery as the app that changed the mark.'),1,1,tr('Dòng này ghi Exam App.','The entry names Exam App.')],
  [tr('Gallery bị từ chối đọc lúc 02:00.','Gallery’s reads were denied at 02:00.'),0,2,tr('Dòng sau ghi kết quả đọc.','The second entry records the read outcome.')],
  [tr('Andy tự sửa điểm của mình.','Andy changed his own mark.'),2,1,tr('Tên học sinh chỉ cho biết điểm của ai.','The name tells us whose mark it was.')],
- [tr('Hai sự kiện có cùng nguyên nhân.','Both events had the same cause.'),2,3,tr('Khoảng cách 13 phút chưa xác định nguyên nhân.','A 13-minute gap cannot establish a cause.')],
+ [tr('Gallery bị chặn vì sửa điểm.','Gallery was blocked for changing the mark.'),2,3,tr('Khoảng cách 13 phút chưa xác định nguyên nhân.','A 13-minute gap cannot establish a cause.')],
  [tr('Hệ thống đã bị tấn công.','The system was attacked.'),2,3,tr('Cần điều tra thêm lý do ghi điểm và từ chối đọc.','We need to investigate why the write occurred and the reads failed.')]
 ]
 ---
@@ -25,23 +25,6 @@ const claims=[
 <button type="button" id="next98">{tr('Nhận định tiếp','Next claim')}</button>
 <div id="why98" role="status"></div>
 <div id="score98"></div>
-</section>
-<section class="lab98" id="sample98">
-<h4>{tr('Một câu sai có thể lặp lại bao nhiêu lần?','How often can a wrong answer repeat?')}</h4>
-<p>{tr('Chỉ thay tên ứng dụng trong câu “Lúc 01:47, … đã sửa điểm của Andy.” Mô phỏng giữ hai lựa chọn và tự nối “App” sau “Exam”. Thử 100 lần ở 70%, rồi kéo Gallery lên 100% và thử lại.','Change only the app in “At 01:47, … changed Andy’s mark.” This simulation uses two choices and appends “App” to “Exam”. Run 100 trials at 70%, then move Gallery to 100% and repeat.')}</p>
-<label for="chance98" id="pair98"></label>
-<input type="range" id="chance98" min="0" max="100" value="70"/>
-<button type="button" id="top98">{tr('Chọn xác suất cao nhất','Pick most likely')}</button>
-<button type="button" data-n="1">{tr('Lấy mẫu','Sample')}</button>
-<button type="button" data-n="10">× 10</button>
-<button type="button" data-n="100">× 100</button>
-<button type="button" id="reset98">{tr('Làm lại','Reset')}</button>
-<div aria-live="polite">
-<div id="last98"></div>
-<div id="wrong98"></div>
-<div id="right98"></div>
-</div>
-<p>{tr('Mỗi lần bấm tạo một lượt mới. Khi hòa, nút chọn cao nhất lấy Gallery. Kết quả nào thay đổi nếu bấm × 100 lần nữa?','Each click starts a fresh run. Ties for the top choice go to Gallery. What changes if you click × 100 again?')}</p>
 </section>
 <script is:inline>
 (()=>{
@@ -64,25 +47,5 @@ const claims=[
  $('#next98').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%state.length;show()};
  pick.onchange=show;
  show();
- const chance=$('#chance98');
- function run(n,top=false){
-   const p=Number(chance.value);
-   let wrong=0, gallery=false;
-   for(let i=0;i<n;i++){
-     gallery=top?p>=50:Math.random()*100<p;
-     if(gallery)wrong++;
-   }
-   $('#pair98').textContent='Gallery '+p+'% · Exam '+(100-p)+'%';
-   const app=gallery?'Gallery':'Exam App';
-   $('#last98').textContent=n?tr('Câu cuối “Lúc 01:47, '+app+' đã sửa điểm của Andy.”','Last sentence “At 01:47, '+app+' changed Andy’s mark.”'):'';
-   $('#wrong98').textContent=tr('Gallery · Mâu thuẫn ','Gallery · Contradicted ')+wrong+'/'+n;
-   $('#right98').textContent=tr('Exam App · Khớp ','Exam App · Supported ')+(n-wrong)+'/'+n;
-   if(!n)$('#wrong98').textContent=$('#right98').textContent='';
- }
- chance.oninput=()=>run(0);
- $('#top98').onclick=()=>run(1,true);
- document.querySelectorAll('#sample98 [data-n]').forEach(b=>b.onclick=()=>run(Number(b.dataset.n)));
- $('#reset98').onclick=()=>{chance.value='70';run(0)};
- run(0);
 })();
 </script>

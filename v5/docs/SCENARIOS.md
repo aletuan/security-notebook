@@ -108,17 +108,10 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 ## Module 9 · Nền tảng AI
 
 - Mei kiểm chứng lời trợ lý ở 8.5. Không quy kết Gallery sửa điểm. Robot là ký hiệu minh họa.
-- 9.1–9.2 mô phỏng độc lập với INC-083. A01 của Gallery thường có 1–5 yêu cầu bị từ chối mỗi phút, nay 100, nguyên nhân chưa xác minh. A02 kiểm thử quyền, thường 100–140. Bài tập dùng chung một số đếm cho từng tài khoản trong một phút (0–200, mặc định 100). A chỉ cảnh báo khi vượt 150. Mô phỏng B chỉ xét mức tăng, vượt 8 với A01 theo 9.2 và vượt 145 với A02 theo giả định. Các ngưỡng này khác khoảng thường thấy.
-- 9.2 minh họa một cách đơn giản hóa B riêng cho A01. Trong tháng 5, ngày 10, 12, 13 có 2, 4, 5 lần bình thường. Ngày 14, 15, 17 có 12, 18, 24 lần bất thường. Giờ bắt đầu tương ứng là 08:15, 09:00, 14:20, 22:05, 02:10, 03:30. Ngày 12 ảnh vừa chuyển riêng tư. Ngày 15 nhóm kỹ thuật xác nhận lỗi yêu cầu đọc điểm. Mei kiểm chứng nhãn, mô hình chỉ nhận số đếm một phút.
-- Ngưỡng ban đầu 20, dự đoán bất thường khi số đếm lớn hơn ngưỡng. Thử 0–25, ngưỡng 5–11 đúng 6/6, chọn 8. Bản ghi mới 100 dẫn tới cảnh báo, chưa xác minh nguyên nhân. Trường hợp độc lập lúc 09:00–09:01 với 9 ảnh vừa chuyển riêng tư là cảnh báo nhầm.
-
-- 9.3 dùng A01, mỗi bản ghi một phút. Mẫu A nối cảnh báo nhầm cuối 9.2 (9 ảnh, 09:00). B là lần tái hiện lỗi riêng (9 yêu cầu đọc điểm, 02:10). C và D là giả định chưa xác minh (2 yêu cầu đọc điểm lúc 10:00 và 100 yêu cầu đọc ảnh lúc 02:00). D độc lập với bản ghi 100 ở 9.1. Đổi riêng mẫu B sang ảnh tạo mẫu tự chỉnh chưa xác minh (9 lần, 02:10, tổng 2 thay vì 5).
-- 9.4 giữ bốn mẫu A–D của 9.3. N1 giữ nguyên (1,1,3, bias −3), N2 xét vượt 8 và ban đêm (1,1,0, bias −2), N3 kết hợp hai kết quả (1,1, bias −1). Mặc định A/B/C/D lần lượt cho (N1,N2,N3) = 000/111/101/011. Mẫu D mở đầu và sau khi làm lại. C và D chưa xác minh. Mỗi thử nghiệm bắt đầu lại từ D. Đổi giờ thành 09:00 cho 000, đổi sang điểm thi cho 111, đặt riêng trọng số N2 → N3 về 0 cho 010. Chỉ xét phút có ít nhất một yêu cầu bị từ chối.
-- 9.5 giữ N1, N2 và bias của 9.4. Huấn luyện hai trọng số đầu ra trên A, B, E. E (02:30, 12 ảnh vừa đổi quyền, nhãn 0) và F (03:15, 80 lần yêu cầu cùng một ảnh do lỗi, nhãn 1) là hai phút riêng của A01, cùng đầu vào 110. F chỉ để kiểm tra. Với η = 1, trọng số đổi từ (1,1) sang (1,0), đúng 3/3 mẫu học nhưng bỏ sót F.
-- 9.6 trở lại nhận định về Gallery trong tổng quan. Phân biệt lần ghi lúc 01:47 và các lần đọc bị từ chối lúc 02:00. Mã token thuộc từ vựng minh họa dùng chung hai bản. Xác suất 65/20/10/5 là bảng đặt trước, không lấy từ nhật ký hay mô hình thật.
-- 9.7 giữ hai mốc 01:47 và 02:00. Lời kể của học sinh là giả định. Bản tóm tắt lấy từ toàn bộ lịch sử còn lưu. Giới hạn 32/64/128 và 8 token dành cho đầu ra chỉ dùng trong mô phỏng.
-- 9.8 kiểm chứng bảy nhận định dựa trên cùng hai dòng của 9.7. Câu trả lời sai do tác giả dựng. Mô phỏng hai lựa chọn 70/30 độc lập với biểu đồ bốn lựa chọn 55/35/7/3.
-- Đầu vào theo thứ tự số lần > 8, từ 00:00 đến trước 05:00, điểm thi. Trọng số minh họa 1, 1, 3 và bias −3, kích hoạt khi tổng đã cộng bias ≥ 0. Điểm trước bias A–D là 1, 5, 3, 2.
+- 9.1–9.3 là mô phỏng độc lập với sự cố của Andy. Mỗi số đếm là số yêu cầu của Gallery bị từ chối trong một phút. A cảnh báo khi vượt 50, B dùng ngưỡng 8. Gallery thường có một đến hai lần. Cả hai xem cùng bản ghi 20 lần lúc 09:00.
+- 9.2 có sáu phút dùng để học. 1, 2, 3 là ảnh vừa đổi quyền, 15, 20, 25 là lỗi yêu cầu đọc điểm thi đã tái hiện. Thử lần lượt 20, 1, 8. Bản ghi mới 09:00 có 20 ảnh riêng tư, độc lập với thẻ 20 lần đọc điểm.
+- 9.3 giữ N1 xét điểm thi, N2 xét hơn 8 lần từ 00:00 đến trước 05:00, N3 ban đầu cảnh báo nếu ít nhất một nhánh báo. Trường hợp 20 ảnh lúc 02:00 đã xác minh riêng, dùng để giảm ảnh hưởng N2 về 0. Thử đọc điểm lúc 02:00 vẫn báo nhờ N1. Làm lại khôi phục cả hai nhánh.
+- 9.4–9.5 quay về nhật ký Andy. Exam App ghi điểm Toán từ 78 lên 87 lúc 01:47. Các yêu cầu đọc của Gallery bị từ chối lúc 02:00. Không suy ra quan hệ nhân quả. Trợ lý và lựa chọn token đều là mô phỏng. Biểu đồ Temperature dùng bốn xác suất minh họa, không đo độ đúng của nhận định.
 
 ## Mốc thực hành V5.0.52
 

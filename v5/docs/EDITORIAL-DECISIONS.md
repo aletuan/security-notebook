@@ -2,6 +2,11 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.1.0 • Năm câu hỏi về AI
+
+- Gộp ba bài nơ-ron và hai bài về ngôn ngữ, giữ một câu chuyện song ngữ. 9.1–9.5 dùng s91, s92, s93, s96, s98 để bảo toàn chủ đề liên kết cũ. s94 và s95 chuyển tới s93, s97 tới s96. Mỗi ngôn ngữ có 50 bài, 61 trang nội dung và ba đường dẫn chuyển tiếp.
+- Thay phép tính tay bằng thẻ có nhãn, mô phỏng bốn bước, thay đổi một kết nối, ghép câu và đối chiếu bằng chứng. Giữ biểu đồ Temperature để phân biệt xác suất với độ đúng.
+
 ## 2027-01-02 • V6.0.14 • Theo dấu mẫu D qua mạng 3–2–1
 
 - 9.4 tách nhiệm vụ của từng nơ-ron khỏi phép tính bias. Ba hình song ngữ lần lượt giải thích mục đích, các lớp và đường góp điểm. Lab có bốn bước do người học điều khiển, dùng chung phép tính với chế độ xem ngay. Ba thử nghiệm độc lập nối 9.3 với trọng số N2 → N3 ở 9.5.

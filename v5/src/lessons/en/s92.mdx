@@ -1,63 +1,23 @@
-import ThresholdLab from '../../components/ThresholdLab.astro'
+import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.2 / SCENARIO</small>
-<h2>How machines learn</h2>
-<p>In lesson 9.1, an engineer set a threshold of 150 for program A. Program B uses a different threshold for each account. Mei wants to see how B could learn a threshold for Gallery’s account A01.</p>
-<p>She selects six earlier records her team investigated.</p>
-<figure><img src="/art/mei-examples.svg" width="560" height="195" alt="Mei gives the robot records she has marked. A question mark covers the assessment on a new record."/><figcaption>Each card covers one minute of activity on A01. Mei sets aside the record with 100 denied requests.</figcaption></figure>
-<div class="prompt"><strong>How can a computer find an alert threshold from these six examples?</strong></div>
+<h2>How do computers learn?</h2>
+<p>Mei chooses six separate minutes of Gallery activity to teach program B. In some, a teacher had just made photos private. In others, engineers reproduced a bug that made Gallery request exam marks. Mei checks the cause and marks each card “Usual” or “Unusual”.</p>
+<figure><img src="/art/mei-examples.svg" width="560" height="195" alt="Mei gives the robot labelled cards and then tries a new one."/><figcaption>Each card counts denied requests in one minute.</figcaption></figure>
+<div class="prompt"><strong>What can the computer learn from six cards?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>Mei checks the cause before assessing each minute of activity. Consider two examples from the logs.</p>
-<p><strong>4 denials.</strong> The permission history shows that a teacher had just made those four photos private. Gallery was still using an old list. Once the list refreshed, the requests stopped. Mei labels the activity usual.</p>
-<p><strong>18 denials.</strong> Gallery requested exam marks even though it only needed to display photos. Engineers reproduced the software bug that caused those requests. Mei labels the activity unusual.</p>
-<figure><img src="/art/verify-en.svg" width="540" height="292" alt="Mei traces four denials to changed photo permissions and 18 denials to a bug that called the exam service."/><figcaption>The system correctly denied access in both cases. Mei judges Gallery’s behaviour using the verified cause.</figcaption></figure>
-<h3>What does the computer learn from?</h3>
-<p>The six records, each from a different minute, form the training <strong>dataset</strong>.</p>
-<table class="history92">
-<thead><tr><th scope="col">Denials per minute</th><th scope="col">Mei’s label</th></tr></thead>
-<tbody>
-<tr><td>2</td><td>Usual</td></tr>
-<tr><td>4</td><td>Usual</td></tr>
-<tr><td>5</td><td>Usual</td></tr>
-<tr><td>12</td><td>Unusual</td></tr>
-<tr><td>18</td><td>Unusual</td></tr>
-<tr><td>24</td><td>Unusual</td></tr>
-</tbody></table>
-<p>Cover the right column. The computer sees only the denial count when it predicts. Information used for prediction is called a <strong>feature</strong>. Uncover the right column and you have an answer to check the prediction against. This verified answer is called a <strong>label</strong>.</p>
-<p>For example, in the row with 18 denials, the feature value is 18 and the label is “Unusual”.</p>
-<h3>How does the computer try thresholds?</h3>
-<p>Mei chooses the comparison rule. If the count is <strong>greater than</strong> the threshold, the model predicts unusual activity. At or below the threshold, it predicts usual activity.</p>
-<p>Try 20. Only 24 exceeds the threshold, so the model misses two unusual cases, 12 and 18. The computer tries other thresholds, checking its predictions against all six labels and counting the errors each time.</p>
-<table class="scores92">
-<thead><tr><th scope="col">Threshold</th><th scope="col">Correct</th><th scope="col">Wrong</th></tr></thead>
-<tbody>
-<tr><td>3</td><td>4</td><td>2</td></tr>
-<tr><td>8</td><td>6</td><td>0</td></tr>
-<tr><td>15</td><td>5</td><td>1</td></tr>
-<tr><td>20</td><td>4</td><td>2</td></tr>
-</tbody></table>
-<figure><img src="/art/fit-en.svg" width="540" height="348" alt="A threshold of 3 gives false alarms at 4 and 5. A threshold of 20 misses 12 and 18. A threshold of 8 classifies all six examples correctly."/><figcaption>The vertical line marks the threshold. Points to its right are predicted to be unusual. Dashed rings mark errors.</figcaption></figure>
-<p>Of these four thresholds, 8 gives the fewest errors. The threshold is the value the computer needs to find, called a model <strong>parameter</strong>. Learning from labeled examples like these is called <strong>supervised learning</strong>.</p>
+<p>Mei’s answer on a card is its <strong>label</strong>. Mei knows the cause. The computer gets only the count and the label during training.</p>
+<figure><img src="/art/verify-en.svg" width="540" height="292" alt="Mei checks a photo permission change and a bug involving marks."/><figcaption>Mei labels each minute by checking what happened.</figcaption></figure>
+<p>The computer tries a cutoff called a <strong>threshold</strong>. It flags counts above it, compares each prediction with its label and tries another cutoff. It keeps the one with the fewest errors among those tried. This process is called <strong>training</strong>.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Drag the line on the chart or use the arrow keys on the slider. Besides 8, can you find another threshold that gets all six examples right?</p>
-<p>Select <strong>Train automatically</strong> to watch the computer try each integer threshold from 0 to 25. Then select <strong>Predict</strong> to try the record with 100 denials from lesson 9.1.</p>
-<ThresholdLab lang="en" />
-<details>
-<summary>Why did the computer choose 8?</summary>
-<p>5 is the largest count labeled usual. 12 is the smallest count labeled unusual. The threshold must be at least 5 to avoid a false alarm at 5, and below 12 to avoid missing 12.</p>
-<p>All seven integer thresholds from 5 through 11 score 6/6. When several thresholds tie for the best score, this simulation picks the middle one, 8. With 100 denials, B raises an alert and Mei still needs to check the cause.</p>
-</details>
+<p>The card with 20 denials is the marks bug test, a different minute from lesson 9.1. Then try each threshold and test a new minute.</p>
+<GalleryLab lesson="learn" lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
-<p>A and B both compare two numbers. For A, the engineer picks 150 in advance. For B, the engineer chooses the input, comparison rule and way to count errors. The computer uses labeled examples to select a threshold for A01.</p>
-<figure><img src="/art/compare-en.svg" width="540" height="284" alt="For the same count of 100, program A stays silent with its preset threshold of 150. A01’s model raises an alert with its learned threshold of 8."/><figcaption>Using a learned threshold to predict the outcome for a new record is called inference.</figcaption></figure>
-<h3>Does getting 6/6 mean the model is always right?</h3>
-<p>Mei checks another minute, from 09:00 to 09:01. A01 had 9 requests to read photos denied. Because 9 exceeds 8, B raises an alert.</p>
-<p>Mei verifies that a teacher had just made nine photos private. Gallery behaved as expected. This is a <strong>false positive</strong>.</p>
-<p>The model got all six training examples right but still made a mistake on new data. A count alone cannot distinguish photo requests from requests for exam marks.</p>
+<p>Of the thresholds tried, 8 gets all six cards right. Other thresholds could also separate them. Using the learned threshold on a new minute is <strong>inference</strong>. The model cannot see which photos just became private, so it can still raise a false alarm.</p>
 </details>
-<p class="lesson-bridge">Mei wants to consider the time of access and the type of data Gallery requested. <span class="bridge-question">How can a computer combine several features to make one prediction?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">If two minutes have the same count, what else could the computer check?</span></p>

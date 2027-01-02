@@ -18,7 +18,7 @@ const article = html => find(parse(html),'article')[0];
 const assets = html => html.match(/<pre\b[^>]*>[\s\S]*?<\/pre>|<img\b[^>]*>/g)??[];
 let total=0;
 for(const lang of ['vi','en']){
-  const routes=globSync('dist/'+lang+'/*/index.html');
+  const routes=globSync('dist/'+lang+'/*/index.html').filter(path=>!isRedirect(path));
   const visited=new Set();
   let id='intro',previous,modules=0;
   while(id){
@@ -91,3 +91,7 @@ for(const lang of ['vi','en']){
   console.log(lang,visited.size,'pages in reading order');
 }
 console.log(total,'expandable headings checked');
+
+function isRedirect(path){
+  return /\/s9[457]\/index.html$/.test(path)&&readFileSync(path,'utf8').includes('http-equiv="refresh"');
+}

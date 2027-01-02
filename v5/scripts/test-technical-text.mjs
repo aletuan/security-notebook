@@ -16,8 +16,8 @@ assert.equal(rendered.match(/<kbd>/g).length,3);
 assert.ok(rendered.includes('Command Prompt') && rendered.includes('Enter this command.'));
 assert.ok(rendered.includes('<pre><code>harvard.edu DNS</code></pre><footer>DNS</footer>'));
 assert.ok(rendered.includes('tech-command-line'));
-const pages=globSync('dist/*/*/index.html');
-assert.equal(pages.length,128);
+const pages=globSync('dist/*/*/index.html').filter(path=>!isRedirect(path));
+assert.equal(pages.length,122);
 for(const path of pages){
  const html=readFileSync(path,'utf8');
  const article=html.match(/<article>.*?<\/article>/s)[0];
@@ -36,3 +36,7 @@ for(const path of pages){
  }
 }
 console.log('Technical formatting checked on',pages.length,'pages',process.argv[2]?'including original article parity':'');
+
+function isRedirect(path){
+  return /\/s9[457]\/index.html$/.test(path)&&readFileSync(path,'utf8').includes('http-equiv="refresh"');
+}

@@ -56,6 +56,15 @@ Từ V5.0.44, dùng nhãn Tình huống (Scenario) cho phần mở đầu luôn 
 
 Mỗi tiêu đề diễn đạt một ý, ưu tiên câu hỏi cho vấn đề cần tìm hiểu và động từ cho thao tác. Giữ nhãn chuẩn song ngữ; tránh ghép nhãn và câu hỏi bằng dấu giữa. Mỗi đoạn giải thích một ý, dùng câu ngắn và từ cụ thể. Đặt lời dẫn bằng chữ thường sau tiêu đề. Không lặp câu mở đầu dưới dạng heading hoặc khung ghi nhớ; chỉ nhấn từ khóa cần thiết. Tách bước theo số khi thứ tự quan trọng. Dấu giữa dùng ở số bài, thẻ điều hướng hoặc thời điểm bản ghi khi phù hợp.
 
+### Nền tảng AI cho học sinh
+
+- Viết cho học sinh THCS chưa học lập trình. Mỗi bài trả lời một câu hỏi bằng một tình huống, một hình gợi ý và tối đa ba ý chính. Giữ đúng bốn nhãn chung. Ưu tiên 2–3 hình, 1–2 thí nghiệm và bài đọc ngắn khoảng 5–8 phút.
+- Mô tả hiện tượng trước khi đặt tên thuật ngữ. Chỉ giới thiệu thuật ngữ, nhân vật, mã và con số cần để giải thích tình huống. Học sinh phải kể lại được ý chính bằng lời của mình mà không cần nhớ tên tiếng Anh.
+- Giữ ví dụ xuyên suốt. Ghi rõ mỗi con số thuộc tài khoản hoặc ứng dụng nào, thời gian, đơn vị, nguồn và trạng thái xác minh. Phân biệt bản ghi mới với mẫu huấn luyện dù cùng số đếm.
+- Dùng hình và thao tác thay cho công thức khi chúng diễn đạt cùng ý. Module 9 không yêu cầu tính tay, không trình bày phương trình hay vector số. Kỹ sư giải thích cơ chế, giới hạn và liên hệ thực tế bằng lời. Giữ phép tính chính xác trong mô phỏng.
+- Cho người học dự đoán trước, thay một yếu tố, quan sát rồi giải thích. Làm rõ khi nào máy học, khi nào chỉ dùng kết quả đã học. Có cách làm lại. Dùng nhãn hoặc ký hiệu cùng màu và kiểm tra hai ngôn ngữ trên web, màn hình hẹp và bản offline.
+- Khi rút gọn hoặc gộp bài, kiểm tra câu hỏi chuyển tiếp, số bài hiển thị, menu, các URL đã chia sẻ và liên kết đổi ngôn ngữ. Giữ ghi chú về phạm vi của ví dụ và những điều chưa thể kết luận.
+
 ## 4. Ví dụ và hồ sơ tình huống
 
 - Giải thích vừa đủ cho câu hỏi trọng tâm của bài. Chỉ đưa vào những đối tượng, số liệu và thuật ngữ cần cho việc suy luận. Nhắc ngắn kiến thức đã học và để bài kế tiếp giải thích cơ chế chuyên sâu của nó.

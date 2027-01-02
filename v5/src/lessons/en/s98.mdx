@@ -1,50 +1,30 @@
 import ClaimLab from '../../components/ClaimLab.astro'
-
 import TemperatureLab from '../../components/TemperatureLab.astro'
 
-<small>9.8 / SCENARIO</small>
-<h2>Why AI gets things wrong</h2>
-<p>Mei checks the two entries she sent the assistant in 9.7.</p>
-<p>01:47 — Exam App changed Andy’s maths mark from 78 to 87 out of 100.<br/>02:00 — Gallery’s read requests were denied.</p>
-<p>The assistant writes “At 01:47, Gallery changed Andy’s mark from 78 to 87. At 02:00, the system detected the change and blocked Gallery.”</p>
-<p>Mei finds both times, both marks and the name Gallery in the logs. She underlines each verb in the reply.</p>
-<figure><img src="/art/mei-puzzle-en.svg" width="560" height="195" alt="Mei holds two logs. A robot joins the Gallery card to 01:47 and the two marks."/><figcaption>Mei checks how the assistant put the facts together.</figcaption></figure>
-<div class="prompt"><strong>How can AI put real details together into a false story?</strong></div>
+<small>9.5 / SCENARIO</small>
+<h2>Why does AI get things wrong?</h2>
+<p>Mei checks the opening summary against two log entries.</p>
+<p>01:47 — Exam App changed Andy’s maths mark from 78 to 87.<br/>02:00 — The system denied Gallery’s read requests.</p>
+<p>The assistant wrote “Gallery changed Andy’s mark from 78 to 87. The system then detected the change and blocked Gallery.”</p>
+<figure><img src="/art/mei-puzzle-en.svg" width="560" height="195" alt="Mei checks how the assistant paired Gallery with the two marks."/><figcaption>Underline the app and the action in each entry.</figcaption></figure>
+<div class="prompt"><strong>Which real details did the assistant join incorrectly?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>Read just the 01:47 entry. Who wrote the mark? The entry names Exam App. Gallery appears in a different entry about reading. By moving Gallery into the first sentence, the assistant attributed the write to the wrong app.</p>
-<h3>How can one choice affect the next?</h3>
-<p>In 9.6, each chosen token became part of the context for the next prediction. Suppose that after “At 01:47,” the model assigns 55% to “Gallery”, 35% to “Exam”, 7% to “Andy” and 3% to another token. These numbers are illustrative.</p>
-<p>Choosing “Gallery” leaves the model continuing “At 01:47, Gallery”. The words “changed the mark” fit the grammar. If it chooses “Exam”, the next token could be “App”.</p>
-<figure><img src="/art/two-writes-en.svg" width="540" height="310" alt="Both branches end in 78 to 87. Only the Exam App branch matches the log."/><figcaption>Both continuations preserve the marks but name different apps.</figcaption></figure>
-<h3>What is an AI hallucination?</h3>
-<p>An <strong>AI hallucination</strong> is a false or unsupported statement presented as fact. For example, the assistant also says the system blocked Gallery because it detected the change. The 02:00 entry only records the outcome of read requests. Timing alone cannot establish cause.</p>
-<h3>What does 95% refer to?</h3>
-<p>If the probability of choosing “Gallery” rises to 95%, repeated sampling at that position will often produce “Gallery”. To identify the app that wrote the mark, Mei still needs the log.</p>
-<figure><img src="/art/two-dials-en.svg" width="540" height="310" alt="One dial shows a 95% token probability. The dial for the event carries a question mark."/><figcaption>A token probability alone cannot tell us how likely the event was.</figcaption></figure>
-<h3>Where can errors start?</h3>
-<p>Incorrect training labels can teach the wrong pattern (9.2). Encoding 12 and 80 denials as the same three values removes a clue the network needs to tell those cases apart (9.3–9.5).</p>
-<p>In 9.7 the 01:47 entry might never have been sent or might have fallen outside the context window. This time Mei supplied both entries. She can identify the error in the reply, although the text alone cannot reveal exactly how the model produced it.</p>
+<p>Read the 01:47 entry on its own. Exam App wrote the mark. Gallery appears only in the denied reads. The assistant assigned the write to the wrong app.</p>
+<figure><img src="/art/two-writes-en.svg" width="540" height="310" alt="Two sentences have the same time and marks but name different apps."/><figcaption>Changing just the app name changes what the sentence claims.</figcaption></figure>
+<p>The assistant also invented a reason for blocking Gallery. The 02:00 entry records only denied reads. The order of two events cannot establish that one caused the other.</p>
+<p>When AI presents a false or unsupported claim as fact, this is often called a <strong>hallucination</strong>.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Check one claim at a time. Select a claim to locate relevant entries, then classify it using the two logs. Both experiments run offline.</p>
+<p>Check each claim against the highlighted entries. If the log cannot establish the cause, choose “Insufficient evidence”.</p>
 <ClaimLab lang="en" />
-<details>
-<summary>Check your reasoning</summary>
-<p>The 01:47 entry names Exam App, contradicting the claim that it names Gallery. Neither entry identifies the person involved. We cannot confirm or rule out that Andy changed his own mark.</p>
-<p>At 100%, every trial picks Gallery. Repeated draws tell Mei what the simulation tends to write. Verification needs evidence independent of the generated answer.</p>
-</details>
+<p>Try completing “At 01:47, …”. In this example the model mistakenly favours Gallery. Adjust <strong>temperature</strong> to change how strongly it favours likely tokens. Lower it and try several draws. Which name appears most?</p>
+<TemperatureLab lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
-<p><strong>Temperature</strong> reshapes the probability distribution before sampling. Return to the four choices from the opening example. Lower T from 1 to 0.5, then raise it to 2. Which choice stays on top?</p>
-<TemperatureLab lang="en" />
-<h3>How the calculation works</h3>
-<p>For positive T, raise each probability p to the power 1/T and divide each result by their sum. At T = 0.5, square each probability. Gallery gets 0.55² = 0.3025. The four squares sum to 0.4308, giving Gallery about 70.2%.</p>
-<p>Lower T concentrates probability on the leading choice. Higher T brings the probabilities closer together. The ranking stays the same. Always taking the top token yields Gallery at all three settings.</p>
-<h3>How does Mei verify the answer?</h3>
-<p>Mei asks “Quote the log entry supporting each conclusion. Separate guesses and say when evidence is missing.” She checks each quote against the original and looks for access history before recommending an account lock.</p>
-<figure><img src="/art/mei-check-en.svg" width="540" height="310" alt="Mei uses a magnifier to check claims marked with a tick, a cross and a question mark."/><figcaption>Supported, contradicted and insufficient evidence are three distinct outcomes.</figcaption></figure>
+<p>Lower temperature favours already likely tokens more strongly. Higher temperature spreads the chances more evenly. A long bar tells you a token is likely to be chosen. It cannot tell you whether the claim is true.</p>
+<p>Mei asks for a supporting entry for each claim. She checks the original source, app, action and time. If the cause remains unclear, she records it as unknown and looks for more evidence before acting.</p>
 </details>
-<p class="lesson-bridge">Mei had to find those two entries among millions. <span class="bridge-question">How could an app find relevant data and give it to the model when Mei asks a question?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">How could an assistant find the relevant log entries before answering Mei?</span></p>

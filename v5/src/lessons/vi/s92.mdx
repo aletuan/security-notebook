@@ -1,63 +1,23 @@
-import ThresholdLab from '../../components/ThresholdLab.astro'
+import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.2 / TÌNH HUỐNG</small>
 <h2>Máy tính học như thế nào?</h2>
-<p>Ở bài 9.1, kỹ sư đặt ngưỡng 150 cho chương trình A. Mei muốn biết chương trình B học ngưỡng riêng cho tài khoản A01 của Gallery như thế nào.</p>
-<p>Cô chọn sáu bản ghi cũ đã được nhóm kiểm tra.</p>
-<figure><img src="/art/mei-examples.svg" width="560" height="195" alt="Mei đưa robot những bản ghi đã đánh dấu. Trên bản ghi mới, dấu hỏi che phần đánh giá."/><figcaption>Mỗi thẻ ghi lại một phút hoạt động của A01. Mei giữ riêng bản ghi có 100 yêu cầu bị từ chối.</figcaption></figure>
-<div class="prompt"><strong>Làm thế nào máy tính tìm được ngưỡng cảnh báo từ sáu ví dụ này?</strong></div>
+<p>Mei chọn sáu phút khác nhau của Gallery để dạy chương trình B. Có phút giáo viên vừa chuyển ảnh sang chế độ riêng tư. Cũng có phút nhóm kỹ thuật tái hiện lỗi khiến Gallery yêu cầu đọc điểm thi. Mei kiểm tra nguyên nhân rồi ghi “Bình thường” hoặc “Bất thường” lên từng thẻ.</p>
+<figure><img src="/art/mei-examples.svg" width="560" height="195" alt="Mei đưa cho robot các thẻ có đáp án rồi thử một thẻ mới."/><figcaption>Mỗi thẻ ghi số yêu cầu bị từ chối trong một phút.</figcaption></figure>
+<div class="prompt"><strong>Máy tính học được gì từ sáu thẻ của Mei?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Mei kiểm tra nguyên nhân của từng trường hợp trước khi đánh giá.</p>
-<p><strong>4 lần bị từ chối.</strong> Lịch sử quyền truy cập cho thấy giáo viên vừa chuyển bốn ảnh sang chế độ riêng tư. Khi danh sách ảnh được cập nhật, Gallery ngừng yêu cầu đọc bốn ảnh đó. Mei đánh giá hoạt động này là bình thường.</p>
-<p><strong>18 lần bị từ chối.</strong> Nhóm kỹ thuật tái hiện được lỗi khiến Gallery yêu cầu đọc điểm thi. Đây là hoạt động bất thường vì Gallery chỉ cần đọc ảnh.</p>
-<figure><img src="/art/verify-vi.svg" width="540" height="292" alt="Mei đối chiếu bốn lần từ chối với quyền xem ảnh và 18 lần từ chối với lỗi gọi dịch vụ điểm thi."/><figcaption>Cả hai lần hệ thống đều chặn đúng yêu cầu. Mei đánh giá hành vi của Gallery dựa trên nguyên nhân đã xác minh.</figcaption></figure>
-<h3>Máy tính được học từ những gì?</h3>
-<p>Sáu bản ghi của sáu phút khác nhau tạo thành <strong>tập dữ liệu</strong> (dataset) dùng để huấn luyện.</p>
-<table class="history92">
-<thead><tr><th scope="col">Số lần bị từ chối mỗi phút</th><th scope="col">Mei đánh giá</th></tr></thead>
-<tbody>
-<tr><td>2</td><td>Bình thường</td></tr>
-<tr><td>4</td><td>Bình thường</td></tr>
-<tr><td>5</td><td>Bình thường</td></tr>
-<tr><td>12</td><td>Bất thường</td></tr>
-<tr><td>18</td><td>Bất thường</td></tr>
-<tr><td>24</td><td>Bất thường</td></tr>
-</tbody></table>
-<p>Che cột bên phải. Máy tính chỉ thấy số lần bị từ chối. Thông tin mà mô hình dùng để dự đoán gọi là <strong>đặc trưng</strong> (feature). Cột bên phải chứa <strong>nhãn</strong> (label), tức đáp án Mei đã xác minh.</p>
-<p>Chẳng hạn, ở dòng có 18 lần bị từ chối, giá trị đặc trưng là 18 và nhãn là “Bất thường”.</p>
-<h3>Máy tính thử ngưỡng như thế nào?</h3>
-<p>Mei quy ước mô hình chỉ dự đoán bất thường khi số lần bị từ chối <strong>lớn hơn</strong> ngưỡng.</p>
-<p>Với ngưỡng 20, chỉ 24 bị đánh dấu nên mô hình bỏ sót 12 và 18. Máy tính thử các ngưỡng khác, so với sáu nhãn rồi đếm lỗi.</p>
-<table class="scores92">
-<thead><tr><th scope="col">Ngưỡng</th><th scope="col">Đúng</th><th scope="col">Sai</th></tr></thead>
-<tbody>
-<tr><td>3</td><td>4</td><td>2</td></tr>
-<tr><td>8</td><td>6</td><td>0</td></tr>
-<tr><td>15</td><td>5</td><td>1</td></tr>
-<tr><td>20</td><td>4</td><td>2</td></tr>
-</tbody></table>
-<figure><img src="/art/fit-vi.svg" width="540" height="348" alt="Ngưỡng 3 cảnh báo nhầm ở 4 và 5. Ngưỡng 20 bỏ sót 12 và 18. Ngưỡng 8 phân loại đúng cả sáu ví dụ."/><figcaption>Vạch dọc là ngưỡng. Các điểm bên phải được dự đoán bất thường. Vòng nét đứt đánh dấu lỗi.</figcaption></figure>
-<p>Trong bốn ngưỡng trên, 8 cho ít lỗi nhất. Ngưỡng là giá trị máy tính cần tìm, gọi là <strong>tham số</strong> (parameter) của mô hình. Học từ các ví dụ đã có nhãn như vậy gọi là <strong>học có giám sát</strong> (supervised learning).</p>
+<p>Đáp án Mei ghi trên mỗi thẻ gọi là <strong>nhãn</strong> (label). Mei biết nguyên nhân, còn máy chỉ nhận số đếm và nhãn khi học.</p>
+<figure><img src="/art/verify-vi.svg" width="540" height="292" alt="Mei kiểm tra việc đổi quyền ảnh và lỗi yêu cầu điểm thi."/><figcaption>Mei dựa vào điều đã xảy ra để gắn nhãn cho từng phút.</figcaption></figure>
+<p>Máy thử một mốc gọi là <strong>ngưỡng</strong>. Nếu số đếm vượt mốc, máy dự đoán bất thường. Máy so từng dự đoán với nhãn, thử mốc khác rồi giữ mốc ít sai nhất trong các lần thử. Quá trình đó gọi là <strong>huấn luyện</strong> (training).</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Kéo vạch trên hình hoặc dùng phím mũi tên trên thanh trượt. Ngoài 8, bạn có tìm được ngưỡng nào khác cũng dự đoán đúng cả sáu mẫu không?</p>
-<p>Chọn <strong>Tự động huấn luyện</strong> để xem máy tính thử từng ngưỡng nguyên từ 0 đến 25. Sau đó chọn <strong>Dự đoán</strong> để thử với bản ghi 100 lần bị từ chối ở bài 9.1.</p>
-<ThresholdLab lang="vi" />
-<details>
-<summary>Vì sao máy tính chọn 8?</summary>
-<p>5 là số lớn nhất có nhãn bình thường. 12 là số nhỏ nhất có nhãn bất thường. Ngưỡng phải từ 5 trở lên để không cảnh báo nhầm ở 5, nhưng phải nhỏ hơn 12 để không bỏ sót 12.</p>
-<p>Cả bảy ngưỡng nguyên từ 5 đến 11 đều đúng 6/6. Khi có nhiều ngưỡng cùng tốt nhất, mô phỏng chọn giá trị ở giữa là 8. Với 100 lần bị từ chối, B cảnh báo và Mei vẫn cần kiểm tra nguyên nhân.</p>
-</details>
+<p>Thẻ 20 lần dưới đây là lần thử lỗi đọc điểm thi, khác với phút ở bài 9.1. Sau đó thử từng mốc rồi kiểm tra một phút mới.</p>
+<GalleryLab lesson="learn" lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p>A và B đều so sánh hai con số. Với B, kỹ sư chọn đầu vào, cách so sánh và cách đếm lỗi. Máy tính tìm ngưỡng từ dữ liệu.</p>
-<figure><img src="/art/compare-vi.svg" width="540" height="284" alt="Cùng số đếm 100, chương trình A dùng ngưỡng đặt trước 150 nên im lặng. Mô hình A01 dùng ngưỡng học được 8 nên báo động."/><figcaption>Sử dụng ngưỡng đã học để dự đoán cho bản ghi mới gọi là suy luận (inference).</figcaption></figure>
-<h3>Đúng 6/6 có nghĩa là luôn đúng?</h3>
-<p>Mei kiểm tra một phút khác, từ 09:00 đến 09:01. A01 có 9 yêu cầu đọc ảnh bị từ chối. Vì 9 lớn hơn 8, B phát cảnh báo.</p>
-<p>Mei xác minh rằng giáo viên vừa chuyển chín ảnh sang chế độ riêng tư. Gallery hoạt động đúng như dự kiến. Đây là một <strong>cảnh báo nhầm</strong> (false positive).</p>
-<p>Mô hình dự đoán đúng cả sáu mẫu huấn luyện nhưng vẫn sai với dữ liệu mới. Chỉ nhìn số đếm, nó không thể phân biệt yêu cầu đọc ảnh với yêu cầu đọc điểm thi.</p>
+<p>Trong các mốc máy đã thử, 8 phân loại đúng cả sáu thẻ. Một số mốc khác cũng có thể làm được điều đó. Dùng mốc đã học để dự đoán cho một phút mới gọi là <strong>suy luận</strong> (inference). Máy chưa biết ảnh nào vừa đổi quyền nên vẫn có thể báo nhầm.</p>
 </details>
-<p class="lesson-bridge">Mei muốn xét thêm thời gian truy cập và loại dữ liệu mà Gallery yêu cầu. <span class="bridge-question">Máy tính kết hợp nhiều đặc trưng để đưa ra một dự đoán bằng cách nào?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">Nếu hai phút có cùng số lần bị từ chối, máy có thể xét thêm dấu hiệu nào?</span></p>

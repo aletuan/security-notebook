@@ -1,42 +1,25 @@
-import TokenLab from '../../components/TokenLab.astro'
+import GalleryLab from '../../components/GalleryLab.astro'
 
-<small>9.6 / SCENARIO</small>
-<h2>Language models and tokens</h2>
-<p>Mei reopens the summary from the start of Module 9. The AI assistant wrote “Gallery changed Andy’s mark.” She underlines “changed”. The entries she is looking at only show denied reads at 02:00. The write at 01:47 is a separate event to check.</p>
-<p>In lesson 9.5, Mei’s network took three numbers and returned 0 or 1. On the screen in front of her, the assistant writes entire sentences.</p>
-<figure><img src="/art/mei-words-en.svg" width="560" height="195" alt="Mei compares the small network’s output of 0 or 1 with the words Gallery changed on the assistant’s screen."/><figcaption>Mei wants to understand how the assistant produced this sentence before checking its claim.</figcaption></figure>
-<div class="prompt"><strong>How can a network that works with numbers continue a sentence?</strong></div>
+<small>9.4 / SCENARIO</small>
+<h2>How does AI generate an answer?</h2>
+<p>Mei returns to the summary about Andy’s mark. She tries a shorter sentence and covers the ending. “Gallery requested …” Would you add “photos” or “exam marks”? Both sound plausible. Now imagine reading a log entry first.</p>
+<figure><img src="/art/chats-en.svg" width="560" height="195" alt="Mei asks the same question about Andy. Only the second chat includes the log."/><figcaption>Mei will keep the question fixed and change what comes with it.</figcaption></figure>
+<div class="prompt"><strong>What guides the assistant’s next choice?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>Mei starts with a shorter sentence, “Gallery requested photos.” Cover “photos” and you can probably think of several endings. The computer needs a numerical representation of both the text so far and each possible continuation.</p>
-<h3>From text to numbers</h3>
-<p>A program called a <strong>tokenizer</strong> splits text into units called <strong>tokens</strong>. A token can contain a whole word, part of a word, whitespace or punctuation. Each token in the vocabulary has its own number, called a <strong>token ID</strong>.</p>
-<figure><img src="/art/pieces-en.svg" width="540" height="310" alt="Gallery, requested, photos and the period have IDs 125, 205, 714 and 13. The two middle tokens start with a space."/><figcaption>In this teaching tokenizer, ␣ represents one space. The period has its own ID.</figcaption></figure>
-<p>The ID for “␣photos”, 714, is close to 715 for “␣exam” simply because of the numbering. The model uses an ID like a row number to look up a learned list of numbers called an <strong>embedding</strong>. For example, row 714 might contain [0.82, 0.15, 0.31]. These three values are illustrative. The network processes these lists along with position information to distinguish token order.</p>
-<h3>Predicting what comes next</h3>
-<p>A <strong>language model</strong> learns patterns in sequences of tokens. The kind of text generator Mei is exploring computes a probability for each possible next token based on the text so far.</p>
-<figure><img src="/art/choices-en.svg" width="540" height="310" alt="After Gallery requested, the simulation assigns 65% to photos, 20% to exam, 10% to data and 5% to information."/><figcaption>65% is the chance of picking “␣photos” when sampling from this table. It tells us nothing about whether Gallery actually read the photos.</figcaption></figure>
-<p>Choosing “␣exam” produces “Gallery requested exam”. The next calculation now includes “exam”, so “␣marks” may be a good continuation. If we choose “␣photos” instead, the model might finish the sentence with a period.</p>
-<figure><img src="/art/continue-en.svg" width="540" height="310" alt="Each selected token is appended to the sequence before the next prediction. An end token stops the loop."/><figcaption>Choosing “␣exam” and then “␣marks” takes two predictions. Each adds one token.</figcaption></figure>
-<p>Using the generated text to predict what comes next is called <strong>autoregressive generation</strong>. It can stop when the model selects an end token or reaches a length limit. A period is part of the text and is distinct from the end signal.</p>
+<p>The computer splits text into small pieces called <strong>tokens</strong>. A token can be a word, part of a word or punctuation. During training, the computer can predict the next piece and compare it with the actual next piece in the text.</p>
+<figure><img src="/art/continue-en.svg" width="540" height="310" alt="After choosing “exam”, the model adds “marks” and then a full stop."/><figcaption>Each new piece becomes a clue for the next prediction.</figcaption></figure>
+<p>When answering, a <strong>language model</strong> predicts possible next tokens. The assistant picks one and repeats the process. Your request is a <strong>prompt</strong>. The information available to the model, including your prompt and any log entries supplied with it, forms its <strong>context</strong>.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Select “␣photos” to inspect its position and ID. Insert an extra space before “photos”, then try “Unauthorized access.” Compare the number of whitespace-separated groups with the token count.</p>
-<TokenLab lang="en" />
-<details>
-<summary>Check your reasoning</summary>
-<p>The first sentence has 3 groups and 4 tokens because the period gets its own token. The extra space gets its own ID too. In the other example, “Unauthorized” splits into “Un” and “authorized”. Other tokenizers may split the same text differently.</p>
-<p>The probability table can produce both “Gallery requested photos” and “Gallery requested exam marks” without reading any logs. Even a verified request to read marks would not establish that Gallery had permission to write or that it changed Andy’s mark.</p>
-</details>
+<p>Try two different endings. Then keep the question about Andy fixed and add the log. This simulation uses prepared choices and replies.</p>
+<GalleryLab lesson="words" lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
-<p>In lesson 9.5, Mei supplied a label for each minute. For text, the next token in the original sentence can serve as the target. For instance, “Gallery” is followed by “␣requested”, “Gallery requested” by “␣photos”, and then comes the period. This is a form of <strong>self-supervised learning</strong>.</p>
-<h3>How does the network learn from a prediction?</h3>
-<p>A loss function called <strong>cross-entropy</strong> gives a larger loss when the model assigns a lower probability to the actual next token. If the target is “␣photos”, giving it 10% produces a larger loss than giving it 65%. During training, backpropagation and an optimizer help adjust the weights. During generation, the weights can stay fixed even as the input sequence keeps changing.</p>
-<h3>How do distant tokens relate?</h3>
-<p>A <strong>large language model</strong> (LLM) has many parameters and trains on large amounts of data. Many LLMs use a network architecture called a <strong>Transformer</strong>. One of its mechanisms, <strong>attention</strong>, lets the model combine information from different positions with different weights.</p>
-<figure><img src="/art/links-en.svg" width="540" height="310" alt="In Gallery sent a photo request. The service denied it, lines connect it back to earlier parts of the sentence."/><figcaption>Line thickness illustrates how information might be combined when processing “it”. These weights are illustrative and were never measured in Mei’s assistant.</figcaption></figure>
+<p>A <strong>tokenizer</strong> splits text into tokens. Each token points to a learned list of numbers called an <strong>embedding</strong>. This lets a neural network process text.</p>
+<p>Many large language models (<strong>LLMs</strong>) use <strong>attention</strong> to combine information across tokens. When writing about Andy, a model can draw on his name in the entry that recorded his mark.</p>
+<p>The amount of text a model can consider at once is its <strong>context window</strong>. An older entry outside the window may be missed. Adding a log to the prompt changes the context while the weights stay fixed.</p>
 </details>
-<p class="lesson-bridge">Mei adds the log entries from 01:47 and 02:00 to her question. <span class="bridge-question">How will the wording of her prompt and the context she provides affect the answer?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">Why might the assistant still get the story wrong with both entries in view?</span></p>

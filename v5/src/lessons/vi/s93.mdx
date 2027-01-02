@@ -1,46 +1,31 @@
-import NeuronLab from '../../components/NeuronLab.astro'
+import GalleryLab from '../../components/GalleryLab.astro'
 
 <small>9.3 / TÌNH HUỐNG</small>
-<h2>Một nơ-ron hoạt động như thế nào?</h2>
-<p>Mei so sánh hai phút hoạt động của Gallery trên tài khoản A01. Cô đặt tên cho hai bản ghi là mẫu A và mẫu B.</p>
-<ul>
-<li><strong>Mẫu A, 09:00.</strong> Giáo viên vừa chuyển chín ảnh sang chế độ riêng tư. Gallery vẫn yêu cầu đọc ảnh như thường lệ. Đây là lần báo nhầm ở bài 9.2.</li>
-<li><strong>Mẫu B, 02:10.</strong> Trong một lần thử khác, nhóm kỹ thuật tái hiện lỗi khiến Gallery yêu cầu đọc điểm thi. Việc này nằm ngoài chức năng của ứng dụng xem ảnh.</li>
-</ul>
-<figure><img src="/art/nine-requests.svg" width="560" height="195" alt="Mei so sánh A lúc 09:00 với chín yêu cầu đọc ảnh và B lúc 02:10 với chín yêu cầu đọc điểm."/><figcaption>Mỗi phút có 9 yêu cầu bị từ chối. Vì 9 vượt ngưỡng 8, mô hình ở bài 9.2 cảnh báo cả hai lần.</figcaption></figure>
-<div class="prompt"><strong>Cùng có 9 yêu cầu bị từ chối, làm sao để máy chỉ cảnh báo ở mẫu B?</strong></div>
+<h2>Mạng nơ-ron hoạt động như thế nào?</h2>
+<p>Trong phút bắt đầu lúc 09:00 ở bài 9.1, Gallery yêu cầu đọc 20 ảnh vừa được chuyển sang chế độ riêng tư. Đó là lần báo nhầm ở bài trước. Trong một lần thử khác lúc 02:00, lỗi phần mềm khiến Gallery yêu cầu đọc điểm thi. Cả hai lần, hệ thống đều từ chối 20 yêu cầu trong một phút.</p>
+<figure><img src="/art/gallery-pair.svg" width="560" height="195" alt="Mei so sánh 20 yêu cầu đọc ảnh lúc 09:00 và 20 yêu cầu đọc điểm lúc 02:00."/><figcaption>Cùng số đếm nhưng khác giờ và loại dữ liệu.</figcaption></figure>
+<div class="prompt"><strong>Máy tính có thể kết hợp nhiều dấu hiệu bằng cách nào?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Đổi ngưỡng đếm cũng không tách được hai mẫu. Mei thử dùng một <strong>nơ-ron nhân tạo</strong> (artificial neuron) để chấm điểm nhiều dấu hiệu rồi cộng lại thành một tổng duy nhất.</p>
-<h3>Biến từng dấu hiệu thành một con số</h3>
-<p>Với mỗi phút, Mei trả lời ba câu hỏi. Mỗi câu trả lời là một đầu vào của nơ-ron. Mei ghi 1 cho “có” và 0 cho “không”.</p>
+<p>Một <strong>nơ-ron nhân tạo</strong> (neuron) là một đơn vị xử lý nhỏ. Nó nhận thông tin, kết hợp các dấu hiệu rồi đưa ra một kết quả. Mức ảnh hưởng của mỗi kết nối gọi là <strong>trọng số</strong> (weight).</p>
+<figure><img src="/art/layers-vi.svg" width="540" height="310" alt="Ba dấu hiệu đi vào hai nơ-ron. Cả hai gửi kết quả tới nơ-ron cuối."/><figcaption>Theo mũi tên từ trái sang phải. Nơ-ron cuối chỉ nhận hai câu trả lời.</figcaption></figure>
+<p>Mei nối ba nơ-ron thành một <strong>mạng nơ-ron</strong>. Cô chọn trọng số để chúng làm ba việc.</p>
 <ul>
-<li>Có hơn 8 yêu cầu bị từ chối không?</li>
-<li>Có phải ban đêm không? Mei quy ước ban đêm từ 00:00 đến trước 05:00.</li>
-<li>Gallery có yêu cầu đọc điểm thi không?</li>
+<li>N1 kiểm tra Gallery có yêu cầu đọc điểm thi không.</li>
+<li>N2 kiểm tra có hơn 8 yêu cầu bị từ chối trong một phút vào ban đêm không. Mei tính ban đêm từ 00:00 đến trước 05:00.</li>
+<li>Ban đầu, N3 cảnh báo khi ít nhất một câu trả lời là “có”.</li>
 </ul>
-<figure><img src="/art/encode-vi.svg" width="540" height="380" alt="Đọc từ trái sang phải theo ba câu hỏi. Bản ghi A cho 1, 0, 0. Bản ghi B cho 1, 1, 1."/><figcaption>Ở mẫu A, chỉ câu đầu có đáp án “có”. Ở mẫu B, cả ba câu đều có đáp án “có”.</figcaption></figure>
-<h3>Từ ba đầu vào đến một dự đoán</h3>
-<p>Gallery có thể xem ảnh vào ban đêm, nhưng đọc điểm thi thì khác hẳn. Mei cho hai dấu hiệu đầu mỗi dấu hiệu 1 điểm và dấu hiệu cuối 3 điểm. Đây là các giá trị cô chọn để minh họa.</p>
-<p>Số điểm dành cho mỗi dấu hiệu gọi là <strong>trọng số</strong> (weight). Nơ-ron nhân từng đầu vào với trọng số tương ứng rồi cộng lại. Mei đặt ngưỡng là 3 điểm. Đạt từ 3 điểm, nơ-ron trả về 1 (bất thường). Dưới 3 điểm, nó trả về 0 (bình thường).</p>
-<p>Mẫu A được 1 × 1 + 0 × 1 + 0 × 3 = 1 điểm. Nơ-ron dự đoán bình thường. Hãy thử tính cho mẫu B.</p>
-<figure><img src="/art/one-neuron-vi.svg" width="540" height="288" alt="Bản ghi B có ba đầu vào bằng 1. Nhân với 1, 1 và 3 rồi cộng lại được 5. Vì 5 lớn hơn hoặc bằng 3, đầu ra là 1."/><figcaption>Mẫu B được 5 điểm nên đầu ra là 1. Ngưỡng 8 xét số yêu cầu bị từ chối, còn ngưỡng 3 xét tổng điểm.</figcaption></figure>
+<p>Nếu Mei xác nhận một cảnh báo nhầm, máy có thể giảm ảnh hưởng của kết nối đã góp phần gây ra cảnh báo ấy. Hãy thử xem thay đổi đó ảnh hưởng đến lần sau thế nào.</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Chọn mẫu B. Giữ nguyên 9 lần bị từ chối lúc 02:10, chỉ đổi “Điểm thi” thành “Ảnh”. Đường nào chuyển sang nét đứt khi dấu hiệu đó không còn góp điểm?</p>
-<p>Tiếp theo, chọn mẫu D. Hãy dự đoán điều gì xảy ra nếu tăng trọng số “Vượt 8” từ 1 lên 2 rồi kéo thanh trượt để kiểm tra.</p>
-<NeuronLab lang="vi" />
-<details><summary>Kiểm tra suy luận</summary>
-<p>Khi đổi sang ảnh, mẫu B mất 3 điểm. Tổng giảm từ 5 xuống 2 nên cảnh báo biến mất. Với trọng số ban đầu, hai dấu hiệu đầu chỉ góp tối đa 2 điểm. Vì thế, chỉ loại dữ liệu quyết định có cảnh báo hay không.</p>
-<p>Mẫu D có 100 yêu cầu đọc ảnh bị từ chối lúc 02:00. Dù là 9 hay 100, câu hỏi “Vượt 8” đều cho 1. Tăng trọng số đầu lên 2 đưa tổng từ 2 lên 3, vừa đủ để cảnh báo. Mei vẫn cần xác minh phút đó để biết dự đoán có đúng hay không.</p></details>
+<p>Chạy từng bước với ảnh lúc 09:00. Chỉ đổi giờ sang 02:00 và chạy lại. Giả sử giáo viên cũng vừa đổi quyền của 20 ảnh này. Sau khi máy học từ lần báo nhầm, thử đổi sang điểm thi.</p>
+<GalleryLab lesson="network" lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p>Thử chọn “Làm lại”, rồi chọn B. Giữ nguyên tổng 5 điểm và kéo thanh Bias từ −3 xuống −6. Vì sao đầu ra đổi?</p>
-<h3>Bias và ngưỡng điểm</h3>
-<p>Gọi tổng điểm là S. Kiểm tra S ≥ 3 cũng giống như kiểm tra S − 3 ≥ 0. Số cộng thêm vào S, ở đây là −3, gọi là <strong>bias</strong> (hệ số điều chỉnh). Với bias −6, tổng phải đạt 6 điểm. Mẫu B chỉ có 5 điểm nên đầu ra chuyển thành 0.</p>
-<p>Quy tắc chuyển kết quả sau điều chỉnh thành đầu ra gọi là <strong>hàm kích hoạt</strong> (activation function). Ở đây ta dùng hàm bước. Kết quả từ 0 trở lên cho đầu ra 1, còn kết quả âm cho đầu ra 0. Đầu ra biểu thị dự đoán, không cho biết mức độ chắc chắn.</p>
-<p>Ở bài 9.2, máy tìm ngưỡng từ sáu ví dụ. Trong bài này, Mei tự chọn ba trọng số và bias. Khi huấn luyện nơ-ron, máy có thể học các giá trị ấy từ dữ liệu.</p>
+<p>Mỗi nhóm nơ-ron xử lý cùng một giai đoạn gọi là một <strong>lớp</strong> (layer). N1 và N2 tạo ra kết quả trung gian bên trong mạng nên thuộc lớp ẩn. Thông tin đi từ đầu vào qua lớp ẩn đến dự đoán. Đó là <strong>lan truyền tiến</strong> (forward propagation).</p>
+<p>Mô phỏng chỉ sửa một kết nối đến N3. Sau khi sửa, mạng có thể bỏ sót một lỗi khác cũng gây nhiều lần đọc ảnh bị từ chối vào ban đêm.</p>
+<p>Học máy dùng mạng có nhiều lớp xử lý gọi là <strong>học sâu</strong> (deep learning). Khi huấn luyện, <strong>lan truyền ngược</strong> (backpropagation) giúp tính xem thay đổi từng trọng số sẽ ảnh hưởng đến sai lệch ra sao. Máy dùng thông tin đó để điều chỉnh nhiều kết nối.</p>
 </details>
-<p class="lesson-bridge">Một nơ-ron vừa kết hợp ba đầu vào để tạo ra một con số. <span class="bridge-question">Điều gì xảy ra nếu dùng con số ấy làm đầu vào cho những nơ-ron khác?</span></p>
+<p class="lesson-bridge"><span class="bridge-question">Nếu mạng có thể dự đoán khi nào cần cảnh báo, nó có thể dự đoán phần tiếp theo của một câu không?</span></p>

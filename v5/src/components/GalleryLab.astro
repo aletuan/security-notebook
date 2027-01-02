@@ -3,34 +3,6 @@ const {lang, lesson}=Astro.props
 const t=(v:string,e:string)=>lang==='vi'?v:e
 ---
 <section class="gallery-lab" data-lab={lesson}>
-{lesson==='alerts' && <>
-  <h4>{t('Hai chương trình, cùng một phút','Two programs, one minute')}</h4>
-  <div class="amount-row">
-    <label for="volume">{t('Số yêu cầu bị từ chối','Denied requests')}</label>
-    <strong id="denials">20</strong>
-  </div>
-  <input type="range" id="volume" min="1" max="60" value="20"/>
-  <div class="presets" role="group" aria-label={t('Chọn nhanh số yêu cầu','Choose a request count')}>
-    {[2,20,50,51].map(n=><button type="button" data-count={n}>{n}</button>)}
-  </div>
-  <div class="comparison" role="status" aria-atomic="true">
-    {['fixed','learned'].map((id,i)=>
-      <div class="program">
-        <div class="source">
-          <b>{i?'B':'A'}</b>
-          <span>{i?t('Học từ ví dụ','Learned from examples'):t('Quy tắc của kỹ sư','Engineer’s rule')}</span>
-        </div>
-        <div class="signal">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3V2M5 11a7 7 0 0 1 14 0c0 4 2 5 2 6H3c0-1 2-2 2-6M10 20q2 3 4 0"/>
-            <path class="ring" d="M2 7l2-3m16 0 2 3"/>
-          </svg>
-          <strong id={id}></strong>
-        </div>
-      </div>
-    )}
-  </div>
-</>}
 {lesson==='network' && <>
   <h4>{t('Theo dấu một phút của Gallery','Trace one minute of Gallery activity')}</h4>
   <div class="amount-row">
@@ -102,23 +74,6 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
  const t=(v,e)=>document.documentElement.lang==='vi'?v:e;
  const yes=b=>b?t('Có','Yes'):t('Không','No');
  const alarm=b=>b?t('Cảnh báo','Alert'):t('Im lặng','Quiet');
- if(lab.dataset.lab==='alerts'){
-   function show(){
-     const n=Number($('#volume').value);
-     $('#denials').textContent=n;
-     function setSignal(id,active){
-       const result=$(id);
-       result.textContent=alarm(active);
-       result.closest('.signal').classList.toggle('sounding',active);
-     }
-     setSignal('#fixed',n>50);
-     setSignal('#learned',n>8);
-     all('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===n)));
-   }
-   $('#volume').oninput=show;
-   all('[data-count]').forEach(b=>b.onclick=()=>{$('#volume').value=b.dataset.count;show()});
-   show();
- }
  if(lab.dataset.lab==='network'){
    let stage=0,nightWeight=1;
    const count=$('#requests'),time=$('#hour'),item=$('#item');
@@ -303,22 +258,11 @@ input{accent-color:#126354}
 input[type=range]{display:block;width:100%;height:38px;margin:0 0 3px;cursor:pointer}
 select{display:block;margin:4px 0}
 output{display:block;background:white;border-radius:10px;padding:12px;margin:10px 0;font-weight:600;white-space:pre-line}
-.amount-row,.source,.signal{display:flex;align-items:center;gap:8px}
+.amount-row{display:flex;align-items:center;gap:8px}
 .amount-row{justify-content:space-between;font-size:15px}
 .amount-row label{font-weight:500}
 .amount-row strong{font-size:21px;line-height:1.35;font-variant-numeric:tabular-nums;color:#126354}
 
-.presets,.comparison{display:grid;gap:8px}
-.presets{grid-template-columns:repeat(4,minmax(0,1fr))}
-.presets button{margin:0;padding:4px;min-width:0}
-.comparison{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
-.program{display:grid;grid-template-rows:1fr auto;gap:10px;background:white;border:1px solid #cee3db;border-radius:12px;padding:12px}
-.source{font-size:14px;line-height:1.35;font-weight:500}
-.source b{display:grid;place-items:center;background:#d8f2e8;border-radius:50%;flex:none;width:27px;height:27px;font-size:16px}
-.signal{justify-content:center;color:#3c5c57;background:#eef4f2;border-radius:8px;padding:7px;font-size:16px}
-.signal:not(.sounding) .ring{display:none}
-.signal.sounding{background:#ffefc2;color:#76440c}
-.signal.sounding svg{fill:#ffda77}
 .flow,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
 .clues{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .clues div{display:flex;flex-direction:column;justify-content:space-between;padding:6px 2px;line-height:1.3}

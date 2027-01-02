@@ -1,5 +1,3 @@
-import GalleryLab from '../../components/GalleryLab.astro'
-
 <small>9.1 / SCENARIO</small>
 <h2>What is AI?</h2>
 <p>In the school simulation, the system usually denies just one or two of Gallery’s photo requests per minute. Today it denies 20 in one minute. Mei gives the same log entry to two monitoring programs. Program A stays quiet. Program B rings the bell.</p>
@@ -14,8 +12,11 @@ import GalleryLab from '../../components/GalleryLab.astro'
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Try 2, 20 and 51 denials. Predict which bell will ring before each change. What happens at exactly 50?</p>
-<GalleryLab lesson="alerts" lang="en" />
+<p>Mei tests three Gallery log entries. Each shows how many requests were denied in one minute.</p>
+<p><strong>In which row does only one bell ring?</strong></p>
+<figure><img src="/art/alerts-en.svg" width="540" height="451" alt="A uses a fixed rule and B learns from examples. At 2 denials both stay quiet. At 20 only B raises an alert. At 51 both raise an alert."/></figure>
+<p><strong>Which bell would ring if exactly 50 requests were denied in one minute?</strong></p>
+<p>Only B rings. A requires more than 50 denials. B learned a lower threshold from Mei’s examples.</p>
 </details>
 <details>
 <summary>Engineer</summary>

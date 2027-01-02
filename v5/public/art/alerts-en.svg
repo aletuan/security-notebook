@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="451" viewBox="0 0 350 292">
+<g>
+<rect width="350" height="292" rx="16" fill="#fff9ec"/>
+<path d="M11 144 Q174 141 338 145 L337 208 Q173 211 11 207Z" stroke-width="2" stroke="none" fill="#dff4e9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 26c0 -21 32 -22 32 0s-32 21 -32 0Z" stroke-width="2" stroke="#164947" fill="#afe5d6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="32" font-family="Nunito,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#164947">A</text>
+<path d="M271 26c0 -21 32 -22 32 0s-32 21 -32 0Z" stroke-width="2" stroke="#164947" fill="#afe5d6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="287" y="32" font-family="Nunito,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#164947">B</text>
+<text x="53" y="32" font-family="Nunito,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#164947">Denied</text>
+<text x="53" y="54" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#164947">requests</text>
+<text x="168" y="62" font-family="Nunito,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#164947">Fixed rule</text>
+<text x="287" y="62" font-family="Nunito,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#164947">From examples</text>
+<path d="M13 77 Q169 74 337 77" stroke-width="2" stroke="#164947" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 12Q105 146 108 278M228 10Q230 134 227 279" stroke-width="1.3" stroke="#95b5aa" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="53" y="119" font-family="Nunito,Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#164947">2</text>
+<path d="M14 142q153 2 321 0" stroke-width="1.2" stroke="#9abaae" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(168 101) rotate(0)">
+<path d="M-3 -12Q-3 -18 3 -12M-4 9Q0 16 4 9" stroke-width="2" stroke="#41605b" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-14 7Q-9 2 -10 -3C-10 -15 10 -15 10 -3Q10 4 14 7Q0 8 -14 7Z" stroke-width="2" stroke="#41605b" fill="#fffefa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="168" y="132" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#41605b">Quiet</text>
+<g transform="translate(287 101) rotate(0)">
+<path d="M-3 -12Q-3 -18 3 -12M-4 9Q0 16 4 9" stroke-width="2" stroke="#41605b" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-14 7Q-9 2 -10 -3C-10 -15 10 -15 10 -3Q10 4 14 7Q0 8 -14 7Z" stroke-width="2" stroke="#41605b" fill="#fffefa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="287" y="132" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#41605b">Quiet</text>
+<text x="53" y="186" font-family="Nunito,Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#164947">20</text>
+<path d="M14 209q153 2 321 0" stroke-width="1.2" stroke="#9abaae" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(168 168) rotate(0)">
+<path d="M-3 -12Q-3 -18 3 -12M-4 9Q0 16 4 9" stroke-width="2" stroke="#41605b" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-14 7Q-9 2 -10 -3C-10 -15 10 -15 10 -3Q10 4 14 7Q0 8 -14 7Z" stroke-width="2" stroke="#41605b" fill="#fffefa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="168" y="199" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#41605b">Quiet</text>
+<g transform="translate(287 168) rotate(-9)">
+<path d="M-3 -12Q-3 -18 3 -12M-4 9Q0 16 4 9" stroke-width="2" stroke="#724510" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-14 7Q-9 2 -10 -3C-10 -15 10 -15 10 -3Q10 4 14 7Q0 8 -14 7Z" stroke-width="2" stroke="#724510" fill="#ffda76" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15 -11l-4 -5M-16 -5l-6 -1M15 -10l4 -6M17 -4l6 -2" stroke-width="2" stroke="#724510" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="287" y="199" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#724510">Alert</text>
+<text x="53" y="253" font-family="Nunito,Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#164947">51</text>
+<g transform="translate(168 235) rotate(-9)">
+<path d="M-3 -12Q-3 -18 3 -12M-4 9Q0 16 4 9" stroke-width="2" stroke="#724510" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-14 7Q-9 2 -10 -3C-10 -15 10 -15 10 -3Q10 4 14 7Q0 8 -14 7Z" stroke-width="2" stroke="#724510" fill="#ffda76" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15 -11l-4 -5M-16 -5l-6 -1M15 -10l4 -6M17 -4l6 -2" stroke-width="2" stroke="#724510" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="168" y="266" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#724510">Alert</text>
+<g transform="translate(287 235) rotate(-9)">
+<path d="M-3 -12Q-3 -18 3 -12M-4 9Q0 16 4 9" stroke-width="2" stroke="#724510" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-14 7Q-9 2 -10 -3C-10 -15 10 -15 10 -3Q10 4 14 7Q0 8 -14 7Z" stroke-width="2" stroke="#724510" fill="#ffda76" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15 -11l-4 -5M-16 -5l-6 -1M15 -10l4 -6M17 -4l6 -2" stroke-width="2" stroke="#724510" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="287" y="266" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#724510">Alert</text>
+</g>
+</svg>

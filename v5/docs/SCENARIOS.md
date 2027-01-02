@@ -109,6 +109,7 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 
 - Mei kiểm chứng lời trợ lý ở 8.5. Không quy kết Gallery sửa điểm. Robot là ký hiệu minh họa.
 - 9.1–9.3 là mô phỏng độc lập với sự cố của Andy. Mỗi số đếm là số yêu cầu của Gallery bị từ chối trong một phút. A cảnh báo khi vượt 50, B dùng ngưỡng 8. Gallery thường có một đến hai lần. Cả hai xem cùng bản ghi 20 lần lúc 09:00.
+- Hình Điều tra 9.1 so sánh 2, 20 và 51 yêu cầu bị từ chối trong một phút. Với đúng 50 lần, chỉ B báo. Giữ cách tìm ngưỡng của B cho 9.2.
 - 9.2 có sáu phút dùng để học. 1, 2, 3 là ảnh vừa đổi quyền, 15, 20, 25 là lỗi yêu cầu đọc điểm thi đã tái hiện. Ba ngưỡng đặt trước 20, 1, 8 lần lượt đúng 4/6, 4/6, 6/6. Ngưỡng 20 bỏ sót 15 và 20. Ngưỡng 1 báo nhầm 2 và 3. Bản ghi mới 09:00 có 20 ảnh riêng tư, độc lập với thẻ 20 lần đọc điểm.
 - 9.3 dùng lại mốc hơn 8 yêu cầu bị từ chối trong một phút. N1 kết hợp mốc này với ban đêm (00:00 đến trước 05:00), N2 với yêu cầu đọc điểm thi. N3 ban đầu cảnh báo khi ít nhất một nhánh trả lời có. Chỉ học từ lần báo nhầm đã xác minh riêng với 20 ảnh lúc 02:00. Trọng số từ N1 đến N3 về 0. Với 20 yêu cầu đọc điểm lúc 02:00, N2 vẫn kích hoạt cảnh báo. Làm lại khôi phục cả hai nhánh.
 - 9.4 dùng một câu hỏi về điểm Toán của Andy. Có nhật ký, câu trả lời mô phỏng nêu điểm tăng từ 78 lên 87. Không có nhật ký, trợ lý cho biết chưa đủ thông tin. Mỗi bước có thể gộp nhiều token.

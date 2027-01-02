@@ -11,26 +11,13 @@ export async function checkGallery(page,lang,id){
  const menu=page.locator('#map .map-module[open] a .map-number')
  assert.deepEqual(await menu.allTextContents(),['9.1','9.2','9.3','9.4','9.5'])
  if(id==='s91'){
-   const bounds=async selector=>get(selector).evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().toJSON()))
-   const buttons=await bounds('[data-count]')
-   assert.equal(buttons.length,4)
-   assert(buttons.every(b=>b.top===buttons[0].top && Math.abs(b.width-buttons[0].width)<1 && b.height>=44))
-   const [slider]=await bounds('#volume')
-   assert(slider.bottom<=buttons[0].top && slider.width>=buttons[3].right-buttons[0].left-1)
-   const [left,right]=await bounds('.program')
-   assert(left.top>buttons[0].bottom && Math.abs(left.width-right.width)<1)
-   if(slider.width>=408)assert.equal(left.top,right.top)
-   else assert(left.bottom<=right.top)
-   for(const [n,a,b] of [[2,quiet,quiet],[20,quiet,alert],[50,quiet,alert],[51,alert,alert]]){
-     await click('[data-count="'+n+'"]')
-     assert.equal(await read('#denials'),String(n))
-     assert.equal(await get('[data-count][aria-pressed=true]').textContent(),String(n))
-     assert.equal(await get('.sounding').count(),Number(a===alert)+Number(b===alert))
-     assert((await read('#fixed')).includes(a))
-     assert((await read('#learned')).includes(b))
-   }
-   await get('#volume').press('Home')
-   assert.equal(await read('#denials'),'1')
+   const section=page.locator('#s91 > details').nth(1)
+   assert.equal(await section.locator('button,input,.gallery-lab').count(),0)
+   const diagram=section.locator('figure img')
+   assert.match(await diagram.getAttribute('alt'),/2.*20.*51/)
+   await diagram.evaluate(img=>img.decode())
+   assert(await diagram.evaluate(img=>img.clientWidth>0 && img.clientWidth<=img.closest('details').clientWidth))
+   assert.match(await section.textContent(),vi?/đúng 50.*Chỉ B reo.*hơn 50/s:/exactly 50.*Only B rings.*more than 50/s)
  }else if(id==='s92'){
    const exercise=async guess=>{
      assert(await get('#test').isHidden())

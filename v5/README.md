@@ -1,4 +1,6 @@
-# Security Notebook V6.2.0 — Modules 1–10
+# Security Notebook V6.2.1 — Modules 1–10
+
+V6.2.1 replaces the slider in lesson 9.1 with a bilingual static comparison of three one-minute records. Learners predict what happens at exactly 50 denials.
 
 V6.2.0 opens Module 10 with an overview and lesson 10.1 in Vietnamese and English. Two static diagrams show how a school app retrieves evidence for the same model. Lessons 10.2–10.5 remain planned.
 

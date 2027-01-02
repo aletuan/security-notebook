@@ -1,5 +1,3 @@
-import GalleryLab from '../../components/GalleryLab.astro'
-
 <small>9.1 / TÌNH HUỐNG</small>
 <h2>AI là gì?</h2>
 <p>Trong mô phỏng của trường, Gallery thường chỉ có một hoặc hai yêu cầu đọc ảnh bị từ chối mỗi phút. Hôm nay có tới 20 yêu cầu bị từ chối trong một phút. Mei thử hai chương trình theo dõi trên cùng bản ghi. Chương trình A im lặng. Chương trình B lại rung chuông.</p>
@@ -14,8 +12,11 @@ import GalleryLab from '../../components/GalleryLab.astro'
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Thử 2, 20 rồi 51 lần. Trước mỗi lần đổi, hãy đoán chuông nào sẽ reo. Nếu thử đúng 50 lần thì sao?</p>
-<GalleryLab lesson="alerts" lang="vi" />
+<p>Mei thử ba bản ghi của Gallery. Mỗi bản ghi cho biết số yêu cầu bị từ chối trong một phút.</p>
+<p><strong>Ở hàng nào chỉ có một chuông reo?</strong></p>
+<figure><img src="/art/alerts-vi.svg" width="540" height="451" alt="A dùng quy tắc cố định, B học từ ví dụ. Với 2 lần bị từ chối, cả hai im lặng. Với 20 lần, chỉ B cảnh báo. Với 51 lần, cả hai cảnh báo."/></figure>
+<p><strong>Nếu có đúng 50 yêu cầu bị từ chối trong một phút, chuông nào sẽ reo?</strong></p>
+<p>Chỉ B reo. A chỉ cảnh báo khi có hơn 50 lần bị từ chối. B đã học một mốc thấp hơn từ các ví dụ của Mei.</p>
 </details>
 <details>
 <summary>Kỹ sư</summary>

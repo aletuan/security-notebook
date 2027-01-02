@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const root=process.env.NOTEBOOK_URL||'http://127.0.0.1:8085';
-const preview=pathToFileURL('Security-Notebook-V6.1.6-preview.html').href;
+const preview=pathToFileURL('Security-Notebook-V6.2.0-preview.html').href;
 const expected={
  vi:{headings:['Khám phá ý chính','Điều tra','Kỹ sư'],concept:'Ranh giới tin cậy (Trust Boundary)',transition:'Máy chủ cần kiểm tra những gì'},
  en:{headings:['Discover the main idea','Investigate','Engineer'],concept:'trust boundary',transition:'What must the server check'}

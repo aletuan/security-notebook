@@ -1,4 +1,6 @@
-# Security Notebook V6.1.6 — Modules 1–9
+# Security Notebook V6.2.0 — Modules 1–10
+
+V6.2.0 opens Module 10 with an overview and lesson 10.1 in Vietnamese and English. Two static diagrams show how a school app retrieves evidence for the same model. Lessons 10.2–10.5 remain planned.
 
 V6.1.6 replaces two exercises in lesson 9.4 with one step-by-step simulation of the same question with and without log entries.
 

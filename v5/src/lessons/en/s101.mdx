@@ -1,0 +1,29 @@
+<small>10.1 / SCENARIO</small>
+<h2>From chatbots to AI apps</h2>
+<p>Mei opens two chatbots that use the same AI model. She asks both “Which app changed Andy’s maths mark?”</p>
+<p><strong>A · General chatbot</strong><br/>“I don’t have enough information to answer.”</p>
+<p><strong>B · School assistant</strong><br/>“At 01:47, Exam App changed Andy’s maths mark from 78 to 87.”</p>
+<figure><img src="/art/same-model.svg" width="560" height="195" alt="Mei asks two chatbots. Only assistant B mentions 01:47."/><figcaption>Mei asks the same question. Only B names the app and gives the time of the change.</figcaption></figure>
+<div class="prompt"><strong>Why do the two apps give different answers if they use the same AI model?</strong></div>
+<details>
+<summary>Discover the main idea</summary>
+<p>In lesson 9.4, Mei supplied the log herself. This time, app B finds an entry Mei is allowed to read and sends it to the model with her question. App A sends only the question. The model receives different context in each case.</p>
+<figure><img src="/art/app-parts-en.svg" width="540" height="336" alt="The interface exchanges messages with the application logic, which communicates separately with the log store and the AI model."/><figcaption>In app B, every log search goes through the application logic.</figcaption></figure>
+<p>The <strong>interface</strong> is where Mei asks questions and reads the results. The <strong>application logic</strong> is the code that coordinates the steps behind the scenes.</p>
+<p>The <strong>log store</strong> holds the events the system recorded. The <strong>AI model</strong> uses the information the app sends it to write an answer.</p>
+</details>
+<details>
+<summary>Investigate</summary>
+<p>Read the diagram from top to bottom. Find the arrow that carries the 01:47 entry to the AI model.</p>
+<figure><img src="/art/ask-log-en.svg" width="540" height="442" alt="Mei asks the app. It searches for Andy, receives the 01:47 entry and sends it with the question to the model. The model names Exam App. The app shows Mei the result."/><figcaption>Yellow marks the entry the app found. Green shows what the app sends to the model.</figcaption></figure>
+<p>Mei opens the original entry linked from the answer to check it.</p>
+<p><strong>01:47</strong> — Exam App changed Andy’s maths mark from 78 to 87.</p>
+<p>If the app cannot read the log and Mei sends only her question, does the model have enough evidence to name Exam App?</p>
+<p>No. The question tells us only whose mark changed. To verify which app changed it, Mei needs the entry or another source that confirms what happened.</p>
+</details>
+<details>
+<summary>Engineer</summary>
+<p>In this example, the app checks Mei’s permissions before searching the log. It sends only the relevant entry to the model and gets a link to the original from the log store. Mei can check the name even if the model mixes up the apps as it did in lesson 9.5.</p>
+<p>The school can run the model on its own server or use a model run by an outside provider. In the latter case, the school needs to decide what data it may send outside the school.</p>
+</details>
+<p class="lesson-bridge"><span class="bridge-question">If the model runs on a provider’s server, how does the app send a question and get the answer back?</span></p>

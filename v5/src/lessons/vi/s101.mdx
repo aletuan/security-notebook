@@ -1,0 +1,29 @@
+<small>10.1 / TÌNH HUỐNG</small>
+<h2>Từ chatbot đến ứng dụng AI</h2>
+<p>Mei mở hai ứng dụng trò chuyện (chatbot) dùng cùng một mô hình AI. Cô hỏi cả hai “Ứng dụng nào đã đổi điểm Toán của Andy?”</p>
+<p><strong>A · Chatbot thông thường</strong><br/>“Mình chưa đủ thông tin để trả lời.”</p>
+<p><strong>B · Trợ lý của trường</strong><br/>“Lúc 01:47, Exam App đã đổi điểm Toán của Andy từ 78 lên 87.”</p>
+<figure><img src="/art/same-model.svg" width="560" height="195" alt="Mei hỏi hai chatbot. Chỉ trợ lý B nêu thời điểm 01:47."/><figcaption>Mei đặt cùng một câu hỏi. Chỉ B nêu tên ứng dụng và thời điểm đổi điểm.</figcaption></figure>
+<div class="prompt"><strong>Cùng một mô hình AI, vì sao hai ứng dụng trả lời khác nhau?</strong></div>
+<details>
+<summary>Khám phá ý chính</summary>
+<p>Ở bài 9.4, Mei tự gửi kèm nhật ký. Lần này, ứng dụng B tìm bản ghi mà Mei được phép xem rồi gửi nó cùng câu hỏi cho mô hình. Ứng dụng A chỉ gửi câu hỏi. Vì vậy, mô hình nhận được hai ngữ cảnh khác nhau.</p>
+<figure><img src="/art/app-parts-vi.svg" width="540" height="336" alt="Giao diện trao đổi với bộ xử lý ứng dụng. Bộ xử lý liên lạc riêng với kho nhật ký và mô hình AI."/><figcaption>Trong ứng dụng B, mọi yêu cầu tìm nhật ký đều đi qua bộ xử lý của ứng dụng.</figcaption></figure>
+<p><strong>Giao diện</strong> là nơi Mei đặt câu hỏi và đọc kết quả. <strong>Bộ xử lý ứng dụng</strong> là phần chương trình điều phối các bước phía sau màn hình.</p>
+<p><strong>Kho nhật ký</strong> lưu những gì hệ thống đã ghi lại. <strong>Mô hình AI</strong> dựa vào thông tin ứng dụng gửi đến để viết câu trả lời.</p>
+</details>
+<details>
+<summary>Điều tra</summary>
+<p>Đọc sơ đồ từ trên xuống. Hãy tìm mũi tên đưa bản ghi lúc 01:47 đến mô hình AI.</p>
+<figure><img src="/art/ask-log-vi.svg" width="540" height="442" alt="Mei hỏi ứng dụng. Ứng dụng tìm theo tên Andy, nhận bản ghi 01:47 rồi gửi bản ghi và câu hỏi cho AI. AI trả lời Exam App. Ứng dụng hiện kết quả cho Mei."/><figcaption>Ô vàng là bản ghi tìm được. Ô xanh là thông tin ứng dụng gửi cho mô hình.</figcaption></figure>
+<p>Mei mở bản ghi gốc đi kèm câu trả lời để kiểm tra.</p>
+<p><strong>01:47</strong> — Exam App đổi điểm Toán của Andy từ 78 lên 87.</p>
+<p>Nếu ứng dụng không được phép đọc nhật ký và Mei chỉ gửi câu hỏi, mô hình có đủ căn cứ để nêu tên Exam App không?</p>
+<p>Không. Câu hỏi chỉ cho biết điểm của ai đã thay đổi. Muốn kiểm tra ứng dụng nào đã đổi điểm, Mei cần bản ghi hoặc một nguồn khác xác nhận sự việc.</p>
+</details>
+<details>
+<summary>Kỹ sư</summary>
+<p>Trong ví dụ này, ứng dụng kiểm tra quyền của Mei trước khi tìm nhật ký. Ứng dụng chỉ gửi bản ghi cần thiết cho mô hình và lấy đường dẫn đến bản gốc từ kho nhật ký. Nhờ vậy, Mei vẫn có thể kiểm tra nếu mô hình nhầm tên như ở bài 9.5.</p>
+<p>Trường có thể chạy mô hình trên máy chủ của mình hoặc dùng mô hình do một nhà cung cấp khác vận hành. Khi đó, trường cần xác định dữ liệu nào được phép gửi ra ngoài.</p>
+</details>
+<p class="lesson-bridge"><span class="bridge-question">Nếu mô hình chạy trên máy chủ của nhà cung cấp, ứng dụng gửi câu hỏi và nhận câu trả lời bằng cách nào?</span></p>

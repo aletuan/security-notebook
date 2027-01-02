@@ -113,6 +113,7 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 - 9.3 dùng lại mốc hơn 8 yêu cầu bị từ chối trong một phút. N1 kết hợp mốc này với ban đêm (00:00 đến trước 05:00), N2 với yêu cầu đọc điểm thi. N3 ban đầu cảnh báo khi ít nhất một nhánh trả lời có. Chỉ học từ lần báo nhầm đã xác minh riêng với 20 ảnh lúc 02:00. Trọng số từ N1 đến N3 về 0. Với 20 yêu cầu đọc điểm lúc 02:00, N2 vẫn kích hoạt cảnh báo. Làm lại khôi phục cả hai nhánh.
 - 9.4 dùng một câu hỏi về điểm Toán của Andy. Có nhật ký, câu trả lời mô phỏng nêu điểm tăng từ 78 lên 87. Không có nhật ký, trợ lý cho biết chưa đủ thông tin. Mỗi bước có thể gộp nhiều token.
 - 9.4–9.5 quay về nhật ký Andy. Exam App ghi điểm Toán từ 78 lên 87 lúc 01:47. Các yêu cầu đọc của Gallery bị từ chối lúc 02:00. Không suy ra quan hệ nhân quả. Trợ lý và lựa chọn token đều là mô phỏng. Bài 9.5 chỉ giải thích ngắn gọn về Temperature trong mục Kỹ sư. Giảm Temperature không đảm bảo câu trả lời chính xác hơn.
+- 10.1 (s101) giữ sự kiện 01:47 từ 9.5. A chỉ gửi câu hỏi, B tìm bản ghi theo quyền của Mei rồi gửi kèm cho cùng mô hình. Ứng dụng B hiển thị câu trả lời và liên kết về bản ghi gốc. Đây là hai phản hồi minh họa, không bảo đảm mô hình luôn trả lời đúng khi có dữ liệu.
 
 ## Mốc thực hành V5.0.52
 

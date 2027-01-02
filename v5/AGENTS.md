@@ -135,6 +135,8 @@ Giữ thuật ngữ cốt lõi trong cả hai bản. Khi sửa cách dịch, đ�
 
 ## 9. Diagram, caption, code và Terminal
 
+- Ưu tiên hình minh họa tĩnh khi hình đã giải thích đầy đủ khái niệm. Chỉ xây dựng mô phỏng tương tác khi việc thay đổi một yếu tố giúp người học khám phá mối quan hệ khó thấy trên hình tĩnh. Mục Điều tra có thể dùng sơ đồ kèm một nhiệm vụ quan sát, câu hỏi suy luận và lời giải thích ngắn. Với sơ đồ tuần tự, nêu hướng đọc, phân biệt bên gửi và bên nhận, giữ nhãn ngắn và kiểm tra độ rõ trên màn hình hẹp.
+
 - V5.0.58 dùng giới hạn chung trong src/base.css cho hình mở đầu (560 px), sơ đồ kỹ thuật (540 px) và hình bổ trợ (480 px). Giữ tỉ lệ, căn giữa và thu theo vùng nội dung. Bài 2.5 giữ hai cảnh nằm ngang trên cùng một hình, thay cách xếp dọc V5.0.57.
 
 - Diagram ưu tiên vẽ tay đơn giản, nền ivory, nét teal đậm, mint và vàng nhạt, Caveat, biểu tượng nhất quán và nhãn ngắn. Sơ đồ kỹ thuật cần chính xác, giải thích một quan hệ hoặc cơ chế hữu ích, đặt cạnh đoạn liên quan. Dùng màu cùng ký hiệu/nhãn, không dựa vào riêng màu. Khóa công khai mint, khóa riêng vàng, chữ ký xanh lam theo hình TLS.

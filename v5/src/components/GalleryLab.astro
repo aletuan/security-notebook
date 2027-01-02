@@ -75,13 +75,13 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
  const yes=b=>b?t('Có','Yes'):t('Không','No');
  const alarm=b=>b?t('Cảnh báo','Alert'):t('Im lặng','Quiet');
  if(lab.dataset.lab==='network'){
-   let stage=0,nightWeight=1;
+   let stage=0,n1ToN3=1;
    const count=$('#requests'),time=$('#hour'),item=$('#item');
    function show(){
      const n=Number(count.value), night=time.value==='02:00', marks=item.value==='marks';
      const clues=[night,n>8,marks];
      const vector=clues.map(Number);
-     const weights=[1,1], threshold=2;
+     const weights=[2,1], threshold=3;
      const sum=vector[0]*weights[0]+vector[1]*weights[1];
      const hidden=[sum>=threshold,marks&&n>8];
      all('.clues div').forEach((el,i)=>{
@@ -89,8 +89,10 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
        el.querySelector('b').textContent=stage>=1?yes(clues[i]):'…';
      });
      all('.incoming path').forEach((el,i)=>el.classList.toggle('active',stage>=2&&clues[[0,1,1,2][i]]));
-     const inputs=[Number(hidden[0])*nightWeight,Number(hidden[1])];
-     const alert=inputs[0]+inputs[1]>=1;
+     const inputs=[Number(hidden[0])*n1ToN3,Number(hidden[1])];
+     const total=inputs[0]+inputs[1];
+     const alert=total>=1;
+     const equation=weight=>Number(hidden[0])+' × '+weight+' + '+Number(hidden[1])+' × 1 = '+(Number(hidden[0])*weight+Number(hidden[1]));
      const verified=night&&n===20&&!marks;
      $('#amount').textContent=n;
      const record=t('Đầu vào','Input')+' · ['+vector.join(', ')+']';
@@ -105,16 +107,21 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
      });
      all('.outgoing path').forEach((edge,i)=>{
        edge.classList.toggle('active',stage>=3&&!!inputs[i]);
-       edge.classList.toggle('weak',i===0&&!nightWeight);
+       edge.classList.toggle('weak',i===0&&!n1ToN3);
      });
      const sent=inputs.map((value,i)=>value?'N'+(i+1):'').filter(Boolean).join(t(' và ',' and '));
+     const weightsToN3=t('Trọng số','Weights')+' · N1 → N3 × '+n1ToN3+' · N2 → N3 × 1';
+     const comparison=verified&&!n1ToN3?
+       t('Trước khi học','Before training')+' · '+equation(1)+' → '+alarm(true)+'\n'+
+       t('Sau khi học','After training')+' · '+equation(0)+' → '+alarm(false):
+       equation(n1ToN3)+(alert?' ≥ 1':' < 1');
      const traces=[
-       t('Đoán xem chuông có reo không.','Will the bell ring?'),
+       t('N3 cảnh báo khi tổng đạt ít nhất 1. Chuông sẽ reo không?','N3 alerts when the sum reaches 1 or more. Will the bell ring?'),
        record,
        calculation+'\n'+decision+' · N2 = '+Number(hidden[1]),
-       sent?t('Tín hiệu đến N3 từ ','N3 receives a positive signal from ')+sent+'.':
-         t('Không nhánh nào kích hoạt N3.','Neither branch triggers N3.'),
-       'N3 · '+alarm(alert)+'\n'+layers+' → ['+Number(alert)+']'
+       weightsToN3+'\n'+(sent?t('Tín hiệu đến N3 từ ','N3 receives a positive signal from ')+sent+'.':
+         t('Không nhánh nào kích hoạt N3.','Neither branch triggers N3.')),
+       'N3 · '+alarm(alert)+'\n'+comparison+'\n'+layers+' → ['+Number(alert)+']'
      ];
      $('#trace').textContent=(stage?stage+'/4 · ':'')+traces[stage];
      $('#step').textContent=[
@@ -122,9 +129,11 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
        t('Truyền kết quả','Pass results'),t('Dự đoán','Predict'),t('Chạy lại','Run again')
      ][stage];
      $('#adjust').disabled=!(stage===4&&verified&&alert);
-     $('#feedback').textContent=!nightWeight&&stage===4&&marks&&n>8?
+     $('#feedback').textContent=!n1ToN3&&stage===4&&marks&&n>8?
        t('N2 vẫn làm chuông reo dù N1 không còn ảnh hưởng đến N3.','N2 still triggers the bell even though N1 no longer influences N3.'):
-       !nightWeight?
+       !n1ToN3&&stage===4&&verified?
+       t('Đầu vào, N1 và N2 vẫn như cũ. Chỉ trọng số N1 → N3 đổi từ 1 thành 0. Trọng số N2 → N3 vẫn là 1. Thử đổi ảnh thành điểm thi.','The inputs, N1 and N2 are unchanged. Only the N1 → N3 weight changed from 1 to 0. The N2 → N3 weight stays at 1. Try switching to exam marks.'):
+       !n1ToN3?
        t('N1 không còn ảnh hưởng đến N3. Thử 20 yêu cầu đọc điểm thi lúc 02:00. N2 có làm chuông reo không?','N1 no longer influences N3. Try 20 requests for exam marks at 02:00. Can N2 trigger the bell?'):
        stage===4&&verified?t('Mei xác nhận giáo viên vừa chuyển 20 ảnh sang chế độ riêng tư. Đây là báo nhầm. Bấm “Học từ dự đoán sai” rồi xem N3 thay đổi thế nào.','Mei confirmed that a teacher had just made 20 photos private. Select “Learn from the false alarm” and watch N3 change.'):
        stage===4&&night&&marks&&n===20?t('Mei đã tái hiện lỗi đọc điểm thi. Cảnh báo này đúng.','Mei reproduced the bug that requested exam marks. This alert is correct.'):
@@ -132,8 +141,8 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
        t('Để thử học, chọn 20 yêu cầu đọc ảnh lúc 02:00 rồi chạy đủ bốn bước.','To train, run all four steps with 20 photo requests at 02:00.');
    }
    $('#step').onclick=()=>{stage=stage%4+1;show()};
-   $('#adjust').onclick=()=>{nightWeight=0;show()};
-   $('#reset').onclick=()=>{stage=0;nightWeight=1;count.value=20;time.selectedIndex=item.selectedIndex=0;show()};
+   $('#adjust').onclick=()=>{n1ToN3=0;show()};
+   $('#reset').onclick=()=>{stage=0;n1ToN3=1;count.value=20;time.selectedIndex=item.selectedIndex=0;show()};
    lab.oninput=()=>{stage=0;show()};
    show();
  }
@@ -284,6 +293,7 @@ output{display:block;background:white;border-radius:10px;padding:12px;margin:10p
 .node.active,.clues .active{background:#b8e8d7;border-color:#126354}
 .flow path{stroke:#829c95;stroke-width:2;stroke-dasharray:4 6}
 .flow path.active{stroke:#126354;stroke-width:4;stroke-dasharray:none}
+.flow .incoming path:first-child.active{stroke-width:6}
 .flow path.weak{stroke:#9a6537;stroke-dasharray:2 9}
 #feedback{font-size:14px;margin:8px 0}
 </style>

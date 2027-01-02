@@ -61,10 +61,12 @@ export async function checkGallery(page,lang,id){
        const vector='['+[night,over,marks].map(Number).join(', ')+']'
        if(i===1)assert(trace.endsWith(vector))
        if(i===2){
-         const sum=Number(night)+Number(over)
-         assert(trace.includes('N1 · '+Number(night)+' × 1 + '+Number(over)+' × 1 = '+sum))
-         assert(trace.endsWith(sum+(n1?' ≥ ':' < ')+'2 → N1 = '+Number(n1)+' · N2 = '+Number(n2)))
+         const sum=2*Number(night)+Number(over)
+         assert(trace.includes('N1 · '+Number(night)+' × 2 + '+Number(over)+' × 1 = '+sum))
+         assert(trace.endsWith(sum+(n1?' ≥ ':' < ')+'3 → N1 = '+Number(n1)+' · N2 = '+Number(n2)))
        }
+       if(i===3)assert(trace.includes('N1 → N3 × '+Number(!learned)+' · N2 → N3 × 1'))
+       if(i===4)assert(trace.includes(Number(n1)+' × '+Number(!learned)+' + '+Number(n2)+' × 1 = '+signals.filter(Boolean).length))
        if(i===4)assert(trace.endsWith(vector+' → ['+[n1,n2].map(Number).join(', ')+'] → ['+Number(signals.some(Boolean))+']'))
        assert.deepEqual(await get('.clues b').allTextContents(),[night,over,marks].map(v=>v?yes:no))
        await results(i===1?['…','…','…']:[n1?yes:no,n2?yes:no,i<4?'…':signals.some(Boolean)?alert:quiet])
@@ -80,6 +82,9 @@ export async function checkGallery(page,lang,id){
    await run(true,true,false)
    await click('#adjust')
    await results([yes,no,quiet])
+   const updated=await read('#trace')
+   assert(updated.includes('1 × 1 + 0 × 1 = 1 → '+alert))
+   assert(updated.includes('1 × 0 + 0 × 1 = 0 → '+quiet))
    assert((await read('#trace')).endsWith('[1, 1, 0] → [1, 0] → [0]'))
    assert(await get('#adjust').isDisabled())
    await get('#item').selectOption('marks')

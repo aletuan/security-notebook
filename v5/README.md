@@ -1,4 +1,6 @@
-# Security Notebook V6.2.5 — Modules 1–10
+# Security Notebook V6.2.6 — Modules 1–10
+
+V6.2.6 distinguishes input values from weights in 9.3 and shows how the same example changes after training.
 
 V6.2.5 connects the three input features and N1 calculation in lesson 9.3 to learned embeddings in lesson 10.3.
 

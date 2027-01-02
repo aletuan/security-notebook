@@ -17,10 +17,11 @@ import GalleryLab from '../../components/GalleryLab.astro'
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Each input to N1 has a <strong>weight</strong> that controls its influence. Mei sets both weights to 1. N1 multiplies each input by its weight, adds the products and returns 1 if the sum is at least 2.</p>
-<figure><img src="/art/gallery-n1-en.svg" width="540" height="220" alt="At 02:00, N1 computes 1 × 1 + 1 × 1 = 2. The sum reaches 2, so N1 returns 1."/><figcaption>At 02:00 both clues are present, so N1 returns 1.</figcaption></figure>
-<p>Keep the count at 20. Step through photos at 09:00, then exam marks at 02:00. Which number in the N1 calculation changes?</p>
-<p>Try a separate case at 02:00. Change only the data type to photos. Which neuron still triggers the bell?</p>
+<p>Each connection has a <strong>weight</strong>. N1 multiplies each input by the weight on its arrow and adds the two products.</p>
+<p>Mei picks 2 for “Night” and 1 for “Over 8” to show how the inputs can contribute different amounts. She sets the threshold at 3 so N1 returns 1 only when both clues are present.</p>
+<figure><img src="/art/gallery-n1-en.svg" width="540" height="220" alt="At 02:00, N1 computes 1 × 2 + 1 × 1 = 3. The sum reaches 3, so N1 returns 1."/><figcaption>Both inputs are 1. “Night” contributes 2 points and “Over 8” contributes 1.</figcaption></figure>
+<p>Keep the count at 20. Step through photos at 09:00, then exam marks at 02:00. Which input to N1 changes? Do the weights change?</p>
+<p>Keep 02:00, switch to photos and run all four steps. When Mei confirms the false alarm, select “Learn from the false alarm”. Why does N3 stay quiet even though N1 still returns 1?</p>
 <GalleryLab lesson="network" lang="en" />
 </details>
 <details>
@@ -28,8 +29,9 @@ import GalleryLab from '../../components/GalleryLab.astro'
 <p>Information moves from the inputs through the hidden layer to the output. This is called <strong>forward propagation</strong>.</p>
 <p>For two inputs x₁ and x₂, we can write the calculation for N1 like this.</p>
 <p><strong>y = f(w₁x₁ + w₂x₂ + b)</strong></p>
-<p>The weights w₁ and w₂ are both 1. Adding the <strong>bias</strong> b = −2 subtracts the threshold of 2. The <strong>activation function</strong> f returns 1 if the result is zero or positive and 0 otherwise. This gives the output y of N1.</p>
-<p>Mei chose the weights and bias for this example. When you train on the 02:00 false alarm, only the weight from N1 to N3 drops to zero. N1 still returns 1, but its signal no longer triggers the bell.</p>
-<p>The network could now miss a real bug when Gallery reads photos at night. During training on many examples, a network can adjust weights and biases to learn how to combine clues.</p>
+<p>For N1, w₁ = 2 and w₂ = 1. Adding the <strong>bias</strong> b = −3 subtracts the threshold of 3. The <strong>activation function</strong> f gives an output y of 1 for a zero or positive result and 0 for a negative result.</p>
+<p>Mei chose these numbers to make the example easy to follow. When training a network from scratch, engineers often start with small random weights. During training, the network can adjust weights and biases based on differences between predictions and expected results.</p>
+<div class="study-table"><table><thead><tr><th scope="col">Activity</th><th scope="col">Weights in this simulation</th></tr></thead><tbody><tr><th scope="row">Inference</th><td>Weights stay fixed when you change the time or data type.</td></tr><tr><th scope="row">Training</th><td>Learning from the false alarm lowers the weight from N1 to N3 from 1 to 0.</td></tr></tbody></table></div>
+<p>Mei designed this simple update. The network could now miss a real bug when Gallery reads photos at night.</p>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Could a network predict what comes next in a sentence?</span></p>

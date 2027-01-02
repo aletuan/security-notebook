@@ -1,4 +1,6 @@
-# Security Notebook V6.1.3 — Modules 1–9
+# Security Notebook V6.1.4 — Modules 1–9
+
+V6.1.4 replaces the temperature simulation in lesson 9.5 with a brief explanation and keeps the three evidence checks.
 
 V6.1.3 simplifies lesson 9.5 to one mistaken app name and three claims to check. The temperature chart is now optional.
 

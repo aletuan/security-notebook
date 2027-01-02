@@ -111,7 +111,7 @@ Giữ cùng dữ liệu, mốc giờ, nhãn biểu đồ SVG, bộ lọc, thứ 
 - 9.1–9.3 là mô phỏng độc lập với sự cố của Andy. Mỗi số đếm là số yêu cầu của Gallery bị từ chối trong một phút. A cảnh báo khi vượt 50, B dùng ngưỡng 8. Gallery thường có một đến hai lần. Cả hai xem cùng bản ghi 20 lần lúc 09:00.
 - 9.2 có sáu phút dùng để học. 1, 2, 3 là ảnh vừa đổi quyền, 15, 20, 25 là lỗi yêu cầu đọc điểm thi đã tái hiện. Ba ngưỡng đặt trước 20, 1, 8 lần lượt đúng 4/6, 4/6, 6/6. Ngưỡng 20 bỏ sót 15 và 20. Ngưỡng 1 báo nhầm 2 và 3. Bản ghi mới 09:00 có 20 ảnh riêng tư, độc lập với thẻ 20 lần đọc điểm.
 - 9.3 giữ N1 xét điểm thi, N2 xét hơn 8 lần từ 00:00 đến trước 05:00, N3 ban đầu cảnh báo nếu ít nhất một nhánh báo. Trường hợp 20 ảnh lúc 02:00 đã xác minh riêng, dùng để giảm ảnh hưởng N2 về 0. Thử đọc điểm lúc 02:00 vẫn báo nhờ N1. Làm lại khôi phục cả hai nhánh.
-- 9.4–9.5 quay về nhật ký Andy. Exam App ghi điểm Toán từ 78 lên 87 lúc 01:47. Các yêu cầu đọc của Gallery bị từ chối lúc 02:00. Không suy ra quan hệ nhân quả. Trợ lý và lựa chọn token đều là mô phỏng. Biểu đồ Temperature dùng bốn xác suất minh họa, không đo độ đúng của nhận định.
+- 9.4–9.5 quay về nhật ký Andy. Exam App ghi điểm Toán từ 78 lên 87 lúc 01:47. Các yêu cầu đọc của Gallery bị từ chối lúc 02:00. Không suy ra quan hệ nhân quả. Trợ lý và lựa chọn token đều là mô phỏng. Bài 9.5 chỉ giải thích ngắn gọn về Temperature trong mục Kỹ sư. Giảm Temperature không đảm bảo câu trả lời chính xác hơn.
 
 ## Mốc thực hành V5.0.52
 

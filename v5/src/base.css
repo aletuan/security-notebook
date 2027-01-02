@@ -421,26 +421,15 @@ article .port-views { text-align:center }
 .lab98 h4{margin:0 0 12px}
 .lab98 .pick-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #pick98{width:auto;min-width:88px;margin:0}
-#class98,.actions98,.temperatures{display:flex;flex-wrap:wrap;gap:8px}
-.lab98 :is(#class98,.actions98,.temperatures) button{margin:0;flex:1 1 auto}
+#class98,.actions98{display:flex;flex-wrap:wrap;gap:8px}
+.lab98 :is(#class98,.actions98) button{margin:0;flex:1 1 auto}
 .actions98{margin-top:12px;padding-top:12px;border-top:1px solid #cee3db}
-#claim98,#why98:not(:empty),#result98:not(:empty){display:block;padding:10px 12px;background:white;border-radius:10px}
-#score98,#result98:not(:empty){margin-top:10px}
-#temp98 label{display:flex;justify-content:space-between;gap:8px;margin-bottom:0}
-#temp98 input{margin-bottom:8px}
-#temp98 p{font-size:14px;margin:10px 0 0}
+#claim98,#why98:not(:empty){display:block;padding:10px 12px;background:white;border-radius:10px}
+#score98{margin-top:10px}
 @container (max-width:400px){#class98,.actions98{display:grid;grid-template-columns:1fr}}
 #logs98>div{padding:8px;background:white;border-left:4px solid #afcec7;margin-bottom:5px}
 #logs98 .source98{background:#fff0c7;border-left-color:#92500b}
-#score98,#logs98,#chart98,.lab98 table{font-size:15px;line-height:1.45}
-#chart98>div{display:grid;grid-template-columns:4em minmax(0,1fr) 4em;gap:5px;align-items:center;margin:12px 0}
-#chart98 b{text-align:right;font-variant-numeric:tabular-nums}
-.track98{background:#d4e9e1;border-radius:6px;overflow:hidden}
-.track98 div{height:15px;background:#19766a}
-#chart98>div:first-child .track98 div{background:#b76019}
-#temp98 table{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:clamp(12px,3.4vw,15px)}
-#temp98 :is(th,td){padding:6px 1px;text-align:center;white-space:normal}
-#temp98 tr>*:first-child{width:29%;text-align:left}
+#score98,#logs98,.lab98 table{font-size:15px;line-height:1.45}
 
 #s91 .study-table :is(th,td){text-align:center;padding:8px 3px}
 #s91 .study-table th:first-child{width:30%}

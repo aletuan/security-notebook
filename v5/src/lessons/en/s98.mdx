@@ -1,5 +1,4 @@
 import ClaimLab from '../../components/ClaimLab.astro'
-import TemperatureLab from '../../components/TemperatureLab.astro'
 
 <small>9.5 / SCENARIO</small>
 <h2>Why does AI get things wrong?</h2>
@@ -22,12 +21,7 @@ import TemperatureLab from '../../components/TemperatureLab.astro'
 </details>
 <details>
 <summary>Engineer</summary>
+<p><strong>Temperature</strong> is a setting that controls how much AI answers vary. For the same question, lower temperatures tend to produce more similar answers and higher temperatures more varied ones. Lowering the temperature does not guarantee a more accurate answer.</p>
 <p>Mei asks the assistant to quote a log entry for each claim and write “unknown” when information is missing. She checks the app, action and time against the original log.</p>
-<details>
-<summary>Why might AI repeat the same mistake?</summary>
-<p>In this simulation, the most likely next token after “At 01:47, …” is the wrong one, “Gallery”. Lower the temperature and select “Draw 10 times”. Which name comes up most often?</p>
-<TemperatureLab lang="en" />
-<p>Lower temperatures make the most likely token even more likely. That can make AI repeat the same wrong name.</p>
-</details>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">How could an assistant find the relevant log entries before answering Mei?</span></p>

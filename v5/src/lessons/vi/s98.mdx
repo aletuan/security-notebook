@@ -1,5 +1,4 @@
 import ClaimLab from '../../components/ClaimLab.astro'
-import TemperatureLab from '../../components/TemperatureLab.astro'
 
 <small>9.5 / TÌNH HUỐNG</small>
 <h2>Vì sao AI trả lời sai?</h2>
@@ -22,12 +21,7 @@ import TemperatureLab from '../../components/TemperatureLab.astro'
 </details>
 <details>
 <summary>Kỹ sư</summary>
+<p><strong>Temperature</strong> là tham số điều chỉnh mức độ đa dạng của câu trả lời. Với cùng một câu hỏi, AI thường trả lời giống nhau hơn khi Temperature thấp và đa dạng hơn khi Temperature cao. Giảm Temperature không đảm bảo câu trả lời chính xác hơn.</p>
 <p>Mei yêu cầu trợ lý “Hãy trích dòng nhật ký cho mỗi kết luận. Nếu thiếu thông tin, hãy ghi ‘chưa rõ’.” Cô đối chiếu tên ứng dụng, hành động và thời điểm với nhật ký gốc.</p>
-<details>
-<summary>Vì sao AI có thể lặp lại cùng một lỗi?</summary>
-<p>Trong mô phỏng này, AI dễ chọn nhầm “Gallery” nhất khi viết tiếp “Lúc 01:47, …”. Giảm Temperature rồi bấm “Chọn 10 lần”. Tên nào xuất hiện nhiều nhất?</p>
-<TemperatureLab lang="vi" />
-<p>Temperature càng thấp, AI càng hay chọn từ vốn có khả năng xuất hiện cao nhất. Vì vậy, AI có thể lặp lại cùng một tên sai.</p>
-</details>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Làm sao giúp trợ lý tự tìm các dòng nhật ký liên quan trước khi trả lời Mei?</span></p>

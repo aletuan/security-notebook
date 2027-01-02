@@ -25,19 +25,9 @@ export async function checkClaims(page,lang){
  await get('#next98').click()
  assert.equal(await get('#pick98').inputValue(),'0')
  assert.equal(await get('#pick98 option').count(),3)
- const more=get('details details > summary')
- if(!await more.isVisible())await page.locator('#s98 > details > summary').nth(2).click()
- if(!await get('#heat98').isVisible())await more.click()
- for(const [t,p] of [['0.5',70.2],['1',55],['2',41.9]]){
-   await get('[data-temp="'+t+'"]').click()
-   const vals=(await get('#chart98 b').allTextContents()).map(s=>parseFloat(s.replace(',','.')))
-   assert.equal(vals[0],p)
-   assert(Math.abs(vals.reduce((a,b)=>a+b)-100)<0.21)
- }
- await get('#heat98').press('Home')
- assert.match(await get('#t98').textContent(),lang==='vi'?/0,1/:/0\.1/)
- await get('#draw98').click()
- const draws=await get('#result98').textContent()
- assert.equal([...draws.matchAll(/(\d+)\/10/g)].reduce((n,m)=>n+Number(m[1]),0),10)
+ assert.equal(await get('details details, #temp98, input[type=range]').count(),0)
+ const engineer=page.locator('#s98 > details').nth(2)
+ assert.match(await engineer.textContent(),/Temperature/)
+ assert.match(await engineer.textContent(),lang==='vi'?/không đảm bảo/:/does not guarantee/)
  for(const el of await get('.lab98').all())assert(await el.evaluate(x=>x.scrollWidth<=x.clientWidth+1))
 }

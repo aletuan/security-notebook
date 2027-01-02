@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.1.4 • Temperature trong bài 9.5
+
+Giữ ba nhận định trong Điều tra. Thay mô phỏng Temperature bằng một đoạn ngắn trong Kỹ sư và kết thúc bằng cách Mei đối chiếu câu trả lời với nhật ký gốc.
+
 ## 2027-01-02 • V6.1.3 • Vì sao AI trả lời sai?
 
 Bài 9.5 giữ hai dòng nhật ký từ 9.4 và một lỗi gán nhầm ứng dụng. Ba nhận định minh họa ba mức bằng chứng. Biểu đồ Temperature nằm trong mục con của Kỹ sư để học sinh có thể kiểm chứng câu trả lời trước khi tìm hiểu cách chọn token.

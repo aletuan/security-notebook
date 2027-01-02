@@ -3,28 +3,31 @@ import TemperatureLab from '../../components/TemperatureLab.astro'
 
 <small>9.5 / TÌNH HUỐNG</small>
 <h2>Vì sao AI trả lời sai?</h2>
-<p>Mei đối chiếu bản tóm tắt ở đầu module với hai dòng nhật ký.</p>
+<p>Mei đưa cho trợ lý hai dòng nhật ký ở bài 9.4.</p>
 <p>01:47 — Exam App đổi điểm Toán của Andy từ 78 lên 87.<br/>02:00 — Hệ thống từ chối các yêu cầu đọc của Gallery.</p>
-<p>Trợ lý viết “Gallery đã sửa điểm của Andy từ 78 lên 87. Sau đó hệ thống phát hiện việc sửa điểm và chặn Gallery.”</p>
-<figure><img src="/art/mei-puzzle-vi.svg" width="560" height="195" alt="Mei kiểm tra cách trợ lý ghép tên Gallery với hai điểm số."/><figcaption>Gạch dưới tên ứng dụng và hành động trong từng dòng.</figcaption></figure>
-<div class="prompt"><strong>Các chi tiết đều có thật, vậy trợ lý đã ghép sai ở đâu?</strong></div>
+<p>Trợ lý viết “Lúc 01:47, Gallery đã đổi điểm Toán của Andy từ 78 lên 87.”</p>
+<figure><img src="/art/mei-puzzle-vi.svg" width="560" height="195" alt="Mei kiểm tra cách trợ lý ghép tên Gallery với hai điểm số."/><figcaption>So sánh tên ứng dụng trong câu trả lời với dòng 01:47.</figcaption></figure>
+<div class="prompt"><strong>Em cần thay tên nào để câu trả lời khớp với nhật ký?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Hãy đọc riêng dòng 01:47. Exam App ghi điểm. Tên Gallery chỉ xuất hiện trong lần đọc bị từ chối. Trợ lý đã gán thao tác ghi cho nhầm ứng dụng.</p>
+<p>Thay Gallery bằng <strong>Exam App</strong>. Dòng 01:47 ghi Exam App đổi điểm. Gallery chỉ xuất hiện ở dòng 02:00.</p>
 <figure><img src="/art/two-writes-vi.svg" width="540" height="310" alt="Hai câu có cùng giờ và điểm số nhưng khác tên ứng dụng."/><figcaption>Đổi tên ứng dụng là đủ làm thay đổi ý nghĩa của cả câu.</figcaption></figure>
-<p>Trợ lý còn tự thêm lý do hệ thống chặn Gallery. Dòng 02:00 chỉ cho biết yêu cầu đọc bị từ chối. Hai việc xảy ra nối tiếp chưa chứng minh việc trước gây ra việc sau.</p>
-<p>Khi AI trình bày thông tin sai hoặc thiếu căn cứ như thể đó là sự thật, ta thường gọi hiện tượng này là <strong>ảo giác AI</strong> (hallucination).</p>
+<p>Sau “Lúc 01:47, …”, cả hai tên đều nghe xuôi tai. Khi viết tiếp câu, AI dự đoán phần tiếp theo dựa vào ngữ cảnh. Dù có đủ hai dòng, AI vẫn có thể ghép nhầm tên ứng dụng với hành động.</p>
+<p>Khi AI kể điều sai hoặc thiếu căn cứ như thể đó là sự thật, ta gọi hiện tượng này là <strong>ảo giác AI</strong> (hallucination).</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Chọn từng nhận định rồi đối chiếu với dòng được tô sáng. Nếu nhật ký không cho biết nguyên nhân, hãy chọn “Chưa đủ bằng chứng”.</p>
+<p>Đọc dòng được tô sáng rồi chọn đáp án. Nếu nhật ký nói khác, chọn “Mâu thuẫn”. Nếu thiếu thông tin để kết luận, chọn “Chưa đủ bằng chứng”.</p>
 <ClaimLab lang="vi" />
-<p>Thử viết tiếp “Lúc 01:47, …”. Trong ví dụ giả định này, mô hình ưu tiên nhầm Gallery. Kéo thanh <strong>Temperature</strong> để thay đổi mức độ ưu tiên khi chọn token. Hạ xuống thấp rồi thử nhiều lần. Tên nào xuất hiện nhiều nhất?</p>
-<TemperatureLab lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
-<p>Temperature thấp khiến những token vốn có khả năng được chọn cao càng nổi trội. Khi tăng Temperature, các lựa chọn có cơ hội gần nhau hơn. Thanh dài cho biết token dễ được chọn. Nó không đo độ đúng của câu trả lời.</p>
-<p>Mei yêu cầu trợ lý trích một dòng cho mỗi kết luận. Cô kiểm tra lại nguồn, tên ứng dụng, hành động và thời điểm. Nếu thiếu bằng chứng về nguyên nhân, cô ghi “chưa rõ” và tìm thêm nhật ký trước khi quyết định.</p>
+<p>Mei yêu cầu trợ lý “Hãy trích dòng nhật ký cho mỗi kết luận. Nếu thiếu thông tin, hãy ghi ‘chưa rõ’.” Cô đối chiếu tên ứng dụng, hành động và thời điểm với nhật ký gốc.</p>
+<details>
+<summary>Vì sao AI có thể lặp lại cùng một lỗi?</summary>
+<p>Trong mô phỏng này, AI dễ chọn nhầm “Gallery” nhất khi viết tiếp “Lúc 01:47, …”. Giảm Temperature rồi bấm “Chọn 10 lần”. Tên nào xuất hiện nhiều nhất?</p>
+<TemperatureLab lang="vi" />
+<p>Temperature càng thấp, AI càng hay chọn từ vốn có khả năng xuất hiện cao nhất. Vì vậy, AI có thể lặp lại cùng một tên sai.</p>
+</details>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Làm sao giúp trợ lý tự tìm các dòng nhật ký liên quan trước khi trả lời Mei?</span></p>

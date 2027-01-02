@@ -6,10 +6,11 @@ export async function checkClaims(page,lang){
  const get=s=>page.locator('#s98 '+s)
  const buttons=get('#class98 button')
  assert.equal(await get('#why98').textContent(),'')
- for(const [i,a] of [0,0,1,0,2,2,2].entries()){
+ for(const [i,a] of [0,1,2].entries()){
    await get('#pick98').selectOption(String(i))
    assert.equal(await get('#claim98').innerText(),await get('#pick98 option:checked').getAttribute('data-claim'))
-   assert.equal(await get('.source98').count(),i>=5?2:1)
+   assert.equal(await get('.source98').count(),1)
+   assert.match(await get('.source98').innerText(),i===2?/02:00/:/01:47/)
    if(!i){
      await buttons.nth(1).click()
      await get('#verify98').click()
@@ -20,9 +21,13 @@ export async function checkClaims(page,lang){
    await get('#verify98').click()
    assert.match(await get('#why98').textContent(),/Correct|Đúng/)
  }
- assert.match(await get('#score98').textContent(),/7\/7.*7$/)
+ assert.match(await get('#score98').textContent(),/3\/3.*3$/)
  await get('#next98').click()
  assert.equal(await get('#pick98').inputValue(),'0')
+ assert.equal(await get('#pick98 option').count(),3)
+ const more=get('details details > summary')
+ if(!await more.isVisible())await page.locator('#s98 > details > summary').nth(2).click()
+ if(!await get('#heat98').isVisible())await more.click()
  for(const [t,p] of [['0.5',70.2],['1',55],['2',41.9]]){
    await get('[data-temp="'+t+'"]').click()
    const vals=(await get('#chart98 b').allTextContents()).map(s=>parseFloat(s.replace(',','.')))

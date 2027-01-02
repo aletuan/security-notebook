@@ -3,19 +3,15 @@ const tr=(v:string,e:string)=>Astro.props.lang==='vi'?v:e
 const choices=[tr('Được xác nhận','Supported'),tr('Mâu thuẫn','Contradicted'),tr('Chưa đủ bằng chứng','Insufficient evidence')]
 const claims=[
  [tr('Điểm của Andy tăng từ 78 lên 87.','Andy’s mark rose from 78 to 87.'),0,1,tr('Dòng đầu ghi cả hai điểm số.','The first entry gives both marks.')],
- [tr('Exam App ghi điểm lúc 01:47.','Exam App wrote the mark at 01:47.'),0,1,tr('Dòng đầu ghi rõ tên ứng dụng.','The first entry names the app.')],
- [tr('Dòng 01:47 ghi Gallery là ứng dụng sửa điểm.','The 01:47 entry names Gallery as the app that changed the mark.'),1,1,tr('Dòng này ghi Exam App.','The entry names Exam App.')],
- [tr('Gallery bị từ chối đọc lúc 02:00.','Gallery’s reads were denied at 02:00.'),0,2,tr('Dòng sau ghi kết quả đọc.','The second entry records the read outcome.')],
- [tr('Andy tự sửa điểm của mình.','Andy changed his own mark.'),2,1,tr('Tên học sinh chỉ cho biết điểm của ai.','The name tells us whose mark it was.')],
- [tr('Gallery bị chặn vì sửa điểm.','Gallery was blocked for changing the mark.'),2,3,tr('Khoảng cách 13 phút chưa xác định nguyên nhân.','A 13-minute gap cannot establish a cause.')],
- [tr('Hệ thống đã bị tấn công.','The system was attacked.'),2,3,tr('Cần điều tra thêm lý do ghi điểm và từ chối đọc.','We need to investigate why the write occurred and the reads failed.')]
+ [tr('Lúc 01:47, Gallery đã đổi điểm của Andy.','At 01:47, Gallery changed Andy’s mark.'),1,1,tr('Dòng 01:47 ghi Exam App đã đổi điểm.','The 01:47 entry says Exam App changed the mark.')],
+ [tr('Hệ thống từ chối yêu cầu đọc của Gallery vì điểm của Andy đã thay đổi.','The system denied Gallery’s read requests because Andy’s mark had changed.'),2,2,tr('Dòng 02:00 cho biết hệ thống đã từ chối yêu cầu đọc nhưng không ghi lý do.','The 02:00 entry records the denial without giving a reason.')]
 ]
 ---
 <section id="claims98" class="lab98">
 <h4>{tr('Đối chiếu từng nhận định','Check each claim')}</h4>
 <div id="logs98">
-<div>{tr('01:47 · Exam App ghi điểm Toán của Andy từ 78 lên 87.','01:47 · Exam App changed Andy’s maths mark from 78 to 87.')}</div>
-<div>{tr('02:00 · Gallery bị từ chối đọc.','02:00 · Gallery’s reads were denied.')}</div>
+<div>{tr('01:47 · Exam App đổi điểm Toán của Andy từ 78 lên 87.','01:47 · Exam App changed Andy’s maths mark from 78 to 87.')}</div>
+<div>{tr('02:00 · Hệ thống từ chối các yêu cầu đọc của Gallery.','02:00 · The system denied Gallery’s read requests.')}</div>
 </div>
 <label class="pick-row">{tr('Nhận định','Claim')}
 <select id="pick98">{claims.map(([title,answer,mask,why],i)=><option value={i} data-claim={title} data-answer={answer} data-mask={mask} data-why={why}>{i+1} / {claims.length}</option>)}</select></label>

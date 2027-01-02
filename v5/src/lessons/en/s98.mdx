@@ -3,28 +3,31 @@ import TemperatureLab from '../../components/TemperatureLab.astro'
 
 <small>9.5 / SCENARIO</small>
 <h2>Why does AI get things wrong?</h2>
-<p>Mei checks the opening summary against two log entries.</p>
+<p>Mei gives the assistant both log entries from lesson 9.4.</p>
 <p>01:47 — Exam App changed Andy’s maths mark from 78 to 87.<br/>02:00 — The system denied Gallery’s read requests.</p>
-<p>The assistant wrote “Gallery changed Andy’s mark from 78 to 87. The system then detected the change and blocked Gallery.”</p>
-<figure><img src="/art/mei-puzzle-en.svg" width="560" height="195" alt="Mei checks how the assistant paired Gallery with the two marks."/><figcaption>Underline the app and the action in each entry.</figcaption></figure>
-<div class="prompt"><strong>Which real details did the assistant join incorrectly?</strong></div>
+<p>The assistant writes “At 01:47, Gallery changed Andy’s maths mark from 78 to 87.”</p>
+<figure><img src="/art/mei-puzzle-en.svg" width="560" height="195" alt="Mei checks how the assistant paired Gallery with the two marks."/><figcaption>Compare the app name in the answer with the 01:47 entry.</figcaption></figure>
+<div class="prompt"><strong>Which name would you change to make the answer match the log?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>Read the 01:47 entry on its own. Exam App wrote the mark. Gallery appears only in the denied reads. The assistant assigned the write to the wrong app.</p>
+<p>Replace Gallery with <strong>Exam App</strong>. The 01:47 entry says Exam App changed the mark. Gallery appears only in the 02:00 entry.</p>
 <figure><img src="/art/two-writes-en.svg" width="540" height="310" alt="Two sentences have the same time and marks but name different apps."/><figcaption>Changing just the app name changes what the sentence claims.</figcaption></figure>
-<p>The assistant also invented a reason for blocking Gallery. The 02:00 entry records only denied reads. The order of two events cannot establish that one caused the other.</p>
-<p>When AI presents a false or unsupported claim as fact, this is often called a <strong>hallucination</strong>.</p>
+<p>Either name sounds natural after “At 01:47, …”. As AI writes, it predicts what comes next from the context. Even with both entries, it can pair the wrong app with the action.</p>
+<p>When AI presents a false or unsupported claim as fact, we call it a <strong>hallucination</strong>.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Check each claim against the highlighted entries. If the log cannot establish the cause, choose “Insufficient evidence”.</p>
+<p>Read the highlighted entry and choose an answer. If the log says otherwise, choose “Contradicted”. If you cannot tell, choose “Insufficient evidence”.</p>
 <ClaimLab lang="en" />
-<p>Try completing “At 01:47, …”. In this example the model mistakenly favours Gallery. Adjust <strong>temperature</strong> to change how strongly it favours likely tokens. Lower it and try several draws. Which name appears most?</p>
-<TemperatureLab lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
-<p>Lower temperature favours already likely tokens more strongly. Higher temperature spreads the chances more evenly. A long bar tells you a token is likely to be chosen. It cannot tell you whether the claim is true.</p>
-<p>Mei asks for a supporting entry for each claim. She checks the original source, app, action and time. If the cause remains unclear, she records it as unknown and looks for more evidence before acting.</p>
+<p>Mei asks the assistant to quote a log entry for each claim and write “unknown” when information is missing. She checks the app, action and time against the original log.</p>
+<details>
+<summary>Why might AI repeat the same mistake?</summary>
+<p>In this simulation, the most likely next token after “At 01:47, …” is the wrong one, “Gallery”. Lower the temperature and select “Draw 10 times”. Which name comes up most often?</p>
+<TemperatureLab lang="en" />
+<p>Lower temperatures make the most likely token even more likely. That can make AI repeat the same wrong name.</p>
+</details>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">How could an assistant find the relevant log entries before answering Mei?</span></p>

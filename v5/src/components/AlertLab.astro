@@ -24,7 +24,7 @@ const alert = vi?'Cảnh báo':'Alert', quiet = vi?'Không cảnh báo':'No aler
   <button type="button">{vi?'Hiển thị kết quả':'Show results'}</button>
   <button type="reset">{vi?'Làm lại':'Reset'}</button>
   <output aria-live="polite"></output>
-  <section id="equal91" hidden>
+  <div id="equal91" hidden>
     <h4>{vi?'Cùng số lần bị từ chối':'Same number of denials'}</h4>
     <p>{vi?'Thử một phút giả định với cùng số đếm cho cả ba tài khoản. Tại 120, vì sao B chỉ cảnh báo hai tài khoản?':'Try a hypothetical minute with the same count for all three accounts. At 120, why does B flag only two accounts?'}</p>
     <p>{vi?'Trong phép thử này, B chỉ tìm những phút có nhiều yêu cầu bị từ chối. B cảnh báo khi số đếm vượt ngưỡng riêng. Ngưỡng 8 của A01 được học từ dữ liệu ở bài 9.2. Với A02 và A03, ta giả định ngưỡng lần lượt là 145 và 15. Khoảng thường thấy chỉ dùng để tham khảo.':'Here B only looks for high counts. It flags counts above each account’s threshold. Lesson 9.2 shows how A01’s threshold of 8 is learned. We assume 145 for A02 and 15 for A03. The usual ranges are for comparison.'}</p>
@@ -35,7 +35,7 @@ const alert = vi?'Cảnh báo':'Alert', quiet = vi?'Không cảnh báo':'No aler
         <b>{id}</b><span></span><span></span>
       </div>)}
     </div>
-  </section>
+  </div>
 </form>
 <script is:inline>
 (() => {
@@ -93,6 +93,7 @@ button{border:1px solid #126354;border-radius:9px;background:#126354;color:white
 button[type=reset],button:disabled{background:white;color:#144f47}
 button:disabled{cursor:default}
 output:not(:empty){display:block;margin-top:10px}
+#equal91[hidden]{display:none}
 #equal91{margin-top:16px;border-top:1px solid #98b9b1}
 #equal91 h4{margin:14px 0 8px}
 #equal91 p{font-size:15px;margin:8px 0}

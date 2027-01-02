@@ -61,7 +61,7 @@ Mỗi tiêu đề diễn đạt một ý, ưu tiên câu hỏi cho vấn đề c
 - Viết cho học sinh THCS chưa học lập trình. Mỗi bài trả lời một câu hỏi bằng một tình huống, một hình gợi ý và tối đa ba ý chính. Giữ đúng bốn nhãn chung. Ưu tiên 2–3 hình, 1–2 thí nghiệm và bài đọc ngắn khoảng 5–8 phút.
 - Mô tả hiện tượng trước khi đặt tên thuật ngữ. Chỉ giới thiệu thuật ngữ, nhân vật, mã và con số cần để giải thích tình huống. Học sinh phải kể lại được ý chính bằng lời của mình mà không cần nhớ tên tiếng Anh.
 - Giữ ví dụ xuyên suốt. Ghi rõ mỗi con số thuộc tài khoản hoặc ứng dụng nào, thời gian, đơn vị, nguồn và trạng thái xác minh. Phân biệt bản ghi mới với mẫu huấn luyện dù cùng số đếm.
-- Dùng hình và thao tác thay cho công thức khi chúng diễn đạt cùng ý. Module 9 không yêu cầu tính tay, không trình bày phương trình hay vector số. Kỹ sư giải thích cơ chế, giới hạn và liên hệ thực tế bằng lời. Giữ phép tính chính xác trong mô phỏng.
+- Dùng hình và thao tác thay cho công thức khi chúng diễn đạt cùng ý. Module 9 không yêu cầu tính tay, thường giải thích bằng lời. Riêng 9.3 dùng vector ba dấu hiệu để nối với 10.3, mô phỏng phép tính của N1 và dành công thức tổng quát cho mục Kỹ sư (xem V6.2.5 thay đổi phạm vi V6.1.0). Kỹ sư giải thích cơ chế, giới hạn và liên hệ thực tế bằng lời. Giữ phép tính chính xác trong mô phỏng.
 - Cho người học dự đoán trước, thay một yếu tố, quan sát rồi giải thích. Làm rõ khi nào máy học, khi nào chỉ dùng kết quả đã học. Có cách làm lại. Dùng nhãn hoặc ký hiệu cùng màu và kiểm tra hai ngôn ngữ trên web, màn hình hẹp và bản offline.
 - Khi rút gọn hoặc gộp bài, kiểm tra câu hỏi chuyển tiếp, số bài hiển thị, menu, các URL đã chia sẻ và liên kết đổi ngôn ngữ. Giữ ghi chú về phạm vi của ví dụ và những điều chưa thể kết luận.
 

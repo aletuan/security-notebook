@@ -8,25 +8,28 @@ import GalleryLab from '../../components/GalleryLab.astro'
 <details>
 <summary>Khám phá ý chính</summary>
 <p>Một <strong>nơ-ron nhân tạo</strong> (neuron) nhận thông tin, kết hợp các dấu hiệu rồi đưa ra một kết quả. Nhiều nơ-ron nối với nhau tạo thành một <strong>mạng nơ-ron</strong>.</p>
-<p>Mei dùng lại mốc 8 ở bài 9.2. Cô tính ban đêm từ 00:00 đến trước 05:00.</p>
+<p>Mei dùng lại mốc 8 của bài 9.2 và tính ban đêm từ 00:00 đến trước 05:00. Cô đặt ba câu hỏi theo thứ tự. Có phải ban đêm không? Có hơn 8 yêu cầu bị từ chối trong một phút không? Gallery có yêu cầu đọc điểm thi không?</p>
+<p>Mei ghi 1 cho “Có” và 0 cho “Không”. Ba số viết theo thứ tự trên tạo thành một <strong>vector đầu vào</strong> (input vector).</p>
+<figure><img src="/art/gallery-vector-vi.svg" width="540" height="254" alt="Ảnh lúc 09:00 cho [0, 1, 0]. Điểm thi lúc 02:00 cho [1, 1, 1]."/><figcaption>Số ở giữa đều là 1 vì cả hai lần đều có 20 yêu cầu bị từ chối.</figcaption></figure>
 <figure><img src="/art/layers-vi.svg" width="540" height="310" alt="Dấu hiệu vượt 8 đi tới cả N1 và N2. N1 nhận thêm giờ, N2 nhận thêm loại dữ liệu. Cả hai gửi kết quả cho N3."/><figcaption>Lần theo hai mũi tên xuất phát từ ô “Hơn 8?”.</figcaption></figure>
-<ul>
-<li><strong>Lớp đầu vào</strong> nhận ba dấu hiệu. Có hơn 8 yêu cầu bị từ chối trong một phút không? Có phải ban đêm không? Gallery có yêu cầu đọc điểm thi không?</li>
-<li><strong>Lớp ẩn</strong> gồm hai nơ-ron. N1 kiểm tra xem số lần bị từ chối có vượt 8 vào ban đêm không. N2 kiểm tra xem có hơn 8 yêu cầu đọc điểm thi bị từ chối không.</li>
-<li><strong>Lớp đầu ra</strong> có một nơ-ron N3. Ban đầu, N3 cảnh báo khi N1 hoặc N2 trả lời “Có”, kể cả khi cả hai cùng trả lời “Có”.</li>
-</ul>
-<p>Vì sao gọi là “ẩn”? Hai câu trả lời của N1 và N2 chỉ là kết quả trung gian bên trong mạng. Người dùng thường chỉ thấy quyết định của N3.</p>
+<p><strong>Lớp đầu vào</strong> chuyển hai số đầu cho N1 và hai số cuối cho N2. N1 và N2 cùng tạo thành một <strong>lớp ẩn</strong>. Gọi là “ẩn” vì hai kết quả này chỉ là bước trung gian bên trong mạng.</p>
+<p>Ở <strong>lớp đầu ra</strong>, N3 nhận hai kết quả đó. Ban đầu, chỉ cần ít nhất một kết quả là 1 thì N3 phát cảnh báo.</p>
 </details>
 <details>
 <summary>Điều tra</summary>
-<p>Giữ 20 yêu cầu. Chạy từng bước với ảnh lúc 09:00, rồi thử điểm thi lúc 02:00. Trước mỗi lần chạy, hãy đoán N1 và N2 sẽ trả lời thế nào.</p>
+<p>Mỗi đầu vào của N1 có một <strong>trọng số</strong> cho biết nó ảnh hưởng đến kết quả thế nào. Mei chọn cả hai trọng số bằng 1. N1 nhân từng số với trọng số tương ứng, cộng lại rồi trả về 1 nếu tổng đạt ít nhất 2.</p>
+<figure><img src="/art/gallery-n1-vi.svg" width="540" height="220" alt="Lúc 02:00, N1 tính 1 × 1 + 1 × 1 = 2. Tổng đạt ngưỡng 2 nên N1 trả về 1."/><figcaption>Lúc 02:00, cả hai dấu hiệu đều có mặt nên N1 trả về 1.</figcaption></figure>
+<p>Giữ 20 yêu cầu. Chạy từng bước với ảnh lúc 09:00 rồi với điểm thi lúc 02:00. Số nào trong phép tính của N1 thay đổi?</p>
 <p>Thử một trường hợp khác lúc 02:00. Chỉ đổi điểm thi thành ảnh. Nơ-ron nào vẫn khiến chuông reo?</p>
 <GalleryLab lesson="network" lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
 <p>Thông tin đi từ đầu vào qua lớp ẩn đến đầu ra. Quá trình này gọi là <strong>lan truyền tiến</strong> (forward propagation).</p>
-<p>Mức ảnh hưởng của một kết nối gọi là <strong>trọng số</strong> (weight). Trong mô phỏng, Mei thiết kế sẵn hai phép kiểm tra. Khi em cho máy học từ lần báo nhầm, máy chỉ giảm trọng số từ N1 đến N3 về 0. N1 vẫn trả lời “Có” nhưng không còn làm chuông reo.</p>
-<p>Đổi lại, mạng có thể bỏ sót một lỗi thật khi Gallery đọc ảnh ban đêm. Khi huấn luyện trên nhiều ví dụ, máy có thể điều chỉnh nhiều trọng số để học cách kết hợp các dấu hiệu.</p>
+<p>Với hai đầu vào x₁ và x₂, có thể viết phép tính của N1 như sau.</p>
+<p><strong>y = f(w₁x₁ + w₂x₂ + b)</strong></p>
+<p>Hai trọng số w₁ và w₂ đều bằng 1. Cộng <strong>độ lệch</strong> (bias) b = −2 tương đương với trừ đi ngưỡng 2. <strong>Hàm kích hoạt</strong> f trả về 1 nếu kết quả sau khi trừ từ 0 trở lên, ngược lại trả về 0. Đó là đầu ra y của N1.</p>
+<p>Mei chọn sẵn các trọng số và độ lệch cho ví dụ này. Khi em cho mạng học từ lần báo nhầm lúc 02:00, chỉ trọng số từ N1 đến N3 giảm về 0. N1 vẫn trả về 1 nhưng tín hiệu đó không còn làm chuông reo.</p>
+<p>Đổi lại, mạng có thể bỏ sót một lỗi thật khi Gallery đọc ảnh ban đêm. Khi huấn luyện trên nhiều ví dụ, máy có thể điều chỉnh cả trọng số và độ lệch để học cách kết hợp các dấu hiệu.</p>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Nếu mạng có thể dự đoán khi nào cần cảnh báo, nó có thể dự đoán phần tiếp theo của một câu không?</span></p>

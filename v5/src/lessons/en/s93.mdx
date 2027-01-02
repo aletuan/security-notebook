@@ -8,25 +8,28 @@ import GalleryLab from '../../components/GalleryLab.astro'
 <details>
 <summary>Discover the main idea</summary>
 <p>An <strong>artificial neuron</strong> combines clues to produce a result. Connected neurons form a <strong>neural network</strong>.</p>
-<p>Mei uses the threshold of 8 from lesson 9.2. She counts the hours from midnight until just before 05:00 as night.</p>
+<p>Mei keeps the threshold of 8 from lesson 9.2. Night runs from midnight up to, but excluding, 05:00. She asks three questions in order. Is it night? Were more than 8 requests denied in one minute? Did Gallery request exam marks?</p>
+<p>Mei writes 1 for “Yes” and 0 for “No”. The three numbers in that order form an <strong>input vector</strong>.</p>
+<figure><img src="/art/gallery-vector-en.svg" width="540" height="254" alt="Photos at 09:00 give [0, 1, 0]. Exam marks at 02:00 give [1, 1, 1]."/><figcaption>Both middle values are 1 because 20 requests were denied in each case.</figcaption></figure>
 <figure><img src="/art/layers-en.svg" width="540" height="310" alt="Both hidden neurons use the count above 8. N1 also checks the time and N2 checks the data type. Both feed N3."/><figcaption>Follow the two arrows from “Over 8?”.</figcaption></figure>
-<ul>
-<li>The <strong>input layer</strong> receives three clues. Were more than 8 requests denied in one minute? Was it night? Did Gallery request exam marks?</li>
-<li>The <strong>hidden layer</strong> has two neurons. N1 checks for more than 8 denials at night. N2 checks for more than 8 denied requests for exam marks.</li>
-<li>The <strong>output layer</strong> has one neuron, N3. At first, it raises an alert if either or both hidden neurons answer “Yes”.</li>
-</ul>
-<p>Why “hidden”? The answers from N1 and N2 are intermediate results inside the network. Users usually see only the decision from N3.</p>
+<p>The <strong>input layer</strong> passes the first two numbers to N1 and the last two to N2. Together N1 and N2 form one <strong>hidden layer</strong>. It is “hidden” because these results are intermediate steps inside the network.</p>
+<p>In the <strong>output layer</strong>, N3 receives both results. Initially, N3 raises an alert if at least one result is 1.</p>
 </details>
 <details>
 <summary>Investigate</summary>
-<p>Keep the count at 20. Step through photos at 09:00, then try exam marks at 02:00. Before each run, predict how N1 and N2 will answer.</p>
+<p>Each input to N1 has a <strong>weight</strong> that controls its influence. Mei sets both weights to 1. N1 multiplies each input by its weight, adds the products and returns 1 if the sum is at least 2.</p>
+<figure><img src="/art/gallery-n1-en.svg" width="540" height="220" alt="At 02:00, N1 computes 1 × 1 + 1 × 1 = 2. The sum reaches 2, so N1 returns 1."/><figcaption>At 02:00 both clues are present, so N1 returns 1.</figcaption></figure>
+<p>Keep the count at 20. Step through photos at 09:00, then exam marks at 02:00. Which number in the N1 calculation changes?</p>
 <p>Try a separate case at 02:00. Change only the data type to photos. Which neuron still triggers the bell?</p>
 <GalleryLab lesson="network" lang="en" />
 </details>
 <details>
 <summary>Engineer</summary>
 <p>Information moves from the inputs through the hidden layer to the output. This is called <strong>forward propagation</strong>.</p>
-<p>A connection’s <strong>weight</strong> controls its influence. Mei chose the two checks for this simulation. When you train on the false alarm, only the weight from N1 to N3 drops to zero. N1 can still answer “Yes” without triggering the bell.</p>
-<p>The network could now miss a real bug when Gallery reads photos at night. During training on many examples, a network can adjust many weights to learn how to combine clues.</p>
+<p>For two inputs x₁ and x₂, we can write the calculation for N1 like this.</p>
+<p><strong>y = f(w₁x₁ + w₂x₂ + b)</strong></p>
+<p>The weights w₁ and w₂ are both 1. Adding the <strong>bias</strong> b = −2 subtracts the threshold of 2. The <strong>activation function</strong> f returns 1 if the result is zero or positive and 0 otherwise. This gives the output y of N1.</p>
+<p>Mei chose the weights and bias for this example. When you train on the 02:00 false alarm, only the weight from N1 to N3 drops to zero. N1 still returns 1, but its signal no longer triggers the bell.</p>
+<p>The network could now miss a real bug when Gallery reads photos at night. During training on many examples, a network can adjust weights and biases to learn how to combine clues.</p>
 </details>
 <p class="lesson-bridge"><span class="bridge-question">Could a network predict what comes next in a sentence?</span></p>

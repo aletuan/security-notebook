@@ -1,4 +1,6 @@
-# Security Notebook V6.2.4 — Modules 1–10
+# Security Notebook V6.2.5 — Modules 1–10
+
+V6.2.5 connects the three input features and N1 calculation in lesson 9.3 to learned embeddings in lesson 10.3.
 
 V6.2.4 adds lesson 10.3 in both languages with an illustrative 2D embedding map and a comparison of exact phrase and semantic search.
 

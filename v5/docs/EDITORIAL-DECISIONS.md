@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.2.5 • Vector đầu vào và N1
+
+Điều chỉnh riêng 9.3 so với V6.1.0 để nối với 10.3. Giữ bốn bước. Phép tính N1 lấy dữ liệu từ mô phỏng. Công thức tổng quát chỉ ở Kỹ sư. Bài 10.3 phân biệt dấu hiệu do Mei chọn với biểu diễn do mô hình học. Kiểm tra cả hai ngôn ngữ ở mốc 8 và 9, với 20 yêu cầu trước và sau báo nhầm. Đối chiếu vector và từng kết quả với hình.
+
 ## 2027-01-02 • V6.2.4 • Tìm kiếm theo nghĩa
 
 Bài 10.3 giữ bản ghi 01:47 của 10.2. Bản đồ tĩnh hai chiều dùng các cặp số minh họa để học sinh tự đọc vị trí trên cả web và bản ngoại tuyến. Bảng đối chiếu cho thấy vì sao cần đọc lại bản ghi. Tham khảo [Semantic Search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html).

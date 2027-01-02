@@ -6,7 +6,8 @@
 <div class="prompt"><strong>How can the app find the entry when Mei uses different words?</strong></div>
 <details>
 <summary>Discover the main idea</summary>
-<p>A computer can represent a phrase as an ordered list of numbers called a <strong>vector</strong>. A model trained on many texts can place phrases with similar meanings close together. A vector that represents meaning this way is called an <strong>embedding</strong>.</p>
+<p>In lesson 9.3, Mei chose three clues in a fixed order. In the vector [0, 1, 0], the middle 1 means more than 8 requests were denied in one minute. For a sentence, which features can represent its meaning?</p>
+<p>By training on many texts, a model learns to represent a phrase as a vector called an <strong>embedding</strong>. Phrases with similar meanings tend to have nearby vectors. Individual positions in these vectors rarely correspond to simple yes-or-no questions like those in lesson 9.3.</p>
 <figure><img src="/art/phrase-vectors-en.svg" width="540" height="261" alt="Edit a mark [0.8, 0.3], change a mark [0.9, 0.4], log in [0.2, 0.9]."/><figcaption>Mei made up these pairs of numbers to show how to read the map.</figcaption></figure>
 <p>Each pair marks a point on a map. Start at the bottom left. Move right by the first number and up by the second. Find the yellow diamond. Which dot is closest?</p>
 <figure><img src="/art/meaning-map-en.svg" width="540" height="488" alt="The diamond for “Edit a mark” is closest to “Change a mark”. The phrases about logging in and viewing photos are farther away."/><figcaption>On this two-dimensional map, “Edit a mark” is closer to “Change a mark” than to “Log in”.</figcaption></figure>

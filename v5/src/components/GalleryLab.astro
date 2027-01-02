@@ -80,7 +80,10 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
    function show(){
      const n=Number(count.value), night=time.value==='02:00', marks=item.value==='marks';
      const clues=[night,n>8,marks];
-     const hidden=[night&&n>8,marks&&n>8];
+     const vector=clues.map(Number);
+     const weights=[1,1], threshold=2;
+     const sum=vector[0]*weights[0]+vector[1]*weights[1];
+     const hidden=[sum>=threshold,marks&&n>8];
      all('.clues div').forEach((el,i)=>{
        el.classList.toggle('active',stage>=1&&clues[i]);
        el.querySelector('b').textContent=stage>=1?yes(clues[i]):'…';
@@ -90,7 +93,10 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
      const alert=inputs[0]+inputs[1]>=1;
      const verified=night&&n===20&&!marks;
      $('#amount').textContent=n;
-     const record=t('Đầu vào','Inputs')+' · '+time.value+' · '+n+' · '+item.selectedOptions[0].textContent;
+     const record=t('Đầu vào','Input')+' · ['+vector.join(', ')+']';
+     const calculation='N1 · '+vector[0]+' × '+weights[0]+' + '+vector[1]+' × '+weights[1]+' = '+sum;
+     const decision=sum+(hidden[0]?' ≥ ':' < ')+threshold+' → N1 = '+Number(hidden[0]);
+     const layers='['+vector.join(', ')+'] → ['+hidden.map(Number).join(', ')+']';
      const result=hidden.map(yes);
      ['#night','#marks','#bell'].forEach((id,i)=>{
        const known=stage>=(i===2?4:2);
@@ -105,14 +111,14 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
      const traces=[
        t('Đoán xem chuông có reo không.','Will the bell ring?'),
        record,
-       'N1 · '+result[0]+' / N2 · '+result[1],
+       calculation+'\n'+decision+' · N2 = '+Number(hidden[1]),
        sent?t('Tín hiệu đến N3 từ ','N3 receives a positive signal from ')+sent+'.':
          t('Không nhánh nào kích hoạt N3.','Neither branch triggers N3.'),
-       'N3 · '+alarm(alert)
+       'N3 · '+alarm(alert)+'\n'+layers+' → ['+Number(alert)+']'
      ];
      $('#trace').textContent=(stage?stage+'/4 · ':'')+traces[stage];
      $('#step').textContent=[
-       t('Nhận đầu vào','Read inputs'),t('Xử lý lớp ẩn','Process hidden layer'),
+       t('Nhận đầu vào','Read inputs'),t('Tính N1 và N2','Compute N1 and N2'),
        t('Truyền kết quả','Pass results'),t('Dự đoán','Predict'),t('Chạy lại','Run again')
      ][stage];
      $('#adjust').disabled=!(stage===4&&verified&&alert);

@@ -6,7 +6,8 @@
 <div class="prompt"><strong>Làm sao ứng dụng tìm được bản ghi khi Mei dùng từ khác?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Máy tính có thể biểu diễn một cụm từ bằng một dãy số có thứ tự gọi là <strong>vector</strong>. Một mô hình đã học từ nhiều văn bản có thể tạo ra các vector gần nhau cho những cụm từ gần nghĩa. Vector biểu diễn ý nghĩa theo cách này gọi là <strong>embedding</strong>.</p>
+<p>Ở bài 9.3, Mei chọn ba dấu hiệu và xếp chúng theo thứ tự cố định. Trong vector [0, 1, 0], số 1 ở giữa cho biết có hơn 8 yêu cầu bị từ chối trong một phút. Với một câu văn, máy chọn đặc điểm nào để biểu diễn ý nghĩa?</p>
+<p>Khi học từ nhiều văn bản, mô hình học cách biểu diễn một cụm từ bằng một vector gọi là <strong>embedding</strong>. Những cụm từ gần nghĩa thường có vector gần nhau. Ở đây, từng vị trí trong vector thường khó diễn giải thành một câu hỏi Có/Không như ở bài 9.3.</p>
 <figure><img src="/art/phrase-vectors-vi.svg" width="540" height="261" alt="Sửa điểm [0.8, 0.3], đổi điểm [0.9, 0.4], đăng nhập [0.2, 0.9]."/><figcaption>Các cặp số do Mei đặt để minh họa cách đọc hình.</figcaption></figure>
 <p>Hãy xem mỗi cặp số như vị trí của một điểm trên bản đồ. Từ góc dưới bên trái, đi sang phải theo số thứ nhất rồi đi lên theo số thứ hai. Tìm hình thoi màu vàng. Chấm nào gần nó nhất?</p>
 <figure><img src="/art/meaning-map-vi.svg" width="540" height="488" alt="Hình thoi “Sửa điểm” gần “Đổi điểm” nhất. Hai cặp đăng nhập và xem ảnh nằm xa hình thoi."/><figcaption>Trên bản đồ hai chiều này, “sửa điểm” gần “đổi điểm” hơn “đăng nhập”.</figcaption></figure>

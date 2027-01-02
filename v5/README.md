@@ -1,4 +1,6 @@
-# Security Notebook V6.0.13 — Modules 1–9
+# Security Notebook V6.0.14 — Modules 1–9
+
+V6.0.14 traces forward propagation in four interactive steps in lesson 9.4, with bilingual diagrams and a comparison to the original neuron.
 
 V6.0.13 separates the arrowheads from 24 in lesson 9.2 and lets learners isolate one input in lesson 9.3.
 

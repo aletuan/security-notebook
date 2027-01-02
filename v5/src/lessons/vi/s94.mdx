@@ -2,49 +2,51 @@ import NetworkLab from '../../components/NetworkLab.astro'
 
 <small>9.4 / TÌNH HUỐNG</small>
 <h2>Mạng nơ-ron</h2>
-<p>Mei xem lại mẫu D ở bài 9.3. Trong một phút bắt đầu lúc 02:00, Gallery có 100 yêu cầu đọc ảnh bị từ chối trên tài khoản A01. Với trọng số ban đầu, nơ-ron cho 2 điểm, dưới ngưỡng 3. Dự đoán vẫn là “Bình thường”.</p>
-<p>Mei muốn đánh dấu một phút nếu Gallery yêu cầu đọc điểm thi, hoặc nếu có hơn 8 yêu cầu bị từ chối vào ban đêm. Cô thử cho hai nơ-ron cùng xem một bản ghi.</p>
-<figure><img src="/art/mei-d-vi.svg" width="560" height="195" alt="Mei nhìn lại 100 yêu cầu bị từ chối lúc 02:00, khoanh kết quả 0 và phác hai đường dẫn đến một nơ-ron cuối."/><figcaption>D là tình huống giả định. Mei muốn kiểm tra thêm trước khi kết luận có sự cố.</figcaption></figure>
-<div class="prompt"><strong>Làm thế nào để kết hợp hai kết quả thành một dự đoán?</strong></div>
+<p>Mei xem lại mẫu D giả định ở bài 9.3. Trong một phút bắt đầu lúc 02:00, tài khoản A01 của Gallery có 100 yêu cầu đọc ảnh bị từ chối. Với trọng số ban đầu, nơ-ron chỉ cho 2 điểm, dưới ngưỡng 3. Tăng trọng số “Vượt 8” từ 1 lên 2 đã đủ để bật cảnh báo.</p>
+<p>Lần này Mei muốn biết <strong>vì sao</strong> một phút bị đánh dấu. Cô giao cho hai nơ-ron hai việc riêng. Một nơ-ron kiểm tra xem Gallery có yêu cầu đọc điểm thi không. Nơ-ron kia kiểm tra xem có hơn 8 yêu cầu bị từ chối trong một phút vào ban đêm không.</p>
+<figure><img src="/art/mei-d-vi.svg" width="560" height="195" alt="Mei xem mẫu D lúc 02:00. Biểu tượng bảng điểm và mặt trăng cùng hướng về một chuông cảnh báo."/><figcaption>Mei muốn chuông reo khi ít nhất một trong hai nơ-ron phát hiện dấu hiệu cần kiểm tra.</figcaption></figure>
+<div class="prompt"><strong>Làm thế nào để kết hợp kết quả của hai nơ-ron thành một cảnh báo duy nhất?</strong></div>
 <details>
 <summary>Khám phá ý chính</summary>
-<p>Nơ-ron ở bài trước trả về 0 hoặc 1. Mei có thể dùng hai con số như vậy làm đầu vào cho một nơ-ron thứ ba. Các nơ-ron kết nối với nhau để xử lý thông tin tạo thành một <strong>mạng nơ-ron nhân tạo</strong> (artificial neural network).</p>
-<p>Mei giữ nguyên ba câu hỏi theo thứ tự ở bài 9.3. Số lần bị từ chối trong một phút có vượt 8 không? Phút đó có bắt đầu từ 00:00 đến trước 05:00 không? Gallery có yêu cầu đọc điểm thi không? Mỗi câu trả lời “có” được ghi là 1, “không” là 0.</p>
-<ul>
-<li><strong>N1</strong> là nơ-ron cũ với trọng số 1, 1, 3 và bias −3. Hai dấu hiệu đầu cộng lại chỉ được tối đa 2 điểm. Vì vậy N1 trả về 1 khi và chỉ khi Gallery yêu cầu đọc điểm thi.</li>
-<li><strong>N2</strong> dùng trọng số 1, 1, 0 và bias −2. Muốn đạt 2 điểm, cả hai câu đầu phải là “có”. Trọng số 0 khiến loại tài nguyên không ảnh hưởng đến N2.</li>
-<li><strong>N3</strong> nhận kết quả của N1 và N2. Với hai trọng số đều bằng 1 và bias −1, chỉ cần một trong hai kết quả bằng 1 là N3 trả về 1.</li>
-</ul>
+<p>Mei dùng một nơ-ron thứ ba. Nó nhận hai kết quả 0 hoặc 1, cộng chúng lại và cảnh báo khi tổng đạt ít nhất 1. Các nơ-ron kết nối với nhau như vậy tạo thành một <strong>mạng nơ-ron nhân tạo</strong> (artificial neural network).</p>
 <h3>Vì sao gọi là lớp ẩn?</h3>
-<p>Đọc hình từ trái sang phải, mỗi nhóm cùng một cột gọi là một <strong>lớp</strong> (layer). Lớp đầu vào đưa ba giá trị vào mạng. Lớp ẩn gồm N1 và N2, tính hai kết quả trung gian bên trong mạng. Lớp đầu ra gồm N3, đưa ra dự đoán cuối cùng.</p>
-<figure><img src="/art/layers-vi.svg" width="540" height="310" alt="Ba đầu vào nối đến cả N1 và N2. Hai nơ-ron ở lớp ẩn cùng nối tới N3. Các số trên đường nối là trọng số."/><figcaption>Mỗi đường nối có trọng số riêng. Đường từ “Điểm thi” đến N2 có trọng số 0.</figcaption></figure>
+<p>Mỗi cột trong hình là một <strong>lớp</strong> (layer). Lớp đầu vào nhận ba giá trị từ bản ghi, theo thứ tự ở bài 9.3. Lớp đầu ra cho dự đoán cuối cùng.</p>
+<figure><img src="/art/layers-vi.svg" width="540" height="310" alt="Cả ba đầu vào cùng đến N1 và N2. N1 xét điểm thi, N2 xét số lần bị từ chối vào ban đêm. N3 nhận hai kết quả."/><figcaption>Đọc từ trái sang phải. N1 và N2 cùng nhận một bản ghi nhưng dùng trọng số khác nhau.</figcaption></figure>
+<p>Hai kết quả ở giữa do mạng tự tính ra. Chúng không có sẵn trong bản ghi và chỉ được dùng bên trong mạng để tính tiếp. Vì thế, nhóm N1 và N2 được gọi là <strong>lớp ẩn</strong> (hidden layer).</p>
 <h3>Theo dấu mẫu D</h3>
-<p>100 vượt 8, 02:00 là ban đêm và Gallery yêu cầu đọc ảnh. Ba đầu vào là 1, 1, 0. Như ở bài 9.3, sau khi cộng bias, kết quả từ 0 trở lên cho đầu ra 1.</p>
+<p>100 vượt 8. Lúc 02:00 là ban đêm, theo quy ước từ 00:00 đến trước 05:00. Gallery yêu cầu đọc ảnh. Ba đầu vào lần lượt là 1, 1, 0.</p>
+<ul>
+<li><strong>N1 · Điểm thi.</strong> Mei giữ trọng số ban đầu của bài 9.3. Hai dấu hiệu đầu chỉ góp 2 điểm, dưới ngưỡng 3. N1 trả về 0.</li>
+<li><strong>N2 · Nhiều lần bị từ chối vào ban đêm.</strong> Hai dấu hiệu đầu mỗi dấu hiệu góp 1 điểm. Loại dữ liệu có trọng số 0. Tổng đạt ngưỡng 2 nên N2 trả về 1.</li>
+<li><strong>N3 · Cảnh báo.</strong> Mỗi kết nối đến N3 có trọng số 1. Tổng 0 + 1 đạt ngưỡng 1 nên N3 trả về 1.</li>
+</ul>
+<figure><img src="/art/trace-d-vi.svg" width="540" height="310" alt="N1 có 2 điểm, dưới ngưỡng 3. N2 có 2 điểm, đạt ngưỡng 2. Chỉ N2 góp điểm cho N3."/><figcaption>Nét liền biểu thị kết nối có góp điểm, nét đứt biểu thị kết nối góp 0 điểm. Hãy lần theo nét liền đến N3 để tìm lý do cảnh báo.</figcaption></figure>
+</details>
+<details>
+<summary>Điều tra</summary>
+<p>Chọn “Chạy từng bước” để theo dõi mẫu D. Sau đó, bắt đầu mỗi thử nghiệm bằng “Làm lại” để khôi phục D và hai trọng số ban đầu. Dự đoán kết quả trước khi thay đổi.</p>
+<ol>
+<li>Đổi giờ từ 02:00 sang 09:00. Nơ-ron nào trong lớp ẩn đổi kết quả?</li>
+<li>Đổi “Ảnh” thành “Điểm thi”. Cả hai nơ-ron có thể cùng trả về 1 không?</li>
+<li>Giảm trọng số N2 → N3 từ 1 xuống 0. N2 còn trả về 1 không? Chuông có còn reo không?</li>
+</ol>
+<NetworkLab lang="vi" />
+<details><summary>Kiểm tra suy luận</summary>
+<p>Lúc 09:00, N2 trả về 0 nên cảnh báo biến mất. Khi đổi sang điểm thi lúc 02:00, N1 và N2 đều trả về 1. N3 nhận 2 điểm và vẫn chỉ phát một cảnh báo.</p>
+<p>Khi giảm trọng số N2 → N3 về 0 trên mẫu D, N2 vẫn trả về 1 nhưng chỉ góp 1 × 0 = 0 điểm. Cảnh báo biến mất dù kết quả của cả hai nơ-ron ẩn đều giữ nguyên.</p></details>
+</details>
+<details>
+<summary>Kỹ sư</summary>
+<p>Mạng có ba đầu vào, hai nơ-ron ẩn và một nơ-ron đầu ra. Quá trình tính lần lượt qua các lớp của mạng 3–2–1 này gọi là <strong>lan truyền tiến</strong> (forward propagation).</p>
+<h3>Từ ngưỡng đến bias</h3>
+<p>Như ở bài 9.3, ta có thể trừ ngưỡng khỏi tổng điểm rồi so sánh với 0. Với mẫu D, ba bias lần lượt là −3, −2 và −1.</p>
 <ul>
 <li>N1 tính 1 × 1 + 1 × 1 + 0 × 3 − 3 = −1 nên trả về 0.</li>
 <li>N2 tính 1 × 1 + 1 × 1 + 0 × 0 − 2 = 0 nên trả về 1.</li>
 <li>N3 tính 0 × 1 + 1 × 1 − 1 = 0 nên trả về 1.</li>
 </ul>
-<figure><img src="/art/trace-d-vi.svg" width="540" height="310" alt="Mẫu D cho N1 bằng 0 và N2 bằng 1. Chỉ đường từ N2 đóng góp vào tổng của N3. N3 trả về 1."/><figcaption>N3 nhận hai kết quả 0 và 1. Con số 100 ban đầu không đi thẳng tới N3.</figcaption></figure>
+<h3>Có cần nhiều nơ-ron cho ví dụ này?</h3>
+<p>Một nơ-ron có trọng số 1, 1, 2 và bias −2 cũng cho cùng dự đoán với mạng mặc định. Đọc điểm thi đã đủ 2 điểm. Với ảnh, cần cả hai dấu hiệu còn lại. Tách thành hai nhánh giúp ta thấy dấu hiệu nào dẫn đến cảnh báo.</p>
+<p>Nếu chỉ nhân rồi cộng, ta có thể gộp nhiều lớp thành một phép tính cùng dạng. Hàm bước biến kết quả mỗi nơ-ron thành 0 hoặc 1. Nhờ phép biến đổi phi tuyến này, mạng có thể biểu diễn cả những quan hệ mà một nơ-ron đơn lẻ không thể biểu diễn.</p>
 </details>
-<details>
-<summary>Điều tra</summary>
-<p>Mỗi mẫu là một phút riêng của A01. A là cảnh báo nhầm khi ảnh chuyển sang riêng tư. B là lần nhóm kỹ thuật tái hiện lỗi đọc điểm thi. C và D là hai giả định chưa được xác minh.</p>
-<ol>
-<li>Chọn lần lượt B, C và D. Cả ba đều được đánh dấu. Nơ-ron nào ở lớp ẩn trả về 1 trong từng trường hợp?</li>
-<li>Với D, đổi giờ từ 02:00 sang 09:00. Dự đoán xem N1 hay N2 sẽ đổi kết quả.</li>
-<li>Chọn lại D. Giữ nguyên giờ và giảm trọng số từ N2 tới N3 về 0. Lần này, kết quả nào vẫn giữ nguyên?</li>
-</ol>
-<NetworkLab lang="vi" />
-<details><summary>Kiểm tra suy luận</summary><p>Với B, cả N1 và N2 trả về 1. Với C chỉ có N1, còn với D chỉ có N2. Khi chuyển D sang 09:00, N2 trả về 0 vì đã hết khung giờ ban đêm.</p><p>Khi chọn lại D rồi đưa trọng số về 0, N2 vẫn trả về 1 nhưng đóng góp của nó vào N3 là 1 × 0 = 0. Hai thao tác đều làm mất cảnh báo, mỗi thao tác tác động ở một vị trí khác nhau.</p></details>
-</details>
-<details>
-<summary>Kỹ sư</summary>
-<p>Ba đầu vào, hai nơ-ron ẩn và một nơ-ron đầu ra tạo thành cấu trúc 3–2–1. Quá trình tính lần lượt từ đầu vào đến dự đoán gọi là <strong>lan truyền tiến</strong> (forward propagation).</p>
-<h3>Hàm kích hoạt giúp ích gì?</h3>
-<p>Nếu chỉ nhân với trọng số rồi cộng bias, ta có thể thay các biểu thức của N1 và N2 vào N3 và gộp cả mạng thành một phép tính cùng dạng. Hàm bước biến mỗi kết quả trung gian thành 0 hoặc 1. Phép biến đổi phi tuyến này cho phép mạng biểu diễn những quan hệ phức tạp hơn.</p>
-<h3>Thêm nơ-ron có luôn tốt hơn?</h3>
-<p>Riêng ví dụ này, một nơ-ron với trọng số 1, 1, 2 và bias −2 cũng cho cùng dự đoán với mạng mặc định. Đọc điểm thi đã đủ 2 điểm. Nếu đọc ảnh, phải có cả hai dấu hiệu còn lại mới đủ điểm.</p>
-<p>Mei tự chọn tham số để ta dễ theo dõi từng dấu hiệu. Trong mạng được huấn luyện, từng nơ-ron ẩn có thể khó đặt tên như vậy. Muốn biết mô hình nào dự đoán tốt hơn, Mei cần so sánh với các bản ghi đã xác minh.</p>
-</details>
-<p class="lesson-bridge">Mei vừa tự chọn từng trọng số và bias. <span class="bridge-question">Khi mạng có hàng triệu kết nối, máy tính có thể tự điều chỉnh các trọng số sau một dự đoán sai bằng cách nào?</span></p>
+<p class="lesson-bridge">Mei đã tự chọn trọng số cho hai kết nối đến N3. Để biết cảnh báo có đúng không, cô cần xác minh bản ghi. <span class="bridge-question">Nếu đó là cảnh báo nhầm, máy tính có thể tự điều chỉnh trọng số nào và điều chỉnh ra sao?</span></p>

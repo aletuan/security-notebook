@@ -17,12 +17,14 @@ const claims=[
 <div>{tr('01:47 · Exam App ghi điểm Toán của Andy từ 78 lên 87.','01:47 · Exam App changed Andy’s maths mark from 78 to 87.')}</div>
 <div>{tr('02:00 · Gallery bị từ chối đọc.','02:00 · Gallery’s reads were denied.')}</div>
 </div>
-<label>{tr('Nhận định','Claim')}
-<select id="pick98">{claims.map(([title,answer,mask,why],i)=><option value={i} data-answer={answer} data-mask={mask} data-why={why}>{i+1}. {title}</option>)}</select></label>
+<label class="pick-row">{tr('Nhận định','Claim')}
+<select id="pick98">{claims.map(([title,answer,mask,why],i)=><option value={i} data-claim={title} data-answer={answer} data-mask={mask} data-why={why}>{i+1} / {claims.length}</option>)}</select></label>
 <div id="claim98" aria-live="polite"></div>
 <div id="class98">{choices.map(c=><button type="button" aria-pressed="false">{c}</button>)}</div>
+<div class="actions98">
 <button type="button" id="verify98" disabled>{tr('Kiểm tra','Check')}</button>
 <button type="button" id="next98">{tr('Nhận định tiếp','Next claim')}</button>
+</div>
 <div id="why98" role="status"></div>
 <div id="score98"></div>
 </section>
@@ -33,7 +35,7 @@ const claims=[
  const state=Array.from(pick.options,()=>({choice:-1,checked:false}));
  function show(){
    const index=pick.selectedIndex, item=state[index], option=pick.options[index], data=option.dataset;
-   $('#claim98').textContent=option.textContent;
+   $('#claim98').textContent=data.claim;
    [...$('#logs98').children].forEach((el,i)=>el.classList.toggle('source98',Boolean(Number(data.mask)&(1<<i))));
    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===item.choice)));
    $('#verify98').disabled=item.choice<0;

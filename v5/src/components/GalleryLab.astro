@@ -5,11 +5,31 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
 <section class="gallery-lab" data-lab={lesson}>
 {lesson==='alerts' && <>
   <h4>{t('Hai chương trình, cùng một phút','Two programs, one minute')}</h4>
-  <label>{t('Số yêu cầu bị từ chối','Denied requests')} <strong id="denials"></strong>
-    <input type="range" id="volume" min="1" max="60" value="20"/>
-  </label>
-  {[2,20,50,51].map(n=><button data-count={n}>{n}</button>)}
-  <div role="status"><p id="fixed"></p><p id="learned"></p></div>
+  <div class="amount-row">
+    <label for="volume">{t('Số yêu cầu bị từ chối','Denied requests')}</label>
+    <strong id="denials">20</strong>
+  </div>
+  <input type="range" id="volume" min="1" max="60" value="20"/>
+  <div class="presets" role="group" aria-label={t('Chọn nhanh số yêu cầu','Choose a request count')}>
+    {[2,20,50,51].map(n=><button type="button" data-count={n}>{n}</button>)}
+  </div>
+  <div class="comparison" role="status" aria-atomic="true">
+    {['fixed','learned'].map((id,i)=>
+      <div class="program">
+        <div class="source">
+          <b>{i?'B':'A'}</b>
+          <span>{i?t('Học từ ví dụ','Learned from examples'):t('Quy tắc của kỹ sư','Engineer’s rule')}</span>
+        </div>
+        <div class="signal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3V2M5 11a7 7 0 0 1 14 0c0 4 2 5 2 6H3c0-1 2-2 2-6M10 20q2 3 4 0"/>
+            <path class="ring" d="M2 7l2-3m16 0 2 3"/>
+          </svg>
+          <strong id={id}></strong>
+        </div>
+      </div>
+    )}
+  </div>
 </>}
 {lesson==='learn' && <>
   <h4>{t('Sáu phút của Gallery','Six Gallery minutes')}</h4>
@@ -20,15 +40,19 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
         {flag?t('Bất thường','Unusual'):t('Bình thường','Usual')}<span></span></div>)}
   </div>
   <output id="trial" aria-live="polite"></output>
+  <div class="actions">
   <button class="primary" id="train"></button>
-  <button id="test" disabled>{t('Kiểm tra phút mới','Test a new minute')}</button>
   <button id="restart">{t('Làm lại','Reset')}</button>
+  <button id="test" disabled>{t('Kiểm tra phút mới','Test a new minute')}</button>
+  </div>
 </>}
 {lesson==='network' && <>
   <h4>{t('Theo dấu một phút của Gallery','Trace one minute of Gallery activity')}</h4>
-  <label>{t('Số yêu cầu bị từ chối','Denied requests')} <strong id="amount"></strong>
-    <input type="range" min="1" max="60" value="20" id="requests"/>
-  </label>
+  <div class="amount-row">
+    <label for="requests">{t('Số yêu cầu bị từ chối','Denied requests')}</label>
+    <strong id="amount">20</strong>
+  </div>
+  <input type="range" min="1" max="60" value="20" id="requests"/>
   <div class="fields">
     <label>{t('Giờ bắt đầu','Start time')}<select id="hour"><option>09:00</option><option>02:00</option></select></label>
     <label>{t('Gallery muốn đọc','Gallery requests')}<select id="item"><option value="photo">{t('Ảnh','Photos')}</option><option value="marks">{t('Điểm thi','Exam marks')}</option></select></label>
@@ -43,9 +67,11 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
     <div class="node" id="bell"><b>N3</b> {t('Cảnh báo?','Alert?')}<strong></strong></div>
   </div>
   <output id="trace" aria-live="polite"></output>
+  <div class="actions">
   <button class="primary" id="step"></button>
   <button id="reset">{t('Làm lại','Reset')}</button>
   <button id="adjust" disabled>{t('Học từ dự đoán sai','Learn from the false alarm')}</button>
+  </div>
   <p id="feedback"></p>
 </>}
 {lesson==='words' && <>
@@ -76,8 +102,13 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
    function show(){
      const n=Number($('#volume').value);
      $('#denials').textContent=n;
-     $('#fixed').textContent='A · '+alarm(n>50)+t(' — quy tắc của kỹ sư',' — engineer’s rule');
-     $('#learned').textContent='B · '+alarm(n>8)+t(' — mốc học từ ví dụ',' — learned threshold');
+     function setSignal(id,active){
+       const result=$(id);
+       result.textContent=alarm(active);
+       result.closest('.signal').classList.toggle('sounding',active);
+     }
+     setSignal('#fixed',n>50);
+     setSignal('#learned',n>8);
      all('[data-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.count===n)));
    }
    $('#volume').oninput=show;
@@ -189,19 +220,44 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
 })();
 </script>
 <style>
-.gallery-lab{padding:clamp(10px,3vw,18px);background:#f2faf6;border:1px solid #a6cfc1;border-radius:16px;margin:16px 0;color:#164947;overflow-wrap:anywhere}
+.gallery-lab{display:block;container-type:inline-size;padding:clamp(10px,3vw,18px);background:#f2faf6;border:1px solid #a6cfc1;border-radius:16px;margin:16px 0;color:#164947;overflow-wrap:anywhere}
 h4{margin:0 0 10px}
-button+h4{margin-top:22px}
+button+h4{border-top:1px solid #cee3db;padding-top:16px;margin-top:18px}
+.actions,#choices{display:flex;gap:8px;flex-wrap:wrap}
+.actions button,#choices button{margin:0;flex:1 1 auto}
+#again{margin:8px 0 0;width:100%}
+#entries{border-left:3px solid #488879;padding-left:10px}
+.fields select{width:100%}
+@container (max-width:400px){
+  .actions{display:grid;grid-template-columns:1fr 1fr}
+  .actions #test,.actions #adjust{grid-column:1/-1;grid-row:2}
+  .fields{grid-template-columns:1fr}
+}
 button,select{font:600 15px system-ui;border:1px solid #46796e;color:#164947;background:white;border-radius:10px;min-height:44px;padding:6px 10px;max-width:100%;margin:3px 2px}
 button{cursor:pointer}
 button.primary,button[aria-pressed=true]{background:#126354;color:white}
 button:disabled{opacity:.6;cursor:default}
 label{display:block;font-weight:600}
 input{accent-color:#126354}
-input[type=range]{width:100%;height:38px;margin:0}
+input[type=range]{display:block;width:100%;height:38px;margin:0 0 3px;cursor:pointer}
 select{display:block;margin:4px 0}
-output,[role=status]{display:block;background:white;border-radius:10px;padding:12px;margin:10px 0;font-weight:600;white-space:pre-line}
-[role=status] p{margin:4px 0}
+output{display:block;background:white;border-radius:10px;padding:12px;margin:10px 0;font-weight:600;white-space:pre-line}
+.amount-row,.source,.signal{display:flex;align-items:center;gap:8px}
+.amount-row{justify-content:space-between;font-size:15px}
+.amount-row label{font-weight:500}
+.amount-row strong{font-size:21px;line-height:1.35;font-variant-numeric:tabular-nums;color:#126354}
+
+.presets,.comparison{display:grid;gap:8px}
+.presets{grid-template-columns:repeat(4,minmax(0,1fr))}
+.presets button{margin:0;padding:4px;min-width:0}
+.comparison{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
+.program{display:grid;grid-template-rows:1fr auto;gap:10px;background:white;border:1px solid #cee3db;border-radius:12px;padding:12px}
+.source{font-size:14px;line-height:1.35;font-weight:500}
+.source b{display:grid;place-items:center;background:#d8f2e8;border-radius:50%;flex:none;width:27px;height:27px;font-size:16px}
+.signal{justify-content:center;color:#3c5c57;background:#eef4f2;border-radius:8px;padding:7px;font-size:16px}
+.signal:not(.sounding) .ring{display:none}
+.signal.sounding{background:#ffefc2;color:#76440c}
+.signal.sounding svg{fill:#ffda77}
 .cards,.flow,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
 .cards>div,.node{background:#fffefa;padding:8px;text-align:center;border:1px solid #a1bfb4;border-radius:12px}
 .cards strong,.node strong,.cards span{display:block;font-size:16px}
@@ -214,5 +270,5 @@ output,[role=status]{display:block;background:white;border-radius:10px;padding:1
 .flow path.active{stroke:#126354;stroke-width:4;stroke-dasharray:none}
 .flow path.weak{stroke:#9a6537;stroke-dasharray:2 9}
 #feedback{font-size:14px;margin:8px 0}
-@media(min-width:560px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:440px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>

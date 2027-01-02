@@ -8,6 +8,7 @@ export async function checkClaims(page,lang){
  assert.equal(await get('#why98').textContent(),'')
  for(const [i,a] of [0,0,1,0,2,2,2].entries()){
    await get('#pick98').selectOption(String(i))
+   assert.equal(await get('#claim98').innerText(),await get('#pick98 option:checked').getAttribute('data-claim'))
    assert.equal(await get('.source98').count(),i>=5?2:1)
    if(!i){
      await buttons.nth(1).click()

@@ -11,8 +11,21 @@ export async function checkGallery(page,lang,id){
  const menu=page.locator('#map .map-module[open] a .map-number')
  assert.deepEqual(await menu.allTextContents(),['9.1','9.2','9.3','9.4','9.5'])
  if(id==='s91'){
+   const bounds=async selector=>get(selector).evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().toJSON()))
+   const buttons=await bounds('[data-count]')
+   assert.equal(buttons.length,4)
+   assert(buttons.every(b=>b.top===buttons[0].top && Math.abs(b.width-buttons[0].width)<1 && b.height>=44))
+   const [slider]=await bounds('#volume')
+   assert(slider.bottom<=buttons[0].top && slider.width>=buttons[3].right-buttons[0].left-1)
+   const [left,right]=await bounds('.program')
+   assert(left.top>buttons[0].bottom && Math.abs(left.width-right.width)<1)
+   if(slider.width>=408)assert.equal(left.top,right.top)
+   else assert(left.bottom<=right.top)
    for(const [n,a,b] of [[2,quiet,quiet],[20,quiet,alert],[50,quiet,alert],[51,alert,alert]]){
      await click('[data-count="'+n+'"]')
+     assert.equal(await read('#denials'),String(n))
+     assert.equal(await get('[data-count][aria-pressed=true]').textContent(),String(n))
+     assert.equal(await get('.sounding').count(),Number(a===alert)+Number(b===alert))
      assert((await read('#fixed')).includes(a))
      assert((await read('#learned')).includes(b))
    }
@@ -67,5 +80,11 @@ export async function checkGallery(page,lang,id){
    assert.equal(id,'s98')
    await checkClaims(page,lang)
  }
- for(const el of await get('.gallery-lab,.lab98').all())assert(await el.evaluate(x=>x.scrollWidth<=x.clientWidth+1))
+ for(const el of await get('.gallery-lab,.lab98').all()){
+   assert(await el.evaluate(x=>{
+     const title=x.querySelector('h4')
+     const contentWidth=x.clientWidth-parseFloat(getComputedStyle(x).paddingInline)*2
+     return x.scrollWidth<=x.clientWidth+1 && title.offsetWidth>=contentWidth-1
+   }),'Exercise title should span the panel in '+lang+'/'+id)
+ }
 }

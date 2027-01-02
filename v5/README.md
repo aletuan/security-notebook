@@ -1,4 +1,6 @@
-# Security Notebook V6.1.0 — Modules 1–9
+# Security Notebook V6.1.1 — Modules 1–9
+
+V6.1.1 fixes responsive layouts across the five bilingual Module 9 exercises, including the alert comparison and temperature chart.
 
 V6.1.0 teaches AI through five bilingual lessons with no hand calculations. Each language has 50 lessons across 61 content pages. Existing bookmarks for the merged lessons redirect to the related topic.
 

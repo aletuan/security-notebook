@@ -6,7 +6,7 @@ const names=['Gallery','Exam','Andy',vi?'Khác':'Other']
 <h4>{vi?'Temperature và xác suất token':'Temperature and token probabilities'}</h4>
 <label for="heat98">Temperature <output id="t98" for="heat98"></output></label>
 <input id="heat98" type="range" min="0.1" max="2" step="0.1" value="1"/>
-<div>{[0.5,1,2].map(t=><button type="button" data-temp={t}>T = {vi?String(t).replace('.',','):t}</button>)}</div>
+<div class="temperatures">{[0.5,1,2].map(t=><button type="button" data-temp={t}>T = {vi?String(t).replace('.',','):t}</button>)}</div>
 <div id="chart98" aria-live="polite">
 {names.map(name=><div><span>{name}</span><div class="track98"><div></div></div><b></b></div>)}
 </div>

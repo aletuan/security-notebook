@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.1.1 • Bố cục thực hành Module 9
+
+- Tách sáu khung thực hành khỏi lưới ba cột và nền mặc định. Nhóm bốn nút 9.1 thành một hàng, so sánh hai chương trình theo chiều rộng khung, giữ nhận định 9.5 ở một vị trí. Kiểm thử cả chiều rộng tiêu đề và vị trí nút vì không tràn ngang vẫn có thể bị chia cột sai.
+
 ## 2027-01-02 • V6.1.0 • Năm câu hỏi về AI
 
 - Gộp ba bài nơ-ron và hai bài về ngôn ngữ, giữ một câu chuyện song ngữ. 9.1–9.5 dùng s91, s92, s93, s96, s98 để bảo toàn chủ đề liên kết cũ. s94 và s95 chuyển tới s93, s97 tới s96. Mỗi ngôn ngữ có 50 bài, 61 trang nội dung và ba đường dẫn chuyển tiếp.

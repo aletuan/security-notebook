@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.2.7 • Đọc phép tính trên điện thoại
+
+Bài 9.3 tách phép tính N1 và N2. N2 dùng hai trọng số 1 và ngưỡng 2, tương đương điều kiện cũ. Đưa trọng số lên mũi tên và trình bày đóng góp của từng nhánh theo hàng để tránh tách dấu nhân khỏi số. Kiểm tra bảng, vector và hai phép tính trước và sau khi học bằng checkGallery trên web và bản ngoại tuyến.
+
 ## 2027-01-02 • V6.2.6 • Trọng số trong bài 9.3
 
 Dùng trọng số 2 và 1 ở N1 để phân biệt giá trị đầu vào với mức đóng góp. Ngưỡng 3 giữ nguyên yêu cầu cả hai dấu hiệu cùng xuất hiện. Mô phỏng so sánh cùng một phút trước và sau khi thay đổi riêng trọng số N1 → N3. Kiểm tra các tổ hợp dấu hiệu, mốc 8 và 9, lần báo nhầm, nhánh N2 và thao tác làm lại ở cả hai ngôn ngữ.

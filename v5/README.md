@@ -1,4 +1,6 @@
-# Security Notebook V6.2.6 — Modules 1–10
+# Security Notebook V6.2.7 — Modules 1–10
+
+V6.2.7 labels the six connections in lesson 9.3 and separates calculations, contributions and results for small screens.
 
 V6.2.6 distinguishes input values from weights in 9.3 and shows how the same example changes after training.
 

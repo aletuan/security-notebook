@@ -18,25 +18,28 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
     <div class="clues">
       { [t('Ban đêm?', 'Night?'),t('Hơn 8?', 'Over 8?'),t('Điểm thi?', 'Marks?')].map(label=><div>{label}<b>…</b></div>) }
     </div>
-    <svg class="incoming" viewBox="0 0 300 34" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M49 3 Q58 20 67 29 l-10 -3 M67 29 l-1 -10"/>
-      <path d="M143 3 Q115 21 86 29 l8 -9 M86 29 l12 1"/>
-      <path d="M157 3 Q185 21 214 29 l-8 -9 M214 29 l-12 1"/>
-      <path d="M251 3 Q242 20 233 29 l10 -3 M233 29 l1 -10"/>
+    <svg class="incoming" viewBox="0 0 300 54" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M49 3 Q55 28 67 50 l-10 -6 M67 50 l1 -11"/>
+      <path d="M143 3 Q115 27 86 50 l5 -11 M86 50 l12 -2"/>
+      <path d="M157 3 Q185 27 214 50 l-5 -11 M214 50 l-12 -2"/>
+      <path d="M251 3 Q245 28 233 50 l10 -6 M233 50 l-1 -11"/>
+      <text x="56" y="32">×2</text><text x="115" y="32">×1</text>
+      <text x="185" y="32">×1</text><text x="244" y="32">×1</text>
     </svg>
-    <div class="node" id="night"><b>N1</b> {t('Ban đêm và hơn 8?','Night and over 8?')}<strong></strong></div>
-    <div class="node" id="marks"><b>N2</b> {t('Điểm thi và hơn 8?','Marks and over 8?')}<strong></strong></div>
-    <svg class="outgoing" viewBox="0 0 300 58" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M74 5 Q91 30 139 51 l-6 -13 M139 51 l-15 1"/>
-      <path d="M226 5 Q209 30 161 51 l6 -13 M161 51 l15 1"/>
+    <div class="node" id="night"><b>N1</b> {t('Đêm và hơn 8?','Night and over 8?')}<span>{t('Ngưỡng 3','Threshold 3')}</span><strong></strong></div>
+    <div class="node" id="marks"><b>N2</b> {t('Điểm thi và hơn 8?','Marks and over 8?')}<span>{t('Ngưỡng 2','Threshold 2')}</span><strong></strong></div>
+    <svg class="outgoing" viewBox="0 0 300 54" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M74 3 Q91 30 139 50 l-6 -13 M139 50 l-15 1"/>
+      <path d="M226 3 Q209 30 161 50 l6 -13 M161 50 l15 1"/>
+      <text x="99" y="32">×1</text><text x="201" y="32">×1</text>
     </svg>
-    <div class="node" id="bell"><b>N3</b> {t('Cảnh báo?','Alert?')}<strong></strong></div>
+    <div class="node" id="bell"><b>N3</b> {t('Cảnh báo?','Alert?')}<span>{t('Ngưỡng 1','Threshold 1')}</span><strong></strong></div>
   </div>
-  <output id="trace" aria-live="polite"></output>
+  <div id="trace" role="status" aria-live="polite" aria-atomic="true"></div>
   <div class="actions">
   <button class="primary" id="step"></button>
-  <button id="reset">{t('Làm lại','Reset')}</button>
-  <button id="adjust" disabled>{t('Học từ dự đoán sai','Learn from the false alarm')}</button>
+  <button id="reset">{t('Đặt lại từ đầu','Reset all')}</button>
+  <button id="adjust" disabled>{t('Học từ lần báo nhầm','Learn from the false alarm')}</button>
   </div>
   <p id="feedback"></p>
 </>}
@@ -81,52 +84,105 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
      const n=Number(count.value), night=time.value==='02:00', marks=item.value==='marks';
      const clues=[night,n>8,marks];
      const vector=clues.map(Number);
-     const weights=[2,1], threshold=3;
-     const sum=vector[0]*weights[0]+vector[1]*weights[1];
-     const hidden=[sum>=threshold,marks&&n>8];
+     const neuron=(a,b,w1,w2,threshold)=>{
+       const parts=[a*w1,b*w2], sum=parts[0]+parts[1];
+       return {a,b,w1,w2,threshold,parts,sum,on:sum>=threshold};
+     };
+     const n1=neuron(vector[0],vector[1],2,1,3);
+     const n2=neuron(vector[2],vector[1],1,1,2);
+     const hidden=[n1.on,n2.on];
+     const n3=neuron(Number(n1.on),Number(n2.on),n1ToN3,1,1);
+     const binary=(v,label=yes)=>label(v)+' ('+Number(v)+')';
      all('.clues div').forEach((el,i)=>{
        el.classList.toggle('active',stage>=1&&clues[i]);
-       el.querySelector('b').textContent=stage>=1?yes(clues[i]):'…';
+       el.querySelector('b').textContent=stage>=1?binary(clues[i]):'…';
      });
      all('.incoming path').forEach((el,i)=>el.classList.toggle('active',stage>=2&&clues[[0,1,1,2][i]]));
-     const inputs=[Number(hidden[0])*n1ToN3,Number(hidden[1])];
-     const total=inputs[0]+inputs[1];
-     const alert=total>=1;
-     const equation=weight=>Number(hidden[0])+' × '+weight+' + '+Number(hidden[1])+' × 1 = '+(Number(hidden[0])*weight+Number(hidden[1]));
+     const inputs=n3.parts, alert=n3.on;
+     const edge=$('.outgoing text');
+     edge.textContent='×'+n1ToN3;
+     edge.classList.toggle('changed',!n1ToN3);
      const verified=night&&n===20&&!marks;
      $('#amount').textContent=n;
-     const record=t('Đầu vào','Input')+' · ['+vector.join(', ')+']';
-     const calculation='N1 · '+vector[0]+' × '+weights[0]+' + '+vector[1]+' × '+weights[1]+' = '+sum;
-     const decision=sum+(hidden[0]?' ≥ ':' < ')+threshold+' → N1 = '+Number(hidden[0]);
-     const layers='['+vector.join(', ')+'] → ['+hidden.map(Number).join(', ')+']';
-     const result=hidden.map(yes);
      ['#night','#marks','#bell'].forEach((id,i)=>{
        const known=stage>=(i===2?4:2);
        $(id).classList.toggle('active',known&&(i===2?alert:hidden[i]));
-       $(id+' strong').textContent=known?(i===2?alarm(alert):result[i]):'…';
+       $(id+' strong').textContent=known?(i===2?binary(alert,alarm):binary(hidden[i])):'…';
      });
      all('.outgoing path').forEach((edge,i)=>{
        edge.classList.toggle('active',stage>=3&&!!inputs[i]);
        edge.classList.toggle('weak',i===0&&!n1ToN3);
      });
-     const sent=inputs.map((value,i)=>value?'N'+(i+1):'').filter(Boolean).join(t(' và ',' and '));
-     const weightsToN3=t('Trọng số','Weights')+' · N1 → N3 × '+n1ToN3+' · N2 → N3 × 1';
-     const comparison=verified&&!n1ToN3?
-       t('Trước khi học','Before training')+' · '+equation(1)+' → '+alarm(true)+'\n'+
-       t('Sau khi học','After training')+' · '+equation(0)+' → '+alarm(false):
-       equation(n1ToN3)+(alert?' ≥ 1':' < 1');
-     const traces=[
-       t('N3 cảnh báo khi tổng đạt ít nhất 1. Chuông sẽ reo không?','N3 alerts when the sum reaches 1 or more. Will the bell ring?'),
-       record,
-       calculation+'\n'+decision+' · N2 = '+Number(hidden[1]),
-       weightsToN3+'\n'+(sent?t('Tín hiệu đến N3 từ ','N3 receives a positive signal from ')+sent+'.':
-         t('Không nhánh nào kích hoạt N3.','Neither branch triggers N3.')),
-       'N3 · '+alarm(alert)+'\n'+comparison+'\n'+layers+' → ['+Number(alert)+']'
-     ];
-     $('#trace').textContent=(stage?stage+'/4 · ':'')+traces[stage];
+     const trace=$('#trace');
+     const add=(parent,tag,value,cls)=>{
+       const el=document.createElement(tag);
+       if(cls)el.className=cls;
+       if(value!=null)el.textContent=value;
+       parent.append(el);
+       return el;
+     };
+     const vec=values=>'['+values.join(', ')+']';
+     const table=(headers,rows)=>{
+       const grid=add(trace,'table');
+       const head=grid.createTHead().insertRow();
+       headers.forEach(label=>add(head,'th',label).scope='col');
+       const body=grid.createTBody();
+       rows.forEach(values=>{
+         const row=body.insertRow();
+         values.forEach((value,i)=>{
+           if(i===0&&rows.length>1)add(row,'th',value).scope='row';
+           else add(row,'td',value);
+         });
+       });
+     };
+     const showMath=(title,unit,output=false)=>{
+       const block=add(trace,'div',null,'calc');
+       add(block,'strong',title);
+       const line=add(block,'div',null,'formula');
+       const pair=(value,weight)=>{
+         add(line,'span',value,'value');
+         line.append(' × ');
+         add(line,'span',weight,'weight');
+       };
+       pair(unit.a,unit.w1);
+       line.append(' + ');
+       pair(unit.b,unit.w2);
+       line.append(' = '+unit.sum);
+       const ending=add(block,'div');
+       ending.append(t('Tổng ','Sum ')+unit.sum+
+         (unit.on?t(' đạt ngưỡng ',' meets the threshold of '):t(' dưới ngưỡng ',' is below the threshold of '))+unit.threshold+' → ');
+       add(ending,'strong',binary(unit.on,output?alarm:yes));
+     };
+     trace.replaceChildren();
+     const titles=['',t('Vector đầu vào','Input vector'),t('Tính lớp ẩn','Hidden layer'),
+       t('Truyền đến N3','Signals to N3'),t('Dự đoán','Prediction')];
+     if(stage)add(trace,'strong',stage+'/4 · '+titles[stage],'step-title');
+     if(stage===0)trace.append(t('N3 cảnh báo khi tổng đạt ít nhất 1. Chuông sẽ reo không?','N3 alerts when the sum reaches 1 or more. Will the bell ring?'));
+     if(stage===1)add(trace,'div',vec(vector),'formula value');
+     if(stage===2){
+       const key=add(trace,'div',null,'key');
+       add(key,'span',t('Đầu vào','Input'),'value');
+       key.append(' × ');
+       add(key,'span',t('Trọng số','Weight'),'weight');
+       showMath(t('N1 · Ban đêm và hơn 8','N1 · Night and over 8'),n1);
+       showMath(t('N2 · Điểm thi và hơn 8','N2 · Marks and over 8'),n2);
+     }
+     if(stage===3){
+       table([t('Kết nối','Link'),t('Giá trị','Value'),t('Trọng số','Weight'),t('Đóng góp','Sent')],
+         [['N1 → N3',n3.a,n3.w1,inputs[0]],['N2 → N3',n3.b,n3.w2,inputs[1]]]);
+       add(trace,'div',t('N3 nhận tổng cộng ','N3 receives a total of ')+n3.sum+'.');
+     }
+     if(stage===4){
+       if(verified&&!n1ToN3){
+         showMath(t('N3 · Trước khi học','N3 · Before training'),neuron(n3.a,n3.b,1,1,1),true);
+         showMath(t('N3 · Sau khi học','N3 · After training'),n3,true);
+       }else showMath(t('N3 · Có cần cảnh báo?','N3 · Raise an alert?'),n3,true);
+       table([t('Đầu vào','Input'),t('Lớp ẩn','Hidden'),t('Đầu ra','Output')],
+         [[vec(vector),vec(hidden.map(Number)),vec([Number(alert)])]]);
+     }
      $('#step').textContent=[
        t('Nhận đầu vào','Read inputs'),t('Tính N1 và N2','Compute N1 and N2'),
-       t('Truyền kết quả','Pass results'),t('Dự đoán','Predict'),t('Chạy lại','Run again')
+       t('Truyền kết quả','Pass results'),t('Dự đoán','Predict'),t('Chạy lại dự đoán','Predict again')
      ][stage];
      $('#adjust').disabled=!(stage===4&&verified&&alert);
      $('#feedback').textContent=!n1ToN3&&stage===4&&marks&&n>8?
@@ -135,7 +191,7 @@ const t=(v:string,e:string)=>lang==='vi'?v:e
        t('Đầu vào, N1 và N2 vẫn như cũ. Chỉ trọng số N1 → N3 đổi từ 1 thành 0. Trọng số N2 → N3 vẫn là 1. Thử đổi ảnh thành điểm thi.','The inputs, N1 and N2 are unchanged. Only the N1 → N3 weight changed from 1 to 0. The N2 → N3 weight stays at 1. Try switching to exam marks.'):
        !n1ToN3?
        t('N1 không còn ảnh hưởng đến N3. Thử 20 yêu cầu đọc điểm thi lúc 02:00. N2 có làm chuông reo không?','N1 no longer influences N3. Try 20 requests for exam marks at 02:00. Can N2 trigger the bell?'):
-       stage===4&&verified?t('Mei xác nhận giáo viên vừa chuyển 20 ảnh sang chế độ riêng tư. Đây là báo nhầm. Bấm “Học từ dự đoán sai” rồi xem N3 thay đổi thế nào.','Mei confirmed that a teacher had just made 20 photos private. Select “Learn from the false alarm” and watch N3 change.'):
+       stage===4&&verified?t('Mei xác nhận giáo viên vừa chuyển 20 ảnh sang chế độ riêng tư. Đây là báo nhầm. Bấm “Học từ lần báo nhầm” rồi xem N3 thay đổi thế nào.','Mei confirmed that a teacher had just made 20 photos private. Select “Learn from the false alarm” and watch N3 change.'):
        stage===4&&night&&marks&&n===20?t('Mei đã tái hiện lỗi đọc điểm thi. Cảnh báo này đúng.','Mei reproduced the bug that requested exam marks. This alert is correct.'):
        stage===4&&!night&&!marks&&n===20?t('Cả hai nơ-ron đều trả lời “Không”. Lần này máy tránh được báo nhầm ở bài 9.2.','Both neurons answer “No”. The network avoids the false alarm from lesson 9.2.'):
        t('Để thử học, chọn 20 yêu cầu đọc ảnh lúc 02:00 rồi chạy đủ bốn bước.','To train, run all four steps with 20 photo requests at 02:00.');
@@ -296,4 +352,39 @@ output{display:block;background:white;border-radius:10px;padding:12px;margin:10p
 .flow .incoming path:first-child.active{stroke-width:6}
 .flow path.weak{stroke:#9a6537;stroke-dasharray:2 9}
 #feedback{font-size:14px;margin:8px 0}
+.node span{display:block;font-size:13px}
+.flow text{font:700 19px system-ui;fill:#904615;text-anchor:middle;paint-order:stroke;stroke:#fff9ec;stroke-width:6}
+.flow text.changed{fill:#773410;stroke:#ffe298;stroke-width:9}
+.flow{max-width:430px;margin-inline:auto;padding:8px;line-height:1.35}
+.fields select{font-size:16px}
+@container (max-width:300px){
+  .flow{padding:4px;font-size:13px}
+  .flow .node{padding:5px 2px}
+  .flow .node strong{font-size:14px}
+  .fields{grid-template-columns:1fr}
+  .flow text{font-size:21px}
+  .actions button{padding-inline:4px;font-size:14px}
+}
+</style>
+<style is:global>
+#s93 .neuron-formula{text-align:center;font:1.12em/1.5 'Cambria Math',Georgia,serif}
+#s93 #trace{background:white;border-radius:12px;padding:10px;margin:10px 0;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+#s93 #trace .step-title{display:block;font-size:16px;margin-bottom:5px}
+#s93 #trace .value{color:#096355}
+#s93 #trace .weight{color:#904615}
+#s93 #trace .key{text-align:center;font-weight:600;margin-bottom:6px}
+#s93 #trace .formula{font:normal clamp(18px,6cqi,22px)/1.55 'Cambria Math',Georgia,serif;text-align:center;white-space:nowrap;margin:3px 0}
+#s93 #trace .calc+.calc{border-top:1px solid #c9e2da;margin-top:8px;padding-top:8px}
+#s93 #trace .calc strong{white-space:normal}
+#s93 #trace table{width:100%;font-size:14px;border-collapse:collapse;margin:8px 0;line-height:1.35}
+#s93 #trace :is(td,th){padding:6px 2px;text-align:center;border:0;border-bottom:1px solid #c9e2da;overflow-wrap:normal}
+#s93 #trace thead{background:#e3f4ee}
+#s93 #trace :is(td,tbody th){white-space:nowrap}
+#s93 #trace tbody th{font-weight:500}
+#s93 #trace th:nth-child(3):not(:last-child),#s93 #trace td:nth-child(3):not(:last-child){color:#904615}
+@container (max-width:300px){
+  #s93 #trace{padding:8px;font-size:14px}
+  #s93 #trace table{font-size:13px}
+  #s93 #trace th{max-width:60px}
+}
 </style>

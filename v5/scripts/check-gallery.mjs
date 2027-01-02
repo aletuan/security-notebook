@@ -49,7 +49,12 @@ export async function checkGallery(page,lang,id){
    await exercise(false)
    await exercise(true)
  }else if(id==='s93'){
-   const results=async expected=>assert.deepEqual(await get('.node strong').allTextContents(),expected)
+   const numbered=v=>v==='…'?v:v+' ('+Number(v===yes||v===alert)+')'
+   const results=async expected=>assert.deepEqual(await get('.node strong').allTextContents(),expected.map(numbered))
+   const checkLayout=async()=>{
+     assert(await get('#trace').evaluate(el=>[el,...el.querySelectorAll('.formula,table,th,td')].every(n=>n.scrollWidth<=n.clientWidth+1)),lang+' trace overflow')
+   }
+   assert.deepEqual(await get('.incoming text').allTextContents(),['×2','×1','×1','×1'])
    const run=async(night,over,marks,learned=false)=>{
      const n1=night&&over, n2=marks&&over
      const signals=[n1&&!learned,n2]
@@ -61,14 +66,21 @@ export async function checkGallery(page,lang,id){
        const vector='['+[night,over,marks].map(Number).join(', ')+']'
        if(i===1)assert(trace.endsWith(vector))
        if(i===2){
-         const sum=2*Number(night)+Number(over)
-         assert(trace.includes('N1 · '+Number(night)+' × 2 + '+Number(over)+' × 1 = '+sum))
-         assert(trace.endsWith(sum+(n1?' ≥ ':' < ')+'3 → N1 = '+Number(n1)+' · N2 = '+Number(n2)))
+         const a=Number(night),b=Number(over),c=Number(marks)
+         assert.deepEqual(await get('#trace .formula').allTextContents(),[
+           a+' × 2 + '+b+' × 1 = '+(2*a+b),c+' × 1 + '+b+' × 1 = '+(c+b)])
        }
-       if(i===3)assert(trace.includes('N1 → N3 × '+Number(!learned)+' · N2 → N3 × 1'))
-       if(i===4)assert(trace.includes(Number(n1)+' × '+Number(!learned)+' + '+Number(n2)+' × 1 = '+signals.filter(Boolean).length))
-       if(i===4)assert(trace.endsWith(vector+' → ['+[n1,n2].map(Number).join(', ')+'] → ['+Number(signals.some(Boolean))+']'))
-       assert.deepEqual(await get('.clues b').allTextContents(),[night,over,marks].map(v=>v?yes:no))
+       if(i===3){
+         assert.deepEqual(await get('.outgoing text').allTextContents(),['×'+Number(!learned),'×1'])
+         assert.deepEqual(await get('#trace tbody td').allTextContents(),
+           [n1,!learned,signals[0],n2,true,signals[1]].map(v=>String(Number(v))))
+       }
+       if(i===4){
+         assert.equal(await read('#trace .formula'),Number(n1)+' × '+Number(!learned)+' + '+Number(n2)+' × 1 = '+signals.filter(Boolean).length)
+         assert.deepEqual(await get('#trace tbody td').allTextContents(),[vector,'['+[n1,n2].map(Number).join(', ')+']','['+Number(signals.some(Boolean))+']'])
+       }
+       await checkLayout()
+       assert.deepEqual(await get('.clues b').allTextContents(),[night,over,marks].map(v=>numbered(v?yes:no)))
        await results(i===1?['…','…','…']:[n1?yes:no,n2?yes:no,i<4?'…':signals.some(Boolean)?alert:quiet])
        assert.deepEqual(await get('.outgoing path').evaluateAll(paths=>paths.map(p=>p.classList.contains('active'))),signals.map(v=>i>=3&&v))
      }
@@ -82,10 +94,14 @@ export async function checkGallery(page,lang,id){
    await run(true,true,false)
    await click('#adjust')
    await results([yes,no,quiet])
-   const updated=await read('#trace')
-   assert(updated.includes('1 × 1 + 0 × 1 = 1 → '+alert))
-   assert(updated.includes('1 × 0 + 0 × 1 = 0 → '+quiet))
-   assert((await read('#trace')).endsWith('[1, 1, 0] → [1, 0] → [0]'))
+   await checkLayout()
+   assert.deepEqual(await get('.outgoing text').allTextContents(),['×0','×1'])
+   assert.deepEqual(await get('#trace .formula').allTextContents(),['1 × 1 + 0 × 1 = 1','1 × 0 + 0 × 1 = 0'])
+   assert.deepEqual(await get('#trace tbody td').allTextContents(),['[1, 1, 0]','[1, 0]','[0]'])
+   await get('#step').press('Enter')
+   await results(['…','…','…'])
+   assert.equal(await get('#hour').inputValue(),'02:00')
+   assert.equal(await read('.outgoing text:first-of-type'),'×0')
    assert(await get('#adjust').isDisabled())
    await get('#item').selectOption('marks')
    await run(true,true,true,true)

@@ -20,6 +20,7 @@ import GalleryLab from '../../components/GalleryLab.astro'
 <p>Each connection has a <strong>weight</strong>. N1 multiplies each input by the weight on its arrow and adds the two products.</p>
 <p>Mei picks 2 for “Night” and 1 for “Over 8” to show how the inputs can contribute different amounts. She sets the threshold at 3 so N1 returns 1 only when both clues are present.</p>
 <figure><img src="/art/gallery-n1-en.svg" width="540" height="220" alt="At 02:00, N1 computes 1 × 2 + 1 × 1 = 3. The sum reaches 3, so N1 returns 1."/><figcaption>Both inputs are 1. “Night” contributes 2 points and “Over 8” contributes 1.</figcaption></figure>
+<p>N2 also needs both clues. Each contributes 1 point, so its threshold is 2.</p>
 <p>Keep the count at 20. Step through photos at 09:00, then exam marks at 02:00. Which input to N1 changes? Do the weights change?</p>
 <p>Keep 02:00, switch to photos and run all four steps. When Mei confirms the false alarm, select “Learn from the false alarm”. Why does N3 stay quiet even though N1 still returns 1?</p>
 <GalleryLab lesson="network" lang="en" />
@@ -28,7 +29,7 @@ import GalleryLab from '../../components/GalleryLab.astro'
 <summary>Engineer</summary>
 <p>Information moves from the inputs through the hidden layer to the output. This is called <strong>forward propagation</strong>.</p>
 <p>For two inputs x₁ and x₂, we can write the calculation for N1 like this.</p>
-<p><strong>y = f(w₁x₁ + w₂x₂ + b)</strong></p>
+<p class="neuron-formula">y = f(w₁x₁ + w₂x₂ + b)</p>
 <p>For N1, w₁ = 2 and w₂ = 1. Adding the <strong>bias</strong> b = −3 subtracts the threshold of 3. The <strong>activation function</strong> f gives an output y of 1 for a zero or positive result and 0 for a negative result.</p>
 <p>Mei chose these numbers to make the example easy to follow. When training a network from scratch, engineers often start with small random weights. During training, the network can adjust weights and biases based on differences between predictions and expected results.</p>
 <div class="study-table"><table><thead><tr><th scope="col">Activity</th><th scope="col">Weights in this simulation</th></tr></thead><tbody><tr><th scope="row">Inference</th><td>Weights stay fixed when you change the time or data type.</td></tr><tr><th scope="row">Training</th><td>Learning from the false alarm lowers the weight from N1 to N3 from 1 to 0.</td></tr></tbody></table></div>

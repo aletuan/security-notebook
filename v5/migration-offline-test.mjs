@@ -7,7 +7,7 @@ const t=await b.newPage({viewport:{width:390,height:844}}),errors=[]
 t.on('pageerror',e=>errors.push(e.message))
 t.setDefaultTimeout(5000)
 try{
-await t.goto('file://'+process.cwd()+'/Security-Notebook-V6.2.6-preview.html')
+await t.goto('file://'+process.cwd()+'/Security-Notebook-V6.2.7-preview.html')
 const frame=t.frameLocator('iframe')
 await frame.locator('#intro').waitFor()
 await frame.locator('header .burger').click()
@@ -38,12 +38,12 @@ await frame.locator('aside .burger').click()
 await frame.locator('#s81 > details > summary').nth(1).click()
 await frame.locator('#limit81').fill('149')
 assert((await frame.locator('#out81').innerText()).includes('Alert'))
-await t.goto('file://'+process.cwd()+'/Security-Notebook-V6.2.6-preview.html#/en/s28/')
+await t.goto('file://'+process.cwd()+'/Security-Notebook-V6.2.7-preview.html#/en/s28/')
 await frame.locator('#s28 .migrated > details > summary').nth(2).click()
 await frame.locator('article a[href$="#school-records"]').first().click()
 await frame.locator('#s28b details[open] #school-records').waitFor()
 for(const lang of ['vi','en']){
-  await t.goto('file://'+process.cwd()+'/Security-Notebook-V6.2.6-preview.html#/'+lang+'/s91/')
+  await t.goto('file://'+process.cwd()+'/Security-Notebook-V6.2.7-preview.html#/'+lang+'/s91/')
   for(const id of ['s91','s92','s93','s96','s98']){
     await frame.locator('html[lang="'+lang+'"] #'+id+' > details > summary').nth(1).click()
     await checkGallery(frame,lang,id)

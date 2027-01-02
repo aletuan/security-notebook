@@ -20,15 +20,16 @@ import GalleryLab from '../../components/GalleryLab.astro'
 <p>Mỗi kết nối có một <strong>trọng số</strong>. N1 nhân từng giá trị đầu vào với trọng số trên mũi tên rồi cộng hai kết quả lại.</p>
 <p>Mei chọn 2 cho “Ban đêm” và 1 cho “Hơn 8” để minh họa hai mức đóng góp khác nhau. Cô đặt ngưỡng 3 để N1 chỉ trả về 1 khi cả hai dấu hiệu cùng xuất hiện.</p>
 <figure><img src="/art/gallery-n1-vi.svg" width="540" height="220" alt="Lúc 02:00, N1 tính 1 × 2 + 1 × 1 = 3. Tổng đạt ngưỡng 3 nên N1 trả về 1."/><figcaption>Cả hai đầu vào đều là 1. “Ban đêm” góp 2 điểm, “Hơn 8” góp 1 điểm.</figcaption></figure>
+<p>N2 cũng cần cả hai dấu hiệu. Mỗi dấu hiệu góp 1 điểm, nên ngưỡng của N2 là 2.</p>
 <p>Giữ 20 yêu cầu. Chạy từng bước với ảnh lúc 09:00 rồi với điểm thi lúc 02:00. Giá trị đầu vào nào của N1 thay đổi? Hai trọng số có đổi không?</p>
-<p>Vẫn lúc 02:00, đổi điểm thi thành ảnh và chạy đủ bốn bước. Khi Mei xác nhận báo nhầm, chọn “Học từ dự đoán sai”. Vì sao N1 vẫn trả về 1 mà N3 im lặng?</p>
+<p>Vẫn lúc 02:00, đổi điểm thi thành ảnh và chạy đủ bốn bước. Khi Mei xác nhận báo nhầm, chọn “Học từ lần báo nhầm”. Vì sao N1 vẫn trả về 1 mà N3 im lặng?</p>
 <GalleryLab lesson="network" lang="vi" />
 </details>
 <details>
 <summary>Kỹ sư</summary>
 <p>Thông tin đi từ đầu vào qua lớp ẩn đến đầu ra. Quá trình này gọi là <strong>lan truyền tiến</strong> (forward propagation).</p>
 <p>Với hai đầu vào x₁ và x₂, có thể viết phép tính của N1 như sau.</p>
-<p><strong>y = f(w₁x₁ + w₂x₂ + b)</strong></p>
+<p class="neuron-formula">y = f(w₁x₁ + w₂x₂ + b)</p>
 <p>Với N1, w₁ = 2 và w₂ = 1. Cộng <strong>độ lệch</strong> (bias) b = −3 tương đương với trừ đi ngưỡng 3. <strong>Hàm kích hoạt</strong> f cho đầu ra y bằng 1 nếu kết quả từ 0 trở lên, bằng 0 nếu kết quả âm.</p>
 <p>Mei chọn sẵn các số để em dễ theo dõi. Khi huấn luyện một mạng từ đầu, người ta thường khởi tạo trọng số bằng các số ngẫu nhiên nhỏ. Trong quá trình học, máy có thể điều chỉnh trọng số và độ lệch dựa trên sai lệch giữa dự đoán và kết quả mong đợi.</p>
 <div class="study-table"><table><thead><tr><th scope="col">Hoạt động</th><th scope="col">Trọng số trong mô phỏng</th></tr></thead><tbody><tr><th scope="row">Dự đoán (inference)</th><td>Giữ nguyên khi em đổi giờ hoặc loại dữ liệu.</td></tr><tr><th scope="row">Huấn luyện (training)</th><td>Khi em cho máy học từ báo nhầm, trọng số từ N1 đến N3 giảm từ 1 về 0.</td></tr></tbody></table></div>

@@ -11,6 +11,15 @@ export async function checkNeuron(page,lang){
   await check(1,0);
   await sample('B');
   await check(5,1);
+  const comparison=lab.locator('#compare93');
+  assert.equal(await comparison.textContent(),'5 ≥ 3');
+  await lab.locator('#kind93').selectOption('0');
+  await check(2,0);
+  assert.equal(await comparison.textContent(),'2 < 3');
+  assert.equal(await lab.locator('#clock93').textContent(),'02:10');
+  assert.equal(await lab.locator('#count93').inputValue(),'9');
+  assert.equal(await lab.locator('[data-sample][aria-pressed=true]').count(),0);
+  await sample('B');
   const bias=lab.locator('#param93-3');
   for(let i=0;i<3;i++)await bias.press('ArrowLeft');
   await check(5,0);

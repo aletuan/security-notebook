@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.0.13 • Từ số yêu cầu đến tổng điểm
+
+- 9.2 thu đều thang số để tách cả ba đầu mũi tên khỏi mẫu 24. 9.3 phân biệt mẫu A/B với chương trình A/B, đổi riêng loại dữ liệu để quan sát tổng giảm từ 5 xuống 2. Lab hiển thị phép so sánh với ngưỡng và phân biệt mẫu tự chỉnh. Kiểm thử thêm ở chiều rộng 320 px.
+
 ## 2027-01-01 • V6.0.4 • Một nơ-ron
 
 - Module 9 có tám bài. Mở 9.3 về một nơ-ron, để cấu trúc mạng và huấn luyện ở 9.4–9.5, chuyển các chủ đề ngôn ngữ sang 9.6–9.8. Giữ nguyên liên kết đã xuất bản.

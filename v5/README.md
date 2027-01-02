@@ -1,4 +1,6 @@
-# Security Notebook V6.0.12 — Modules 1–9
+# Security Notebook V6.0.13 — Modules 1–9
+
+V6.0.13 separates the arrowheads from 24 in lesson 9.2 and lets learners isolate one input in lesson 9.3.
 
 V6.0.12 shows how a threshold is learned in lesson 9.2 with a bilingual, step-by-step simulation.
 

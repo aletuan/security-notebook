@@ -115,7 +115,14 @@ for(const lang of ['vi','en'])for(const id of ids){
      assert(await t.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    }
  }
- if(id==='s93')await checkNeuron(t,lang)
+ if(id==='s93'){
+   await checkNeuron(t,lang)
+   if(width===390){
+     await t.setViewportSize({width:320,height:844})
+     await checkNeuron(t,lang)
+     assert(await t.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   }
+ }
  if(id==='s92'){
    await checkThresholdLab(t)
    if(width===390){

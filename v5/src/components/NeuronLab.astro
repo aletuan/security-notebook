@@ -11,8 +11,9 @@ const sliders=[...names,'Bias']
     {['A','B','C','D'].map((id,i)=><button type="button" aria-pressed={i===0?'true':'false'} data-sample={id}>{id}</button>)}
     <button type="button" id="reset93">{tr('Làm lại','Reset')}</button>
   </fieldset>
-  <label for="count93">{tr('Số lần bị từ chối','Denied requests')} <strong id="countValue93">9</strong></label>
-  <input id="count93" type="range" min="0" max="100" value="9"/>
+  <p id="sample93" aria-live="polite"></p>
+  <label for="count93">{tr('Số yêu cầu bị từ chối trong phút này','Requests denied in this minute')} <strong id="countValue93">9</strong></label>
+  <input id="count93" type="range" min="1" max="100" value="9"/>
   <label for="time93">{tr('Giờ bắt đầu','Start time')} <strong id="clock93">09:00</strong></label>
   <input id="time93" type="range" min="0" max="1439" value="540"/>
   <label for="kind93">{tr('Tài nguyên','Resource')}
@@ -41,6 +42,7 @@ const sliders=[...names,'Bias']
   </svg>
   <output aria-live="polite" aria-atomic="true">
     <span id="calc93"></span>
+    <span id="compare93"></span>
     <strong id="decision93"></strong>
   </output>
   <fieldset>
@@ -69,14 +71,23 @@ const sliders=[...names,'Bias']
    const weights=params.slice(0,3).map(input=>+input.value);
    const bias=+params[3].value;
    const sum=x.reduce((total,v,i)=>total+v*weights[i],0);
-   const z=sum+bias, flag=z>=0;
+   const flag=sum+bias>=0;
    $('#countValue93').textContent=n;
    $('#clock93').textContent=pad(Math.floor(minutes/60))+':'+pad(minutes%60);
    time.setAttribute('aria-valuetext',$('#clock93').textContent);
+   let description=vi?'Mẫu tự chỉnh · Chưa xác minh':'Custom sample · Unverified';
    all('[data-sample]').forEach(button=>{
      const [a,b,c]=samples[button.dataset.sample];
-     button.setAttribute('aria-pressed',String(n===a&&minutes===b&&resource===c));
+     const selected=n===a&&minutes===b&&resource===c;
+     button.setAttribute('aria-pressed',String(selected));
+     if(selected){
+       const id=button.dataset.sample;
+       const notes=vi?{A:'Ảnh vừa chuyển sang riêng tư',B:'Tái hiện lỗi đọc điểm thi'}:
+                      {A:'Photos just made private',B:'Reproduced bug requesting marks'};
+       description=id+' · '+(notes[id]||(vi?'Giả định, chưa xác minh':'Hypothetical, unverified'));
+     }
    });
+   $('#sample93').textContent=description;
    params.forEach(input=>input.nextElementSibling.textContent=number(input.value));
    all('.branch93').forEach((g,i)=>{
      g.querySelector('.bit93').textContent=x[i];
@@ -87,7 +98,8 @@ const sliders=[...names,'Bias']
    $('#bitOut93').textContent=Number(flag);
    $('#light93').setAttribute('fill',flag?'#ffe298':'#fffefa');
    $('#gate93').textContent=(vi?'Ngưỡng ':'Threshold ')+(-bias);
-   $('#calc93').textContent=x.map((v,i)=>v+'×'+weights[i]).join(' + ')+' − '+(-bias)+' = '+number(z);
+   $('#calc93').textContent=x.map((v,i)=>v+'×'+weights[i]).join(' + ')+' = '+sum;
+   $('#compare93').textContent=sum+(flag?' ≥ ':' < ')+(-bias);
    $('#decision93').textContent=Number(flag)+' → '+(flag?(vi?'Bất thường':'Unusual'):(vi?'Bình thường':'Usual'));
    $('output').classList.toggle('flag93',flag);
  }
@@ -98,6 +110,7 @@ const sliders=[...names,'Bias']
  all('[data-sample]').forEach(button=>button.onclick=()=>load(button.dataset.sample));
  root.addEventListener('input',update);
  $('#reset93').onclick=()=>{
+   $('#sample93').textContent=description;
    params.forEach(input=>input.value=input.defaultValue);
    load('A');
  };
@@ -124,5 +137,6 @@ output{display:grid;text-align:center;gap:3px;background:#dbf2e9;border-radius:1
 .flag93{background:#fff0cf}
 .param93{display:grid;grid-template-columns:5.3em minmax(0,1fr) 2em}
 .param93 strong{text-align:right}
+#sample93{margin-bottom:10px}
 p{font-size:14px;margin:0;color:#3d5e58}
 </style>

@@ -38,7 +38,8 @@ export const modules = [
   ['How does AI generate an answer?', 'AI tạo ra câu trả lời như thế nào?'],
   ['Why does AI get things wrong?', 'Vì sao AI trả lời sai?']]},
  {n:10,en:'AI applications',vi:'Ứng dụng AI',lessons:[
-  ['From chatbots to AI apps', 'Từ chatbot đến ứng dụng AI']]}
+  ['From chatbots to AI apps', 'Từ chatbot đến ứng dụng AI'],
+  ['Model providers and APIs', 'Nhà cung cấp mô hình và API']]}
 ];
 // Keep existing bookmarks for DNS through the network stack across both lesson splits.
 const networkRoutes = ['s21','s21b','s22','s23','s24','s25','s26','s27','s28','s28b','s29'];
@@ -57,7 +58,6 @@ export const pages = [
 export const plannedModules = [
  {n:9,en:'AI foundations',vi:'Nền tảng AI',lessons:[]},
  {n:10,en:'AI applications',vi:'Ứng dụng AI',lessons:[
-  ['Model providers and APIs', 'Nhà cung cấp mô hình và API'],
   ['Embeddings and semantic search', 'Vector và tìm kiếm theo nghĩa'],
   ['Retrieval-augmented generation (RAG)', 'Trả lời dựa trên tài liệu (RAG)'],
   ['AI memory', 'Bộ nhớ của AI']

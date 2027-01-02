@@ -2,6 +2,10 @@
 
 **Tài liệu lịch sử.** Từ V5.0.35, dùng [AGENTS.md](../AGENTS.md) cho quy tắc hiện hành và [SCENARIOS.md](SCENARIOS.md) cho dữ kiện ví dụ. Các bản ghi cũ bên dưới được giữ nguyên, kể cả số bài cũ và quy tắc đã được thay thế. Không dùng một quyết định cũ để ghi đè quy tắc hiện hành.
 
+## 2027-01-02 • V6.2.2 • Nhà cung cấp mô hình và API
+
+Bài 10.2 tiếp nối câu hỏi ở 10.1 và dùng lại kiến thức API, JSON của 2.8. Ba hình tĩnh và hai mẫu JSON cho thấy dữ liệu đi ra ngoài trường ngay cả khi phản hồi không nhắc lại điểm số. Không gọi API thật. Đối chiếu [hướng dẫn bảo vệ khóa API](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) về việc giữ khóa ở máy chủ. Kiểm tra cấu trúc và nội dung mẫu theo ngôn ngữ, đường dẫn từ 10.1 và menu trên web lẫn bản ngoại tuyến.
+
 ## 2027-01-02 • V6.2.1 • So sánh cảnh báo trong bài 9.1
 
 Thay thanh trượt bằng hình tĩnh để thấy hai chương trình cạnh nhau ở cả ba mức 2, 20 và 51. Giữ 50 làm câu hỏi suy luận và chuyển tiếp sang cách B học ngưỡng ở bài 9.2. Kiểm tra hình, văn bản thay thế, kích thước trên màn hình hẹp và câu trả lời trong cả hai ngôn ngữ trên web và bản ngoại tuyến.

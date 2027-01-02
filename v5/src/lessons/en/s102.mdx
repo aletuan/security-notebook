@@ -1,0 +1,33 @@
+<small>10.2 / SCENARIO</small>
+<h2>Model providers and APIs</h2>
+<p>The school app has found the 01:47 entry. But the school server cannot run the AI model Mei wants to use. She chooses a model run by another company.</p>
+<p>Mei still opens the school app and asks “Which app changed Andy’s maths mark?” A few seconds later, the answer appears on her screen.</p>
+<figure><img src="/art/remote-ai.svg" width="560" height="195" alt="Mei uses a laptop at school to connect over the Internet to another company’s system."/><figcaption>Mei asks her question at school. The model generates the answer on the company’s server.</figcaption></figure>
+<div class="prompt"><strong>How can the school app use a model running elsewhere?</strong></div>
+<details>
+<summary>Discover the main idea</summary>
+<p>The company runs the model and lets other applications use it. In this example, the company is the <strong>model provider</strong>.</p>
+<p>As in lesson 2.8, an <strong>API</strong> (application programming interface) sets out how programs communicate. The provider’s API specifies what the app needs to send and the format of the result it can expect.</p>
+<figure><img src="/art/provider-api-en.svg" width="540" height="295" alt="The app sends a request to the provider’s API. The provider runs the model and returns the result through the API."/><figcaption>Follow the upper arrows to trace the request and the lower arrows to trace the response.</figcaption></figure>
+<p>Here, the app sends a <strong>request</strong> over HTTPS containing the question and the log entry. The provider uses the model to generate an answer and sends it back in the <strong>response</strong>.</p>
+</details>
+<details>
+<summary>Investigate</summary>
+<p>Mei only asked for the app’s name. What else does the provider learn about Andy?</p>
+<figure><img src="/art/api-trip-en.svg" width="540" height="351" alt="Mei asks the school app. It sends her question and the entry to the provider, receives the answer Exam App and displays the result for Mei."/><figcaption>Read from top to bottom. Compare the first two arrows to see what the app added.</figcaption></figure>
+<p>These simplified JSON examples show the message contents. Providers may use different formats.</p>
+<p><strong>What the app sends</strong></p>
+<pre style="padding:14px;background:#102e35;color:#fff6d9;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace"><code class="language-json syntax-dark" style="white-space:inherit;overflow-wrap:inherit">{"{\n  \"question\": \"Which app changed Andy’s maths mark?\",\n  \"context\": \"01:47 — Exam App changed Andy’s maths mark from 78 to 87.\"\n}"}</code></pre>
+<p><strong>What the provider returns</strong></p>
+<pre style="padding:14px;background:#102e35;color:#fff6d9;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace"><code class="language-json syntax-dark" style="white-space:inherit;overflow-wrap:inherit">{"{\n  \"answer\": \"Exam App changed Andy’s maths mark.\"\n}"}</code></pre>
+<p>Does the provider know both Andy’s old mark and his new one?</p>
+<p>Yes. Both 78 and 87 appear in the <code>context</code> field of the request, even though the answer mentions neither number.</p>
+<p>To answer Mei’s question, the app could shorten the entry to “01:47 — Exam App changed Andy’s maths mark.” Mei can still open the original in the school system to check it.</p>
+</details>
+<details>
+<summary>Engineer</summary>
+<p>Many providers require an <strong>API key</strong>. This secret code helps the provider identify the project or account using the service. The school app keeps the key on its server so users cannot see it in their browsers.</p>
+<p>Before sending a request, the app needs to check what it may share and send only what is needed. HTTPS protects the data in transit. The provider can still read the contents it receives.</p>
+<p>When choosing a model, Mei’s team considers answer quality, response time and cost.</p>
+</details>
+<p class="lesson-bridge"><span class="bridge-question">How can the app find a relevant entry among thousands when Mei uses different words from those in the log?</span></p>

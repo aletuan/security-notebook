@@ -1,4 +1,6 @@
-# Security Notebook V6.2.1 — Modules 1–10
+# Security Notebook V6.2.2 — Modules 1–10
+
+V6.2.2 adds lesson 10.2 on model providers and APIs. Follow a request from the school app and check which data the provider receives.
 
 V6.2.1 replaces the slider in lesson 9.1 with a bilingual static comparison of three one-minute records. Learners predict what happens at exactly 50 denials.
 

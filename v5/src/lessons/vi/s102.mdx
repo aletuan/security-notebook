@@ -1,0 +1,33 @@
+<small>10.2 / TÌNH HUỐNG</small>
+<h2>Nhà cung cấp mô hình và API</h2>
+<p>Ứng dụng của trường đã tìm được bản ghi lúc 01:47. Nhưng máy chủ của trường không đủ mạnh để chạy mô hình AI mà Mei muốn dùng. Cô chọn một mô hình do công ty khác vận hành.</p>
+<p>Mei vẫn mở ứng dụng của trường và hỏi “Ứng dụng nào đã đổi điểm Toán của Andy?” Vài giây sau, câu trả lời hiện lên màn hình.</p>
+<figure><img src="/art/remote-ai.svg" width="560" height="195" alt="Mei dùng laptop ở trường. Qua Internet, máy tính của cô kết nối với hệ thống của một công ty khác."/><figcaption>Mei đặt câu hỏi ở trường. Mô hình tạo câu trả lời trên máy chủ của công ty.</figcaption></figure>
+<div class="prompt"><strong>Ứng dụng của trường sử dụng mô hình ở xa bằng cách nào?</strong></div>
+<details>
+<summary>Khám phá ý chính</summary>
+<p>Công ty vận hành mô hình và cho phép ứng dụng khác sử dụng nó. Trong ví dụ này, công ty là <strong>nhà cung cấp mô hình</strong> (model provider).</p>
+<p>Như ở bài 2.8, <strong>API</strong> (giao diện lập trình ứng dụng) quy định cách các chương trình trao đổi với nhau. API của nhà cung cấp cho biết ứng dụng cần gửi gì và sẽ nhận kết quả theo dạng nào.</p>
+<figure><img src="/art/provider-api-vi.svg" width="540" height="295" alt="Ứng dụng gửi yêu cầu tới API của nhà cung cấp. Nhà cung cấp chạy mô hình và trả kết quả qua API."/><figcaption>Theo mũi tên phía trên để xem yêu cầu đi đâu, rồi theo mũi tên phía dưới để xem phản hồi trở về.</figcaption></figure>
+<p>Ở đây, ứng dụng gửi một <strong>yêu cầu</strong> (request) qua HTTPS gồm câu hỏi và bản ghi. Nhà cung cấp dùng mô hình để tạo câu trả lời rồi gửi lại trong <strong>phản hồi</strong> (response).</p>
+</details>
+<details>
+<summary>Điều tra</summary>
+<p>Mei chỉ hỏi tên ứng dụng. Hãy tìm xem nhà cung cấp còn nhận được thông tin nào về Andy.</p>
+<figure><img src="/art/api-trip-vi.svg" width="540" height="351" alt="Mei gửi câu hỏi cho ứng dụng. Ứng dụng gửi cả câu hỏi và bản ghi cho nhà cung cấp, nhận câu trả lời Exam App rồi hiện kết quả cho Mei."/><figcaption>Đọc từ trên xuống. So sánh hai mũi tên đầu tiên để thấy ứng dụng đã thêm gì.</figcaption></figure>
+<p>Hai mẫu JSON dưới đây chỉ minh họa nội dung trao đổi. Mỗi nhà cung cấp có thể dùng định dạng khác.</p>
+<p><strong>Ứng dụng gửi đi</strong></p>
+<pre style="padding:14px;background:#102e35;color:#fff6d9;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace"><code class="language-json syntax-dark" style="white-space:inherit;overflow-wrap:inherit">{"{\n  \"question\": \"Ứng dụng nào đã đổi điểm Toán của Andy?\",\n  \"context\": \"01:47 — Exam App đổi điểm Toán của Andy từ 78 lên 87.\"\n}"}</code></pre>
+<p><strong>Nhà cung cấp trả về</strong></p>
+<pre style="padding:14px;background:#102e35;color:#fff6d9;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace"><code class="language-json syntax-dark" style="white-space:inherit;overflow-wrap:inherit">{"{\n  \"answer\": \"Exam App đã đổi điểm Toán của Andy.\"\n}"}</code></pre>
+<p>Nhà cung cấp có biết cả điểm cũ và điểm mới của Andy không?</p>
+<p>Có. Cả 78 và 87 đều nằm trong phần <code>context</code> của yêu cầu, dù câu trả lời không nhắc đến hai số này.</p>
+<p>Để trả lời câu hỏi của Mei, ứng dụng có thể rút gọn bản ghi thành “01:47 — Exam App đổi điểm Toán của Andy.” Mei vẫn có thể mở bản gốc trong hệ thống của trường để kiểm tra.</p>
+</details>
+<details>
+<summary>Kỹ sư</summary>
+<p>Nhiều nhà cung cấp yêu cầu một <strong>khóa API</strong> (API key). Đây là mã bí mật giúp nhà cung cấp nhận biết dự án hoặc tài khoản gọi dịch vụ. Ứng dụng của trường giữ khóa trên máy chủ để người dùng không thấy khóa trong trình duyệt.</p>
+<p>Trước khi gửi yêu cầu, ứng dụng cần kiểm tra dữ liệu nào được phép chia sẻ và chỉ gửi phần cần thiết. HTTPS bảo vệ dữ liệu trên đường truyền. Nhà cung cấp vẫn đọc được nội dung gửi đến.</p>
+<p>Khi chọn mô hình, nhóm của Mei cân nhắc chất lượng câu trả lời, thời gian chờ và chi phí sử dụng.</p>
+</details>
+<p class="lesson-bridge"><span class="bridge-question">Giữa hàng nghìn dòng nhật ký, làm sao ứng dụng tìm được bản ghi liên quan khi Mei dùng từ khác với từ trong nhật ký?</span></p>

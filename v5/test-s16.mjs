@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 const b=await pw.launch({executablePath:await chromium.executablePath(),args:chromium.args.filter(x=>x!=='--single-process')});
 const root=process.env.NOTEBOOK_URL||'http://127.0.0.1:8085';
-const preview=pathToFileURL('Security-Notebook-V6.2.1-preview.html').href;
+const preview=pathToFileURL('Security-Notebook-V6.2.2-preview.html').href;
 const expected={
  vi:{title:'Hệ thống cần kiểm tra những gì?',headings:['Khám phá ý chính','Điều tra','Kỹ sư'],concepts:['Xác thực (Authentication)','Phân quyền (Authorization)','Kiểm tra tính hợp lệ của dữ liệu (Data Validation)'],reject:'Từ chối.',accept:'Chấp nhận.',transition:'Làm thế nào yêu cầu tìm đến đúng máy chủ và được bảo vệ trên đường đi?',fail:'Nếu một điều kiện không đạt'},
  en:{title:'What should the system check?',headings:['Discover the main idea','Investigate','Engineer'],concepts:['Authentication','Authorization','Data validation'],reject:'Reject.',accept:'Accept.',transition:'How does the request reach the right server and stay protected along the way?',fail:'If a check fails'}
